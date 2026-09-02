@@ -1,18 +1,18 @@
 # Identity Module — Implementation Tasks
 
-## 1. Domain
+## 1. Identity-Domain
 
-- [ ] Criar `User` com email normalizado, hash, status, controle de falhas, timestamps e version.
-- [ ] Criar `Role`, `Permission` e associações many-to-many internas.
-- [ ] Criar `NormalizedEmail` e testes de normalização.
-- [ ] Definir RoleCode CUSTOMER/OWNER e reservar EMPLOYEE/MANAGER sem ativá-los.
-- [ ] Definir catálogo de Permission conforme SECURITY.md.
-- [ ] Implementar ativação/desativação e bloqueio temporário de User.
-- [ ] Implementar regra que impede remoção/desativação do último OWNER.
-- [ ] Criar `AuditLog` append-only e `AuditAction` allowlist.
-- [ ] Impedir secrets e metadata ilimitada no AuditLog.
+- [x] Criar `User` com email normalizado, hash, status, controle de falhas, timestamps e version.
+- [x] Criar `Role`, `Permission` e associações many-to-many internas.
+- [x] Criar `NormalizedEmail` e testes de normalização.
+- [x] Definir RoleCode CUSTOMER/OWNER e reservar EMPLOYEE/MANAGER sem ativá-los.
+- [x] Definir catálogo de Permission conforme SECURITY.md.
+- [x] Implementar ativação/desativação e bloqueio temporário de User.
+- [x] Implementar regra que impede remoção/desativação do último OWNER.
+- [x] Criar `AuditLog` append-only e `AuditAction` allowlist.
+- [x] Impedir secrets e metadata ilimitada no AuditLog.
 
-## 2. Application
+## 2. Identity-Application
 
 - [ ] Implementar `RegisterCustomerAccount` criando User CUSTOMER e Customer atomicamente.
 - [ ] Implementar `Login` com AuthenticationManager, counters e rotação de sessão.
@@ -24,7 +24,7 @@
 - [ ] Implementar `RecordAuditLog` e filtros de auditoria.
 - [ ] Implementar `BootstrapFirstOwner` explícito e idempotente.
 
-## 3. Infrastructure
+## 3. Identity-Infrastructure
 
 - [ ] Configurar `DelegatingPasswordEncoder` com BCrypt strength inicial 12.
 - [ ] Configurar Spring Session JDBC no schema Identity.
@@ -34,7 +34,7 @@
 - [ ] Implementar bootstrap por variáveis de ambiente sem logging de senha.
 - [ ] Configurar limpeza segura de sessões expiradas.
 
-## 4. API
+## 4. Identity-API
 
 - [ ] Criar DTOs específicos de register/login/session/admin.
 - [ ] Implementar `GET /api/v1/auth/csrf`.
@@ -47,7 +47,7 @@
 - [ ] Implementar `GET /api/v1/admin/audit-logs` paginado.
 - [ ] Garantir que responses nunca incluam passwordHash/session ID/counters internos.
 
-## 5. Database
+## 5. Identity-Database
 
 - [ ] Criar migration do schema `identity`.
 - [ ] Criar `app_user` com unique case-insensitive de email e checks.
@@ -57,13 +57,13 @@
 - [ ] Criar audit_log append-only e índices de consulta.
 - [ ] Validar mappings com `ddl-auto=validate`.
 
-## 6. Events
+## 6. Identity-Events
 
 - [ ] Definir `UserRegistered` somente se surgir consumer real.
 - [ ] Garantir que nenhum evento carregue senha/hash/session.
 - [ ] Integrar correlationId ao AuditLog.
 
-## 7. Security
+## 7. Identity-Security
 
 - [ ] Criar `SecurityFilterChain` deny-by-default.
 - [ ] Configurar sessão/cookie HttpOnly, Secure e SameSite por profile.
@@ -75,14 +75,14 @@
 - [ ] Impedir cadastro/atribuição pública de OWNER.
 - [ ] Exigir USER_MANAGE/AUDIT_READ nos endpoints administrativos.
 
-## 8. Validation
+## 8. Identity-Validation
 
 - [ ] Validar email, senha, tamanho de campos e propriedades desconhecidas.
 - [ ] Rejeitar role/permission no cadastro público.
 - [ ] Validar roles solicitadas como existentes/ativas.
 - [ ] Validar metadata do audit por action.
 
-## 9. Tests
+## 9. Identity-Tests
 
 - [ ] Testar User/NormalizedEmail/lock/last OWNER unitariamente.
 - [ ] Testar encoder sem comparar/registrar plaintext.
@@ -98,7 +98,7 @@
 - [ ] Testar controllers e contrato 400/401/403/404/409.
 - [ ] Executar teste de módulo e arquitetura Spring Modulith.
 
-## 10. Integration
+## 10. Identity-Integration
 
 - [ ] Integrar cadastro com `CustomerRegistrationApi` sem acessar repository Customer.
 - [ ] Expor `IdentityQueryApi` como named interface mínima.
@@ -106,7 +106,7 @@
 - [ ] Integrar CurrentActor/correlation sem domínio de negócio compartilhado.
 - [ ] Verificar que desativação invalida/impede novas sessões conforme política.
 
-## 11. Definition of Done
+## 11. Identity-Definition of Done
 
 - [ ] Cadastro público sempre gera CUSTOMER e perfil Customer consistente.
 - [ ] Login/logout/sessão funcionam com CSRF e cookie seguro.
