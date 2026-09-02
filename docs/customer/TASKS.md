@@ -46,9 +46,9 @@
 
 ## 6. Customer-Events
 
-- [ ] Criar contrato `CustomerCreated v1` sem PII desnecessária.
-- [ ] Publicar somente depois da criação confirmada.
-- [ ] Não criar eventos de update sem consumer.
+- [x] Criar contrato `CustomerCreated v1` sem PII desnecessária.
+- [x] Publicar somente depois da criação confirmada.
+- [x] Não criar eventos de update sem consumer.
 
 ## 7. Customer-Security
 

@@ -19,6 +19,8 @@ class CustomerInfrastructureConfigurationTest {
 		assertEquals(ZoneOffset.UTC, configuration.customerClock().getZone());
 		assertNotEquals(configuration.customerIdGenerator().generate(),
 				configuration.customerIdGenerator().generate());
+		assertNotEquals(configuration.customerEventIdGenerator().generate(),
+				configuration.customerEventIdGenerator().generate());
 	}
 
 	@Test

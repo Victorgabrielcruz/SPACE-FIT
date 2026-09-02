@@ -239,7 +239,11 @@ A implementação usa lock pessimista no `Customer` para serializar mutações d
 
 ## 14. Eventos
 
-`CustomerCreated v1`: customerId, userId, createdAt; internal/reservado conforme `architecture/EVENTS.md`. Updates comuns não publicam evento sem consumidor.
+`CustomerCreated v1` é um contrato público imutável na named interface `customer::events`. Seu envelope contém `eventId`, `eventType`, `occurredAt`, `correlationId`, `aggregateId`, `version` e um payload mínimo com `customerId`, `userId` e `createdAt`. Nome, telefone e endereço não são publicados.
+
+O `CustomerRegistrationService` cria o evento somente após `CustomerRepository.save` retornar com sucesso. O adapter Spring agenda a emissão para `afterCommit`; rollback, erro de persistência, conflito e repetição idempotente não emitem o fato. Fora de uma transação ativa, o adapter publica imediatamente, permitindo seu uso seguro em testes e fluxos técnicos controlados.
+
+O transporte atual é `INTERNAL/RESERVED`: não existe externalização AWS nem consumidor ativo. Se surgir um consumidor durável, a implementação deverá adotar o Event Publication Registry/outbox antes de externalizar, evitando a janela entre commit e publicação. Eventos de atualização de perfil ou endereço não foram criados sem necessidade de consumo.
 
 ## 15. Exceptions
 

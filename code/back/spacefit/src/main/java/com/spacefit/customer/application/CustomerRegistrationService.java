@@ -4,9 +4,12 @@ import com.spacefit.customer.CustomerRegistrationApi;
 import com.spacefit.customer.CustomerRegistrationCommand;
 import com.spacefit.customer.CustomerRegistrationResult;
 import com.spacefit.customer.application.port.CustomerIdGenerator;
+import com.spacefit.customer.application.port.CustomerEventIdGenerator;
+import com.spacefit.customer.application.port.CustomerEventPublisher;
 import com.spacefit.customer.application.port.CustomerRepository;
 import com.spacefit.customer.domain.customer.Customer;
 import com.spacefit.customer.domain.customer.PhoneNumber;
+import com.spacefit.customer.event.CustomerCreatedEvent;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,11 +24,16 @@ public class CustomerRegistrationService implements CustomerRegistrationApi {
 
 	private final CustomerRepository customers;
 	private final CustomerIdGenerator ids;
+	private final CustomerEventIdGenerator eventIds;
+	private final CustomerEventPublisher events;
 	private final Clock clock;
 
-	public CustomerRegistrationService(CustomerRepository customers, CustomerIdGenerator ids, Clock clock) {
+	public CustomerRegistrationService(CustomerRepository customers, CustomerIdGenerator ids,
+			CustomerEventIdGenerator eventIds, CustomerEventPublisher events, Clock clock) {
 		this.customers = customers;
 		this.ids = ids;
+		this.eventIds = eventIds;
+		this.events = events;
 		this.clock = clock;
 	}
 
@@ -49,6 +57,8 @@ public class CustomerRegistrationService implements CustomerRegistrationApi {
 
 		Customer created = Customer.create(ids.generate(), command.userId(), command.fullName(), requestedPhone, now);
 		Customer saved = customers.save(created);
+		events.publish(CustomerCreatedEvent.create(eventIds.generate(), command.correlationId(),
+				saved.id(), saved.userId(), saved.createdAt()));
 		return new CustomerRegistrationResult(saved.id(), saved.userId());
 	}
 
