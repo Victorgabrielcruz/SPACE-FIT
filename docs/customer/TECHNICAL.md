@@ -28,6 +28,7 @@ O módulo `customer` mantém o perfil comercial do cliente e seus endereços. El
 com.spacefit.customer
 ├── CustomerRegistrationApi
 ├── CustomerQueryApi
+├── AddressSnapshot
 ├── domain
 │   ├── customer
 │   └── address

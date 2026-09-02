@@ -1,16 +1,16 @@
 # Customer Module — Implementation Tasks
 
-## 1. Domain
+## 1. Customer-Domain
 
-- [ ] Criar `Customer` com userId externo único, perfil, status, timestamps e version.
-- [ ] Criar `Address` com campos brasileiros e ownership.
-- [ ] Criar `PhoneNumber`, `PostalCode`, `BrazilianState` e `AddressSnapshot`.
-- [ ] Implementar atualização de perfil sem campos administrativos.
-- [ ] Implementar uma única Address primary.
-- [ ] Implementar primeira address primary e fallback ao remover principal.
-- [ ] Impedir checkout de Customer inativo.
+- [x] Criar `Customer` com userId externo único, perfil, status, timestamps e version.
+- [x] Criar `Address` com campos brasileiros e ownership.
+- [x] Criar `PhoneNumber`, `PostalCode`, `BrazilianState` e `AddressSnapshot`.
+- [x] Implementar atualização de perfil sem campos administrativos.
+- [x] Implementar uma única Address primary.
+- [x] Implementar primeira address primary e fallback ao remover principal.
+- [x] Impedir checkout de Customer inativo.
 
-## 2. Application
+## 2. Customer-Application
 
 - [ ] Implementar `CreateCustomerForUser` idempotente.
 - [ ] Implementar get/update do perfil próprio.
@@ -19,14 +19,14 @@
 - [ ] Implementar Customer/Address views para checkout.
 - [ ] Implementar lista/detalhe administrativo paginado.
 
-## 3. Infrastructure
+## 3. Customer-Infrastructure
 
 - [ ] Criar adapters JPA internos de Customer e Address.
 - [ ] Implementar queries sempre com customerId para self-service.
 - [ ] Implementar lock/estratégia concorrente de primary.
 - [ ] Configurar mappers explícitos e Clock.
 
-## 4. API
+## 4. Customer-API
 
 - [ ] Criar requests/responses de perfil/endereço/admin.
 - [ ] Implementar `GET/PUT /api/v1/customers/me`.
@@ -35,7 +35,7 @@
 - [ ] Implementar GETs `/api/v1/admin/customers`.
 - [ ] Garantir que DTOs não aceitem userId/customerId/active/role.
 
-## 5. Database
+## 5. Customer-Database
 
 - [ ] Criar schema `customer` via Flyway.
 - [ ] Criar tabela customer com unique user_id externo.
@@ -44,13 +44,13 @@
 - [ ] Criar índices de busca administrativa conhecidos.
 - [ ] Validar mappings com Hibernate validate/Testcontainers.
 
-## 6. Events
+## 6. Customer-Events
 
 - [ ] Criar contrato `CustomerCreated v1` sem PII desnecessária.
 - [ ] Publicar somente depois da criação confirmada.
 - [ ] Não criar eventos de update sem consumer.
 
-## 7. Security
+## 7. Customer-Security
 
 - [ ] Proteger self-service por permissions own.
 - [ ] Resolver currentCustomer pelo principal, não pelo request.
@@ -58,14 +58,14 @@
 - [ ] Proteger admin por CUSTOMER_READ_ALL.
 - [ ] Revisar responses/logs para minimização de PII.
 
-## 8. Validation
+## 8. Customer-Validation
 
 - [ ] Validar nome, telefone, CEP, UF e limites.
 - [ ] Rejeitar país diferente de BR no MVP.
 - [ ] Não fingir validação de existência do CEP.
 - [ ] Validar recipient/street/number/neighborhood/city.
 
-## 9. Tests
+## 9. Customer-Tests
 
 - [ ] Testar regras Customer/Address unitariamente.
 - [ ] Testar um perfil por userId e idempotência.
@@ -77,7 +77,7 @@
 - [ ] Testar controllers 400/401/403/404/409.
 - [ ] Executar module/architecture tests.
 
-## 10. Integration
+## 10. Customer-Integration
 
 - [ ] Expor `CustomerRegistrationApi` para Identity.
 - [ ] Expor `CustomerQueryApi` para Order.
@@ -85,7 +85,7 @@
 - [ ] Testar rollback conjunto de cadastro Identity+Customer.
 - [ ] Testar snapshot de endereço usado pelo Order.
 
-## 11. Definition of Done
+## 11. Customer-Definition of Done
 
 - [ ] Perfil e endereços próprios funcionam com ownership seguro.
 - [ ] Identity cria Customer sem acesso ao repository.
@@ -94,4 +94,3 @@
 - [ ] Sem dados pessoais desnecessários no schema/eventos/logs.
 - [ ] Migrations/testes/Modulith passam.
 - [ ] Documentação está atualizada.
-
