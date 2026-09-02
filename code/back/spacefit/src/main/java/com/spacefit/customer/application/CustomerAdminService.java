@@ -24,7 +24,7 @@ public class CustomerAdminService {
 
 	@Transactional(readOnly = true)
 	public PageResult<CustomerAdminView> list(CustomerSearchCriteria criteria, PageRequest pageRequest) {
-		authorization.require(CustomerActorAuthorization.CUSTOMER_READ_ALL);
+		authorization.require(CustomerPermissions.CUSTOMER_READ_ALL);
 		Objects.requireNonNull(criteria, "Customer search criteria is required");
 		Objects.requireNonNull(pageRequest, "Page request is required");
 		PageResult<com.spacefit.customer.domain.customer.Customer> result = customers.search(criteria, pageRequest);
@@ -34,7 +34,7 @@ public class CustomerAdminService {
 
 	@Transactional(readOnly = true)
 	public CustomerAdminView get(UUID customerId) {
-		authorization.require(CustomerActorAuthorization.CUSTOMER_READ_ALL);
+		authorization.require(CustomerPermissions.CUSTOMER_READ_ALL);
 		Objects.requireNonNull(customerId, "Customer id is required");
 		return customers.findById(customerId).map(CustomerAdminView::from)
 				.orElseThrow(() -> new CustomerNotFoundException(customerId));

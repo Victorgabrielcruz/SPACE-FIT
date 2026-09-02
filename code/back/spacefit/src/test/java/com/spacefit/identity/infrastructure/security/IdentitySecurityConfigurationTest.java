@@ -63,6 +63,15 @@ class IdentitySecurityConfigurationTest {
 	}
 
 	@Test
+	void allowsAuthenticatedRequestsToReachCustomerMethodSecurity() throws Exception {
+		mvc.perform(get("/api/v1/customers/me").header("X-Correlation-ID", CORRELATION_ID))
+				.andExpect(status().isUnauthorized());
+
+		mvc.perform(get("/api/v1/customers/me").with(user("customer")))
+				.andExpect(status().isOk());
+	}
+
+	@Test
 	void deniesUnknownRoutesByDefault() throws Exception {
 		mvc.perform(get("/not-explicitly-allowed").with(user("owner")))
 				.andExpect(status().isForbidden())
@@ -167,6 +176,11 @@ class IdentitySecurityConfigurationTest {
 
 		@GetMapping("/api/v1/auth/session")
 		String session() {
+			return "ok";
+		}
+
+		@GetMapping("/api/v1/customers/me")
+		String customerProfile() {
 			return "ok";
 		}
 

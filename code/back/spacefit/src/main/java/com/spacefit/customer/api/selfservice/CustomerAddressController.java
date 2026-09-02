@@ -1,6 +1,7 @@
 package com.spacefit.customer.api.selfservice;
 
 import com.spacefit.customer.api.common.CustomerCorrelationId;
+import com.spacefit.customer.application.CustomerPermissions;
 import com.spacefit.customer.application.CustomerSelfService;
 import com.spacefit.customer.application.model.AddAddressCommand;
 import com.spacefit.customer.application.model.UpdateAddressCommand;
@@ -8,6 +9,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -34,18 +36,21 @@ public class CustomerAddressController {
 	}
 
 	@GetMapping
+	@PreAuthorize(CustomerPermissions.HAS_CUSTOMER_READ_OWN)
 	public ResponseEntity<List<AddressResponse>> list() {
 		return ResponseEntity.ok().cacheControl(CacheControl.noStore())
 				.body(customers.listOwnAddresses().stream().map(AddressResponse::from).toList());
 	}
 
 	@GetMapping("/{addressId}")
+	@PreAuthorize(CustomerPermissions.HAS_CUSTOMER_READ_OWN)
 	public ResponseEntity<AddressResponse> get(@PathVariable UUID addressId) {
 		return ResponseEntity.ok().cacheControl(CacheControl.noStore())
 				.body(AddressResponse.from(customers.getOwnAddress(addressId)));
 	}
 
 	@PostMapping
+	@PreAuthorize(CustomerPermissions.HAS_ADDRESS_MANAGE_OWN)
 	public ResponseEntity<AddressResponse> create(@Valid @RequestBody CreateAddressRequest request) {
 		UUID correlationId = correlationIds.current();
 		AddressResponse response = AddressResponse.from(customers.addAddress(new AddAddressCommand(
@@ -57,6 +62,7 @@ public class CustomerAddressController {
 	}
 
 	@PutMapping("/{addressId}")
+	@PreAuthorize(CustomerPermissions.HAS_ADDRESS_MANAGE_OWN)
 	public ResponseEntity<AddressResponse> update(@PathVariable UUID addressId,
 			@Valid @RequestBody UpdateAddressRequest request) {
 		UUID correlationId = correlationIds.current();
@@ -69,6 +75,7 @@ public class CustomerAddressController {
 	}
 
 	@PatchMapping("/{addressId}/primary")
+	@PreAuthorize(CustomerPermissions.HAS_ADDRESS_MANAGE_OWN)
 	public ResponseEntity<AddressResponse> setPrimary(@PathVariable UUID addressId) {
 		UUID correlationId = correlationIds.current();
 		AddressResponse response = AddressResponse.from(customers.setPrimaryAddress(addressId, correlationId));
@@ -79,6 +86,7 @@ public class CustomerAddressController {
 	}
 
 	@DeleteMapping("/{addressId}")
+	@PreAuthorize(CustomerPermissions.HAS_ADDRESS_MANAGE_OWN)
 	public ResponseEntity<Void> delete(@PathVariable UUID addressId) {
 		UUID correlationId = correlationIds.current();
 		customers.deleteAddress(addressId, correlationId);

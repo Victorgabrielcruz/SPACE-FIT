@@ -128,6 +128,25 @@ class CustomerSelfServiceTest {
 	}
 
 	@Test
+	void foreignAddressIsHiddenForEverySelfServiceOperation() {
+		allow("CUSTOMER_READ_OWN", "ADDRESS_MANAGE_OWN");
+		UUID foreignAddressId = UUID.randomUUID();
+		when(addresses.findByCustomerIdAndId(customer.id(), foreignAddressId)).thenReturn(Optional.empty());
+		when(addresses.findAllByCustomerId(customer.id())).thenReturn(List.of());
+		CustomerSelfService service = service();
+
+		assertThrows(AddressNotFoundException.class, () -> service.getOwnAddress(foreignAddressId));
+		assertThrows(AddressNotFoundException.class, () -> service.updateAddress(
+				new UpdateAddressCommand(foreignAddressId, input("Casa"), UUID.randomUUID())));
+		assertThrows(AddressNotFoundException.class,
+				() -> service.deleteAddress(foreignAddressId, UUID.randomUUID()));
+		assertThrows(AddressNotFoundException.class,
+				() -> service.setPrimaryAddress(foreignAddressId, UUID.randomUUID()));
+		verify(addresses, org.mockito.Mockito.times(2))
+				.findByCustomerIdAndId(customer.id(), foreignAddressId);
+	}
+
+	@Test
 	void settingPrimaryDemotesPreviousAddressUnderCustomerLock() {
 		allow("ADDRESS_MANAGE_OWN");
 		Address first = address(customer.id(), UUID.randomUUID(), true, CREATED_AT);

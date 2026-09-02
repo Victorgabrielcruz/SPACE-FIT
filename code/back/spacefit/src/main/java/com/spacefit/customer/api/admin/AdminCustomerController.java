@@ -2,12 +2,14 @@ package com.spacefit.customer.api.admin;
 
 import com.spacefit.customer.api.common.PageResponse;
 import com.spacefit.customer.application.CustomerAdminService;
+import com.spacefit.customer.application.CustomerPermissions;
 import com.spacefit.customer.application.model.CustomerSearchCriteria;
 import com.spacefit.customer.application.model.PageRequest;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,6 +22,7 @@ import java.util.UUID;
 @Validated
 @RestController
 @RequestMapping("/api/v1/admin/customers")
+@PreAuthorize(CustomerPermissions.HAS_CUSTOMER_READ_ALL)
 public class AdminCustomerController {
 
 	private final CustomerAdminService customers;

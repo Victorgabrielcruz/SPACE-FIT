@@ -57,9 +57,11 @@ public class IdentitySecurityConfiguration {
 						.requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/catalog/**").permitAll()
 						.requestMatchers("/api/v1/auth/session", "/api/v1/auth/logout").authenticated()
+						.requestMatchers("/api/v1/customers/**").authenticated()
 						.requestMatchers("/api/v1/admin/audit-logs/**").hasAuthority("AUDIT_READ")
 						.requestMatchers("/api/v1/admin/users/**", "/api/v1/admin/roles/**")
 								.hasAuthority("USER_MANAGE")
+						.requestMatchers("/api/v1/admin/customers/**").authenticated()
 						.requestMatchers("/api/v1/admin/**").authenticated()
 						.anyRequest().denyAll());
 		return http.build();

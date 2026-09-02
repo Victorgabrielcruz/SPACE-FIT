@@ -45,14 +45,14 @@ public class CustomerSelfService {
 
 	@Transactional(readOnly = true)
 	public CustomerProfileView getOwnProfile() {
-		CurrentActorView actor = authorization.require(CustomerActorAuthorization.CUSTOMER_READ_OWN);
+		CurrentActorView actor = authorization.require(CustomerPermissions.CUSTOMER_READ_OWN);
 		return CustomerProfileView.from(currentCustomer(actor.userId()));
 	}
 
 	@Transactional
 	public CustomerProfileView updateOwnProfile(UpdateCustomerProfileCommand command) {
 		Objects.requireNonNull(command, "Profile update command is required");
-		CurrentActorView actor = authorization.require(CustomerActorAuthorization.CUSTOMER_UPDATE_OWN);
+		CurrentActorView actor = authorization.require(CustomerPermissions.CUSTOMER_UPDATE_OWN);
 		Customer customer = currentCustomerForUpdate(actor.userId());
 		customer.updateProfile(command.fullName(), optionalPhone(command.phone()), clock.instant());
 		return CustomerProfileView.from(customers.save(customer));
@@ -60,14 +60,14 @@ public class CustomerSelfService {
 
 	@Transactional(readOnly = true)
 	public List<AddressView> listOwnAddresses() {
-		CurrentActorView actor = authorization.require(CustomerActorAuthorization.CUSTOMER_READ_OWN);
+		CurrentActorView actor = authorization.require(CustomerPermissions.CUSTOMER_READ_OWN);
 		Customer customer = currentCustomer(actor.userId());
 		return addresses.findAllByCustomerId(customer.id()).stream().map(AddressView::from).toList();
 	}
 
 	@Transactional(readOnly = true)
 	public AddressView getOwnAddress(UUID addressId) {
-		CurrentActorView actor = authorization.require(CustomerActorAuthorization.CUSTOMER_READ_OWN);
+		CurrentActorView actor = authorization.require(CustomerPermissions.CUSTOMER_READ_OWN);
 		Customer customer = currentCustomer(actor.userId());
 		return AddressView.from(scopedAddress(customer.id(), addressId));
 	}
@@ -75,7 +75,7 @@ public class CustomerSelfService {
 	@Transactional
 	public AddressView addAddress(AddAddressCommand command) {
 		Objects.requireNonNull(command, "Add address command is required");
-		CurrentActorView actor = authorization.require(CustomerActorAuthorization.ADDRESS_MANAGE_OWN);
+		CurrentActorView actor = authorization.require(CustomerPermissions.ADDRESS_MANAGE_OWN);
 		Customer customer = hydratedCurrentCustomerForUpdate(actor.userId());
 		Instant now = clock.instant();
 		Address address = createAddress(ids.generate(), customer.id(), command.address(), now);
@@ -88,7 +88,7 @@ public class CustomerSelfService {
 	@Transactional
 	public AddressView updateAddress(UpdateAddressCommand command) {
 		Objects.requireNonNull(command, "Update address command is required");
-		CurrentActorView actor = authorization.require(CustomerActorAuthorization.ADDRESS_MANAGE_OWN);
+		CurrentActorView actor = authorization.require(CustomerPermissions.ADDRESS_MANAGE_OWN);
 		Customer customer = currentCustomerForUpdate(actor.userId());
 		Address address = scopedAddress(customer.id(), command.addressId());
 		updateAddress(address, command.address(), clock.instant());
@@ -98,7 +98,7 @@ public class CustomerSelfService {
 	@Transactional
 	public void deleteAddress(UUID addressId, UUID correlationId) {
 		Objects.requireNonNull(correlationId, "Correlation id is required");
-		CurrentActorView actor = authorization.require(CustomerActorAuthorization.ADDRESS_MANAGE_OWN);
+		CurrentActorView actor = authorization.require(CustomerPermissions.ADDRESS_MANAGE_OWN);
 		Customer customer = hydratedCurrentCustomerForUpdate(actor.userId());
 		customer.removeAddress(addressId, clock.instant());
 		addresses.deleteByCustomerIdAndId(customer.id(), addressId);
@@ -109,7 +109,7 @@ public class CustomerSelfService {
 	@Transactional
 	public AddressView setPrimaryAddress(UUID addressId, UUID correlationId) {
 		Objects.requireNonNull(correlationId, "Correlation id is required");
-		CurrentActorView actor = authorization.require(CustomerActorAuthorization.ADDRESS_MANAGE_OWN);
+		CurrentActorView actor = authorization.require(CustomerPermissions.ADDRESS_MANAGE_OWN);
 		Customer customer = hydratedCurrentCustomerForUpdate(actor.userId());
 		customer.setPrimaryAddress(addressId, clock.instant());
 		addresses.saveAll(customer.addresses());

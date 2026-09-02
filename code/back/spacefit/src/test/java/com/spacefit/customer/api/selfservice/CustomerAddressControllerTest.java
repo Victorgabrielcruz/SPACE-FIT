@@ -6,6 +6,7 @@ import com.spacefit.customer.application.CustomerSelfService;
 import com.spacefit.customer.application.model.AddAddressCommand;
 import com.spacefit.customer.application.model.AddressView;
 import com.spacefit.customer.application.model.UpdateAddressCommand;
+import com.spacefit.customer.domain.address.AddressNotFoundException;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.http.MediaType;
@@ -108,6 +109,17 @@ class CustomerAddressControllerTest {
 				.andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.error").value("VALIDATION_ERROR"));
 		verify(service, never()).addAddress(any());
+	}
+
+	@Test
+	void hidesForeignAddressAsNotFound() throws Exception {
+		CustomerSelfService service = mock(CustomerSelfService.class);
+		when(service.getOwnAddress(ADDRESS_ID)).thenThrow(new AddressNotFoundException(ADDRESS_ID));
+
+		mvc(service).perform(get("/api/v1/customers/me/addresses/{id}", ADDRESS_ID))
+				.andExpect(status().isNotFound())
+				.andExpect(jsonPath("$.error").value("ADDRESS_NOT_FOUND"))
+				.andExpect(jsonPath("$.customerId").doesNotExist());
 	}
 
 	private static MockMvc mvc(CustomerSelfService service) {

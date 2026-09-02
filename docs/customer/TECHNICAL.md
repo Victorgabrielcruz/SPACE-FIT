@@ -229,13 +229,16 @@ A implementação usa lock pessimista no `Customer` para serializar mutações d
 
 ## 13. Segurança
 
-- self-service exige CUSTOMER_READ_OWN/UPDATE_OWN/ADDRESS_MANAGE_OWN;
-- current customer vem do principal/mapeamento userId;
-- query inclui customerId para prevenir IDOR;
-- admin exige CUSTOMER_READ_ALL;
-- endereço de outro customer retorna 404;
-- responses minimizam PII e usam `no-store` quando adequado;
-- AuditLog para acesso/alteração administrativa sensível se a política exigir.
+- o filtro HTTP global libera `/api/v1/customers/**` apenas para sessões autenticadas e mantém `denyAll` como fallback;
+- os controllers usam `@PreAuthorize`: leitura própria exige `CUSTOMER_READ_OWN`, atualização de perfil exige `CUSTOMER_UPDATE_OWN` e mutações de endereço exigem `ADDRESS_MANAGE_OWN`;
+- a camada de aplicação repete a verificação de authority para proteger também chamadas internas que não passam pelo controller;
+- o Customer atual é sempre resolvido pelo `userId` do `IdentityPrincipal` através de `CurrentActor`; nenhum endpoint self-service recebe `customerId`;
+- toda consulta ou mutação de endereço combina `customerId` resolvido e `addressId`, prevenindo IDOR;
+- endereço inexistente ou pertencente a outro Customer retorna o mesmo `404 ADDRESS_NOT_FOUND`;
+- `/api/v1/admin/customers/**` exige `CUSTOMER_READ_ALL` no controller e na aplicação;
+- responses self-service não incluem `userId/customerId`; nenhum response inclui password, hash, roles, permissions, session, token ou credential;
+- responses com perfil/endereço usam `Cache-Control: no-store`, e logs de erro registram somente `correlationId` e stack técnico, sem imprimir DTOs ou dados pessoais;
+- AuditLog para acesso/alteração administrativa sensível permanece condicionado a uma política/consumer real.
 
 ## 14. Eventos
 

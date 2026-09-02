@@ -52,11 +52,11 @@
 
 ## 7. Customer-Security
 
-- [ ] Proteger self-service por permissions own.
-- [ ] Resolver currentCustomer pelo principal, não pelo request.
-- [ ] Retornar 404 para recurso de outro customer.
-- [ ] Proteger admin por CUSTOMER_READ_ALL.
-- [ ] Revisar responses/logs para minimização de PII.
+- [x] Proteger self-service por permissions own.
+- [x] Resolver currentCustomer pelo principal, não pelo request.
+- [x] Retornar 404 para recurso de outro customer.
+- [x] Proteger admin por CUSTOMER_READ_ALL.
+- [x] Revisar responses/logs para minimização de PII.
 
 ## 8. Customer-Validation
 
