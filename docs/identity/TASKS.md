@@ -14,15 +14,15 @@
 
 ## 2. Identity-Application
 
-- [ ] Implementar `RegisterCustomerAccount` criando User CUSTOMER e Customer atomicamente.
-- [ ] Implementar `Login` com AuthenticationManager, counters e rotação de sessão.
-- [ ] Implementar `Logout` e invalidação server-side.
-- [ ] Implementar `GetCurrentSession`.
-- [ ] Implementar list/detail/status de usuários administrativos.
-- [ ] Implementar substituição segura de roles.
-- [ ] Implementar consulta de roles/permissions.
-- [ ] Implementar `RecordAuditLog` e filtros de auditoria.
-- [ ] Implementar `BootstrapFirstOwner` explícito e idempotente.
+- [x] Implementar `RegisterCustomerAccount` criando User CUSTOMER e Customer atomicamente.
+- [x] Implementar `Login` com AuthenticationManager, counters e rotação de sessão.
+- [x] Implementar `Logout` e invalidação server-side.
+- [x] Implementar `GetCurrentSession`.
+- [x] Implementar list/detail/status de usuários administrativos.
+- [x] Implementar substituição segura de roles.
+- [x] Implementar consulta de roles/permissions.
+- [x] Implementar `RecordAuditLog` e filtros de auditoria.
+- [x] Implementar `BootstrapFirstOwner` explícito e idempotente.
 
 ## 3. Identity-Infrastructure
 

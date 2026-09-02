@@ -62,6 +62,11 @@ public final class User {
 		return new User(id, email, passwordHash, true, 0, null, null, now, now, 0, Set.of(customerRole));
 	}
 
+	public static User createManaged(UUID id, NormalizedEmail email, PasswordHash passwordHash,
+			Set<Role> roles, Instant now) {
+		return new User(id, email, passwordHash, true, 0, null, null, now, now, 0, roles);
+	}
+
 	public static User restore(UUID id, NormalizedEmail email, PasswordHash passwordHash, boolean active,
 			int failedLoginAttempts, Instant lockedUntil, Instant lastLoginAt, Instant createdAt,
 			Instant updatedAt, long version, Set<Role> roles) {
