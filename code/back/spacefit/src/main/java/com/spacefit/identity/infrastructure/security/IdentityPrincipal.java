@@ -1,5 +1,6 @@
 package com.spacefit.identity.infrastructure.security;
 
+import com.spacefit.identity.application.model.AuthenticatedIdentity;
 import com.spacefit.identity.domain.authorization.PermissionCode;
 import com.spacefit.identity.domain.authorization.RoleCode;
 import com.spacefit.identity.domain.user.User;
@@ -14,7 +15,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.UUID;
 
-public final class IdentityPrincipal implements UserDetails {
+public final class IdentityPrincipal implements UserDetails, AuthenticatedIdentity {
 
 	@Serial
 	private static final long serialVersionUID = 1L;

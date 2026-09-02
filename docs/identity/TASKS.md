@@ -36,16 +36,16 @@
 
 ## 4. Identity-API
 
-- [ ] Criar DTOs específicos de register/login/session/admin.
-- [ ] Implementar `GET /api/v1/auth/csrf`.
-- [ ] Implementar `POST /api/v1/auth/register`.
-- [ ] Implementar `POST /api/v1/auth/login`.
-- [ ] Implementar `POST /api/v1/auth/logout`.
-- [ ] Implementar `GET /api/v1/auth/session`.
-- [ ] Implementar endpoints `/api/v1/admin/users` de lista/detalhe/status/roles.
-- [ ] Implementar `GET /api/v1/admin/roles`.
-- [ ] Implementar `GET /api/v1/admin/audit-logs` paginado.
-- [ ] Garantir que responses nunca incluam passwordHash/session ID/counters internos.
+- [x] Criar DTOs específicos de register/login/session/admin.
+- [x] Implementar `GET /api/v1/auth/csrf`.
+- [x] Implementar `POST /api/v1/auth/register`.
+- [x] Implementar `POST /api/v1/auth/login`.
+- [x] Implementar `POST /api/v1/auth/logout`.
+- [x] Implementar `GET /api/v1/auth/session`.
+- [x] Implementar endpoints `/api/v1/admin/users` de lista/detalhe/status/roles.
+- [x] Implementar `GET /api/v1/admin/roles`.
+- [x] Implementar `GET /api/v1/admin/audit-logs` paginado.
+- [x] Garantir que responses nunca incluam passwordHash/session ID/counters internos.
 
 ## 5. Identity-Database
 
