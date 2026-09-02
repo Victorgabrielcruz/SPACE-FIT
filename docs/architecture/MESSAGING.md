@@ -1,0 +1,524 @@
+# Space Fit — Mensageria e Fluxos Orientados a Eventos
+
+## 1. Objetivo e limite
+
+O Space Fit usa eventos para desacoplar reações, mas continua sendo um monólito modular. Mensageria não divide a aplicação em microserviços.
+
+Serviços AWS permitidos nesta arquitetura:
+
+- AWS SNS;
+- AWS SQS.
+
+Nenhum outro serviço AWS é pressuposto ou autorizado por este documento.
+
+## 2. Mecanismos e critérios
+
+### 2.1 API Java síncrona
+
+Usar quando:
+
+- o chamador precisa da resposta para continuar;
+- a regra precisa participar da mesma transação;
+- falha deve ser devolvida imediatamente;
+- publisher e consumer estão no mesmo monólito.
+
+Exemplos: cotar carrinho, validar endereço, reservar estoque, consumir/liberar reserva.
+
+### 2.2 Spring Modulith Events
+
+Usar quando:
+
+- o fato já foi persistido;
+- reação ocorre dentro do monólito;
+- não é necessário bloquear a resposta original;
+- desacoplamento reduz dependência sem exigir broker externo.
+
+Exemplos: `PaymentCreated` dispara Fake provider; `PaymentApproved` aciona Order.
+
+Listeners críticos usam Event Publication Registry para registrar publicação na transação original e permitir resubmission de listeners incompletos.
+
+### 2.3 SQS
+
+Usar quando:
+
+- trabalho eventual pode ser processado fora do request;
+- retry durável e isolamento de carga são úteis;
+- duplicidade pode ser tratada;
+- falha do consumer não pode bloquear o produtor.
+
+No MVP/Profile AWS, SQS atende Reporting e Notification.
+
+### 2.4 SNS + SQS
+
+Usar quando vários consumers independentes reagem ao mesmo fato. O publisher envia uma vez ao topic; cada subscription entrega para sua queue, com retry e DLQ isolados.
+
+```plantuml
+@startuml
+title Fan-out selecionado
+
+component "Event Externalizer" as Producer
+cloud "SNS\n{env}-spacefit-business-events-v1" as SNS
+queue "reporting-v1" as RQ
+queue "notification-v1" as NQ
+component Reporting
+component Notification
+
+Producer --> SNS : EventEnvelope
+SNS --> RQ : filter policy
+SNS --> NQ : filter policy
+RQ --> Reporting
+NQ --> Notification
+@enduml
+```
+
+Não criar uma queue por evento. Uma queue representa ownership/ritmo de um consumer; filter policy seleciona eventos relevantes.
+
+## 3. Topologia AWS
+
+### 3.1 Recursos ativos
+
+| Recurso | Tipo | Responsabilidade |
+|---|---|---|
+| `{env}-spacefit-business-events-v1` | SNS Standard Topic | Fan-out de fatos estáveis pós-commit |
+| `{env}-spacefit-reporting-v1` | SQS Standard Queue | Atualizar projeções gerenciais |
+| `{env}-spacefit-reporting-dlq-v1` | SQS DLQ | Isolar mensagens de reporting não processáveis |
+| `{env}-spacefit-notification-v1` | SQS Standard Queue | Preparar notificações/WhatsApp |
+| `{env}-spacefit-notification-dlq-v1` | SQS DLQ | Isolar falhas de notification |
+
+`{env}` é `dev`, `stg` ou `prod`. Nomes nunca misturam ambientes.
+
+### 3.2 Recurso futuro, não provisionado no MVP
+
+```text
+{env}-spacefit-payment-processing-v1
+{env}-spacefit-payment-processing-dlq-v1
+```
+
+Essa fila só será criada se Mercado Pago/webhooks ou volume justificarem processamento externo ao event listener local. FakePaymentProvider usa Spring Modulith; não se cria fila apenas para demonstrar SQS.
+
+### 3.3 Standard versus FIFO
+
+Decisão: Standard Queue.
+
+- throughput suficiente e operação simples;
+- entrega at-least-once é aceita;
+- consumers já precisam ser idempotentes;
+- ordenação global não é requisito.
+
+Se ordem por aggregate virar requisito, avaliar FIFO com `MessageGroupId=aggregateId`, sem alterar antes de medir. Atualmente handlers usam event version/estado para não regredir projeções.
+
+## 4. Configuração de SQS
+
+| Propriedade | Reporting | Notification |
+|---|---:|---:|
+| Visibility timeout inicial | 60s | 60s |
+| Long polling | 20s | 20s |
+| Batch receive | até 10 | até 10 |
+| Max receive count | 5 | 5 |
+| Retention principal | 4 dias | 4 dias |
+| Retention DLQ | 14 dias | 14 dias |
+| Consumer concurrency inicial | 1–2 | 1–2 |
+
+Visibility timeout deve ser maior que o percentil alto de processamento. O consumer renova visibilidade apenas para operação legitimamente longa; loop/hang deve falhar e ir a retry.
+
+### 4.1 Retry
+
+Classificação:
+
+- **transitório:** timeout PostgreSQL, conexão temporária; retry;
+- **concorrência:** retry com backoff se seguro;
+- **permanente:** schema version desconhecida, payload inválido, referência incompatível; não repetir indefinidamente;
+- **duplicata:** ACK como sucesso sem repetir efeito.
+
+Backoff recomendado por alteração de visibility: aproximadamente 30s, 60s, 120s e 240s. Após `maxReceiveCount=5`, SQS move para DLQ.
+
+Não fazer retry em loop dentro do mesmo receive por minutos. Isso mantém worker preso e mascara o receive count.
+
+### 4.2 Dead Letter Queue
+
+Toda queue ativa possui DLQ própria. Processo operacional:
+
+1. alertar por métrica/log independente da plataforma de observabilidade;
+2. inspecionar eventId, eventType, version e erro sem expor dado sensível;
+3. corrigir código/dado/configuração;
+4. testar replay em ambiente seguro;
+5. redrive controlado para queue original;
+6. confirmar idempotência/projeção;
+7. nunca apagar lote sem registro de decisão.
+
+DLQ não é arquivo morto nem substitui correção.
+
+## 5. Configuração de SNS
+
+### 5.1 Publicação
+
+- topic Standard;
+- body é o EventEnvelope JSON;
+- message attributes: `eventType`, `version`, `correlationId`;
+- raw message delivery habilitado nas subscriptions SQS;
+- publisher nunca envia entidade JPA;
+- publicação acontece apenas depois do commit de negócio.
+
+### 5.2 Subscriptions
+
+| Subscription | Eventos |
+|---|---|
+| Reporting queue | OrderConfirmed, OrderCancelled, OrderDelivered, SaleCompleted, StockChanged, ProductCreated, ProductActivated, ProductDeactivated |
+| Notification queue | OrderConfirmed, OrderReadyForPickup, OrderCancelled, OrderDelivered |
+
+Filter policy usa o message attribute `eventType`. Alterar a lista exige atualizar [`EVENTS.md`](./EVENTS.md), testes de infraestrutura e configuração do ambiente.
+
+### 5.3 Falha de publicação
+
+O externalizer é um listener registrado pelo Event Publication Registry:
+
+1. transação do aggregate persiste estado e publicação;
+2. commit;
+3. externalizer tenta SNS;
+4. sucesso marca publicação completa;
+5. falha mantém publicação incompleta para resubmission.
+
+Se SNS aceitar e a marcação de conclusão falhar, o evento pode ser publicado novamente. Consumers SQS usam `eventId` para idempotência.
+
+## 6. Event Publication Registry
+
+Usar o registry JDBC compatível com PostgreSQL e a versão de Spring Modulith escolhida.
+
+- publicações críticas não ficam apenas em memória;
+- completion é registrada por listener;
+- job agendado reenvia publicações incompletas com limite/batch;
+- endpoint/ação administrativa de resubmit exige OWNER e AuditLog;
+- retention de publicações concluídas é definida e limpa por job seguro;
+- payload precisa continuar desserializável durante janela de retry;
+- migrations das tabelas do registry são controladas por Flyway, não criadas implicitamente.
+
+Um outbox customizado não será criado no MVP. Reavaliar se o registry não atender throughput, retenção ou externalização exigida. Não manter registry e outbox duplicados sem decisão explícita.
+
+## 7. Idempotência de consumers
+
+### 7.1 Algoritmo SQS
+
+```text
+receive message
+  ↓
+validar envelope/schema
+  ↓
+begin transaction
+  ↓
+INSERT processed_message(consumer,eventId)
+  ├── conflito unique → commit/ACK (duplicata)
+  └── inseriu
+         ↓
+     aplicar projeção/preparação
+         ↓
+       commit
+         ↓
+   DeleteMessage na SQS
+```
+
+Se `DeleteMessage` falhar depois do commit, a próxima entrega encontra a chave e confirma sem repetir efeito.
+
+### 7.2 Efeito externo futuro
+
+Para um futuro envio oficial WhatsApp:
+
+- persistir intenção antes de chamar provider;
+- usar `eventId`/notificationId como idempotency key se o provider suportar;
+- reconciliar timeout ambíguo antes de reenviar;
+- nunca marcar enviado apenas porque request foi iniciado.
+
+No MVP não há chamada à API WhatsApp; apenas link/mensagem preparada.
+
+## 8. Correlation e tracing lógico
+
+- filtro HTTP aceita `X-Correlation-Id` apenas se UUID válido; senão gera UUID;
+- response devolve o header;
+- application services e eventos recebem o mesmo correlationId;
+- SNS message attribute carrega correlationId;
+- consumer repõe correlation no contexto de log;
+- cada evento tem eventId próprio;
+- retry preserva eventId e correlationId;
+- novo fato decorrente recebe novo eventId, mas mantém correlationId.
+
+Correlation ID não é credencial e não concede acesso.
+
+## 9. Consistência eventual
+
+Reporting e Notification podem atrasar alguns segundos. Suas APIs retornam `lastUpdatedAt` quando útil. O estado transacional de Order/Catalog/Payment continua oficial.
+
+- Dashboard não confirma pedido nem altera estoque.
+- Mensagem WhatsApp não é prova de pedido; Order no banco é fonte oficial.
+- Falha de Reporting não reverte venda.
+- Falha de Notification não reverte pedido.
+- Rebuild de projeção usa eventos/reconciliação autorizada, não acesso informal a repositories alheios.
+
+## 10. Perfis de execução
+
+### `local`/Docker Compose
+
+- SNS/SQS externalization desabilitada;
+- listeners Spring Modulith locais chamam os mesmos application handlers de Reporting/Notification;
+- registry ainda pode ser testado;
+- nenhuma credencial AWS é necessária;
+- apenas API e PostgreSQL sobem.
+
+### `aws`
+
+- externalizer SNS habilitado;
+- consumers SQS habilitados;
+- listeners locais equivalentes de Reporting/Notification desabilitados;
+- handlers de application são os mesmos;
+- startup falha de forma clara se configuração obrigatória estiver ausente.
+
+Os profiles são mutuamente exclusivos para cada evento/consumer, prevenindo dupla projeção por configuração.
+
+## 11. Fluxo de checkout
+
+```plantuml
+@startuml
+title Checkout - criação, reserva e pagamento pendente
+
+actor Customer
+participant "Order API" as API
+participant "CartCheckoutApi" as Cart
+participant "CustomerQueryApi" as CustomerApi
+participant "CatalogCheckoutApi" as Catalog
+participant "Order Application" as OrderApp
+participant "PaymentApi" as Payment
+database PostgreSQL as DB
+
+Customer -> API : POST /api/v1/checkout
+API -> OrderApp : checkout(authenticatedCustomer, request)
+OrderApp -> Cart : getActiveCart(customerId)
+Cart --> OrderApp : variantIds + quantities
+OrderApp -> CustomerApi : validate customer/address
+CustomerApi --> OrderApp : customer + address snapshot
+OrderApp -> Catalog : quoteAndValidate(items)
+Catalog --> OrderApp : official prices/costs/availability
+OrderApp -> OrderApp : calculate subtotal/fee/total
+OrderApp -> DB : begin transaction
+OrderApp -> Catalog : reserve(reference=ORDER/orderId, items)
+Catalog -> DB : lock Stock rows in sorted order\ninsert reservations + movements
+Catalog --> OrderApp : reservationIds
+OrderApp -> DB : insert Order + item/address snapshots
+OrderApp -> Payment : createPending(ORDER, orderId, total)
+Payment -> DB : insert Payment PENDING\npublish PaymentCreated
+OrderApp -> Cart : markConverted(cartId, orderId)
+OrderApp -> DB : commit
+OrderApp --> API : Order PENDING_PAYMENT
+API --> Customer : 201 Created
+@enduml
+```
+
+Preço enviado pelo frontend é ignorado/rejeitado; somente variantId e quantity participam.
+
+## 12. Fluxo de reserva de estoque
+
+```plantuml
+@startuml
+title Reserva concorrente de estoque
+
+participant "Order A" as A
+participant "Order B" as B
+participant "CatalogInventoryApi" as Inv
+database "Stock row" as Stock
+
+par Tentativa A
+  A -> Inv : reserve(variant X, 1)
+  Inv -> Stock : SELECT ... FOR UPDATE
+  Stock --> Inv : quantity=1, reserved=0
+  Inv -> Stock : reserved=1\nStockReservation RESERVED\nStockMovement RESERVATION
+  Inv --> A : success
+else Tentativa B
+  B -> Inv : reserve(variant X, 1)
+  Inv -> Stock : waits for row lock
+  Stock --> Inv : quantity=1, reserved=1
+  Inv --> B : InsufficientStock
+end
+@enduml
+```
+
+Somente uma transação confirma. A segunda retorna `409` e seu checkout reverte.
+
+## 13. Pagamento aprovado
+
+```plantuml
+@startuml
+title Pagamento aprovado e confirmação
+
+participant "Payment Processor" as Processor
+participant Payment
+database PostgreSQL as DB
+participant "Spring Modulith Registry" as Registry
+participant Order
+participant Catalog
+participant "SNS Externalizer" as Ext
+cloud SNS
+
+Processor -> Payment : process(paymentId)
+Payment -> DB : PENDING -> APPROVED
+Payment -> Registry : publish PaymentApproved
+Payment -> DB : commit
+Registry -> Order : PaymentApproved
+Order -> DB : lock Order; validate idempotency
+Order -> Catalog : consumeReservation(ORDER/orderId)
+Catalog -> DB : lock Stock\nquantity -= reserved\nreserved -= reserved\nONLINE_SALE movement
+Order -> DB : PAID -> CONFIRMED\ngenerate ticket/pickup code if needed
+Order -> Registry : OrderConfirmed
+Order -> DB : commit
+Registry -> Ext : OrderConfirmed
+Ext -> SNS : EventEnvelope v1
+@enduml
+```
+
+Se o handler Order falhar, Payment continua APPROVED e a publicação incompleta é reenviada. A reserva permanece protegendo o saldo até confirmação.
+
+## 14. Pagamento recusado
+
+```plantuml
+@startuml
+title Pagamento recusado e liberação
+
+participant Payment
+participant "Spring Modulith Registry" as Registry
+participant Order
+participant Catalog
+database PostgreSQL as DB
+
+Payment -> DB : PENDING -> REJECTED
+Payment -> Registry : PaymentRejected
+Payment -> DB : commit
+Registry -> Order : PaymentRejected
+Order -> DB : lock Order
+Order -> Catalog : releaseReservation(ORDER/orderId)
+Catalog -> DB : reserved -= amount\nRESERVATION_RELEASE movement
+Order -> DB : status -> CANCELLED
+Order -> Registry : OrderCancelled
+Order -> DB : commit
+@enduml
+```
+
+Entrega duplicada não libera novamente: reservation já `RELEASED` retorna resultado idempotente.
+
+## 15. Cancelamento
+
+```plantuml
+@startuml
+title Cancelamento de pedido
+
+actor Actor
+participant "Order API" as API
+participant Order
+participant Catalog
+participant Payment
+database PostgreSQL as DB
+
+Actor -> API : cancel(orderId, reason)
+API -> Order : authorize own/admin + state transition
+alt PENDING_PAYMENT com reserva
+  Order -> Catalog : releaseReservation
+  Order -> Payment : cancelPending
+else CONFIRMED permitido pela política
+  Order -> Catalog : returnConsumedStock\n(reference ORDER_CANCELLATION)
+  Order -> Payment : request refund (futuro)
+end
+Order -> DB : status CANCELLED + audit
+Order --> Actor : 200/204
+@enduml
+```
+
+No primeiro MVP, cancelamento após pagamento aprovado pode ser limitado ao OWNER até refund estar implementado. Não fingir refund automático.
+
+## 16. Retirada
+
+```plantuml
+@startuml
+title Retirada com PickupCode
+
+actor Customer
+actor Owner
+participant "Order API" as API
+participant Order
+participant "AuditApi" as Audit
+database PostgreSQL as DB
+
+Customer -> API : GET /orders/{id}/pickup-code
+API -> Order : verify ownership + READY_FOR_PICKUP
+Order -> DB : decrypt code for authorized response
+API --> Customer : code (never logged)
+
+Owner -> API : POST /admin/orders/{id}/pickup/validate {code}
+API -> Order : authorize ORDER_UPDATE_STATUS
+Order -> DB : lock order; check rate limit\ndecrypt + constant-time compare
+alt correct and unused
+  Order -> DB : mark usedAt + DELIVERED
+  Order -> Audit : ORDER_PICKUP_COMPLETED
+  API --> Owner : success
+else wrong/locked/reused
+  Order -> DB : increment attempts/lock if threshold
+  API --> Owner : generic rejection
+end
+@enduml
+```
+
+Código não aparece em event, AuditLog, log técnico ou WhatsApp.
+
+## 17. Venda no balcão
+
+```plantuml
+@startuml
+title Venda presencial / POS
+
+actor Owner
+participant "Sales API" as API
+participant Sales
+participant "CatalogSalesApi" as Catalog
+participant "PaymentApi" as Payment
+database PostgreSQL as DB
+participant "Event Registry" as Registry
+
+Owner -> API : POST /api/v1/admin/sales
+API -> Sales : createCounterSale(request, actor)
+Sales -> Catalog : resolve by variantId/SKU/label/barcode\nquote official price/cost
+Sales -> DB : begin transaction
+Sales -> Payment : process Fake/manual payment
+Payment --> Sales : approved
+Sales -> Catalog : consumeCounterSale(items, saleId)\nlocks sorted Stock rows
+Catalog -> DB : COUNTER_SALE movements
+Sales -> DB : insert sale + item snapshots COMPLETED
+Sales -> Registry : SaleCompleted
+Sales -> DB : commit
+Sales --> Owner : 201 SaleResponse
+@enduml
+```
+
+Venda não usa Order online nem PickupCode. Reutiliza preço/estoque/payment/reporting através de APIs/eventos.
+
+## 18. Tratamento de falhas parciais
+
+| Falha | Estado esperado | Recuperação |
+|---|---|---|
+| Estoque insuficiente no checkout | transação revertida, sem Order/Payment | `409`, cliente ajusta carrinho |
+| Fake provider falha temporariamente | Payment PENDING, Order PENDING_PAYMENT, reserva mantida | retry registry com política/expiração futura |
+| Payment rejeita | Payment REJECTED, Order CANCELLED, reserva RELEASED | fluxo idempotente |
+| Payment aprovado, handler Order falha | Payment APPROVED, Order ainda pendente, reserva mantida | registry reenvia PaymentApproved |
+| SNS indisponível | transação de negócio confirmada, publication incompleta | resubmission externalizer |
+| Reporting falha | venda/pedido válidos, dashboard atrasado | SQS retry/DLQ |
+| Notification falha | pedido válido, WhatsApp ainda não preparado | SQS retry/DLQ |
+| DeleteMessage falha após commit | mensagem reaparece | processed_message evita repetição |
+
+## 19. Testes obrigatórios
+
+- Event Publication Registry recupera listener que falhou.
+- Externalizer não publica antes do commit.
+- Rollback não externaliza evento.
+- Mesma mensagem SQS duas vezes atualiza projeção uma vez.
+- Mensagem inválida chega à DLQ após política.
+- Filter policy não entrega evento irrelevante.
+- Correlation/eventId permanecem no retry.
+- PaymentApproved duplicado confirma/consome uma vez.
+- PaymentRejected libera uma vez.
+- Duas reservas da última unidade: somente uma confirma.
+- Reporting/Notification local e AWS executam os mesmos handlers, nunca simultaneamente no mesmo profile.
+- Nenhum payload contém PickupCode, senha ou entidade JPA.
+

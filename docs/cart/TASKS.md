@@ -1,0 +1,94 @@
+# Cart Module — Implementation Tasks
+
+## 1. Domain
+
+- [ ] Criar aggregate `Cart`, `CartItem` e enum ACTIVE/CONVERTED.
+- [ ] Criar `CartQuantity` positivo com limite configurado.
+- [ ] Implementar add/increment/change/remove/clear/convert.
+- [ ] Impedir alteração de cart convertido.
+- [ ] Implementar conversão idempotente pelo mesmo orderId.
+- [ ] Garantir que Cart não armazene preço confiável/snapshot de produto.
+
+## 2. Application
+
+- [ ] Implementar get/create lazy de cart ativo.
+- [ ] Implementar CRUD de itens com CatalogQueryApi.
+- [ ] Implementar quote batch e subtotal BigDecimal.
+- [ ] Implementar snapshot para checkout.
+- [ ] Implementar conversão com expected version.
+- [ ] Criar novo cart ativo após conversão quando necessário.
+
+## 3. Infrastructure
+
+- [ ] Criar adapters JPA internos.
+- [ ] Implementar query por customerId e item ownership.
+- [ ] Tratar optimistic/unique conflicts como conflito de cart.
+- [ ] Implementar mapper de Catalog views para response.
+
+## 4. API
+
+- [ ] Criar Add/Update requests sem preço/customerId.
+- [ ] Criar Cart/CartItem responses.
+- [ ] Implementar GET `/api/v1/cart`.
+- [ ] Implementar POST/PATCH/DELETE de cart items.
+- [ ] Implementar DELETE de cart para clear.
+- [ ] Padronizar 400/401/403/404/409.
+
+## 5. Database
+
+- [ ] Criar schema `cart` via Flyway.
+- [ ] Criar cart com status/version/external IDs.
+- [ ] Criar partial unique de cart ACTIVE por customer.
+- [ ] Criar cart_item com FK interna, quantity check e unique cart/variant.
+- [ ] Criar índices e validar schema.
+
+## 6. Events
+
+- [ ] Confirmar que não há evento sem consumer no MVP.
+- [ ] Não usar evento para conversão que exige atomicidade.
+
+## 7. Security
+
+- [ ] Exigir CART_MANAGE_OWN.
+- [ ] Derivar customerId da sessão.
+- [ ] Incluir customer ownership em toda query.
+- [ ] Bloquear Customer A em item/cart B.
+- [ ] Rejeitar mass assignment de preço/status/customer.
+
+## 8. Validation
+
+- [ ] Validar UUID/quantity/limite.
+- [ ] Validar variante ativa e disponibilidade informativa.
+- [ ] Não prometer reserva ao adicionar.
+- [ ] Tratar dados Catalog ausentes/inativos.
+
+## 9. Tests
+
+- [ ] Testar regras domain e casos de uso.
+- [ ] Testar add repetido incrementando sem duplicar.
+- [ ] Testar subtotal oficial e BigDecimal.
+- [ ] Testar preço manipulado ignorado/rejeitado.
+- [ ] Testar cart não reserva stock.
+- [ ] Testar ownership/IDOR.
+- [ ] Testar optimistic concurrency e unique active.
+- [ ] Testar conversão idempotente/expected version.
+- [ ] Testar controllers/repositories/PostgreSQL.
+- [ ] Executar module/architecture tests.
+
+## 10. Integration
+
+- [ ] Consumir CatalogQueryApi em batch, sem repository Catalog.
+- [ ] Expor CartCheckoutApi apenas ao Order.
+- [ ] Testar checkout contra cart alterado simultaneamente.
+- [ ] Testar novo cart após Order criado.
+
+## 11. Definition of Done
+
+- [ ] Carrinho próprio funciona e não reserva estoque.
+- [ ] Preços/subtotal vêm do Catalog e são apenas informativos.
+- [ ] Checkout obtém snapshot e converte atomicamente.
+- [ ] Ownership e concorrência estão cobertos.
+- [ ] DTOs/entities/repositories respeitam fronteiras.
+- [ ] Migrations/testes/Modulith passam.
+- [ ] Documentação está atualizada.
+

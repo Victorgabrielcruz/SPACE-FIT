@@ -1,0 +1,502 @@
+# Order Module — Technical Documentation
+
+## 1. Objetivo
+
+O módulo `order` orquestra o checkout online e mantém a fonte de verdade do pedido: itens históricos, valores, fulfillment, status, ticket e retirada. Ele coordena APIs públicas de Customer, Cart, Catalog e Payment sem acessar seus repositories.
+
+## 2. Escopo e não escopo
+
+### Incluído
+
+- checkout do carrinho autenticado;
+- `Order`, `OrderItem`, `OrderTicket`, `PickupCode`;
+- snapshot de produto, preço, custo e endereço;
+- número público amigável;
+- máquina de estados;
+- retirada/entrega e validação do código;
+- reação idempotente a pagamento aprovado/rejeitado;
+- REST próprio e administrativo.
+
+### Não incluído
+
+- venda balcão (Sales);
+- cálculo logístico/transportadora/rastreamento real;
+- cupom/motor de promoção no MVP;
+- provider de pagamento;
+- envio oficial de WhatsApp;
+- PDF/impressão do ticket;
+- cancelamento pós-pagamento/refund completo no primeiro incremento.
+
+## 3. Arquitetura e dependências
+
+```text
+com.spacefit.order
+├── OrderQueryApi
+├── events
+├── domain
+│   ├── order
+│   ├── fulfillment
+│   ├── ticket
+│   └── pickup
+├── application
+│   ├── checkout
+│   ├── paymentreaction
+│   ├── fulfillment
+│   └── query
+├── infrastructure
+│   ├── persistence
+│   ├── numbering
+│   └── crypto
+└── api
+    ├── customer
+    └── admin
+```
+
+Dependências permitidas: CustomerQueryApi, CartCheckoutApi, CatalogQuery/InventoryApi, PaymentApi e shared. Order consome a named interface de eventos Payment; Payment não depende de Order.
+
+## 4. Modelo de domínio
+
+### 4.1 Order
+
+| Atributo | Tipo | Obrigatório | Regra |
+|---|---|:---:|---|
+| `id` | UUID | sim | aggregate ID |
+| `orderNumber` | OrderNumber/String | sim | público, único, `SF-00000128` |
+| `customerId` | UUID | sim | ID externo |
+| `paymentId` | UUID | sim após checkout | ID externo único |
+| `status` | OrderStatus | sim | máquina de estados |
+| `fulfillmentType` | FulfillmentType | sim | PICKUP/DELIVERY |
+| `subtotal` | BigDecimal | sim | soma de itens |
+| `discount` | BigDecimal | sim | zero no MVP, nunca negativo |
+| `deliveryFee` | BigDecimal | sim | zero pickup; policy server-side delivery |
+| `total` | BigDecimal | sim | subtotal-discount+fee |
+| `paymentStatus` | OrderPaymentStatus | sim | projeção do Payment |
+| `costTotalSnapshot` | BigDecimal | sim | custo histórico total |
+| `createdAt` | Instant | sim | UTC |
+| `updatedAt` | Instant | sim | UTC |
+| `completedAt` | Instant | não | entregue |
+| `version` | long | sim | optimistic/lock |
+
+### 4.2 OrderItem
+
+Snapshot imutável após criação:
+
+| Atributo | Tipo | Regra |
+|---|---|---|
+| `id` | UUID | PK |
+| `productVariantId` | UUID | ID externo histórico |
+| `productName` | String | snapshot |
+| `variantDescription` | String | exemplo `Preto / M` |
+| `sku` | String | snapshot |
+| `quantity` | int | positivo |
+| `unitPrice` | BigDecimal | preço oficial no checkout |
+| `totalPrice` | BigDecimal | unitPrice × quantity |
+| `unitCostSnapshot` | BigDecimal | custo oficial histórico |
+
+Alterar Product/Variant depois não muda o item.
+
+### 4.3 DeliveryAddressSnapshot
+
+Para DELIVERY, Order persiste recipientName, postalCode, street, number, complement, neighborhood, city, state e country. Não referencia Address após checkout.
+
+### 4.4 OrderTicket
+
+| Atributo | Tipo | Regra |
+|---|---|---|
+| `id` | UUID | PK |
+| `orderId` | UUID | único/FK interna |
+| `version` | int | versão do formato lógico |
+| `issuedAt` | Instant | após confirmação |
+
+O conteúdo é projetado a partir dos snapshots imutáveis do Order. Não armazenar PDF/binário. Se o layout do ticket precisar ser congelado no futuro, persistir render model versionado, não HTML arbitrário.
+
+### 4.5 PickupCode
+
+| Atributo | Tipo | Regra |
+|---|---|---|
+| `id` | UUID | PK |
+| `orderId` | UUID | único/FK interna |
+| `ciphertext` | bytes/base64 | AES-GCM, nunca logado |
+| `iv` | bytes/base64 | aleatório e único por encryption |
+| `failedAttempts` | int | não negativo |
+| `lockedUntil` | Instant? | rate limit |
+| `usedAt` | Instant? | invalida após sucesso |
+| `createdAt` | Instant | UTC |
+
+É gerado por `SecureRandom` com exatamente 4 dígitos e não precisa ser globalmente único.
+
+### 4.6 Enums e value objects
+
+- `OrderStatus`: PENDING_PAYMENT, PAID, CONFIRMED, PREPARING, READY_FOR_PICKUP, OUT_FOR_DELIVERY, DELIVERED, CANCELLED.
+- `OrderPaymentStatus`: PENDING, APPROVED, REJECTED, CANCELLED, REFUNDED.
+- `FulfillmentType`: PICKUP, DELIVERY.
+- `OrderNumber`: formato/valor público.
+- `Money` local ao contexto, currency BRL e scale/rounding definidos.
+- `CancellationReason`: allowlist, sem texto livre como única informação.
+- `OrderItemSnapshot`, `AddressSnapshot`.
+
+## 5. Relacionamentos
+
+```text
+Customer 1 ---- 0..* Order            [ID externo]
+Order 1 ---- 1..* OrderItem
+Order 1 ---- 0..1 DeliveryAddressSnapshot
+Order 1 ---- 0..1 PickupCode
+Order 1 ---- 0..1 OrderTicket
+Order 1 ---- 1 Payment                [ID externo]
+```
+
+Delivery exige address snapshot e não possui PickupCode. Pickup possui PickupCode após confirmação e não exige address.
+
+## 6. UML
+
+```plantuml
+@startuml
+title Order Module
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  CONFIRMED
+  PREPARING
+  READY_FOR_PICKUP
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum FulfillmentType {
+  PICKUP
+  DELIVERY
+}
+
+class Order <<Aggregate>> {
+  id: UUID
+  orderNumber: String
+  customerId: UUID
+  paymentId: UUID
+  status: OrderStatus
+  fulfillmentType: FulfillmentType
+  subtotal: BigDecimal
+  discount: BigDecimal
+  deliveryFee: BigDecimal
+  total: BigDecimal
+  paymentStatus: String
+  costTotalSnapshot: BigDecimal
+  createdAt: Instant
+  updatedAt: Instant
+  completedAt: Instant?
+  version: long
+  +markPaid(paymentId)
+  +confirm()
+  +startPreparation()
+  +markReadyForPickup()
+  +markOutForDelivery()
+  +deliver()
+  +cancel(reason)
+}
+
+class OrderItem <<Snapshot>> {
+  productVariantId: UUID
+  productName: String
+  variantDescription: String
+  sku: String
+  quantity: int
+  unitPrice: BigDecimal
+  totalPrice: BigDecimal
+  unitCostSnapshot: BigDecimal
+}
+
+class DeliveryAddressSnapshot <<Snapshot>>
+class OrderTicket { id: UUID; version: int; issuedAt: Instant }
+class PickupCode { id: UUID; ciphertext; iv; failedAttempts: int; lockedUntil: Instant?; usedAt: Instant? }
+
+Order "1" *-- "1..*" OrderItem
+Order "1" *-- "0..1" DeliveryAddressSnapshot
+Order "1" *-- "0..1" OrderTicket
+Order "1" *-- "0..1" PickupCode
+Order --> OrderStatus
+Order --> FulfillmentType
+@enduml
+```
+
+## 7. Máquina de estados
+
+```plantuml
+@startuml
+title Order State Machine
+
+[*] --> PENDING_PAYMENT
+PENDING_PAYMENT --> PAID : PaymentApproved
+PENDING_PAYMENT --> CANCELLED : PaymentRejected / cancel pending
+PAID --> CONFIRMED : stock reservation consumed
+CONFIRMED --> PREPARING : owner starts
+PREPARING --> READY_FOR_PICKUP : PICKUP
+PREPARING --> OUT_FOR_DELIVERY : DELIVERY
+READY_FOR_PICKUP --> DELIVERED : PickupCode validated
+OUT_FOR_DELIVERY --> DELIVERED : owner confirms delivery
+DELIVERED --> [*]
+CANCELLED --> [*]
+@enduml
+```
+
+Transições inválidas, como DELIVERED → PREPARING, sempre retornam `409`.
+
+`PAID` e `CONFIRMED` podem ocorrer na mesma transação do handler PaymentApproved, mas ambas as invariantes são executadas: só confirma depois de consumir a reserva.
+
+### Regras de negócio consolidadas
+
+1. Order possui ao menos um item e valores não negativos.
+2. `total = subtotal - discount + deliveryFee` com BigDecimal.
+3. Preço/custo/endereço são snapshots oficiais do backend.
+4. Cada cart é convertido no máximo uma vez.
+5. Cada Order possui uma reserva e um Payment compatíveis.
+6. Confirmação exige Payment aprovado e reservation consumida.
+7. Rejeição/cancelamento pendente libera reservation.
+8. Fulfillment determina as únicas transições logísticas possíveis.
+9. Pedido DELIVERED/CANCELLED é terminal.
+10. Toda reação duplicada mantém o mesmo estado sem repetir estoque/ticket/evento.
+
+### Cancelamento MVP
+
+- PaymentRejected: PENDING_PAYMENT → CANCELLED e release.
+- OWNER pode cancelar PENDING_PAYMENT, cancelando payment pending e liberando reserva.
+- Customer cancel próprio não é habilitado no primeiro MVP.
+- CONFIRMED ou posterior exige refund/reversão formal; até o fluxo Fake refund ser entregue, retornar `409 REFUND_REQUIRED_NOT_SUPPORTED`.
+- Nunca mudar para CANCELLED e esquecer estoque/pagamento.
+
+## 8. Checkout
+
+### Request confiável
+
+```json
+{
+  "cartVersion": 4,
+  "fulfillmentType": "DELIVERY",
+  "addressId": "2fbb06a2-1eaa-49de-8744-51ce9ae9685c",
+  "paymentProvider": "FAKE"
+}
+```
+
+Itens vêm do cart server-side. Se um endpoint futuro aceitar itens diretamente, aceita somente variantId/quantity. Preços, descontos, custo, total, status e customerId não são aceitos.
+
+### Sequência transacional
+
+1. resolver customerId autenticado;
+2. obter CartSnapshot/version;
+3. validar Customer ativo;
+4. para DELIVERY, validar Address ownership e copiar snapshot;
+5. consultar variants em batch no Catalog;
+6. exigir Product/Variant ativos e disponibilidade;
+7. calcular preço efetivo, linhas, subtotal, fee e total em BigDecimal;
+8. gerar orderId/orderNumber;
+9. iniciar transação;
+10. reservar todas as variantes em ordem determinística com referência ORDER/orderId;
+11. persistir Order/OrderItems/address snapshot PENDING_PAYMENT;
+12. criar Payment PENDING;
+13. associar paymentId;
+14. converter cart usando expected version;
+15. publicar fatos internos e commit;
+16. retornar `201` com Order PENDING_PAYMENT;
+17. Payment processa Fake após commit.
+
+Qualquer falha até o commit reverte Order, Payment, reserva e conversão do Cart.
+
+### Delivery fee
+
+- PICKUP: zero.
+- DELIVERY: política server-side simples/configurada no MVP (valor fixo BigDecimal), até existir módulo de frete.
+- frontend nunca define fee.
+- política e valor usados ficam snapshot no Order.
+
+## 9. Reações de pagamento
+
+### PaymentApproved
+
+Handler transacional/idempotente:
+
+1. localizar Order por referenceId e lock;
+2. validar paymentId/amount/status;
+3. se já CONFIRMED/posterior, concluir sem repetir;
+4. PENDING_PAYMENT → PAID;
+5. Catalog `consumeReservation(ORDER,orderId)`;
+6. PAID → CONFIRMED;
+7. criar OrderTicket;
+8. se PICKUP, gerar/criptografar PickupCode;
+9. publicar OrderConfirmed;
+10. commit.
+
+### PaymentRejected
+
+Se PENDING_PAYMENT: liberar reserva idempotente, marcar paymentStatus REJECTED, status CANCELLED, publicar OrderCancelled. Duplicata não libera duas vezes.
+
+### Amount mismatch
+
+PaymentApproved com amount diferente do Order é falha de integridade `PAYMENT_AMOUNT_MISMATCH`; não confirma, mantém publicação incompleta/alerta e exige investigação.
+
+## 10. Fulfillment
+
+### PICKUP
+
+- código gerado na confirmação;
+- customer próprio visualiza em endpoint `no-store`;
+- validação só em READY_FOR_PICKUP;
+- 5 falhas bloqueiam 15 minutos;
+- acerto marca usedAt e DELIVERED na mesma transação;
+- código reutilizado/Order entregue é rejeitado;
+- conclusão manual é endpoint separado, motivo/audit obrigatório.
+
+### DELIVERY
+
+- snapshot obrigatório;
+- OWNER: CONFIRMED → PREPARING → OUT_FOR_DELIVERY → DELIVERED;
+- não há transportadora/rastreamento no MVP;
+- confirmação administrativa gera AuditLog/evento.
+
+## 11. OrderTicket
+
+Resposta conceitual:
+
+```text
+SPACE FIT
+Pedido #SF-00000128
+Cliente: Maria
+Data: 01/09/2026
+
+1x Camiseta Oversized
+Preto / M
+R$ 89,90
+
+Subtotal: R$ 89,90
+Entrega: R$ 0,00
+TOTAL: R$ 89,90
+Forma: RETIRADA
+Status: CONFIRMADO
+```
+
+- dados vêm de snapshots;
+- locale `pt-BR`, timezone de exibição `America/Sao_Paulo`;
+- customer próprio/OWNER podem consultar;
+- PickupCode não integra o ticket administrativo compartilhável; endpoint próprio protege o código;
+- PDF/impressão são futuras.
+
+## 12. API pública interna
+
+`OrderQueryApi` só existe para consumidor real e retorna `OrderPublicView` mínimo. Notification recebe OrderConfirmed payload e não acessa OrderRepository. Reporting usa eventos.
+
+## 13. REST API
+
+### CUSTOMER
+
+| Método/URL | Objetivo | Códigos |
+|---|---|---|
+| `POST /api/v1/checkout` | criar pedido/reserva/payment pending | `201`, `400`, `401`, `409` |
+| `GET /api/v1/orders` | listar pedidos próprios | `200` |
+| `GET /api/v1/orders/{orderId}` | detalhe próprio | `200`, `404` |
+| `GET /api/v1/orders/{orderId}/ticket` | ticket próprio confirmado | `200`, `404`, `409` |
+| `GET /api/v1/orders/{orderId}/pickup-code` | código próprio PICKUP | `200`, `404`, `409`; `Cache-Control: no-store` |
+
+### OWNER/admin
+
+| Método/URL | Permission | Objetivo |
+|---|---|---|
+| `GET /api/v1/admin/orders` | ORDER_READ_ALL | listar/filtrar |
+| `GET /api/v1/admin/orders/{orderId}` | ORDER_READ_ALL | detalhe sem PickupCode plaintext |
+| `GET /api/v1/admin/orders/{orderId}/ticket` | ORDER_READ_ALL | ticket |
+| `POST /api/v1/admin/orders/{orderId}/preparation` | ORDER_UPDATE_STATUS | iniciar preparação |
+| `POST /api/v1/admin/orders/{orderId}/ready-for-pickup` | ORDER_UPDATE_STATUS | marcar pronto |
+| `POST /api/v1/admin/orders/{orderId}/out-for-delivery` | ORDER_UPDATE_STATUS | saiu para entrega |
+| `POST /api/v1/admin/orders/{orderId}/delivery/complete` | ORDER_UPDATE_STATUS | concluir entrega DELIVERY |
+| `POST /api/v1/admin/orders/{orderId}/pickup/validate` | ORDER_PICKUP_VALIDATE | validar código e entregar |
+| `POST /api/v1/admin/orders/{orderId}/cancel` | ORDER_CANCEL | cancelar estado permitido |
+| `POST /api/v1/admin/orders/{orderId}/manual-completion` | ORDER_MANUAL_COMPLETE | exceção auditada |
+
+Endpoints de transição são comandos explícitos; não existe PATCH genérico de status.
+
+## 14. DTOs
+
+- `CheckoutRequest`: cartVersion, fulfillmentType, addressId?, paymentProvider.
+- `OrderResponse`, `OrderSummaryResponse`, `OrderItemResponse`.
+- `OrderTicketResponse`.
+- `PickupCodeResponse` somente customer próprio.
+- `ValidatePickupCodeRequest`: code string de 4 dígitos; body mascarado em logs.
+- `CancelOrderRequest`: reasonCode, note opcional allowlisted/limitada.
+- `ManualCompleteOrderRequest`: reason obrigatório.
+- requests nunca aceitam price/cost/status/customerId/paymentStatus.
+
+## 15. Repositories
+
+- `OrderRepository`: by id/customer, by number, lock by id, admin specs;
+- `OrderTicketRepository`, `PickupCodeRepository` internos ou parte do aggregate;
+- sequence adapter para OrderNumber;
+- repositories não são públicos.
+
+## 16. Transações e concorrência
+
+- checkout é uma transação única no banco compartilhado;
+- Catalog adquire locks de Stock em UUID order;
+- Payment event handler bloqueia Order e reservation;
+- status transition usa lock/version;
+- Pickup validation bloqueia row antes de attempts/used;
+- OrderNumber via sequence;
+- event handler pode repetir depois de crash; estado/reservation asseguram idempotência;
+- não chamar API de rede dentro do lock; Fake é local e processa pós-commit.
+
+## 17. Segurança
+
+- ORDER_CREATE/READ_OWN e query `id+customerId`;
+- outro Customer recebe 404;
+- admin por permissions específicas;
+- PickupCode criptografado, no-store, sem logs/eventos/WhatsApp;
+- manual completion e cancel geram AuditLog;
+- unitCostSnapshot nunca aparece em response CUSTOMER;
+- order list admin minimiza PII;
+- backend calcula todos os valores.
+
+## 18. Eventos
+
+Publica: OrderCreated interno; OrderConfirmed/Cancelled/ReadyForPickup/Delivered conforme catálogo. Consome PaymentApproved/Rejected/Refunded. Envelope, payload e externalização em `architecture/EVENTS.md`.
+
+## 19. Exceptions
+
+- `OrderNotFoundException` → 404;
+- `InvalidOrderTransitionException` → 409;
+- `CheckoutCartChangedException` → 409;
+- `CheckoutStockUnavailableException` → 409;
+- `InvalidDeliveryAddressException` → 400/404;
+- `PaymentAmountMismatchException` → 409/erro operacional;
+- `PickupCodeInvalidException` → 409 genérico;
+- `PickupCodeLockedException` → 429 ou 409 com retryAfter consistente;
+- `PickupCodeAlreadyUsedException` → 409;
+- `RefundRequiredNotSupportedException` → 409;
+- `OrderConcurrentUpdateException` → 409.
+
+## 20. Migrations
+
+Criar schema `orders`, sequence, customer_order, items, address snapshot, ticket e pickup_code com constraints/índices de DATABASE.md. Não persistir PickupCode plaintext.
+
+## 21. Testes
+
+- cálculo BigDecimal/snapshots/number;
+- todas transições válidas e inválidas;
+- checkout ignora/rejeita preço frontend;
+- cart version conflict;
+- Customer/address inactive/ownership;
+- duas compras na última unidade: uma;
+- approved consome reservation/confirma/ticket;
+- rejected libera/cancela;
+- PaymentApproved duplicado não repete;
+- amount mismatch não confirma;
+- Order de outro Customer bloqueado;
+- PickupCode aleatório, encrypted, wrong/correct/reused/lock;
+- WhatsApp/event/log sem código;
+- owner transitions/audit/manual completion;
+- repository/controller/integration/Modulith/registry recovery.
+
+## 22. Decisões/evoluções
+
+- Order representa somente online; CounterSale é aggregate Sales separado.
+- Checkout síncrono até Payment pending; processamento pós-commit.
+- Endereço e itens são snapshots.
+- Cancelamento pós-aprovação aguarda refund formal; não simular.
+- Futuro: frete, coupon, refund, expiração de pending/reservation, PDF, rastreamento e histórico de status, sem quebrar invariantes atuais.

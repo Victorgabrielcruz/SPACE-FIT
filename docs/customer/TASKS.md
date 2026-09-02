@@ -1,0 +1,97 @@
+# Customer Module — Implementation Tasks
+
+## 1. Domain
+
+- [ ] Criar `Customer` com userId externo único, perfil, status, timestamps e version.
+- [ ] Criar `Address` com campos brasileiros e ownership.
+- [ ] Criar `PhoneNumber`, `PostalCode`, `BrazilianState` e `AddressSnapshot`.
+- [ ] Implementar atualização de perfil sem campos administrativos.
+- [ ] Implementar uma única Address primary.
+- [ ] Implementar primeira address primary e fallback ao remover principal.
+- [ ] Impedir checkout de Customer inativo.
+
+## 2. Application
+
+- [ ] Implementar `CreateCustomerForUser` idempotente.
+- [ ] Implementar get/update do perfil próprio.
+- [ ] Implementar add/list/get/update/delete address.
+- [ ] Implementar `SetPrimaryAddress` transacional.
+- [ ] Implementar Customer/Address views para checkout.
+- [ ] Implementar lista/detalhe administrativo paginado.
+
+## 3. Infrastructure
+
+- [ ] Criar adapters JPA internos de Customer e Address.
+- [ ] Implementar queries sempre com customerId para self-service.
+- [ ] Implementar lock/estratégia concorrente de primary.
+- [ ] Configurar mappers explícitos e Clock.
+
+## 4. API
+
+- [ ] Criar requests/responses de perfil/endereço/admin.
+- [ ] Implementar `GET/PUT /api/v1/customers/me`.
+- [ ] Implementar CRUD em `/api/v1/customers/me/addresses`.
+- [ ] Implementar PATCH de endereço principal.
+- [ ] Implementar GETs `/api/v1/admin/customers`.
+- [ ] Garantir que DTOs não aceitem userId/customerId/active/role.
+
+## 5. Database
+
+- [ ] Criar schema `customer` via Flyway.
+- [ ] Criar tabela customer com unique user_id externo.
+- [ ] Criar address com FK interna e checks.
+- [ ] Criar índice único parcial de endereço principal.
+- [ ] Criar índices de busca administrativa conhecidos.
+- [ ] Validar mappings com Hibernate validate/Testcontainers.
+
+## 6. Events
+
+- [ ] Criar contrato `CustomerCreated v1` sem PII desnecessária.
+- [ ] Publicar somente depois da criação confirmada.
+- [ ] Não criar eventos de update sem consumer.
+
+## 7. Security
+
+- [ ] Proteger self-service por permissions own.
+- [ ] Resolver currentCustomer pelo principal, não pelo request.
+- [ ] Retornar 404 para recurso de outro customer.
+- [ ] Proteger admin por CUSTOMER_READ_ALL.
+- [ ] Revisar responses/logs para minimização de PII.
+
+## 8. Validation
+
+- [ ] Validar nome, telefone, CEP, UF e limites.
+- [ ] Rejeitar país diferente de BR no MVP.
+- [ ] Não fingir validação de existência do CEP.
+- [ ] Validar recipient/street/number/neighborhood/city.
+
+## 9. Tests
+
+- [ ] Testar regras Customer/Address unitariamente.
+- [ ] Testar um perfil por userId e idempotência.
+- [ ] Testar primary/fallback e concorrência.
+- [ ] Testar Customer A acessando Address B bloqueado.
+- [ ] Testar DTO mass assignment.
+- [ ] Testar CUSTOMER/admin authorities.
+- [ ] Testar repositories/unique partial no PostgreSQL.
+- [ ] Testar controllers 400/401/403/404/409.
+- [ ] Executar module/architecture tests.
+
+## 10. Integration
+
+- [ ] Expor `CustomerRegistrationApi` para Identity.
+- [ ] Expor `CustomerQueryApi` para Order.
+- [ ] Garantir que APIs públicas retornem records, não entities.
+- [ ] Testar rollback conjunto de cadastro Identity+Customer.
+- [ ] Testar snapshot de endereço usado pelo Order.
+
+## 11. Definition of Done
+
+- [ ] Perfil e endereços próprios funcionam com ownership seguro.
+- [ ] Identity cria Customer sem acesso ao repository.
+- [ ] Order obtém snapshots válidos sem importar entity.
+- [ ] Um único endereço principal é garantido sob concorrência.
+- [ ] Sem dados pessoais desnecessários no schema/eventos/logs.
+- [ ] Migrations/testes/Modulith passam.
+- [ ] Documentação está atualizada.
+

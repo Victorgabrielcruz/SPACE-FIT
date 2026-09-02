@@ -1,0 +1,269 @@
+# Customer Module — Technical Documentation
+
+## 1. Objetivo
+
+O módulo `customer` mantém o perfil comercial do cliente e seus endereços. Ele é separado de `identity`: User autentica; Customer representa a pessoa cliente no negócio.
+
+## 2. Escopo e não escopo
+
+### Incluído
+
+- `Customer` vinculado por `userId` externo único;
+- dados de contato necessários ao negócio;
+- endereços brasileiros e endereço principal;
+- ownership de perfil/endereço;
+- API interna para cadastro e checkout.
+
+### Não incluído
+
+- senha, sessão, role e permission;
+- pedidos/carrinho;
+- CPF, data de nascimento e dados não requeridos no MVP;
+- CRM avançado, segmentação ou marketing consent;
+- cálculo de frete.
+
+## 3. Arquitetura
+
+```text
+com.spacefit.customer
+├── CustomerRegistrationApi
+├── CustomerQueryApi
+├── domain
+│   ├── customer
+│   └── address
+├── application
+├── infrastructure/persistence
+└── api
+    ├── selfservice
+    └── admin
+```
+
+Customer não importa `User`. Identity passa `userId` válido ao `CustomerRegistrationApi`.
+
+## 4. Modelo de domínio
+
+### 4.1 Customer
+
+| Atributo | Tipo | Obrigatório | Regra |
+|---|---|:---:|---|
+| `id` | UUID | sim | identidade comercial |
+| `userId` | UUID | sim | ID externo único, imutável |
+| `fullName` | String | sim | trim, 2–160 caracteres |
+| `phone` | PhoneNumber/String | não no cadastro inicial | normalizado, não inventar DDI |
+| `active` | boolean | sim | inativo não faz checkout |
+| `createdAt` | Instant | sim | UTC |
+| `updatedAt` | Instant | sim | UTC |
+| `version` | long | sim | optimistic lock |
+
+Desativação comercial não remove User; coordenação de status é caso administrativo futuro. O MVP normalmente mantém ambos ativos.
+
+### 4.2 Address
+
+| Atributo | Tipo | Obrigatório | Regra |
+|---|---|:---:|---|
+| `id` | UUID | sim | PK |
+| `customerId` | UUID | sim | proprietário interno |
+| `label` | String | não | exemplo “Casa”, até 60 |
+| `recipientName` | String | sim | destinatário |
+| `postalCode` | PostalCode | sim | CEP com 8 dígitos normalizados |
+| `street` | String | sim | logradouro |
+| `number` | String | sim | permite “S/N” conforme regra |
+| `complement` | String | não | até 120 |
+| `neighborhood` | String | sim | bairro |
+| `city` | String | sim | cidade |
+| `state` | BrazilianState | sim | UF válida |
+| `country` | String | sim | `BR` no MVP |
+| `primary` | boolean | sim | no máximo um por customer |
+| `createdAt` | Instant | sim | UTC |
+| `updatedAt` | Instant | sim | UTC |
+
+### 4.3 Value Objects/enums
+
+- `PhoneNumber`: representação normalizada e validada sem assumir que todo input já possui +55.
+- `PostalCode`: mantém oito dígitos e formata apenas na apresentação.
+- `BrazilianState`: enum das UFs, persistido como sigla.
+- `AddressSnapshot`: DTO/value público imutável usado pelo Order; não é relacionamento JPA.
+
+## 5. Relacionamentos
+
+```text
+User (Identity) 1 ---- 0..1 Customer   [ID externo, sem JPA/FK]
+Customer 1 ---- 0..* Address
+Customer 1 ---- 0..1 primary Address
+```
+
+## 6. UML
+
+```plantuml
+@startuml
+title Customer Module
+
+class Customer <<Aggregate>> {
+  id: UUID
+  userId: UUID
+  fullName: String
+  phone: String?
+  active: boolean
+  createdAt: Instant
+  updatedAt: Instant
+  version: long
+  +updateProfile(name, phone)
+  +addAddress(address)
+  +setPrimaryAddress(id)
+}
+
+class Address <<Entity>> {
+  id: UUID
+  customerId: UUID
+  label: String?
+  recipientName: String
+  postalCode: String
+  street: String
+  number: String
+  complement: String?
+  neighborhood: String
+  city: String
+  state: String
+  country: String
+  primary: boolean
+  createdAt: Instant
+  updatedAt: Instant
+}
+
+Customer "1" *-- "0..*" Address
+@enduml
+```
+
+## 7. Regras de negócio
+
+1. Um `userId` corresponde a no máximo um Customer.
+2. Nome é obrigatório; telefone, quando presente, é normalizado.
+3. Customer inativo não realiza checkout.
+4. Endereço pertence a um único Customer.
+5. Customer só acessa seus próprios endereços.
+6. País é BR no MVP e UF deve ser válida.
+7. No máximo um endereço é principal.
+8. Primeiro endereço pode tornar-se principal automaticamente.
+9. Ao remover o principal, promover o endereço restante mais antigo ou deixar sem principal se não houver outro.
+10. Endereço usado no checkout vira snapshot no Order; alterações futuras não o modificam.
+11. Não validar existência real do CEP sem integração externa no MVP.
+
+## 8. Casos de uso
+
+- `CreateCustomerForUser` (API interna do cadastro).
+- `GetOwnCustomerProfile`.
+- `UpdateOwnCustomerProfile`.
+- `AddAddress`, `UpdateAddress`, `DeleteAddress`, `SetPrimaryAddress`.
+- `ListOwnAddresses`, `GetOwnAddress`.
+- `GetCustomerForCheckout`: valida active e retorna snapshot mínimo.
+- `GetAddressForCheckout`: valida ownership e retorna AddressSnapshot.
+- `ListCustomersAdmin`, `GetCustomerAdmin` com permission.
+
+## 9. API pública interna
+
+### `CustomerRegistrationApi`
+
+```text
+createForUser(userId, fullName, phone?, correlationId) -> CustomerCreatedView
+```
+
+Idempotência por `userId`: repetição retorna o Customer compatível existente ou conflito se dados indicarem operação diferente.
+
+### `CustomerQueryApi`
+
+- `getByUserId(userId)` → customerId, displayName, active;
+- `getForCheckout(customerId)`;
+- `getAddressForCheckout(customerId,addressId)` → snapshot;
+- não retorna entity/coleções lazy.
+
+## 10. REST API
+
+### CUSTOMER autenticado
+
+| Método/URL | Objetivo | Códigos |
+|---|---|---|
+| `GET /api/v1/customers/me` | consultar perfil próprio | `200`, `401`, `404` |
+| `PUT /api/v1/customers/me` | atualizar nome/telefone | `200`, `400`, `409` |
+| `GET /api/v1/customers/me/addresses` | listar próprios endereços | `200` |
+| `POST /api/v1/customers/me/addresses` | adicionar | `201`, `400` |
+| `GET /api/v1/customers/me/addresses/{addressId}` | detalhe próprio | `200`, `404` |
+| `PUT /api/v1/customers/me/addresses/{addressId}` | atualizar | `200`, `400`, `404`, `409` |
+| `PATCH /api/v1/customers/me/addresses/{addressId}/primary` | tornar principal | `200`, `404` |
+| `DELETE /api/v1/customers/me/addresses/{addressId}` | remover | `204`, `404`, `409` se política impedir |
+
+`customerId` não é recebido no body/path de self-service.
+
+### Administrativo
+
+| Método/URL | Permission | Objetivo |
+|---|---|---|
+| `GET /api/v1/admin/customers` | CUSTOMER_READ_ALL | listar/pesquisar |
+| `GET /api/v1/admin/customers/{customerId}` | CUSTOMER_READ_ALL | detalhe operacional mínimo |
+
+Admin não edita senha/roles aqui.
+
+## 11. DTOs
+
+- `UpdateCustomerProfileRequest`: fullName, phone?;
+- `CustomerProfileResponse`;
+- `CreateAddressRequest`, `UpdateAddressRequest`;
+- `AddressResponse`;
+- `CustomerAdminSummaryResponse` sem dados excessivos;
+- `CustomerCheckoutView` e `AddressSnapshot` intermodulares.
+
+DTOs não aceitam userId/customerId/active/role.
+
+## 12. Repositories e transações
+
+- `CustomerRepository`: by id/userId, exists userId;
+- `AddressRepository`: sempre por customerId + addressId, lista/primary;
+- implementações em infrastructure.
+
+Criação, perfil, add/update/delete/set primary são transacionais. Operações que trocam principal bloqueiam/serializam o Customer ou endereços e confiam também no índice único parcial. Optimistic version evita lost update de perfil.
+
+## 13. Segurança
+
+- self-service exige CUSTOMER_READ_OWN/UPDATE_OWN/ADDRESS_MANAGE_OWN;
+- current customer vem do principal/mapeamento userId;
+- query inclui customerId para prevenir IDOR;
+- admin exige CUSTOMER_READ_ALL;
+- endereço de outro customer retorna 404;
+- responses minimizam PII e usam `no-store` quando adequado;
+- AuditLog para acesso/alteração administrativa sensível se a política exigir.
+
+## 14. Eventos
+
+`CustomerCreated v1`: customerId, userId, createdAt; internal/reservado conforme `architecture/EVENTS.md`. Updates comuns não publicam evento sem consumidor.
+
+## 15. Exceptions
+
+- `CustomerNotFoundException` → 404;
+- `CustomerAlreadyExistsException` → 409;
+- `InactiveCustomerException` → 409 checkout;
+- `AddressNotFoundException` → 404;
+- `InvalidAddressException` → 400;
+- `AddressOwnershipException` é traduzida como 404 no self-service;
+- `ConcurrentCustomerUpdateException` → 409.
+
+## 16. Migrations e testes
+
+Migrations criam schema/tabelas/índices descritos em DATABASE.md, incluindo unique userId e partial unique primary.
+
+Testes obrigatórios:
+
+- um Customer por userId e cadastro idempotente;
+- primeiro/endereço principal, troca e remoção;
+- UF/CEP/phone validations;
+- Customer A nunca acessa Address B;
+- snapshot não muda após update do Address;
+- concorrência definindo principais;
+- CUSTOMER/admin permissions;
+- repositories PostgreSQL e controllers;
+- module/architecture tests.
+
+## 17. Decisões/evoluções
+
+- User/Customer separados por responsabilidade e retenção.
+- Sem CPF no MVP por minimização de dados.
+- Sem consulta externa de CEP; frontend/backend validam apenas formato.
+- Futuro: preferências, consentimentos, anonymization/LGPD, múltiplos países e CRM, com decisão própria.
