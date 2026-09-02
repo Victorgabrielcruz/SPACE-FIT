@@ -45,11 +45,13 @@ class UserManagementServiceTest {
 		var context = context();
 		User customer = customer();
 		context.users.save(customer);
+		UUID correlationId = UUID.randomUUID();
 
-		context.service.updateStatus(actor(PermissionCode.USER_MANAGE), customer.id(), false, UUID.randomUUID());
+		context.service.updateStatus(actor(PermissionCode.USER_MANAGE), customer.id(), false, correlationId);
 
 		assertFalse(customer.active());
 		assertEquals(AuditAction.USER_STATUS_CHANGED, context.audits.all().getFirst().action());
+		assertEquals(correlationId, context.audits.all().getFirst().correlationId());
 	}
 
 	@Test
@@ -57,12 +59,14 @@ class UserManagementServiceTest {
 		var context = context();
 		User customer = customer();
 		context.users.save(customer);
+		UUID correlationId = UUID.randomUUID();
 
 		context.service.replaceRoles(actor(PermissionCode.USER_MANAGE), customer.id(),
-				Set.of(RoleCode.OWNER), UUID.randomUUID());
+				Set.of(RoleCode.OWNER), correlationId);
 
 		assertTrue(customer.hasRole(RoleCode.OWNER));
 		assertEquals(AuditAction.USER_ROLE_CHANGED, context.audits.all().getFirst().action());
+		assertEquals(correlationId, context.audits.all().getFirst().correlationId());
 	}
 
 	@Test

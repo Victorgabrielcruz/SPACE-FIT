@@ -42,6 +42,7 @@ class BootstrapFirstOwnerTest {
 		assertEquals(1, context.users.all().size());
 		assertEquals(1, context.audits.all().size());
 		assertEquals(AuditAction.OWNER_BOOTSTRAPPED, context.audits.all().getFirst().action());
+		assertEquals(command.correlationId(), context.audits.all().getFirst().correlationId());
 	}
 
 	@Test

@@ -290,9 +290,12 @@ Nenhum é named interface pública.
 
 ## 14. Eventos
 
-- `UserRegistered` pode ser evento interno somente quando houver consumidor.
+- Identity não publica nem consome eventos no MVP atual.
+- `UserRegistered` não foi criado porque ainda não existe consumer real; adicionar o evento antes disso produziria um contrato e acoplamento sem necessidade.
+- Quando surgir um consumer, todo evento Identity deverá implementar `IdentityEvent`, usar o envelope padrão e receber testes de contrato do payload e do consumo idempotente.
 - `CustomerCreated` é publicado por Customer, não Identity.
-- eventos nunca carregam passwordHash/email sem necessidade.
+- eventos nunca carregam senha, hash, session ID, cookie, token, secret ou credential; um teste arquitetural protege os nomes de campos dos contratos futuros.
+- o `correlationId` é propagado da requisição para o caso de uso e gravado sem alteração no `AuditLog`; auditoria não é tratada como evento.
 - AuditLog não depende de SNS/SQS.
 
 ## 15. Exceptions

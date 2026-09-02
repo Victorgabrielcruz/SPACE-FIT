@@ -25,14 +25,16 @@ class AuditAndRoleApplicationServiceTest {
 		var repository = new ApplicationTestFixtures.Audits();
 		AuditApplicationService service = new AuditApplicationService(repository, UUID::randomUUID, fixedClock());
 		UUID actorId = UUID.randomUUID();
+		UUID correlationId = UUID.randomUUID();
 		service.record(actorId, AuditAction.PRODUCT_DEACTIVATED, "PRODUCT", UUID.randomUUID().toString(),
-				UUID.randomUUID(), Map.of("reason", "Discontinued"));
+				correlationId, Map.of("reason", "Discontinued"));
 
 		var result = service.search(actor(PermissionCode.AUDIT_READ),
 				new AuditSearchCriteria(actorId, null, null, null, null, null), new PageRequest(0, 20));
 
 		assertEquals(1, result.totalElements());
 		assertEquals(actorId, result.content().getFirst().userId());
+		assertEquals(correlationId, result.content().getFirst().correlationId());
 		assertThrows(ApplicationAccessDeniedException.class,
 				() -> service.search(actor(PermissionCode.CATALOG_READ),
 						new AuditSearchCriteria(null, null, null, null, null, null), new PageRequest(0, 20)));

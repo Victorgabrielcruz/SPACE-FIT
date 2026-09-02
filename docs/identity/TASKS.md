@@ -59,9 +59,9 @@
 
 ## 6. Identity-Events
 
-- [ ] Definir `UserRegistered` somente se surgir consumer real.
-- [ ] Garantir que nenhum evento carregue senha/hash/session.
-- [ ] Integrar correlationId ao AuditLog.
+- [x] Definir `UserRegistered` somente se surgir consumer real.
+- [x] Garantir que nenhum evento carregue senha/hash/session.
+- [x] Integrar correlationId ao AuditLog.
 
 ## 7. Identity-Security
 
