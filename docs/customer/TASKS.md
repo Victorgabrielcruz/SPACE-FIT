@@ -28,12 +28,12 @@
 
 ## 4. Customer-API
 
-- [ ] Criar requests/responses de perfil/endereço/admin.
-- [ ] Implementar `GET/PUT /api/v1/customers/me`.
-- [ ] Implementar CRUD em `/api/v1/customers/me/addresses`.
-- [ ] Implementar PATCH de endereço principal.
-- [ ] Implementar GETs `/api/v1/admin/customers`.
-- [ ] Garantir que DTOs não aceitem userId/customerId/active/role.
+- [x] Criar requests/responses de perfil/endereço/admin.
+- [x] Implementar `GET/PUT /api/v1/customers/me`.
+- [x] Implementar CRUD em `/api/v1/customers/me/addresses`.
+- [x] Implementar PATCH de endereço principal.
+- [x] Implementar GETs `/api/v1/admin/customers`.
+- [x] Garantir que DTOs não aceitem userId/customerId/active/role.
 
 ## 5. Customer-Database
 

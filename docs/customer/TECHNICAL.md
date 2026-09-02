@@ -195,6 +195,8 @@ Idempotência por `userId`: repetição retorna o Customer compatível existente
 
 `customerId` não é recebido no body/path de self-service.
 
+Todos os responses de perfil/endereço usam `Cache-Control: no-store`. Mutações propagam `X-Correlation-Id`, e erros seguem envelope JSON com timestamp, status, código, mensagem, path, correlationId e erros de campo. Propriedades desconhecidas são rejeitadas para impedir mass assignment.
+
 ### Administrativo
 
 | Método/URL | Permission | Objetivo |
