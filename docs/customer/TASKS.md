@@ -37,12 +37,12 @@
 
 ## 5. Customer-Database
 
-- [ ] Criar schema `customer` via Flyway.
-- [ ] Criar tabela customer com unique user_id externo.
-- [ ] Criar address com FK interna e checks.
-- [ ] Criar índice único parcial de endereço principal.
-- [ ] Criar índices de busca administrativa conhecidos.
-- [ ] Validar mappings com Hibernate validate/Testcontainers.
+- [x] Criar schema `customer` via Flyway.
+- [x] Criar tabela customer com unique user_id externo.
+- [x] Criar address com FK interna e checks.
+- [x] Criar índice único parcial de endereço principal.
+- [x] Criar índices de busca administrativa conhecidos.
+- [x] Validar mappings com Hibernate validate/Testcontainers.
 
 ## 6. Customer-Events
 

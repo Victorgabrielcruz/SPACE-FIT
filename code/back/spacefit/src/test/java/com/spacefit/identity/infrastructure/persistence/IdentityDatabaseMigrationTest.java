@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Testcontainers(disabledWithoutDocker = true)
 @DataJpaTest(properties = {
-		"spring.flyway.locations=classpath:db/migration/identity",
+		"spring.flyway.locations=classpath:db/migration/identity,classpath:db/migration/customer",
 		"spring.flyway.clean-disabled=true",
 		"spring.jpa.hibernate.ddl-auto=validate"
 })
@@ -47,8 +47,10 @@ class IdentityDatabaseMigrationTest {
 
 	@Test
 	void appliesAllMigrationsAndCreatesTheExpectedIdentityTables() {
-		Integer migrations = jdbc.queryForObject(
-				"select count(*) from public.flyway_schema_history where success = true", Integer.class);
+		Integer migrations = jdbc.queryForObject("""
+				select count(*) from public.flyway_schema_history
+				where success = true and description like 'identity %'
+				""", Integer.class);
 		List<String> tables = jdbc.queryForList("""
 				select table_name
 				from information_schema.tables

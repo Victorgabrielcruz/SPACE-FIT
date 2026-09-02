@@ -253,7 +253,18 @@ A implementação usa lock pessimista no `Customer` para serializar mutações d
 
 ## 16. Migrations e testes
 
-Migrations criam schema/tabelas/índices descritos em DATABASE.md, incluindo unique userId e partial unique primary.
+O Flyway executa as migrations globais em ordem e mantém os objetos do módulo no schema `customer`:
+
+- `V202609021500__customer_create_schema.sql`: cria o schema do módulo;
+- `V202609021510__customer_create_tables.sql`: cria `customer`, `address`, constraints e índices;
+- `customer.user_id` é único e permanece sem FK para `identity`, preservando a separação entre módulos;
+- `address.customer_id` possui FK interna com `ON DELETE CASCADE`;
+- checks repetem as invariantes essenciais do domínio para nome, telefone, CEP, UF, país BR e timestamps;
+- `ux_customer_address_one_primary` garante no PostgreSQL no máximo um endereço principal por Customer;
+- `ix_customer_active_name` e `ix_customer_created_at` atendem às buscas administrativas conhecidas;
+- `ix_customer_address_customer_created` atende ownership, listagem e escolha determinística do fallback.
+
+Hibernate usa `ddl-auto=validate`: ele não altera o schema e interrompe a inicialização se as entities divergirem das migrations. `CustomerDatabaseMigrationTest` sobe PostgreSQL 18 real via Testcontainers e valida migrations, mappings, constraints, cascade e índices.
 
 Testes obrigatórios:
 
