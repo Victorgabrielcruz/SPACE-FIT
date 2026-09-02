@@ -165,14 +165,15 @@ Customer "1" *-- "0..*" Address
 ### `CustomerRegistrationApi`
 
 ```text
-createForUser(userId, fullName, phone?, correlationId) -> CustomerCreatedView
+register(userId, fullName, phone?, correlationId) -> CustomerRegistrationResult
+findCustomerIdByUserId(userId) -> Optional<customerId>
 ```
 
 Idempotência por `userId`: repetição retorna o Customer compatível existente ou conflito se dados indicarem operação diferente.
 
 ### `CustomerQueryApi`
 
-- `getByUserId(userId)` → customerId, displayName, active;
+- `findByUserId(userId)` → customerId, displayName, active;
 - `getForCheckout(customerId)`;
 - `getAddressForCheckout(customerId,addressId)` → snapshot;
 - não retorna entity/coleções lazy.

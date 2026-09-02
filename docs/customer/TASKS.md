@@ -12,12 +12,12 @@
 
 ## 2. Customer-Application
 
-- [ ] Implementar `CreateCustomerForUser` idempotente.
-- [ ] Implementar get/update do perfil próprio.
-- [ ] Implementar add/list/get/update/delete address.
-- [ ] Implementar `SetPrimaryAddress` transacional.
-- [ ] Implementar Customer/Address views para checkout.
-- [ ] Implementar lista/detalhe administrativo paginado.
+- [x] Implementar `CreateCustomerForUser` idempotente.
+- [x] Implementar get/update do perfil próprio.
+- [x] Implementar add/list/get/update/delete address.
+- [x] Implementar `SetPrimaryAddress` transacional.
+- [x] Implementar Customer/Address views para checkout.
+- [x] Implementar lista/detalhe administrativo paginado.
 
 ## 3. Customer-Infrastructure
 
