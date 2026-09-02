@@ -21,10 +21,10 @@
 
 ## 3. Customer-Infrastructure
 
-- [ ] Criar adapters JPA internos de Customer e Address.
-- [ ] Implementar queries sempre com customerId para self-service.
-- [ ] Implementar lock/estratégia concorrente de primary.
-- [ ] Configurar mappers explícitos e Clock.
+- [x] Criar adapters JPA internos de Customer e Address.
+- [x] Implementar queries sempre com customerId para self-service.
+- [x] Implementar lock/estratégia concorrente de primary.
+- [x] Configurar mappers explícitos e Clock.
 
 ## 4. Customer-API
 

@@ -1,6 +1,7 @@
 package com.spacefit.identity.infrastructure.config;
 
 import com.spacefit.identity.application.port.UuidGenerator;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,6 +15,7 @@ import java.util.UUID;
 public class IdentityInfrastructureConfiguration {
 
 	@Bean
+	@ConditionalOnMissingBean(Clock.class)
 	Clock identityClock() {
 		return Clock.systemUTC();
 	}

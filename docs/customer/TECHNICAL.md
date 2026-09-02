@@ -223,6 +223,8 @@ DTOs não aceitam userId/customerId/active/role.
 
 Criação, perfil, add/update/delete/set primary são transacionais. Operações que trocam principal bloqueiam/serializam o Customer ou endereços e confiam também no índice único parcial. Optimistic version evita lost update de perfil.
 
+A implementação usa lock pessimista no `Customer` para serializar mutações de endereço. A troca do principal é persistida em duas fases na mesma transação: primeiro limpa o principal atual e depois grava o estado final, evitando violação transitória do índice único parcial. Entities, Spring Data repositories e mappers permanecem package-private em `infrastructure.persistence`.
+
 ## 13. Segurança
 
 - self-service exige CUSTOMER_READ_OWN/UPDATE_OWN/ADDRESS_MANAGE_OWN;
