@@ -49,13 +49,13 @@
 
 ## 5. Identity-Database
 
-- [ ] Criar migration do schema `identity`.
-- [ ] Criar `app_user` com unique case-insensitive de email e checks.
-- [ ] Criar role, permission, user_role e role_permission com constraints nomeadas.
-- [ ] Seed CUSTOMER/OWNER e matriz de permissions via Flyway.
-- [ ] Criar tabelas Spring Session pela versão oficial, via Flyway.
-- [ ] Criar audit_log append-only e índices de consulta.
-- [ ] Validar mappings com `ddl-auto=validate`.
+- [x] Criar migration do schema `identity`.
+- [x] Criar `app_user` com unique case-insensitive de email e checks.
+- [x] Criar role, permission, user_role e role_permission com constraints nomeadas.
+- [x] Seed CUSTOMER/OWNER e matriz de permissions via Flyway.
+- [x] Criar tabelas Spring Session pela versão oficial, via Flyway.
+- [x] Criar audit_log append-only e índices de consulta.
+- [x] Validar mappings com `ddl-auto=validate`.
 
 ## 6. Identity-Events
 
