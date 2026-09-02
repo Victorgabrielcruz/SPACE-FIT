@@ -3,6 +3,7 @@ package com.spacefit.identity.api.admin;
 import com.spacefit.identity.api.common.AuthenticatedActorFactory;
 import com.spacefit.identity.application.RoleQueryService;
 import com.spacefit.identity.application.model.AuthenticatedIdentity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,7 +13,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/admin/roles")
-public final class AdminRoleController {
+@PreAuthorize("hasAuthority('USER_MANAGE')")
+public class AdminRoleController {
 
 	private final RoleQueryService roles;
 

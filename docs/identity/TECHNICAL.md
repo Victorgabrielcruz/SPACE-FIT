@@ -281,6 +281,13 @@ Nenhum é named interface pública.
 ## 13. Segurança e transações
 
 - decisões completas em `architecture/SECURITY.md`;
+- o `SecurityFilterChain` libera explicitamente apenas CSRF, cadastro, login e leitura pública de catálogo; qualquer rota não declarada é negada;
+- sessão e logout exigem autenticação; endpoints administrativos exigem `USER_MANAGE` ou `AUDIT_READ` na rota e novamente via `@PreAuthorize` no controller/application service;
+- CSRF usa cookie `XSRF-TOKEN` e header `X-XSRF-TOKEN`, inclusive no cadastro e login;
+- CORS aceita credentials somente para origins explícitas em `SPACEFIT_ALLOWED_ORIGINS` e rejeita wildcard;
+- o cookie `SPACEFIT_SESSION` é HttpOnly, SameSite=Lax e Secure por padrão; o profile `local` desativa Secure para HTTP local;
+- falhas do Spring Security retornam JSON padronizado 401/403 com `correlationId`, sem redirect ou formulário de login;
+- tentativas repetidas usam contador e bloqueio temporário, mensagem genérica e comparação BCrypt também para usuário inexistente, inativo ou bloqueado para reduzir enumeração por conteúdo e tempo;
 - register User+Customer é transacional no banco único;
 - mudança de role/status e audit ocorre na mesma transação;
 - atribuição de role usa lock/consulta que impede remover último OWNER em concorrência;

@@ -40,13 +40,14 @@ final class IdentityAuthenticationProvider implements AuthenticationProvider {
 			passwordEncoder.matches(CharBuffer.wrap(password), userNotFoundPassword);
 			throw new BadCredentialsException(INVALID_CREDENTIALS);
 		}
+		boolean passwordMatches = passwordEncoder.matches(CharBuffer.wrap(password), principal.getPassword());
 		if (!principal.isEnabled()) {
 			throw new DisabledException(INVALID_CREDENTIALS);
 		}
 		if (!principal.isAccountNonLocked()) {
 			throw new LockedException(INVALID_CREDENTIALS);
 		}
-		if (!passwordEncoder.matches(CharBuffer.wrap(password), principal.getPassword())) {
+		if (!passwordMatches) {
 			throw new BadCredentialsException(INVALID_CREDENTIALS);
 		}
 		IdentityPrincipal authenticatedPrincipal = principal instanceof IdentityPrincipal identityPrincipal

@@ -65,15 +65,15 @@
 
 ## 7. Identity-Security
 
-- [ ] Criar `SecurityFilterChain` deny-by-default.
-- [ ] Configurar sessão/cookie HttpOnly, Secure e SameSite por profile.
-- [ ] Habilitar method security e `@PreAuthorize` nos casos críticos.
-- [ ] Configurar CSRF para frontend cookie/session.
-- [ ] Configurar CORS por allowlist sem wildcard com credentials.
-- [ ] Criar handlers JSON padronizados 401/403.
-- [ ] Implementar proteção de login repetido sem enumeração de email.
-- [ ] Impedir cadastro/atribuição pública de OWNER.
-- [ ] Exigir USER_MANAGE/AUDIT_READ nos endpoints administrativos.
+- [x] Criar `SecurityFilterChain` deny-by-default.
+- [x] Configurar sessão/cookie HttpOnly, Secure e SameSite por profile.
+- [x] Habilitar method security e `@PreAuthorize` nos casos críticos.
+- [x] Configurar CSRF para frontend cookie/session.
+- [x] Configurar CORS por allowlist sem wildcard com credentials.
+- [x] Criar handlers JSON padronizados 401/403.
+- [x] Implementar proteção de login repetido sem enumeração de email.
+- [x] Impedir cadastro/atribuição pública de OWNER.
+- [x] Exigir USER_MANAGE/AUDIT_READ nos endpoints administrativos.
 
 ## 8. Identity-Validation
 

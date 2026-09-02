@@ -70,6 +70,26 @@ class AuthenticationServiceTest {
 	}
 
 	@Test
+	void repeatedFailuresLockTheAccountWithoutChangingThePublicError() {
+		var users = new ApplicationTestFixtures.Users();
+		User user = customer();
+		users.save(user);
+		AuthenticationService service = service(users, new ApplicationTestFixtures.Sessions(),
+				new ApplicationTestFixtures.Customers(), false);
+
+		for (int attempt = 0; attempt < 5; attempt++) {
+			InvalidCredentialsException failure = assertThrows(InvalidCredentialsException.class,
+					() -> service.login(login()));
+			assertEquals("Invalid email or password", failure.getMessage());
+		}
+
+		assertTrue(user.isLockedAt(NOW));
+		InvalidCredentialsException locked = assertThrows(InvalidCredentialsException.class,
+				() -> service.login(login()));
+		assertEquals("Invalid email or password", locked.getMessage());
+	}
+
+	@Test
 	void logoutInvalidatesCurrentSession() {
 		var users = new ApplicationTestFixtures.Users();
 		users.save(customer());

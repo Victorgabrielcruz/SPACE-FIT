@@ -12,6 +12,7 @@ import com.spacefit.identity.domain.authorization.PermissionCode;
 import com.spacefit.identity.domain.authorization.Role;
 import com.spacefit.identity.domain.authorization.RoleCode;
 import com.spacefit.identity.domain.user.User;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,7 +23,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
-public final class UserManagementService {
+public class UserManagementService {
 
 	private final UserRepository users;
 	private final RoleRepository roles;
@@ -38,6 +39,7 @@ public final class UserManagementService {
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize("hasAuthority('USER_MANAGE')")
 	public PageResult<UserAdminView> list(Actor actor, UserSearchCriteria criteria, PageRequest pageRequest) {
 		requireUserManage(actor);
 		PageResult<User> result = users.search(criteria, pageRequest);
@@ -46,12 +48,14 @@ public final class UserManagementService {
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize("hasAuthority('USER_MANAGE')")
 	public UserAdminView get(Actor actor, UUID userId) {
 		requireUserManage(actor);
 		return UserAdminView.from(findUser(userId));
 	}
 
 	@Transactional
+	@PreAuthorize("hasAuthority('USER_MANAGE')")
 	public UserAdminView updateStatus(Actor actor, UUID userId, boolean active, UUID correlationId) {
 		requireUserManage(actor);
 		User user = findUser(userId);
@@ -71,6 +75,7 @@ public final class UserManagementService {
 	}
 
 	@Transactional
+	@PreAuthorize("hasAuthority('USER_MANAGE')")
 	public UserAdminView replaceRoles(Actor actor, UUID userId, Set<RoleCode> requestedCodes, UUID correlationId) {
 		requireUserManage(actor);
 		if (requestedCodes == null || requestedCodes.isEmpty()) {

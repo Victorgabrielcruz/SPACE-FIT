@@ -10,6 +10,7 @@ import com.spacefit.identity.domain.audit.AuditAction;
 import com.spacefit.identity.domain.audit.AuditLog;
 import com.spacefit.identity.domain.authorization.Actor;
 import com.spacefit.identity.domain.authorization.PermissionCode;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,7 +19,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @Service
-public final class AuditApplicationService {
+public class AuditApplicationService {
 
 	private final AuditLogRepository auditLogs;
 	private final UuidGenerator uuidGenerator;
@@ -39,6 +40,7 @@ public final class AuditApplicationService {
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize("hasAuthority('AUDIT_READ')")
 	public PageResult<AuditLogView> search(Actor actor, AuditSearchCriteria criteria, PageRequest pageRequest) {
 		ActorAuthorization.require(actor, PermissionCode.AUDIT_READ);
 		PageResult<AuditLog> result = auditLogs.search(criteria, pageRequest);

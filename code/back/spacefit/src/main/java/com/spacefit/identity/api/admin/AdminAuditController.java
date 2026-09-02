@@ -10,6 +10,7 @@ import com.spacefit.identity.domain.audit.AuditAction;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,7 +24,8 @@ import java.util.UUID;
 @Validated
 @RestController
 @RequestMapping("/api/v1/admin/audit-logs")
-public final class AdminAuditController {
+@PreAuthorize("hasAuthority('AUDIT_READ')")
+public class AdminAuditController {
 
 	private final AuditApplicationService audit;
 
