@@ -46,7 +46,7 @@ public final class AuthenticationService {
 		this.lockDuration = lockDuration;
 	}
 
-	@Transactional
+	@Transactional(noRollbackFor = InvalidCredentialsException.class)
 	public AuthSessionView login(LoginCommand command) {
 		NormalizedEmail email = NormalizedEmail.of(command.email());
 		Optional<User> possibleUser = users.findByEmail(email);

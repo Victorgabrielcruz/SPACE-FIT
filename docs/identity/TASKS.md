@@ -26,13 +26,13 @@
 
 ## 3. Identity-Infrastructure
 
-- [ ] Configurar `DelegatingPasswordEncoder` com BCrypt strength inicial 12.
-- [ ] Configurar Spring Session JDBC no schema Identity.
-- [ ] Implementar UserDetailsService/AuthenticationProvider sem expor hash.
-- [ ] Implementar adapters JPA internos de User/Role/Permission/Audit.
-- [ ] Configurar Clock injetável.
-- [ ] Implementar bootstrap por variáveis de ambiente sem logging de senha.
-- [ ] Configurar limpeza segura de sessões expiradas.
+- [x] Configurar `DelegatingPasswordEncoder` com BCrypt strength inicial 12.
+- [x] Configurar Spring Session JDBC no schema Identity.
+- [x] Implementar UserDetailsService/AuthenticationProvider sem expor hash.
+- [x] Implementar adapters JPA internos de User/Role/Permission/Audit.
+- [x] Configurar Clock injetável.
+- [x] Implementar bootstrap por variáveis de ambiente sem logging de senha.
+- [x] Configurar limpeza segura de sessões expiradas.
 
 ## 4. Identity-API
 
