@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.UUID;
 
 @Service
-public final class BootstrapFirstOwner {
+public class BootstrapFirstOwner {
 
 	private final UserRepository users;
 	private final RoleRepository roles;

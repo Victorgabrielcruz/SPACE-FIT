@@ -3,12 +3,15 @@ package com.spacefit.identity.api.admin;
 import com.spacefit.identity.api.common.CorrelationIdResolver;
 import com.spacefit.identity.api.common.IdentityExceptionHandler;
 import com.spacefit.identity.application.UserManagementService;
+import com.spacefit.identity.application.UserNotFoundException;
 import com.spacefit.identity.application.model.AuthenticatedIdentity;
 import com.spacefit.identity.application.model.PageResult;
 import com.spacefit.identity.application.model.UserAdminView;
 import com.spacefit.identity.domain.authorization.PermissionCode;
 import com.spacefit.identity.domain.authorization.RoleCode;
+import com.spacefit.identity.domain.user.LastOwnerException;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.MediaType;
 import org.springframework.core.MethodParameter;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.test.web.servlet.MockMvc;
@@ -25,9 +28,12 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -59,6 +65,44 @@ class AdminUserControllerTest {
 				.andExpect(jsonPath("$.content[0].failedLoginAttempts").doesNotExist())
 				.andExpect(jsonPath("$.content[0].lockedUntil").doesNotExist())
 				.andExpect(jsonPath("$.content[0].sessionId").doesNotExist());
+	}
+
+	@Test
+	void returnsNotFoundContractWhenUserDoesNotExist() throws Exception {
+		UserManagementService users = mock(UserManagementService.class);
+		UUID userId = UUID.randomUUID();
+		when(users.get(any(), eq(userId))).thenThrow(new UserNotFoundException(userId));
+
+		mvc(users, identity(UUID.randomUUID())).perform(get("/api/v1/admin/users/{userId}", userId))
+				.andExpect(status().isNotFound())
+				.andExpect(jsonPath("$.status").value(404))
+				.andExpect(jsonPath("$.error").value("USER_NOT_FOUND"))
+				.andExpect(jsonPath("$.correlationId").isNotEmpty());
+	}
+
+	@Test
+	void returnsConflictContractWhenTryingToDeactivateLastOwner() throws Exception {
+		UserManagementService users = mock(UserManagementService.class);
+		UUID userId = UUID.randomUUID();
+		when(users.updateStatus(any(), eq(userId), anyBoolean(), any()))
+				.thenThrow(new LastOwnerException());
+
+		mvc(users, identity(UUID.randomUUID())).perform(patch("/api/v1/admin/users/{userId}/status", userId)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{\"active\":false}"))
+				.andExpect(status().isConflict())
+				.andExpect(jsonPath("$.status").value(409))
+				.andExpect(jsonPath("$.error").value("LAST_OWNER_REQUIRED"))
+				.andExpect(jsonPath("$.correlationId").isNotEmpty());
+	}
+
+	private static MockMvc mvc(UserManagementService users, AuthenticatedIdentity identity) {
+		Instant now = Instant.parse("2026-09-02T12:00:00Z");
+		return MockMvcBuilders.standaloneSetup(new AdminUserController(users,
+				new CorrelationIdResolver(UUID::randomUUID)))
+				.setCustomArgumentResolvers(identityResolver(identity))
+				.setControllerAdvice(new IdentityExceptionHandler(Clock.fixed(now, ZoneOffset.UTC)))
+				.build();
 	}
 
 	private static AuthenticatedIdentity identity(UUID userId) {

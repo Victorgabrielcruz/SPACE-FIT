@@ -77,34 +77,34 @@
 
 ## 8. Identity-Validation
 
-- [ ] Validar email, senha, tamanho de campos e propriedades desconhecidas.
-- [ ] Rejeitar role/permission no cadastro público.
-- [ ] Validar roles solicitadas como existentes/ativas.
-- [ ] Validar metadata do audit por action.
+- [x] Validar email, senha, tamanho de campos e propriedades desconhecidas.
+- [x] Rejeitar role/permission no cadastro público.
+- [x] Validar roles solicitadas como existentes/ativas.
+- [x] Validar metadata do audit por action.
 
 ## 9. Identity-Tests
 
-- [ ] Testar User/NormalizedEmail/lock/last OWNER unitariamente.
-- [ ] Testar encoder sem comparar/registrar plaintext.
-- [ ] Testar register CUSTOMER e rollback se Customer falhar.
-- [ ] Testar payload com `role=OWNER` bloqueado.
-- [ ] Testar login válido/inválido/bloqueado e mensagem genérica.
-- [ ] Testar session fixation, timeout e logout.
-- [ ] Testar CSRF e CORS.
-- [ ] Testar CUSTOMER em admin → 403.
-- [ ] Testar OWNER autorizado e AuditLog.
-- [ ] Testar concorrência do último OWNER.
-- [ ] Testar uniques/migrations com PostgreSQL Testcontainers.
-- [ ] Testar controllers e contrato 400/401/403/404/409.
-- [ ] Executar teste de módulo e arquitetura Spring Modulith.
+- [x] Testar User/NormalizedEmail/lock/last OWNER unitariamente.
+- [x] Testar encoder sem comparar/registrar plaintext.
+- [x] Testar register CUSTOMER e rollback se Customer falhar.
+- [x] Testar payload com `role=OWNER` bloqueado.
+- [x] Testar login válido/inválido/bloqueado e mensagem genérica.
+- [x] Testar session fixation, timeout e logout.
+- [x] Testar CSRF e CORS.
+- [x] Testar CUSTOMER em admin → 403.
+- [x] Testar OWNER autorizado e AuditLog.
+- [x] Testar concorrência do último OWNER.
+- [x] Testar uniques/migrations com PostgreSQL Testcontainers.
+- [x] Testar controllers e contrato 400/401/403/404/409.
+- [x] Executar teste de módulo e arquitetura Spring Modulith.
 
 ## 10. Identity-Integration
 
-- [ ] Integrar cadastro com `CustomerRegistrationApi` sem acessar repository Customer.
-- [ ] Expor `IdentityQueryApi` como named interface mínima.
-- [ ] Implementar os contratos técnicos shared `AuditApi` e `CurrentActor` sem mover AuditLog para shared.
-- [ ] Integrar CurrentActor/correlation sem domínio de negócio compartilhado.
-- [ ] Verificar que desativação invalida/impede novas sessões conforme política.
+- [x] Integrar cadastro com `CustomerRegistrationApi` sem acessar repository Customer.
+- [x] Expor `IdentityQueryApi` como named interface mínima.
+- [x] Implementar os contratos técnicos shared `AuditApi` e `CurrentActor` sem mover AuditLog para shared.
+- [x] Integrar CurrentActor/correlation sem domínio de negócio compartilhado.
+- [x] Verificar que desativação invalida/impede novas sessões conforme política.
 
 ## 11. Identity-Definition of Done
 

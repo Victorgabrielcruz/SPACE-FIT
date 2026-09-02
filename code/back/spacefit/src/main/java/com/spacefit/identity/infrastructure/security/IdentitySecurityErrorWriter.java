@@ -2,6 +2,7 @@ package com.spacefit.identity.infrastructure.security;
 
 import com.spacefit.identity.api.common.CorrelationIdResolver;
 import com.spacefit.identity.application.port.UuidGenerator;
+import com.spacefit.shared.CorrelationContext;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.MediaType;
@@ -46,6 +47,10 @@ final class IdentitySecurityErrorWriter {
 	}
 
 	private UUID correlationId(HttpServletRequest request) {
+		Object resolved = request.getAttribute(CorrelationContext.REQUEST_ATTRIBUTE);
+		if (resolved instanceof UUID correlationId) {
+			return correlationId;
+		}
 		String header = request.getHeader(CorrelationIdResolver.HEADER_NAME);
 		if (header != null) {
 			try {

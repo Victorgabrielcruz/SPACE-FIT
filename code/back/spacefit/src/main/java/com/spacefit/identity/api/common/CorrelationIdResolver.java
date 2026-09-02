@@ -1,7 +1,6 @@
 package com.spacefit.identity.api.common;
 
-import com.spacefit.identity.application.port.UuidGenerator;
-import com.spacefit.identity.domain.DomainValidationException;
+import com.spacefit.shared.CorrelationContext;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -11,20 +10,13 @@ public final class CorrelationIdResolver {
 
 	public static final String HEADER_NAME = "X-Correlation-ID";
 
-	private final UuidGenerator uuidGenerator;
+	private final CorrelationContext correlations;
 
-	public CorrelationIdResolver(UuidGenerator uuidGenerator) {
-		this.uuidGenerator = uuidGenerator;
+	public CorrelationIdResolver(CorrelationContext correlations) {
+		this.correlations = correlations;
 	}
 
 	public UUID resolve(String value) {
-		if (value == null || value.isBlank()) {
-			return uuidGenerator.generate();
-		}
-		try {
-			return UUID.fromString(value.trim());
-		} catch (IllegalArgumentException exception) {
-			throw new DomainValidationException("Correlation id must be a valid UUID");
-		}
+		return correlations.correlationId();
 	}
 }

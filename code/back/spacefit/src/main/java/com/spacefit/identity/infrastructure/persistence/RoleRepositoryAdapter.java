@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Repository
-final class RoleRepositoryAdapter implements RoleRepository {
+class RoleRepositoryAdapter implements RoleRepository {
 
 	private final SpringDataRoleRepository roles;
 

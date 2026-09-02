@@ -29,7 +29,6 @@ O módulo `identity` controla identidade técnica, autenticação, autorização
 ```text
 com.spacefit.identity
 ├── IdentityQueryApi
-├── AuditApi
 ├── domain
 │   ├── user
 │   ├── authorization
@@ -46,6 +45,14 @@ com.spacefit.identity
 └── api
     ├── auth
     └── admin
+
+com.spacefit.customer
+└── CustomerRegistrationApi
+
+com.spacefit.shared
+├── AuditApi
+├── CurrentActor
+└── CorrelationContext
 ```
 
 O package público não expõe `User` nem hash. Identity depende de `CustomerRegistrationApi` apenas no caso de uso de cadastro, e de `shared` para contratos técnicos.
@@ -290,6 +297,7 @@ Nenhum é named interface pública.
 - tentativas repetidas usam contador e bloqueio temporário, mensagem genérica e comparação BCrypt também para usuário inexistente, inativo ou bloqueado para reduzir enumeração por conteúdo e tempo;
 - register User+Customer é transacional no banco único;
 - mudança de role/status e audit ocorre na mesma transação;
+- a desativação remove todas as sessões persistidas do principal e o usuário inativo não pode autenticar novamente;
 - atribuição de role usa lock/consulta que impede remover último OWNER em concorrência;
 - login atualiza counters em transação curta;
 - `@PreAuthorize` protege application services administrativos;

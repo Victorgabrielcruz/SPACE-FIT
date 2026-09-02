@@ -14,6 +14,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.session.FindByIndexNameSessionRepository;
+import org.springframework.session.Session;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
@@ -28,6 +30,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 class SpringSessionAdapterTest {
 
@@ -45,7 +50,9 @@ class SpringSessionAdapterTest {
 		MockHttpSession originalSession = (MockHttpSession) request.getSession(true);
 		String originalId = originalSession.getId();
 		RequestContextHolder.setRequestAttributes(new ServletRequestAttributes(request));
-		SpringSessionAdapter adapter = new SpringSessionAdapter(Clock.fixed(NOW, ZoneOffset.UTC));
+		@SuppressWarnings("unchecked")
+		FindByIndexNameSessionRepository<Session> sessions = mock(FindByIndexNameSessionRepository.class);
+		SpringSessionAdapter adapter = new SpringSessionAdapter(Clock.fixed(NOW, ZoneOffset.UTC), sessions);
 		User user = customer();
 		UUID customerId = UUID.randomUUID();
 
@@ -58,11 +65,29 @@ class SpringSessionAdapterTest {
 		IdentityPrincipal storedPrincipal = (IdentityPrincipal) SecurityContextHolder.getContext()
 				.getAuthentication().getPrincipal();
 		assertNull(storedPrincipal.getPassword());
+		assertEquals(user.email().value(), request.getSession(false).getAttribute(
+				FindByIndexNameSessionRepository.PRINCIPAL_NAME_INDEX_NAME));
 
 		adapter.invalidate();
 
 		assertTrue(originalSession.isInvalid());
 		assertFalse(adapter.current().isPresent());
+	}
+
+	@Test
+	void invalidatesEveryPersistedSessionForADeactivatedPrincipal() {
+		@SuppressWarnings("unchecked")
+		FindByIndexNameSessionRepository<Session> sessions = mock(FindByIndexNameSessionRepository.class);
+		Session first = mock(Session.class);
+		Session second = mock(Session.class);
+		when(sessions.findByPrincipalName("customer@spacefit.com"))
+				.thenReturn(java.util.Map.of("session-1", first, "session-2", second));
+		SpringSessionAdapter adapter = new SpringSessionAdapter(Clock.fixed(NOW, ZoneOffset.UTC), sessions);
+
+		adapter.invalidateAllForPrincipal("customer@spacefit.com");
+
+		verify(sessions).deleteById("session-1");
+		verify(sessions).deleteById("session-2");
 	}
 
 	private static User customer() {

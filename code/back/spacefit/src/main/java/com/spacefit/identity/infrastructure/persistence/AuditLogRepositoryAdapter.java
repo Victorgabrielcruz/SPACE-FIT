@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
-final class AuditLogRepositoryAdapter implements AuditLogRepository {
+class AuditLogRepositoryAdapter implements AuditLogRepository {
 
 	private final SpringDataAuditLogRepository auditLogs;
 

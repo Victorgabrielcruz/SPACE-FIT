@@ -141,6 +141,7 @@ final class ApplicationTestFixtures {
 	static final class Sessions implements SessionPort {
 		private AuthSessionView current;
 		private int rotations;
+		private final List<String> invalidatedPrincipals = new ArrayList<>();
 
 		@Override
 		public AuthSessionView establishOrRotate(User user, UUID customerId) {
@@ -154,7 +155,12 @@ final class ApplicationTestFixtures {
 
 		@Override public Optional<AuthSessionView> current() { return Optional.ofNullable(current); }
 		@Override public void invalidate() { current = null; }
+		@Override public void invalidateAllForPrincipal(String principalName) {
+			invalidatedPrincipals.add(principalName);
+			current = null;
+		}
 		int rotations() { return rotations; }
+		List<String> invalidatedPrincipals() { return List.copyOf(invalidatedPrincipals); }
 	}
 
 	static final class Customers implements CustomerAccountPort {

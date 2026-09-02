@@ -19,7 +19,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public final class AuthenticationService {
+public class AuthenticationService {
 
 	private final UserRepository users;
 	private final AuthenticationPort authentication;

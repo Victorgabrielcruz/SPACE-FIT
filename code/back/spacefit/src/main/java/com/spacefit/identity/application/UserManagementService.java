@@ -5,6 +5,7 @@ import com.spacefit.identity.application.model.PageResult;
 import com.spacefit.identity.application.model.UserAdminView;
 import com.spacefit.identity.application.model.UserSearchCriteria;
 import com.spacefit.identity.application.port.RoleRepository;
+import com.spacefit.identity.application.port.SessionPort;
 import com.spacefit.identity.application.port.UserRepository;
 import com.spacefit.identity.domain.audit.AuditAction;
 import com.spacefit.identity.domain.authorization.Actor;
@@ -28,13 +29,15 @@ public class UserManagementService {
 	private final UserRepository users;
 	private final RoleRepository roles;
 	private final AuditApplicationService audit;
+	private final SessionPort sessions;
 	private final Clock clock;
 
 	public UserManagementService(UserRepository users, RoleRepository roles,
-			AuditApplicationService audit, Clock clock) {
+			AuditApplicationService audit, SessionPort sessions, Clock clock) {
 		this.users = users;
 		this.roles = roles;
 		this.audit = audit;
+		this.sessions = sessions;
 		this.clock = clock;
 	}
 
@@ -70,6 +73,9 @@ public class UserManagementService {
 			audit.record(actor.userId(), AuditAction.USER_STATUS_CHANGED, "USER", userId.toString(), correlationId,
 					Map.of("previousStatus", Boolean.toString(previousStatus),
 							"newStatus", Boolean.toString(active), "targetUserId", userId.toString()));
+			if (!active) {
+				sessions.invalidateAllForPrincipal(user.email().value());
+			}
 		}
 		return UserAdminView.from(user);
 	}

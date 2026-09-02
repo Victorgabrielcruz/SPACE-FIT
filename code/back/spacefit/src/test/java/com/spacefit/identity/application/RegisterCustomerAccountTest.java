@@ -15,6 +15,7 @@ import static com.spacefit.identity.application.ApplicationTestFixtures.role;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.spacefit.identity.domain.DomainValidationException;
 
 class RegisterCustomerAccountTest {
 
@@ -52,6 +53,12 @@ class RegisterCustomerAccountTest {
 		assertThrows(EmailAlreadyRegisteredException.class,
 				() -> useCase.register(new RegisterCustomerCommand(" MARIA@example.com ", password(), "Outra", null, UUID.randomUUID())));
 		assertEquals(1, users.all().size());
+	}
+
+	@Test
+	void validatesPhoneAtTheApplicationBoundary() {
+		assertThrows(DomainValidationException.class, () -> new RegisterCustomerCommand(
+				"maria@example.com", password(), "Maria", "javascript:alert(1)", UUID.randomUUID()));
 	}
 
 	private PasswordInput password() { return new PasswordInput("correct horse battery staple".toCharArray()); }

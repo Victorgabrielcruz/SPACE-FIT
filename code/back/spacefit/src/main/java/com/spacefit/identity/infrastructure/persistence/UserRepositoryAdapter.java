@@ -23,7 +23,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Repository
-final class UserRepositoryAdapter implements UserRepository {
+class UserRepositoryAdapter implements UserRepository {
 
 	private final SpringDataUserRepository users;
 	private final SpringDataRoleRepository roles;

@@ -12,6 +12,7 @@ import com.spacefit.identity.domain.authorization.InactiveRoleException;
 import com.spacefit.identity.domain.user.LastOwnerException;
 import com.spacefit.identity.domain.user.UserInactiveException;
 import com.spacefit.identity.domain.user.UserLockedException;
+import com.spacefit.shared.CorrelationContext;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
@@ -130,6 +131,10 @@ public final class IdentityExceptionHandler {
 	}
 
 	private UUID correlationId(HttpServletRequest request) {
+		Object resolved = request.getAttribute(CorrelationContext.REQUEST_ATTRIBUTE);
+		if (resolved instanceof UUID correlationId) {
+			return correlationId;
+		}
 		String value = request.getHeader(CorrelationIdResolver.HEADER_NAME);
 		if (value != null) {
 			try {

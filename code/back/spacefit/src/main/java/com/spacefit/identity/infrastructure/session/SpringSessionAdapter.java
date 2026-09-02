@@ -11,6 +11,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.session.FindByIndexNameSessionRepository;
+import org.springframework.session.Session;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -25,9 +27,11 @@ final class SpringSessionAdapter implements SessionPort {
 	private static final String CUSTOMER_ID_ATTRIBUTE = "SPACEFIT_CUSTOMER_ID";
 
 	private final Clock clock;
+	private final FindByIndexNameSessionRepository<? extends Session> sessionRepository;
 
-	SpringSessionAdapter(Clock clock) {
+	SpringSessionAdapter(Clock clock, FindByIndexNameSessionRepository<? extends Session> sessionRepository) {
 		this.clock = clock;
+		this.sessionRepository = sessionRepository;
 	}
 
 	@Override
@@ -47,12 +51,21 @@ final class SpringSessionAdapter implements SessionPort {
 		context.setAuthentication(authentication);
 		SecurityContextHolder.setContext(context);
 		session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
+		session.setAttribute(FindByIndexNameSessionRepository.PRINCIPAL_NAME_INDEX_NAME, principal.getUsername());
 		if (customerId == null) {
 			session.removeAttribute(CUSTOMER_ID_ATTRIBUTE);
 		} else {
 			session.setAttribute(CUSTOMER_ID_ATTRIBUTE, customerId);
 		}
 		return view(principal, customerId);
+	}
+
+	@Override
+	public void invalidateAllForPrincipal(String principalName) {
+		if (principalName == null || principalName.isBlank()) {
+			throw new IllegalArgumentException("Principal name is required");
+		}
+		sessionRepository.findByPrincipalName(principalName).keySet().forEach(sessionRepository::deleteById);
 	}
 
 	@Override

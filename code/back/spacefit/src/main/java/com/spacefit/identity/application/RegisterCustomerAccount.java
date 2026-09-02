@@ -21,7 +21,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Service
-public final class RegisterCustomerAccount {
+public class RegisterCustomerAccount {
 
 	private final UserRepository users;
 	private final RoleRepository roles;

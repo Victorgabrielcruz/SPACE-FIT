@@ -10,6 +10,8 @@ public interface SessionPort {
 
 	AuthSessionView establishOrRotate(User user, UUID customerId);
 
+	void invalidateAllForPrincipal(String principalName);
+
 	Optional<AuthSessionView> current();
 
 	void invalidate();

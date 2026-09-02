@@ -52,6 +52,7 @@ class UserManagementServiceTest {
 		assertFalse(customer.active());
 		assertEquals(AuditAction.USER_STATUS_CHANGED, context.audits.all().getFirst().action());
 		assertEquals(correlationId, context.audits.all().getFirst().correlationId());
+		assertEquals(java.util.List.of(customer.email().value()), context.sessions.invalidatedPrincipals());
 	}
 
 	@Test
@@ -86,7 +87,9 @@ class UserManagementServiceTest {
 				role(RoleCode.OWNER, PermissionCode.USER_MANAGE, PermissionCode.AUDIT_READ));
 		var audits = new ApplicationTestFixtures.Audits();
 		var auditService = new AuditApplicationService(audits, UUID::randomUUID, fixedClock());
-		return new Context(users, audits, new UserManagementService(users, roles, auditService, fixedClock()));
+		var sessions = new ApplicationTestFixtures.Sessions();
+		return new Context(users, audits, sessions,
+				new UserManagementService(users, roles, auditService, sessions, fixedClock()));
 	}
 
 	private User customer() {
@@ -97,5 +100,6 @@ class UserManagementServiceTest {
 	private Clock fixedClock() { return Clock.fixed(NOW, ZoneOffset.UTC); }
 
 	private record Context(ApplicationTestFixtures.Users users, ApplicationTestFixtures.Audits audits,
+			ApplicationTestFixtures.Sessions sessions,
 			UserManagementService service) { }
 }
