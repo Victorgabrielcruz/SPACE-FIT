@@ -2,6 +2,7 @@ package com.spacefit.catalog.infrastructure.event;
 
 import com.spacefit.catalog.application.port.CatalogEventIdGenerator;
 import com.spacefit.catalog.application.port.CatalogEventPublisher;
+import com.spacefit.catalog.application.port.CatalogCorrelationScope;
 import com.spacefit.catalog.domain.product.Product;
 import com.spacefit.catalog.domain.stock.Stock;
 import com.spacefit.catalog.domain.stock.StockMovement;
@@ -41,15 +42,18 @@ class ReliableCatalogEventPublisher implements CatalogEventPublisher {
 	private final CatalogEventIdGenerator eventIds;
 	private final CorrelationContext correlations;
 	private final CurrentActor currentActor;
+	private final CatalogCorrelationScope catalogCorrelations;
 
 	ReliableCatalogEventPublisher(BusinessMessagePublisher messages,
 			ApplicationEventPublisher springEvents, CatalogEventIdGenerator eventIds,
-			CorrelationContext correlations, CurrentActor currentActor) {
+			CorrelationContext correlations, CurrentActor currentActor,
+			CatalogCorrelationScope catalogCorrelations) {
 		this.messages = messages;
 		this.springEvents = springEvents;
 		this.eventIds = eventIds;
 		this.correlations = correlations;
 		this.currentActor = currentActor;
+		this.catalogCorrelations = catalogCorrelations;
 	}
 
 	@Override
@@ -128,6 +132,10 @@ class ReliableCatalogEventPublisher implements CatalogEventPublisher {
 	}
 
 	private UUID correlationId() {
+		var moduleCorrelation = catalogCorrelations.currentCorrelationId();
+		if (moduleCorrelation.isPresent()) {
+			return moduleCorrelation.get();
+		}
 		try {
 			return correlations.correlationId();
 		} catch (IllegalStateException noRequestContext) {

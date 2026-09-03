@@ -65,6 +65,24 @@ class StockTest {
 	}
 
 	@Test
+	void damageAndCounterSaleCreateTheExpectedSnapshots() {
+		Stock damaged = stocked(5);
+		StockMovement damage = damaged.recordDamage(UUID.randomUUID(), 2, "Avaria", ACTOR,
+				NOW.plusSeconds(2));
+		assertEquals(5, damage.previousQuantity());
+		assertEquals(3, damage.newQuantity());
+		assertEquals(StockMovementType.DAMAGE, damage.type());
+
+		Stock sold = stocked(5);
+		StockMovement sale = sold.consumeCounterSale(UUID.randomUUID(), 2,
+				new StockReference("COUNTER_SALE", UUID.randomUUID()), ACTOR, NOW.plusSeconds(2));
+		assertEquals(5, sale.previousQuantity());
+		assertEquals(3, sale.newQuantity());
+		assertEquals(0, sale.newReservedQuantity());
+		assertEquals(StockMovementType.COUNTER_SALE, sale.type());
+	}
+
+	@Test
 	void returnDamageAndAdjustmentEnforceReasonsAndReservedFloor() {
 		Stock stock = stocked(5);
 		assertThrows(DomainValidationException.class,
@@ -88,6 +106,12 @@ class StockTest {
 		assertThrows(DomainValidationException.class, () -> StockMovement.record(
 				UUID.randomUUID(), UUID.randomUUID(), StockMovementType.ADJUSTMENT, 1,
 				2, 3, 0, 0, null, null, null, ACTOR, NOW));
+		assertThrows(DomainValidationException.class, () -> StockMovement.record(
+				UUID.randomUUID(), UUID.randomUUID(), StockMovementType.ENTRY, 1,
+				0, 1, 0, 0, "ORDER", UUID.randomUUID(), null, ACTOR, NOW));
+		assertThrows(DomainValidationException.class, () -> StockMovement.record(
+				UUID.randomUUID(), UUID.randomUUID(), StockMovementType.RESERVATION, 1,
+				1, 1, 0, 1, "ORDER", UUID.randomUUID(), "unexpected", ACTOR, NOW));
 	}
 
 	@Test

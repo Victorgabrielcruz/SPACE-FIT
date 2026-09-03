@@ -5,7 +5,10 @@ import com.spacefit.catalog.api.admin.AdminStockController;
 import com.spacefit.catalog.application.CatalogQueryService;
 import com.spacefit.catalog.application.InventoryApplicationService;
 import com.spacefit.catalog.application.ProductApplicationService;
+import com.spacefit.catalog.application.model.MovementView;
+import com.spacefit.catalog.domain.stock.StockMovementType;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,8 +27,13 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
+import java.util.UUID;
+
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.clearInvocations;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
@@ -35,17 +43,22 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringJUnitConfig(CatalogEndpointSecurityTest.TestConfiguration.class)
 @WebAppConfiguration
 class CatalogEndpointSecurityTest {
+	private static final java.util.UUID VARIANT_ID = java.util.UUID.fromString("4b57e4a8-d8be-4dc4-bbf6-e4ebd5a79a43");
 
 	private final MockMvc mvc;
 	private final ProductApplicationService products;
 	private final InventoryApplicationService inventory;
 
 	@Autowired
-	CatalogEndpointSecurityTest(WebApplicationContext context, ProductApplicationService products,
-			InventoryApplicationService inventory) {
+	CatalogEndpointSecurityTest(WebApplicationContext context) {
 		this.mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
-		this.products = products;
-		this.inventory = inventory;
+		this.products = TestConfiguration.PRODUCTS;
+		this.inventory = TestConfiguration.INVENTORY;
+	}
+
+	@BeforeEach
+	void resetMocks() {
+		clearInvocations(products, inventory);
 	}
 
 	@Test
@@ -81,6 +94,24 @@ class CatalogEndpointSecurityTest {
 		verifyNoInteractions(inventory);
 	}
 
+	@Test
+	void ownerWithStockAdjustPermissionCanAdjustStock() throws Exception {
+		UUID movementId = UUID.randomUUID();
+		when(inventory.adjust(VARIANT_ID, 10, "Contagem fisica")).thenReturn(new MovementView(
+				movementId, VARIANT_ID, StockMovementType.ADJUSTMENT, 10, 0, 10, 0, 0,
+				null, null, "Contagem fisica", UUID.randomUUID(), java.time.Instant.now()));
+		String adjustment = """
+				{"productVariantId":"4b57e4a8-d8be-4dc4-bbf6-e4ebd5a79a43",
+				 "targetQuantity":10,"reason":"Contagem fisica"}
+				""";
+
+		mvc.perform(post("/api/v1/admin/stock/adjustments").with(csrf())
+				.with(user("owner").authorities(new SimpleGrantedAuthority("STOCK_ADJUST")))
+				.contentType(MediaType.APPLICATION_JSON).content(adjustment))
+				.andExpect(status().isCreated());
+		verify(inventory).adjust(VARIANT_ID, 10, "Contagem fisica");
+	}
+
 	private static RequestPostProcessor customer() {
 		return user("customer").authorities(new SimpleGrantedAuthority("CATALOG_READ"));
 	}
@@ -91,6 +122,8 @@ class CatalogEndpointSecurityTest {
 	@EnableMethodSecurity
 	@Import({AdminProductController.class, AdminStockController.class})
 	static class TestConfiguration {
+		static final ProductApplicationService PRODUCTS = mock(ProductApplicationService.class);
+		static final InventoryApplicationService INVENTORY = mock(InventoryApplicationService.class);
 
 		@Bean
 		SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -98,8 +131,8 @@ class CatalogEndpointSecurityTest {
 			return http.build();
 		}
 
-		@Bean ProductApplicationService productApplicationService() { return mock(ProductApplicationService.class); }
-		@Bean InventoryApplicationService inventoryApplicationService() { return mock(InventoryApplicationService.class); }
+		@Bean ProductApplicationService productApplicationService() { return PRODUCTS; }
+		@Bean InventoryApplicationService inventoryApplicationService() { return INVENTORY; }
 		@Bean CatalogQueryService catalogQueryService() { return mock(CatalogQueryService.class); }
 	}
 }

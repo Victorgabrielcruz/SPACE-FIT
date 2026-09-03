@@ -62,7 +62,11 @@ public final class StockMovement {
 
 	private void validateSemantics() {
 		switch (type) {
-			case ENTRY -> requireDelta(quantity, 0);
+			case ENTRY -> {
+				requireDelta(quantity, 0);
+				rejectReference();
+				rejectReason();
+			}
 			case RETURN -> {
 				requireDelta(quantity, 0);
 				requireReference();
@@ -70,6 +74,7 @@ public final class StockMovement {
 			}
 			case DAMAGE -> {
 				requireDelta(-quantity, 0);
+				rejectReference();
 				requireReason();
 			}
 			case ADJUSTMENT -> {
@@ -78,22 +83,27 @@ public final class StockMovement {
 					throw invalidSemantics();
 				}
 				requireReason();
+				rejectReference();
 			}
 			case RESERVATION -> {
 				requireDelta(0, quantity);
 				requireReference();
+				rejectReason();
 			}
 			case RESERVATION_RELEASE -> {
 				requireDelta(0, -quantity);
 				requireReference();
+				rejectReason();
 			}
 			case ONLINE_SALE -> {
 				requireDelta(-quantity, -quantity);
 				requireReference();
+				rejectReason();
 			}
 			case COUNTER_SALE -> {
 				requireDelta(-quantity, 0);
 				requireReference();
+				rejectReason();
 			}
 		}
 	}
@@ -114,6 +124,18 @@ public final class StockMovement {
 	private void requireReason() {
 		if (reason == null) {
 			throw new DomainValidationException(type + " movement requires a reason");
+		}
+	}
+
+	private void rejectReference() {
+		if (referenceType != null) {
+			throw new DomainValidationException(type + " movement does not accept a reference");
+		}
+	}
+
+	private void rejectReason() {
+		if (reason != null) {
+			throw new DomainValidationException(type + " movement does not accept a reason");
 		}
 	}
 

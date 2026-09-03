@@ -39,6 +39,7 @@ public final class Category {
 
 	public static Category create(UUID id, String name, String description, Category parent,
 			Collection<Category> siblings, Instant now) {
+		requireActiveParent(parent);
 		Category category = new Category(id, name, description, parent, true, now, now);
 		category.requireUniqueAmong(siblings, parent);
 		return category;
@@ -62,6 +63,9 @@ public final class Category {
 
 	public void moveTo(Category newParent, Collection<Category> destinationSiblings, Instant now) {
 		ensureAcyclic(newParent);
+		if (active) {
+			requireActiveParent(newParent);
+		}
 		requireUniqueAmong(destinationSiblings, newParent);
 		if (Objects.equals(parentId(), newParent == null ? null : newParent.id())) {
 			return;
@@ -77,6 +81,9 @@ public final class Category {
 		String candidateKey = normalizeKey(candidateName);
 		String candidateDescription = TextValues.optional(description, 500, "Category description");
 		ensureAcyclic(newParent);
+		if (active) {
+			requireActiveParent(newParent);
+		}
 		requireUniqueAmong(destinationSiblings, newParent, candidateKey);
 		requireMutationTime(now);
 		this.name = candidateName;
@@ -88,9 +95,16 @@ public final class Category {
 
 	public void activate(Instant now) {
 		if (!active) {
+			requireActiveParent(parent);
 			requireMutationTime(now);
 			active = true;
 			updatedAt = now;
+		}
+	}
+
+	private static void requireActiveParent(Category parent) {
+		if (parent != null && !parent.publiclyVisible()) {
+			throw new CategoryHierarchyException("Active category requires an active parent hierarchy");
 		}
 	}
 

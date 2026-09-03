@@ -1,8 +1,12 @@
 package com.spacefit.catalog.application;
 
 import com.spacefit.catalog.application.model.ProductView;
+import com.spacefit.catalog.application.model.ProductSearchCriteria;
+import com.spacefit.catalog.application.model.PageRequest;
 import com.spacefit.catalog.application.model.QuoteView;
 import com.spacefit.catalog.application.model.StockItemInput;
+import com.spacefit.catalog.application.model.StockView;
+import com.spacefit.catalog.application.model.SalesItemView;
 import com.spacefit.catalog.application.model.VariantView;
 import com.spacefit.catalog.application.port.LabelRepository;
 import com.spacefit.catalog.application.port.ProductRepository;
@@ -13,6 +17,7 @@ import com.spacefit.catalog.domain.label.LabelCode;
 import com.spacefit.catalog.domain.product.Product;
 import com.spacefit.catalog.domain.product.ProductVariant;
 import com.spacefit.catalog.domain.stock.Stock;
+import com.spacefit.catalog.domain.TextValues;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
@@ -95,6 +100,66 @@ public class CatalogQueryService {
 		Objects.requireNonNull(productId, "Product id is required");
 		return ProductView.from(products.findById(productId)
 				.orElseThrow(() -> new CatalogResourceNotFoundException("Product", productId)));
+	}
+
+	@Transactional(readOnly = true)
+	public List<StockView> lowStock() {
+		return stocks.findLowStock().stream().map(StockView::from).toList();
+	}
+
+	@Transactional(readOnly = true)
+	public List<SalesItemView> searchForSales(String query, int limit) {
+		String normalizedQuery = TextValues.required(query, 180, "Sales catalog query");
+		if (limit < 1 || limit > 100) {
+			throw new DomainValidationException("Sales catalog search limit must be between 1 and 100");
+		}
+		Map<UUID, Product> selected = new LinkedHashMap<>();
+		try {
+			VariantView exact = findVariant(normalizedQuery);
+			Product exactProduct = products.findById(exact.productId()).orElseThrow();
+			selected.put(exactProduct.id(), exactProduct);
+		} catch (CatalogResourceNotFoundException | DomainValidationException ignored) {
+			// Continue with the textual product/SKU search.
+		}
+		products.search(new ProductSearchCriteria(normalizedQuery, null, true, null),
+				new PageRequest(0, limit)).content().forEach(product -> selected.putIfAbsent(product.id(), product));
+		return salesItems(selected.values(), limit);
+	}
+
+	@Transactional(readOnly = true)
+	public List<SalesItemView> quoteForSales(Collection<StockItemInput> requestedItems) {
+		Map<UUID, Long> quantities = normalizeQuantities(requestedItems);
+		List<Product> found = products.findByVariantIds(quantities.keySet());
+		List<SalesItemView> items = salesItems(found, Integer.MAX_VALUE);
+		Map<UUID, SalesItemView> byVariant = new LinkedHashMap<>();
+		items.forEach(item -> byVariant.put(item.productVariantId(), item));
+		return quantities.entrySet().stream().map(entry -> {
+			UUID variantId = entry.getKey();
+			SalesItemView item = byVariant.get(variantId);
+			if (item == null) {
+				throw new CatalogResourceNotFoundException("Variant", variantId);
+			}
+			return new SalesItemView(item.productId(), item.productVariantId(), item.productName(),
+					item.sku(), item.color(), item.size(), item.unitPrice(), item.unitCost(),
+					item.availableQuantity(), item.sellable() && item.availableQuantity() >= entry.getValue());
+		}).toList();
+	}
+
+	private List<SalesItemView> salesItems(Collection<Product> source, int limit) {
+		List<Product> visible = source.stream()
+				.filter(Product::active).filter(product -> product.category().publiclyVisible()).toList();
+		List<UUID> variantIds = visible.stream().flatMap(product -> product.variants().stream())
+				.filter(ProductVariant::active).map(ProductVariant::id).toList();
+		Map<UUID, Stock> stockByVariant = new LinkedHashMap<>();
+		stocks.findByVariantIds(variantIds).forEach(stock -> stockByVariant.put(stock.productVariantId(), stock));
+		return visible.stream().flatMap(product -> product.variants().stream()
+				.filter(ProductVariant::active).map(variant -> {
+					Stock stock = stockByVariant.get(variant.id());
+					long available = stock == null ? 0 : stock.availableQuantity();
+					return new SalesItemView(product.id(), variant.id(), product.name(), variant.sku(),
+							variant.color(), variant.size(), product.effectivePrice(variant.id()), variant.cost(),
+							available, product.sellable(variant.id(), stock));
+				})).limit(limit).toList();
 	}
 
 	private Label findLabel(String identifier) {

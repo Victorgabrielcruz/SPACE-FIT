@@ -72,6 +72,22 @@ class CategoryTest {
 				() -> category.update("Novo", null, List.of(), NOW.minusSeconds(1)));
 	}
 
+	@Test
+	void rejectsActiveCategoryBelowAnInactiveHierarchy() {
+		Category inactiveParent = Category.restore(UUID.randomUUID(), "Inativa", null, null,
+				false, NOW, NOW);
+
+		assertThrows(CategoryHierarchyException.class,
+				() -> Category.create(UUID.randomUUID(), "Filha", null, inactiveParent, List.of(), NOW));
+		Category active = category("Ativa", null);
+		assertThrows(CategoryHierarchyException.class,
+				() -> active.moveTo(inactiveParent, List.of(), NOW.plusSeconds(1)));
+		Category inactiveChild = Category.restore(UUID.randomUUID(), "Filha inativa", null,
+				inactiveParent, false, NOW, NOW);
+		assertThrows(CategoryHierarchyException.class,
+				() -> inactiveChild.activate(NOW.plusSeconds(1)));
+	}
+
 	private static Category category(String name, Category parent) {
 		return Category.create(UUID.randomUUID(), name, null, parent, List.of(), NOW);
 	}

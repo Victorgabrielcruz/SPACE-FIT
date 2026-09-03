@@ -1,6 +1,7 @@
 package com.spacefit.catalog.infrastructure.event;
 
 import com.spacefit.catalog.application.port.CatalogEventIdGenerator;
+import com.spacefit.catalog.application.port.CatalogCorrelationScope;
 import com.spacefit.catalog.domain.category.Category;
 import com.spacefit.catalog.domain.product.Product;
 import com.spacefit.catalog.domain.product.ProductVariant;
@@ -102,6 +103,19 @@ class ReliableCatalogEventPublisherTest {
 		verify(fixtures.springEvents, never()).publishEvent(any(StockReleasedEvent.class));
 	}
 
+	@Test
+	void prefersCorrelationFromSynchronousModuleInvocation() {
+		Fixtures fixtures = new Fixtures();
+		UUID moduleCorrelation = UUID.randomUUID();
+		when(fixtures.catalogCorrelations.currentCorrelationId()).thenReturn(Optional.of(moduleCorrelation));
+		Product product = product();
+
+		fixtures.publisher.productCreated(product);
+
+		verify(fixtures.messages).publish(any(UUID.class), eq("ProductCreated"), eq(1),
+				eq(product.createdAt()), eq(moduleCorrelation), eq(product.id()), any());
+	}
+
 	private static Product product() {
 		Category category = Category.create(UUID.randomUUID(), "Roupas", null, null, List.of(), NOW);
 		UUID productId = UUID.randomUUID();
@@ -121,6 +135,7 @@ class ReliableCatalogEventPublisherTest {
 		final CatalogEventIdGenerator eventIds = UUID::randomUUID;
 		final CorrelationContext correlations = mock(CorrelationContext.class);
 		final CurrentActor currentActor = mock(CurrentActor.class);
+		final CatalogCorrelationScope catalogCorrelations = mock(CatalogCorrelationScope.class);
 		final UUID correlationId = UUID.randomUUID();
 		final UUID actorId = UUID.randomUUID();
 		final ReliableCatalogEventPublisher publisher;
@@ -129,7 +144,7 @@ class ReliableCatalogEventPublisherTest {
 			when(correlations.correlationId()).thenReturn(correlationId);
 			when(currentActor.find()).thenReturn(Optional.of(new CurrentActorView(actorId, Set.of())));
 			publisher = new ReliableCatalogEventPublisher(messages, springEvents, eventIds,
-					correlations, currentActor);
+					correlations, currentActor, catalogCorrelations);
 		}
 	}
 }
