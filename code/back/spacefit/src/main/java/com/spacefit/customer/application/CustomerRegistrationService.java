@@ -9,6 +9,7 @@ import com.spacefit.customer.application.port.CustomerEventPublisher;
 import com.spacefit.customer.application.port.CustomerRepository;
 import com.spacefit.customer.domain.customer.Customer;
 import com.spacefit.customer.domain.customer.PhoneNumber;
+import com.spacefit.customer.domain.DomainValidationException;
 import com.spacefit.customer.event.CustomerCreatedEvent;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,7 +39,7 @@ public class CustomerRegistrationService implements CustomerRegistrationApi {
 	}
 
 	@Override
-	@Transactional
+	@Transactional(noRollbackFor = {DomainValidationException.class, CustomerAlreadyExistsException.class})
 	public CustomerRegistrationResult register(CustomerRegistrationCommand command) {
 		Objects.requireNonNull(command, "Customer registration command is required");
 		Instant now = clock.instant();

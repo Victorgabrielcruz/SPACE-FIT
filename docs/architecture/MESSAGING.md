@@ -46,7 +46,7 @@ Usar quando:
 - duplicidade pode ser tratada;
 - falha do consumer não pode bloquear o produtor.
 
-No MVP/Profile AWS, SQS atende Reporting e Notification.
+No fluxo implementado, SQS atende também a coordenação assíncrona entre Identity e Customer. Reporting e Notification permanecem consumidores previstos para os respectivos módulos.
 
 ### 2.4 SNS + SQS
 
@@ -80,6 +80,10 @@ Não criar uma queue por evento. Uma queue representa ownership/ritmo de um cons
 | Recurso | Tipo | Responsabilidade |
 |---|---|---|
 | `{env}-spacefit-business-events-v1` | SNS Standard Topic | Fan-out de fatos estáveis pós-commit |
+| `{env}-spacefit-customer-registration-v1` | SQS Standard Queue | Customer consome solicitações de cadastro |
+| `{env}-spacefit-customer-registration-dlq-v1` | SQS DLQ | Isolar solicitações de cadastro não processáveis |
+| `{env}-spacefit-identity-registration-v1` | SQS Standard Queue | Identity consome resultados do cadastro Customer |
+| `{env}-spacefit-identity-registration-dlq-v1` | SQS DLQ | Isolar resultados de cadastro não processáveis |
 | `{env}-spacefit-reporting-v1` | SQS Standard Queue | Atualizar projeções gerenciais |
 | `{env}-spacefit-reporting-dlq-v1` | SQS DLQ | Isolar mensagens de reporting não processáveis |
 | `{env}-spacefit-notification-v1` | SQS Standard Queue | Preparar notificações/WhatsApp |
@@ -109,15 +113,15 @@ Se ordem por aggregate virar requisito, avaliar FIFO com `MessageGroupId=aggrega
 
 ## 4. Configuração de SQS
 
-| Propriedade | Reporting | Notification |
-|---|---:|---:|
-| Visibility timeout inicial | 60s | 60s |
-| Long polling | 20s | 20s |
-| Batch receive | até 10 | até 10 |
-| Max receive count | 5 | 5 |
-| Retention principal | 4 dias | 4 dias |
-| Retention DLQ | 14 dias | 14 dias |
-| Consumer concurrency inicial | 1–2 | 1–2 |
+| Propriedade | Filas ativas |
+|---|---:|
+| Visibility timeout inicial | 60s |
+| Long polling | 20s |
+| Batch receive | até 10 |
+| Max receive count | 5 |
+| Retention principal | 4 dias |
+| Retention DLQ | 14 dias |
+| Consumer concurrency inicial | 1 por instância |
 
 Visibility timeout deve ser maior que o percentil alto de processamento. O consumer renova visibilidade apenas para operação legitimamente longa; loop/hang deve falhar e ir a retry.
 
@@ -163,6 +167,8 @@ DLQ não é arquivo morto nem substitui correção.
 
 | Subscription | Eventos |
 |---|---|
+| Customer registration queue | `identity.customer-registration-requested` |
+| Identity registration queue | `customer.registered`, `customer.registration-failed` |
 | Reporting queue | OrderConfirmed, OrderCancelled, OrderDelivered, SaleCompleted, StockChanged, ProductCreated, ProductActivated, ProductDeactivated |
 | Notification queue | OrderConfirmed, OrderReadyForPickup, OrderCancelled, OrderDelivered |
 
@@ -170,29 +176,28 @@ Filter policy usa o message attribute `eventType`. Alterar a lista exige atualiz
 
 ### 5.3 Falha de publicação
 
-O externalizer é um listener registrado pelo Event Publication Registry:
+O publisher usa a tabela transacional `messaging.outbound_message` como outbox:
 
-1. transação do aggregate persiste estado e publicação;
+1. a transação do aggregate persiste estado e envelope na outbox;
 2. commit;
-3. externalizer tenta SNS;
-4. sucesso marca publicação completa;
-5. falha mantém publicação incompleta para resubmission.
+3. o dispatcher agendado tenta publicar no transporte configurado;
+4. sucesso marca a mensagem como `PUBLISHED`;
+5. falha marca `FAILED`, agenda nova tentativa e não registra payload em log.
 
 Se SNS aceitar e a marcação de conclusão falhar, o evento pode ser publicado novamente. Consumers SQS usam `eventId` para idempotência.
 
-## 6. Event Publication Registry
+## 6. Outbox transacional
 
-Usar o registry JDBC compatível com PostgreSQL e a versão de Spring Modulith escolhida.
+O módulo `messaging` possui uma outbox própria porque o mesmo contrato atende o transporte local e a externalização SNS sem acoplar os módulos de negócio ao broker.
 
-- publicações críticas não ficam apenas em memória;
-- completion é registrada por listener;
-- job agendado reenvia publicações incompletas com limite/batch;
-- endpoint/ação administrativa de resubmit exige OWNER e AuditLog;
-- retention de publicações concluídas é definida e limpa por job seguro;
-- payload precisa continuar desserializável durante janela de retry;
-- migrations das tabelas do registry são controladas por Flyway, não criadas implicitamente.
+- estado de negócio e mensagem são gravados na mesma transação PostgreSQL;
+- o dispatcher processa lotes limitados e respeita `next_attempt_at`;
+- SNS indisponível não desfaz o cadastro já aceito;
+- o envelope precisa continuar desserializável durante a janela de retry;
+- migrations das tabelas `outbound_message` e `processed_message` são controladas por Flyway;
+- consumers registram `(consumer_name, event_id)` na mesma transação do efeito.
 
-Um outbox customizado não será criado no MVP. Reavaliar se o registry não atender throughput, retenção ou externalização exigida. Não manter registry e outbox duplicados sem decisão explícita.
+Não manter Event Publication Registry e esta outbox para a mesma publicação. Eventos internos de outros módulos podem continuar usando Spring Modulith, mas toda mensagem enviada a SNS passa pela outbox.
 
 ## 7. Idempotência de consumers
 
@@ -521,4 +526,3 @@ Venda não usa Order online nem PickupCode. Reutiliza preço/estoque/payment/rep
 - Duas reservas da última unidade: somente uma confirma.
 - Reporting/Notification local e AWS executam os mesmos handlers, nunca simultaneamente no mesmo profile.
 - Nenhum payload contém PickupCode, senha ou entidade JPA.
-

@@ -71,7 +71,7 @@
               "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\",\n  \"fullName\": \"{{customerFullName}}\",\n  \"phone\": \"{{customerPhone}}\"\n}"
             },
             "url": "{{baseUrl}}/api/v1/auth/register",
-            "description": "Cria User com role CUSTOMER e o perfil Customer na mesma transação. Requer a implementação do módulo Customer."
+            "description": "Aceita o cadastro e publica a solicitação de criação do Customer pela mensageria. Acompanhe o resultado pelo endpoint de status."
           },
           "event": [
             {
@@ -79,15 +79,40 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Status 202', () => pm.response.to.have.status(202));",
                   "const body = pm.response.json();",
-                  "pm.test('Cadastro é CUSTOMER', () => pm.expect(body.roles).to.include('CUSTOMER'));",
-                  "pm.test('Sessão autenticada', () => pm.expect(body.authenticated).to.eql(true));",
+                  "pm.test('Cadastro ficou pendente', () => pm.expect(body.status).to.eql('PENDING'));",
                   "pm.environment.set('customerUserId', body.userId);",
                   "pm.environment.set('targetUserId', body.userId);",
-                  "if (body.customerId) pm.environment.set('customerId', body.customerId);",
+                  "pm.environment.set('registrationRequestId', body.requestId);",
                   "const correlation = pm.response.headers.get('X-Correlation-Id');",
                   "if (correlation) pm.environment.set('lastCorrelationId', correlation);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar status do cadastro CUSTOMER",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-Correlation-Id", "value": "{{requestCorrelationId}}" }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/registrations/{{customerUserId}}",
+            "description": "Execute até obter ACTIVE antes de tentar o login do CUSTOMER."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Status de cadastro conhecido', () => pm.expect(['PENDING', 'ACTIVE', 'FAILED']).to.include(body.status));",
+                  "if (body.customerId) pm.environment.set('customerId', body.customerId);"
                 ]
               }
             }

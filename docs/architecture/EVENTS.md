@@ -9,7 +9,7 @@ Definir eventos de domínio/aplicação, contratos, publishers, consumers, trans
 ### 2.1 Nomes
 
 - Classe Java pode usar sufixo `Event`, por exemplo `OrderConfirmedEvent`.
-- `eventType` externo usa nome estável sem package: `OrderConfirmed`.
+- `eventType` externo usa nome estável allowlisted. Contratos novos usam namespace kebab-case, por exemplo `customer.registered`; nomes legados permanecem compatíveis.
 - Eventos descrevem fatos no passado.
 - Comandos privados, como `ProcessPendingPayment`, não são externalizados.
 
@@ -48,7 +48,7 @@ Campos técnicos opcionais de transporte, como trace header, ficam em message at
 - enviar IDs e snapshots mínimos;
 - dinheiro como decimal JSON/string sem perda, com currency `BRL` quando o contrato precisar;
 - datas em UTC;
-- CPF/endereço/telefone somente quando indispensável e aprovado; os eventos atuais não precisam deles;
+- CPF/endereço/telefone somente quando indispensável e aprovado; a solicitação de cadastro usa nome e telefone porque Customer precisa desses dados para criar o perfil;
 - payload deve ser imutável.
 
 ## 3. Transportes
@@ -56,15 +56,18 @@ Campos técnicos opcionais de transporte, como trace header, ficam em message at
 | Código | Transporte | Garantia/uso |
 |---|---|---|
 | `INTERNAL` | Spring Modulith event | Reação dentro da mesma aplicação |
-| `EXTERNAL` | SNS → SQS | Reação durável/eventual de Reporting/Notification |
+| `EXTERNAL` | SNS → SQS | Reação durável/eventual e comandos assíncronos entre módulos |
 | `RESERVED` | Contrato documentado, não emitido no MVP | Evolução sem implementar fluxo sem consumidor |
 
-Eventos externalizados também nascem como evento de aplicação pós-mudança válida. O externalizer é registrado no Event Publication Registry e só publica após commit.
+Eventos externalizados são persistidos na outbox na mesma transação da mudança válida. O dispatcher só os publica após commit.
 
 ## 4. Catálogo resumido
 
 | Evento | Publisher | Consumers ativos | Transporte MVP |
 |---|---|---|---|
+| `identity.customer-registration-requested` | Identity | Customer | EXTERNAL/local |
+| `customer.registered` | Customer | Identity | EXTERNAL/local |
+| `customer.registration-failed` | Customer | Identity | EXTERNAL/local |
 | `CustomerCreated` | Customer | nenhum; Notification futuro | INTERNAL/RESERVED |
 | `OrderCreated` | Order | nenhum externo; fato disponível para evolução | INTERNAL |
 | `OrderConfirmed` | Order | Reporting, Notification | EXTERNAL |
@@ -88,7 +91,17 @@ Não é obrigatório haver listener para todo domain event interno; se um evento
 
 ## 5. Eventos de Customer
 
-### 5.1 CustomerCreated v1
+### 5.1 Fluxo de registro Identity ↔ Customer v1
+
+| eventType | Publisher → Consumer | Payload mínimo | Resultado |
+|---|---|---|---|
+| `identity.customer-registration-requested` | Identity → Customer | `userId`, `fullName`, `phone` | Customer cria o perfil de forma idempotente |
+| `customer.registered` | Customer → Identity | `userId`, `customerId` | Identity ativa o User e vincula o customerId |
+| `customer.registration-failed` | Customer → Identity | `userId`, `reasonCode` | Identity marca o cadastro como `FAILED` |
+
+Todos usam schema version `1`, `aggregateId=userId` e preservam o `correlationId`. Senha, hash e dados de sessão nunca entram no envelope. O request HTTP retorna `202 Accepted`; o cliente acompanha `PENDING`, `ACTIVE` ou `FAILED` em `/api/v1/auth/registrations/{userId}`.
+
+### 5.2 CustomerCreated v1
 
 | Item | Definição |
 |---|---|
@@ -342,6 +355,8 @@ Topic: `{env}-spacefit-business-events-v1`.
 
 | Queue | Filter policy por `eventType` |
 |---|---|
+| `{env}-spacefit-customer-registration-v1` | `identity.customer-registration-requested` |
+| `{env}-spacefit-identity-registration-v1` | `customer.registered`, `customer.registration-failed` |
 | `{env}-spacefit-reporting-v1` | `OrderConfirmed`, `OrderCancelled`, `OrderDelivered`, `SaleCompleted`, `StockChanged`, `ProductCreated`, `ProductActivated`, `ProductDeactivated` |
 | `{env}-spacefit-notification-v1` | `OrderConfirmed`, `OrderReadyForPickup`, `OrderCancelled`, `OrderDelivered` |
 
@@ -364,7 +379,7 @@ Raw message delivery deve ser habilitado para que o body SQS seja diretamente o 
 - reservation tem unique por referência/variante;
 - Payment só transiciona uma vez;
 - Order ignora aprovação já aplicada;
-- Event Publication Registry evita perder listener pós-commit, mas handler continua idempotente.
+- A outbox evita perder a publicação pós-commit, mas o handler continua idempotente.
 
 ### SQS
 

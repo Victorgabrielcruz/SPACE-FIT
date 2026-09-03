@@ -1,6 +1,6 @@
 package com.spacefit.identity;
 
-import com.spacefit.customer.CustomerRegistrationApi;
+import com.spacefit.messaging.BusinessMessagePublisher;
 import com.spacefit.shared.AuditApi;
 import com.spacefit.shared.CorrelationContext;
 import com.spacefit.shared.CurrentActor;
@@ -34,7 +34,7 @@ class IdentityModuleIntegrationTest {
 		registry.add("spring.flyway.locations", () -> "classpath:db/migration/identity");
 	}
 
-	@MockitoBean CustomerRegistrationApi customers;
+	@MockitoBean BusinessMessagePublisher messages;
 
 	@Autowired IdentityQueryApi identityQueryApi;
 	@Autowired AuditApi auditApi;

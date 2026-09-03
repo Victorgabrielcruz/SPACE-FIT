@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -42,18 +43,25 @@ public final class AuthController {
 	}
 
 	@PostMapping("/register")
-	public ResponseEntity<AuthSessionResponse> register(@Valid @RequestBody RegisterCustomerRequest request,
+	public ResponseEntity<CustomerRegistrationResponse> register(@Valid @RequestBody RegisterCustomerRequest request,
 			@RequestHeader(value = CorrelationIdResolver.HEADER_NAME, required = false) String correlationHeader) {
 		UUID correlationId = correlationIds.resolve(correlationHeader);
 		try (PasswordInput password = password(request.password())) {
 			RegisterCustomerCommand command = new RegisterCustomerCommand(request.email(), password,
 					request.fullName(), request.phone(), correlationId);
-			AuthSessionResponse response = AuthSessionResponse.from(registration.register(command));
-			return ResponseEntity.status(HttpStatus.CREATED)
+			CustomerRegistrationResponse response = CustomerRegistrationResponse.from(registration.register(command));
+			return ResponseEntity.status(HttpStatus.ACCEPTED)
+					.location(java.net.URI.create("/api/v1/auth/registrations/" + response.userId()))
 					.header(CorrelationIdResolver.HEADER_NAME, correlationId.toString())
 					.cacheControl(CacheControl.noStore())
 					.body(response);
 		}
+	}
+
+	@GetMapping("/registrations/{userId}")
+	public ResponseEntity<CustomerRegistrationResponse> registrationStatus(@PathVariable UUID userId) {
+		return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+				.body(CustomerRegistrationResponse.from(registration.status(userId)));
 	}
 
 	@PostMapping("/login")

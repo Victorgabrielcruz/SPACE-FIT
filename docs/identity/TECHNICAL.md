@@ -46,8 +46,9 @@ com.spacefit.identity
     ├── auth
     └── admin
 
-com.spacefit.customer
-└── CustomerRegistrationApi
+com.spacefit.messaging
+├── BusinessMessagePublisher
+└── contracts/registration
 
 com.spacefit.shared
 ├── AuditApi
@@ -55,7 +56,7 @@ com.spacefit.shared
 └── CorrelationContext
 ```
 
-O package público não expõe `User` nem hash. Identity depende de `CustomerRegistrationApi` apenas no caso de uso de cadastro, e de `shared` para contratos técnicos.
+O package público não expõe `User` nem hash. Identity depende somente do módulo técnico `messaging` para publicar a solicitação e consumir o resultado do cadastro, além de `shared` para contratos técnicos. Não existe dependência Java de Customer.
 
 ## 4. Modelo de domínio
 
@@ -208,7 +209,8 @@ User "1" -- "0..*" AuditLog : actor
 
 ## 8. Casos de uso
 
-- `RegisterCustomerAccount`: cria User CUSTOMER e Customer na mesma transação.
+- `RegisterCustomerAccount`: cria User CUSTOMER inativo, salva a solicitação na outbox e retorna `PENDING`.
+- `CustomerRegistrationOutcomeHandler`: consome sucesso/falha e conclui o cadastro de forma idempotente.
 - `Login`: autentica, controla falhas, cria sessão.
 - `Logout`: invalida sessão.
 - `GetCurrentSession`: retorna identidade segura.
@@ -242,7 +244,8 @@ O contrato técnico fica em `shared`; Identity fornece a implementação e possu
 | Método/URL | Objetivo | Request | Response/códigos |
 |---|---|---|---|
 | `GET /api/v1/auth/csrf` | obter token CSRF | nenhum | `200` |
-| `POST /api/v1/auth/register` | criar User CUSTOMER + Customer | `RegisterCustomerRequest` | `201`, `400`, `409` email |
+| `POST /api/v1/auth/register` | aceitar cadastro CUSTOMER assíncrono | `RegisterCustomerRequest` | `202`, `400`, `409` email |
+| `GET /api/v1/auth/registrations/{userId}` | acompanhar criação do perfil | nenhum | `200` com `PENDING`, `ACTIVE` ou `FAILED`; `404` |
 | `POST /api/v1/auth/login` | autenticar/criar sessão | `LoginRequest` | `200`, `400`, `401`, `423` opcional bloqueio |
 | `POST /api/v1/auth/logout` | invalidar sessão | CSRF | `204` |
 | `GET /api/v1/auth/session` | sessão atual | cookie | `200`, `401` |
@@ -264,6 +267,7 @@ Não há endpoint para editar permission catalog no MVP.
 
 - `RegisterCustomerRequest`: email, password, fullName, phone?; sem role.
 - `LoginRequest`: email, password.
+- `CustomerRegistrationResponse`: requestId, userId, customerId?, status.
 - `AuthSessionResponse`: userId, customerId?, roles, permissions, authenticated.
 - `UserSummaryResponse`, `UserAdminResponse`: sem hash/counters sensíveis desnecessários.
 - `UpdateUserStatusRequest`: active.
@@ -271,7 +275,7 @@ Não há endpoint para editar permission catalog no MVP.
 - `RoleResponse`, `PermissionResponse`.
 - `AuditLogResponse`: metadata filtrada.
 
-Cadastro chama Customer com comando interno próprio; não repassa DTO HTTP.
+Cadastro converte o DTO HTTP em payload versionado e grava o envelope na outbox; senha e hash nunca são publicados.
 
 ## 12. Repositories
 
@@ -295,7 +299,7 @@ Nenhum é named interface pública.
 - o cookie `SPACEFIT_SESSION` é HttpOnly, SameSite=Lax e Secure por padrão; o profile `local` desativa Secure para HTTP local;
 - falhas do Spring Security retornam JSON padronizado 401/403 com `correlationId`, sem redirect ou formulário de login;
 - tentativas repetidas usam contador e bloqueio temporário, mensagem genérica e comparação BCrypt também para usuário inexistente, inativo ou bloqueado para reduzir enumeração por conteúdo e tempo;
-- register User+Customer é transacional no banco único;
+- criação do User pendente e da mensagem na outbox é transacional; a criação do Customer e a ativação posterior são transações idempotentes separadas;
 - mudança de role/status e audit ocorre na mesma transação;
 - a desativação remove todas as sessões persistidas do principal e o usuário inativo não pode autenticar novamente;
 - atribuição de role usa lock/consulta que impede remover último OWNER em concorrência;
@@ -305,7 +309,10 @@ Nenhum é named interface pública.
 
 ## 14. Eventos
 
-- Identity não publica nem consome eventos no MVP atual.
+- publica `identity.customer-registration-requested` v1;
+- consome `customer.registered` e `customer.registration-failed` v1;
+- persiste `customerRegistrationStatus` e `customerId` para autenticar apenas depois da conclusão;
+- preserva `eventId`/`correlationId` e usa a tabela compartilhada de idempotência da mensageria.
 - `UserRegistered` não foi criado porque ainda não existe consumer real; adicionar o evento antes disso produziria um contrato e acoplamento sem necessidade.
 - Quando surgir um consumer, todo evento Identity deverá implementar `IdentityEvent`, usar o envelope padrão e receber testes de contrato do payload e do consumo idempotente.
 - `CustomerCreated` é publicado por Customer, não Identity.

@@ -1,0 +1,111 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Space Fit business-event SNS topic and module-owned SQS queues.
+
+Parameters:
+  Environment:
+    Type: String
+    AllowedValues: [dev, stg, prod]
+    Default: dev
+
+Resources:
+  BusinessEventsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub '${Environment}-spacefit-business-events-v1'
+      KmsMasterKeyId: alias/aws/sns
+
+  CustomerRegistrationDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${Environment}-spacefit-customer-registration-dlq-v1'
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+
+  CustomerRegistrationQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${Environment}-spacefit-customer-registration-v1'
+      MessageRetentionPeriod: 345600
+      ReceiveMessageWaitTimeSeconds: 20
+      VisibilityTimeout: 60
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt CustomerRegistrationDlq.Arn
+        maxReceiveCount: 5
+
+  IdentityRegistrationDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${Environment}-spacefit-identity-registration-dlq-v1'
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+
+  IdentityRegistrationQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${Environment}-spacefit-identity-registration-v1'
+      MessageRetentionPeriod: 345600
+      ReceiveMessageWaitTimeSeconds: 20
+      VisibilityTimeout: 60
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt IdentityRegistrationDlq.Arn
+        maxReceiveCount: 5
+
+  TopicToQueuesPolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues:
+        - !Ref CustomerRegistrationQueue
+        - !Ref IdentityRegistrationQueue
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowSpaceFitTopic
+            Effect: Allow
+            Principal:
+              Service: sns.amazonaws.com
+            Action: sqs:SendMessage
+            Resource:
+              - !GetAtt CustomerRegistrationQueue.Arn
+              - !GetAtt IdentityRegistrationQueue.Arn
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !Ref BusinessEventsTopic
+
+  CustomerRegistrationSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref BusinessEventsTopic
+      Protocol: sqs
+      Endpoint: !GetAtt CustomerRegistrationQueue.Arn
+      RawMessageDelivery: true
+      FilterPolicyScope: MessageAttributes
+      FilterPolicy:
+        eventType:
+          - identity.customer-registration-requested
+
+  IdentityRegistrationSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref BusinessEventsTopic
+      Protocol: sqs
+      Endpoint: !GetAtt IdentityRegistrationQueue.Arn
+      RawMessageDelivery: true
+      FilterPolicyScope: MessageAttributes
+      FilterPolicy:
+        eventType:
+          - customer.registered
+          - customer.registration-failed
+
+Outputs:
+  TopicArn:
+    Value: !Ref BusinessEventsTopic
+  CustomerRegistrationQueueUrl:
+    Value: !Ref CustomerRegistrationQueue
+  CustomerRegistrationQueueArn:
+    Value: !GetAtt CustomerRegistrationQueue.Arn
+  IdentityRegistrationQueueUrl:
+    Value: !Ref IdentityRegistrationQueue
+  IdentityRegistrationQueueArn:
+    Value: !GetAtt IdentityRegistrationQueue.Arn

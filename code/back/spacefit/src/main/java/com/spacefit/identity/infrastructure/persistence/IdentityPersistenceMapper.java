@@ -17,7 +17,8 @@ final class IdentityPersistenceMapper {
 
 	static User toDomain(UserEntity entity) {
 		return User.restore(entity.id(), NormalizedEmail.of(entity.email()), new PasswordHash(entity.passwordHash()),
-				entity.active(), entity.failedLoginAttempts(), entity.lockedUntil(), entity.lastLoginAt(),
+				entity.active(), entity.customerRegistrationStatus(), entity.customerId(),
+				entity.failedLoginAttempts(), entity.lockedUntil(), entity.lastLoginAt(),
 				entity.createdAt(), entity.updatedAt(), entity.version(),
 				entity.roles().stream().map(IdentityPersistenceMapper::toDomain).collect(
 						Collectors.toCollection(LinkedHashSet::new)));

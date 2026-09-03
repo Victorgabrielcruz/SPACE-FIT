@@ -74,16 +74,20 @@ normalizar email e verificar unique
   ↓
 criar User com CUSTOMER (servidor)
   ↓
-criar Customer via API pública
+salvar solicitação na outbox na mesma transação
   ↓
-commit
+commit e retornar 202/PENDING
   ↓
-criar sessão autenticada e rotacionar/emitir o identificador
+Customer consome a mensagem e cria o perfil
+  ↓
+Identity consome o resultado e ativa o User
+  ↓
+cliente consulta status e realiza login
 ```
 
 Request não possui `role` ou `permissions`. Campo desconhecido sensível deve ser rejeitado ou ignorado de forma consistente; preferir rejeitar propriedades desconhecidas em requests de segurança.
 
-Decisão do MVP: cadastro concluído autentica o novo CUSTOMER automaticamente. A response retorna a mesma projeção segura de sessão do login e o frontend renova o token CSRF para as próximas mutações.
+Decisão atual: cadastro é assíncrono e não autentica automaticamente. A response retorna `202 Accepted` com status `PENDING`; somente após `ACTIVE` o login é permitido. Falha permanente deixa o User inativo com status `FAILED`.
 
 ### Login
 

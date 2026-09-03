@@ -82,20 +82,20 @@ Autenticar, autorizar, gerenciar usuários/roles/permissions, sessões e auditor
 - implementação do contrato técnico `shared.AuditApi`, registrando ação crítica com metadata allowlisted.
 - implementação do contrato técnico `shared.CurrentActor`, obtendo userId/authorities do contexto.
 
-O endpoint de cadastro coordena criação de User e chama a API Customer para criar perfil comercial.
+O endpoint de cadastro cria um User inativo com status `PENDING` e publica `identity.customer-registration-requested`. Identity não chama Customer diretamente.
 
 ### Dependências síncronas
 
-- `customer`: `CustomerRegistrationApi` durante cadastro público;
+- `messaging`: publicação da solicitação e consumo do resultado do cadastro;
 - `shared`.
 
 ### Eventos publicados
 
-`UserRegistered` e eventos administrativos de role/permission somente quando houver consumidor real. `CustomerCreated` pertence a Customer.
+`identity.customer-registration-requested` v1 para solicitar a criação assíncrona do perfil Customer.
 
 ### Eventos consumidos
 
-Nenhum no MVP.
+`customer.registered` e `customer.registration-failed`, que concluem o estado `PENDING` sem dependência Java de Customer.
 
 ## 6. Customer
 
@@ -110,22 +110,22 @@ Manter dados comerciais do cliente e seus endereços, separados de credenciais.
 
 ### API pública interna
 
-- `CustomerRegistrationApi`: criar perfil para um userId.
+- `CustomerRegistrationApi`: fachada interna do próprio módulo, usada pelo handler da mensagem de cadastro.
 - `CustomerQueryApi`: obter cliente e endereço por customerId/userId para checkout.
 
 ### Dependências síncronas
 
 - `shared`.
 
-Não consulta User; userId válido é pré-condição do chamador Identity.
+Não consulta User; o `userId` recebido no contrato de mensagem é a referência externa e a criação é idempotente.
 
 ### Eventos publicados
 
-`CustomerCreated`.
+`customer.registered` ou `customer.registration-failed` como resposta ao cadastro; `CustomerCreated` permanece evento interno reservado.
 
 ### Eventos consumidos
 
-Nenhum no MVP.
+`identity.customer-registration-requested` v1.
 
 ## 7. Cart
 
@@ -346,7 +346,7 @@ Linha depende da coluna. `✓` é permitido; `—` é ausente; `S` indica apenas
 | De \ Para | Catalog | Identity | Customer | Cart | Order | Payment | Sales | Reporting | Notification | Shared |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | Catalog | — | — | — | — | — | — | — | — | — | S |
-| Identity | — | — | ✓ | — | — | — | — | — | — | S |
+| Identity | — | — | — | — | — | — | — | — | — | S |
 | Customer | — | — | — | — | — | — | — | — | — | S |
 | Cart | ✓ | — | — | — | — | — | — | — | — | S |
 | Order | ✓ | — | ✓ | ✓ | — | ✓ | — | — | — | S |

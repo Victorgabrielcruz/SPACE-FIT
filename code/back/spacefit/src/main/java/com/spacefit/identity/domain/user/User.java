@@ -19,6 +19,8 @@ public final class User {
 	private NormalizedEmail email;
 	private PasswordHash passwordHash;
 	private boolean active;
+	private CustomerRegistrationStatus customerRegistrationStatus;
+	private UUID customerId;
 	private int failedLoginAttempts;
 	private Instant lockedUntil;
 	private Instant lastLoginAt;
@@ -28,12 +30,17 @@ public final class User {
 	private Set<Role> roles;
 
 	private User(UUID id, NormalizedEmail email, PasswordHash passwordHash, boolean active,
+			CustomerRegistrationStatus customerRegistrationStatus, UUID customerId,
 			int failedLoginAttempts, Instant lockedUntil, Instant lastLoginAt, Instant createdAt,
 			Instant updatedAt, long version, Set<Role> roles) {
 		this.id = Objects.requireNonNull(id, "User id is required");
 		this.email = Objects.requireNonNull(email, "User email is required");
 		this.passwordHash = Objects.requireNonNull(passwordHash, "Password hash is required");
 		this.active = active;
+		this.customerRegistrationStatus = Objects.requireNonNull(customerRegistrationStatus,
+				"Customer registration status is required");
+		this.customerId = customerId;
+		validateCustomerRegistrationState();
 		if (failedLoginAttempts < 0) {
 			throw new DomainValidationException("Failed login attempts cannot be negative");
 		}
@@ -59,19 +66,83 @@ public final class User {
 			throw new DomainValidationException("Public registration requires the CUSTOMER role");
 		}
 		customerRole.requireActive();
-		return new User(id, email, passwordHash, true, 0, null, null, now, now, 0, Set.of(customerRole));
+		return new User(id, email, passwordHash, true, CustomerRegistrationStatus.ACTIVE, null,
+				0, null, null, now, now, 0, Set.of(customerRole));
+	}
+
+	public static User registerCustomerPending(UUID id, NormalizedEmail email, PasswordHash passwordHash,
+			Role customerRole, Instant now) {
+		Objects.requireNonNull(customerRole, "Customer role is required");
+		if (customerRole.code() != RoleCode.CUSTOMER) {
+			throw new DomainValidationException("Public registration requires the CUSTOMER role");
+		}
+		customerRole.requireActive();
+		return new User(id, email, passwordHash, false, CustomerRegistrationStatus.PENDING, null,
+				0, null, null, now, now, 0, Set.of(customerRole));
 	}
 
 	public static User createManaged(UUID id, NormalizedEmail email, PasswordHash passwordHash,
 			Set<Role> roles, Instant now) {
-		return new User(id, email, passwordHash, true, 0, null, null, now, now, 0, roles);
+		return new User(id, email, passwordHash, true, CustomerRegistrationStatus.NOT_APPLICABLE, null,
+				0, null, null, now, now, 0, roles);
 	}
 
 	public static User restore(UUID id, NormalizedEmail email, PasswordHash passwordHash, boolean active,
 			int failedLoginAttempts, Instant lockedUntil, Instant lastLoginAt, Instant createdAt,
 			Instant updatedAt, long version, Set<Role> roles) {
-		return new User(id, email, passwordHash, active, failedLoginAttempts, lockedUntil,
+		CustomerRegistrationStatus status = roles.stream().anyMatch(role -> role.code() == RoleCode.CUSTOMER)
+				? CustomerRegistrationStatus.ACTIVE : CustomerRegistrationStatus.NOT_APPLICABLE;
+		return new User(id, email, passwordHash, active, status, null, failedLoginAttempts, lockedUntil,
 				lastLoginAt, createdAt, updatedAt, version, roles);
+	}
+
+	public static User restore(UUID id, NormalizedEmail email, PasswordHash passwordHash, boolean active,
+			CustomerRegistrationStatus customerRegistrationStatus, UUID customerId, int failedLoginAttempts,
+			Instant lockedUntil, Instant lastLoginAt, Instant createdAt, Instant updatedAt, long version,
+			Set<Role> roles) {
+		return new User(id, email, passwordHash, active, customerRegistrationStatus, customerId,
+				failedLoginAttempts, lockedUntil, lastLoginAt, createdAt, updatedAt, version, roles);
+	}
+
+	public void completeCustomerRegistration(UUID registeredCustomerId, Instant now) {
+		Objects.requireNonNull(registeredCustomerId, "Customer id is required");
+		if (customerRegistrationStatus == CustomerRegistrationStatus.ACTIVE) {
+			if (!Objects.equals(customerId, registeredCustomerId)) {
+				throw new DomainValidationException("Customer registration result conflicts with the active user");
+			}
+			return;
+		}
+		if (customerRegistrationStatus != CustomerRegistrationStatus.PENDING) {
+			throw new DomainValidationException("Customer registration is not pending");
+		}
+		customerId = registeredCustomerId;
+		customerRegistrationStatus = CustomerRegistrationStatus.ACTIVE;
+		active = true;
+		touch(now);
+	}
+
+	public void failCustomerRegistration(Instant now) {
+		if (customerRegistrationStatus == CustomerRegistrationStatus.FAILED) {
+			return;
+		}
+		if (customerRegistrationStatus != CustomerRegistrationStatus.PENDING) {
+			throw new DomainValidationException("Customer registration is not pending");
+		}
+		customerRegistrationStatus = CustomerRegistrationStatus.FAILED;
+		active = false;
+		touch(now);
+	}
+
+	private void validateCustomerRegistrationState() {
+		if (customerRegistrationStatus == CustomerRegistrationStatus.PENDING && active) {
+			throw new DomainValidationException("Pending customer registration cannot be active");
+		}
+		if (customerRegistrationStatus == CustomerRegistrationStatus.FAILED && active) {
+			throw new DomainValidationException("Failed customer registration cannot be active");
+		}
+		if (customerId != null && customerRegistrationStatus != CustomerRegistrationStatus.ACTIVE) {
+			throw new DomainValidationException("Customer id requires an active customer registration");
+		}
 	}
 
 	public void recordLoginFailure(Instant now, int maximumAttempts, Duration lockDuration) {
@@ -188,6 +259,8 @@ public final class User {
 	public NormalizedEmail email() { return email; }
 	public PasswordHash passwordHash() { return passwordHash; }
 	public boolean active() { return active; }
+	public CustomerRegistrationStatus customerRegistrationStatus() { return customerRegistrationStatus; }
+	public UUID customerId() { return customerId; }
 	public int failedLoginAttempts() { return failedLoginAttempts; }
 	public Instant lockedUntil() { return lockedUntil; }
 	public Instant lastLoginAt() { return lastLoginAt; }

@@ -273,7 +273,7 @@ Validação, criação do pedido, reserva e criação do pagamento pendente part
 
 ### 8.3 Por que não usar SQS no núcleo do checkout
 
-Reserva exige resposta imediata, e todos os módulos estão na mesma aplicação/banco. SQS tornaria o fluxo mais lento e criaria compensações sem benefício atual. SNS/SQS são usados para reporting e notification, onde atraso curto é aceitável.
+Reserva exige resposta imediata, e todos os módulos estão na mesma aplicação/banco. SQS tornaria o checkout mais lento e criaria compensações sem benefício atual. SNS/SQS são usados para reações eventuais, incluindo cadastro Identity/Customer, reporting e notification.
 
 ## 9. Eventos e consistência
 
@@ -410,7 +410,7 @@ O artefato usa Dockerfile multi-stage com Java 21 e usuário não-root. Docker C
 - `spacefit-api`;
 - `spacefit-db` (PostgreSQL).
 
-Mensageria externa fica desabilitada no profile local; handlers de Reporting/Notification podem usar transporte Spring Modulith local. Profile AWS habilita SNS/SQS e desabilita os consumidores locais equivalentes para evitar dupla entrega.
+Mensageria externa fica desabilitada no profile local; a outbox entrega aos handlers pelo transporte local. O profile AWS troca somente o transporte por SNS/SQS, preservando contratos e idempotência, sem dupla entrega.
 
 Veja [`DOCKER.md`](./DOCKER.md).
 
@@ -457,7 +457,7 @@ O ajuste em relação à ordem sugerida é separar a fundação do transporte AW
 | Deploy | microserviços ou monólito | Monólito modular; menor custo e transação local |
 | Checkout | core assíncrono ou síncrono | Reserva/criação síncronas; precisa de resposta imediata |
 | Eventos locais | listener simples ou registry | Spring Modulith Event Publication Registry para retry pós-commit |
-| AWS | tudo por fila ou uso seletivo | SNS/SQS apenas em reporting/notification e integrações justificadas |
+| AWS | tudo por fila ou uso seletivo | SNS/SQS em fluxos eventuais justificados; cadastro Identity/Customer já está implementado |
 | Online/POS | Order único ou aggregates separados | Order online e CounterSale separado; lifecycles distintos, serviços centrais reutilizados |
 | Autenticação | JWT ou sessão | Sessão server-side Spring Security no MVP; logout/revogação simples e menor superfície |
 | Estoque | saldo no Product ou Variant | sempre por ProductVariant |

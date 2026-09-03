@@ -79,16 +79,16 @@
 
 ## 10. Customer-Integration
 
-- [x] Expor `CustomerRegistrationApi` para Identity.
+- [x] Consumir solicitação de cadastro da mensageria e publicar sucesso/falha para Identity.
 - [x] Expor `CustomerQueryApi` para Order.
 - [x] Garantir que APIs públicas retornem records, não entities.
-- [x] Testar rollback conjunto de cadastro Identity+Customer.
+- [x] Testar consistência eventual, idempotência e falha permanente do cadastro Identity/Customer.
 - [x] Testar snapshot de endereço usado pelo Order.
 
 ## 11. Customer-Definition of Done
 
 - [x] Perfil e endereços próprios funcionam com ownership seguro.
-- [x] Identity cria Customer sem acesso ao repository.
+- [x] Identity solicita criação do Customer sem dependência Java nem acesso ao repository.
 - [x] Order obtém snapshots válidos sem importar entity.
 - [x] Um único endereço principal é garantido sob concorrência.
 - [x] Sem dados pessoais desnecessários no schema/eventos/logs.

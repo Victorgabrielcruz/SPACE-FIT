@@ -12,7 +12,7 @@ O módulo `customer` mantém o perfil comercial do cliente e seus endereços. El
 - dados de contato necessários ao negócio;
 - endereços brasileiros e endereço principal;
 - ownership de perfil/endereço;
-- API interna para cadastro e checkout.
+- consumo assíncrono do cadastro e API interna para checkout.
 
 ### Não incluído
 
@@ -39,7 +39,7 @@ com.spacefit.customer
     └── admin
 ```
 
-Customer não importa `User`. Identity passa `userId` válido ao `CustomerRegistrationApi`.
+Customer não importa `User` nem Identity. O handler de `identity.customer-registration-requested` passa o `userId` ao serviço idempotente do próprio módulo e publica o resultado pela mensageria.
 
 ## 4. Modelo de domínio
 
@@ -151,7 +151,7 @@ Customer "1" *-- "0..*" Address
 
 ## 8. Casos de uso
 
-- `CreateCustomerForUser` (API interna do cadastro).
+- `CreateCustomerForUser` (chamado internamente pelo consumer de cadastro).
 - `GetOwnCustomerProfile`.
 - `UpdateOwnCustomerProfile`.
 - `AddAddress`, `UpdateAddress`, `DeleteAddress`, `SetPrimaryAddress`.
@@ -246,7 +246,7 @@ A implementação usa lock pessimista no `Customer` para serializar mutações d
 
 O `CustomerRegistrationService` cria o evento somente após `CustomerRepository.save` retornar com sucesso. O adapter Spring agenda a emissão para `afterCommit`; rollback, erro de persistência, conflito e repetição idempotente não emitem o fato. Fora de uma transação ativa, o adapter publica imediatamente, permitindo seu uso seguro em testes e fluxos técnicos controlados.
 
-O transporte atual é `INTERNAL/RESERVED`: não existe externalização AWS nem consumidor ativo. Se surgir um consumidor durável, a implementação deverá adotar o Event Publication Registry/outbox antes de externalizar, evitando a janela entre commit e publicação. Eventos de atualização de perfil ou endereço não foram criados sem necessidade de consumo.
+O cadastro possui consumidor ativo para `identity.customer-registration-requested`. Após criar ou localizar idempotentemente o Customer, publica `customer.registered`; validação permanente publica `customer.registration-failed`. No profile local o transporte é em processo, e no profile `aws` o mesmo envelope percorre SNS → SQS. Ambos usam outbox e tabela de mensagens processadas. Eventos de atualização de perfil ou endereço não foram criados sem necessidade de consumo.
 
 ## 15. Exceptions
 

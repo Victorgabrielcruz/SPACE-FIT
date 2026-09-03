@@ -5,7 +5,6 @@ import com.spacefit.identity.application.RegisterCustomerAccount;
 import com.spacefit.identity.application.UserManagementService;
 import com.spacefit.identity.application.model.PasswordInput;
 import com.spacefit.identity.application.model.RegisterCustomerCommand;
-import com.spacefit.identity.application.port.CustomerAccountPort;
 import com.spacefit.identity.application.port.PasswordHashingPort;
 import com.spacefit.identity.application.port.RoleRepository;
 import com.spacefit.identity.application.port.SessionPort;
@@ -20,6 +19,7 @@ import com.spacefit.identity.domain.user.LastOwnerException;
 import com.spacefit.identity.domain.user.NormalizedEmail;
 import com.spacefit.identity.domain.user.PasswordHash;
 import com.spacefit.identity.domain.user.User;
+import com.spacefit.messaging.BusinessMessagePublisher;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,7 +59,7 @@ import static org.mockito.Mockito.when;
 
 @Testcontainers(disabledWithoutDocker = true)
 @DataJpaTest(properties = {
-		"spring.flyway.locations=classpath:db/migration/identity,classpath:db/migration/customer",
+		"spring.flyway.locations=classpath:db/migration/identity,classpath:db/migration/customer,classpath:db/migration/messaging",
 		"spring.jpa.hibernate.ddl-auto=validate"
 })
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
@@ -88,18 +88,18 @@ class IdentityTransactionalIntegrationTest {
 	@Autowired UserManagementService userManagement;
 	@Autowired UserRepository users;
 	@Autowired RoleRepository roles;
-	@Autowired CustomerAccountPort customers;
+	@Autowired BusinessMessagePublisher messages;
 	@Autowired JdbcTemplate jdbc;
 
 	@AfterEach
 	void cleanDatabaseAndMocks() {
-		reset(customers);
+		reset(messages);
 	}
 
 	@Test
-	void rollsBackUserWhenCustomerRegistrationFails() {
-		when(customers.createForUser(any(), any(), any(), any()))
-				.thenThrow(new IllegalStateException("Customer registration failed"));
+	void rollsBackUserWhenTransactionalOutboxWriteFails() {
+		when(messages.publish(any(), any(Integer.class), any(), any(), any()))
+				.thenThrow(new IllegalStateException("Outbox write failed"));
 
 		assertThrows(IllegalStateException.class, () -> registration.register(new RegisterCustomerCommand(
 				"rollback@example.com", password(), "Rollback Customer", null, UUID.randomUUID())));
@@ -170,8 +170,8 @@ class IdentityTransactionalIntegrationTest {
 			return raw -> new PasswordHash("{bcrypt}encoded");
 		}
 
-		@Bean CustomerAccountPort customers() {
-			return org.mockito.Mockito.mock(CustomerAccountPort.class);
+		@Bean BusinessMessagePublisher messages() {
+			return org.mockito.Mockito.mock(BusinessMessagePublisher.class);
 		}
 
 		@Bean SessionPort sessions() {

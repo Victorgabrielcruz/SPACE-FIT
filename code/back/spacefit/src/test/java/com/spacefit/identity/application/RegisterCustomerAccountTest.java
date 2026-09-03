@@ -20,33 +20,33 @@ import com.spacefit.identity.domain.DomainValidationException;
 class RegisterCustomerAccountTest {
 
 	@Test
-	void createsCustomerUserAndAuthenticatedSession() {
+	void createsPendingCustomerUserAndPublishesRegistrationMessage() {
 		var users = new ApplicationTestFixtures.Users();
-		var sessions = new ApplicationTestFixtures.Sessions();
-		var customers = new ApplicationTestFixtures.Customers();
+		var messages = new ApplicationTestFixtures.Messages();
 		UUID userId = UUID.randomUUID();
 		RegisterCustomerAccount useCase = new RegisterCustomerAccount(users,
 				new ApplicationTestFixtures.Roles(role(RoleCode.CUSTOMER)), raw -> new PasswordHash("{bcrypt}encoded"),
-				customers, sessions, () -> userId, fixedClock());
+				messages, () -> userId, fixedClock());
 		var command = new RegisterCustomerCommand(" Maria@Example.COM ", password(), "Maria Silva", null, UUID.randomUUID());
 
-		var session = useCase.register(command);
+		var registration = useCase.register(command);
 
-		assertEquals(userId, session.userId());
-		assertTrue(session.roles().contains(RoleCode.CUSTOMER));
+		assertEquals(userId, registration.userId());
+		assertEquals(com.spacefit.identity.domain.user.CustomerRegistrationStatus.PENDING, registration.status());
 		assertEquals("maria@example.com", users.all().iterator().next().email().value());
-		assertEquals(1, sessions.rotations());
-		assertTrue(customers.findCustomerIdByUserId(userId).isPresent());
+		assertTrue(!users.all().iterator().next().active());
+		assertEquals(1, messages.publications());
+		assertEquals(com.spacefit.messaging.RegistrationMessageTypes.CUSTOMER_REGISTRATION_REQUESTED,
+				messages.lastEventType());
 	}
 
 	@Test
 	void rejectsAnAlreadyRegisteredEmailBeforeCreatingCustomer() {
 		var users = new ApplicationTestFixtures.Users();
 		var roles = new ApplicationTestFixtures.Roles(role(RoleCode.CUSTOMER));
-		var customers = new ApplicationTestFixtures.Customers();
+		var messages = new ApplicationTestFixtures.Messages();
 		RegisterCustomerAccount useCase = new RegisterCustomerAccount(users, roles,
-				raw -> new PasswordHash("{bcrypt}encoded"), customers, new ApplicationTestFixtures.Sessions(),
-				UUID::randomUUID, fixedClock());
+				raw -> new PasswordHash("{bcrypt}encoded"), messages, UUID::randomUUID, fixedClock());
 		var first = new RegisterCustomerCommand("maria@example.com", password(), "Maria", null, UUID.randomUUID());
 		useCase.register(first);
 

@@ -31,24 +31,25 @@ As credenciais acima correspondem às variáveis iniciais do environment. Troque
 
 1. `00 - Setup > Obter token CSRF`
 2. `01 - Autenticação > Cadastrar CUSTOMER`
-3. `01 - Autenticação > Login OWNER`
-4. Execute os requests administrativos.
-5. Para validar autorização, execute `Login CUSTOMER` e depois `Admin como CUSTOMER retorna 403`.
-6. Faça `Login OWNER` novamente antes dos cenários administrativos `404` e `409`.
-7. Execute `Logout` ao terminar.
+3. `01 - Autenticação > Consultar status do cadastro CUSTOMER` até retornar `ACTIVE`.
+4. `01 - Autenticação > Login OWNER`
+5. Execute os requests administrativos.
+6. Para validar autorização, execute `Login CUSTOMER` e depois `Admin como CUSTOMER retorna 403`.
+7. Faça `Login OWNER` novamente antes dos cenários administrativos `404` e `409`.
+8. Execute `Logout` ao terminar.
 
 ## Customer — ordem recomendada
 
 Execute as pastas da collection **SPACE FIT - Customer API** em ordem:
 
-1. `00 - Preparação`: obtém o CSRF, cadastra ou reutiliza o CUSTOMER e faz login.
+1. `00 - Preparação`: obtém o CSRF, aceita o cadastro, consulta o status até `ACTIVE` e faz login.
 2. `01 - Meu perfil`: consulta e atualiza o perfil autenticado.
 3. `02 - Meus endereços`: cria dois endereços, troca o principal e exclui o antigo.
 4. `03 - Administração`: troca a sessão para OWNER e consulta clientes.
 5. `04 - Validação e segurança`: valida `400`, `401`, `403`, `404` e mass assignment.
 
-Os scripts salvam automaticamente `csrfToken`, `ownerUserId`, `customerUserId`, `customerId`, `addressId`, `primaryAddressId`, `targetUserId` e o último correlation ID.
+Os scripts salvam automaticamente `csrfToken`, `ownerUserId`, `customerUserId`, `registrationRequestId`, `customerId`, `addressId`, `primaryAddressId`, `targetUserId` e o último correlation ID.
 
 ## Mensageria AWS
 
-As collections validam a API HTTP vista pelo cliente. SNS e SQS são infraestrutura interna entre módulos e não devem ser chamados diretamente pelo Postman, pois isso contornaria o produtor, a transação e o mecanismo de publicação confiável. Quando o cadastro assíncrono por mensageria for implementado, o request de cadastro deverá ser atualizado para o novo contrato `202 Accepted` e para o endpoint de acompanhamento do processamento.
+As collections validam a API HTTP vista pelo cliente. SNS e SQS são infraestrutura interna entre módulos e não devem ser chamados diretamente pelo Postman, pois isso contornaria o produtor, a transação e o mecanismo de publicação confiável. O cadastro retorna `202 Accepted`; a criação do perfil ocorre por mensagem e o resultado é acompanhado em `GET /api/v1/auth/registrations/{userId}`.

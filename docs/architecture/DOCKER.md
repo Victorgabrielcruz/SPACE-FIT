@@ -31,7 +31,7 @@ Somente dois services:
 - `spacefit-api`;
 - `spacefit-db`.
 
-Não adicionar LocalStack, S3, Redis, Elasticsearch ou outro serviço. O profile local usa eventos Spring Modulith em vez de SNS/SQS.
+Não adicionar LocalStack, S3, Redis, Elasticsearch ou outro serviço. O profile local usa a mesma outbox PostgreSQL e um transporte em processo em vez de SNS/SQS.
 
 ## 3. Arquivos-alvo
 
@@ -333,4 +333,3 @@ health/smoke test
 - [ ] `docker compose up -d --build` inicia stack limpa.
 - [ ] Restart preserva dados/sessões conforme esperado.
 - [ ] Logs não expõem dados sensíveis.
-

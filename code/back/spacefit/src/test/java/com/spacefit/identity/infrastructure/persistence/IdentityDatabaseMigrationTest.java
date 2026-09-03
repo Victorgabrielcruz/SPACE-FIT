@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Testcontainers(disabledWithoutDocker = true)
 @DataJpaTest(properties = {
-		"spring.flyway.locations=classpath:db/migration/identity,classpath:db/migration/customer",
+		"spring.flyway.locations=classpath:db/migration/identity,classpath:db/migration/customer,classpath:db/migration/messaging",
 		"spring.flyway.clean-disabled=true",
 		"spring.jpa.hibernate.ddl-auto=validate"
 })
@@ -57,7 +57,7 @@ class IdentityDatabaseMigrationTest {
 				where table_schema = 'identity'
 				""", String.class);
 
-		assertEquals(5, migrations);
+		assertEquals(6, migrations);
 		assertTrue(tables.containsAll(Set.of("app_user", "role", "permission", "user_role",
 				"role_permission", "audit_log", "spring_session", "spring_session_attributes")));
 	}

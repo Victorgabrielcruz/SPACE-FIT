@@ -1,4 +1,4 @@
 @org.springframework.modulith.ApplicationModule(
 		displayName = "Identity",
-		allowedDependencies = {"customer", "shared"})
+		allowedDependencies = {"messaging", "shared"})
 package com.spacefit.identity;

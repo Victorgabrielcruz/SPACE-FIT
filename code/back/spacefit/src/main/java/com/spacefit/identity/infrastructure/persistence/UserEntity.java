@@ -1,9 +1,12 @@
 package com.spacefit.identity.infrastructure.persistence;
 
 import com.spacefit.identity.domain.user.User;
+import com.spacefit.identity.domain.user.CustomerRegistrationStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
@@ -31,6 +34,13 @@ class UserEntity {
 
 	@Column(name = "active", nullable = false)
 	private boolean active;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "customer_registration_status", nullable = false, length = 24)
+	private CustomerRegistrationStatus customerRegistrationStatus;
+
+	@Column(name = "customer_id")
+	private UUID customerId;
 
 	@Column(name = "failed_login_attempts", nullable = false)
 	private int failedLoginAttempts;
@@ -70,6 +80,8 @@ class UserEntity {
 		this.email = user.email().value();
 		this.passwordHash = user.passwordHash().value();
 		this.active = user.active();
+		this.customerRegistrationStatus = user.customerRegistrationStatus();
+		this.customerId = user.customerId();
 		this.failedLoginAttempts = user.failedLoginAttempts();
 		this.lockedUntil = user.lockedUntil();
 		this.lastLoginAt = user.lastLoginAt();
@@ -83,6 +95,8 @@ class UserEntity {
 	String email() { return email; }
 	String passwordHash() { return passwordHash; }
 	boolean active() { return active; }
+	CustomerRegistrationStatus customerRegistrationStatus() { return customerRegistrationStatus; }
+	UUID customerId() { return customerId; }
 	int failedLoginAttempts() { return failedLoginAttempts; }
 	Instant lockedUntil() { return lockedUntil; }
 	Instant lastLoginAt() { return lastLoginAt; }

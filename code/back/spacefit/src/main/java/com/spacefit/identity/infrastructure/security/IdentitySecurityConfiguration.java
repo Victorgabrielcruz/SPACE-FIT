@@ -54,6 +54,7 @@ public class IdentitySecurityConfiguration {
 						.accessDeniedHandler(accessDeniedHandler))
 				.authorizeHttpRequests(authorize -> authorize
 						.requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/auth/registrations/*").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/catalog/**").permitAll()
 						.requestMatchers("/api/v1/auth/session", "/api/v1/auth/logout").authenticated()

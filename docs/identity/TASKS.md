@@ -86,7 +86,7 @@
 
 - [x] Testar User/NormalizedEmail/lock/last OWNER unitariamente.
 - [x] Testar encoder sem comparar/registrar plaintext.
-- [x] Testar register CUSTOMER e rollback se Customer falhar.
+- [x] Testar register CUSTOMER, gravação transacional na outbox e conclusão eventual.
 - [x] Testar payload com `role=OWNER` bloqueado.
 - [x] Testar login válido/inválido/bloqueado e mensagem genérica.
 - [x] Testar session fixation, timeout e logout.
@@ -100,7 +100,7 @@
 
 ## 10. Identity-Integration
 
-- [x] Integrar cadastro com `CustomerRegistrationApi` sem acessar repository Customer.
+- [x] Integrar cadastro por mensagens versionadas sem dependência direta de Customer.
 - [x] Expor `IdentityQueryApi` como named interface mínima.
 - [x] Implementar os contratos técnicos shared `AuditApi` e `CurrentActor` sem mover AuditLog para shared.
 - [x] Integrar CurrentActor/correlation sem domínio de negócio compartilhado.

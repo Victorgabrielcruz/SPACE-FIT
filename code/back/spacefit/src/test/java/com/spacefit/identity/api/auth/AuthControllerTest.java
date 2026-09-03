@@ -6,9 +6,11 @@ import com.spacefit.identity.application.AuthenticationService;
 import com.spacefit.identity.application.InvalidCredentialsException;
 import com.spacefit.identity.application.RegisterCustomerAccount;
 import com.spacefit.identity.application.model.AuthSessionView;
+import com.spacefit.identity.application.model.CustomerRegistrationView;
 import com.spacefit.identity.application.model.RegisterCustomerCommand;
 import com.spacefit.identity.domain.authorization.PermissionCode;
 import com.spacefit.identity.domain.authorization.RoleCode;
+import com.spacefit.identity.domain.user.CustomerRegistrationStatus;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.security.web.csrf.DefaultCsrfToken;
@@ -39,13 +41,12 @@ class AuthControllerTest {
 	private static final UUID CORRELATION_ID = UUID.fromString("07a0bfbe-14e4-44a6-aaff-c92ab96d3481");
 
 	@Test
-	void registersCustomerAndReturnsOnlyTheSafeSessionProjection() throws Exception {
+	void acceptsCustomerRegistrationAndReturnsPendingProjection() throws Exception {
 		RegisterCustomerAccount registration = mock(RegisterCustomerAccount.class);
 		AuthenticationService authentication = mock(AuthenticationService.class);
 		UUID userId = UUID.randomUUID();
-		UUID customerId = UUID.randomUUID();
-		when(registration.register(any())).thenReturn(new AuthSessionView(userId, customerId,
-				Set.of(RoleCode.CUSTOMER), Set.of(PermissionCode.CATALOG_READ), true));
+		when(registration.register(any())).thenReturn(new CustomerRegistrationView(
+				userId, userId, null, CustomerRegistrationStatus.PENDING));
 		MockMvc mvc = mvc(new AuthController(registration, authentication,
 				new CorrelationIdResolver(() -> CORRELATION_ID)));
 
@@ -55,12 +56,15 @@ class AuthControllerTest {
 						{"email":"customer@spacefit.com","password":"correct horse battery staple",
 						 "fullName":"Space Fit Customer","phone":"(31) 99999-0000"}
 						"""))
-				.andExpect(status().isCreated())
+				.andExpect(status().isAccepted())
 				.andExpect(header().string(CorrelationIdResolver.HEADER_NAME, CORRELATION_ID.toString()))
+				.andExpect(header().string("Location", "/api/v1/auth/registrations/" + userId))
 				.andExpect(header().string("Cache-Control", "no-store"))
 				.andExpect(jsonPath("$.userId").value(userId.toString()))
-				.andExpect(jsonPath("$.customerId").value(customerId.toString()))
-				.andExpect(jsonPath("$.roles[0]").value("CUSTOMER"))
+				.andExpect(jsonPath("$.requestId").value(userId.toString()))
+				.andExpect(jsonPath("$.status").value("PENDING"))
+				.andExpect(jsonPath("$.customerId").doesNotExist())
+				.andExpect(jsonPath("$.roles").doesNotExist())
 				.andExpect(jsonPath("$.passwordHash").doesNotExist())
 				.andExpect(jsonPath("$.sessionId").doesNotExist())
 				.andExpect(jsonPath("$.failedLoginAttempts").doesNotExist());

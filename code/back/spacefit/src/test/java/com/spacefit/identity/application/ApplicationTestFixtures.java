@@ -6,7 +6,6 @@ import com.spacefit.identity.application.model.PageRequest;
 import com.spacefit.identity.application.model.PageResult;
 import com.spacefit.identity.application.model.UserSearchCriteria;
 import com.spacefit.identity.application.port.AuditLogRepository;
-import com.spacefit.identity.application.port.CustomerAccountPort;
 import com.spacefit.identity.application.port.RoleRepository;
 import com.spacefit.identity.application.port.SessionPort;
 import com.spacefit.identity.application.port.UserRepository;
@@ -19,6 +18,7 @@ import com.spacefit.identity.domain.authorization.Role;
 import com.spacefit.identity.domain.authorization.RoleCode;
 import com.spacefit.identity.domain.user.NormalizedEmail;
 import com.spacefit.identity.domain.user.User;
+import com.spacefit.messaging.BusinessMessagePublisher;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -163,19 +163,18 @@ final class ApplicationTestFixtures {
 		List<String> invalidatedPrincipals() { return List.copyOf(invalidatedPrincipals); }
 	}
 
-	static final class Customers implements CustomerAccountPort {
-		private final Map<UUID, UUID> customerByUser = new LinkedHashMap<>();
+	static final class Messages implements BusinessMessagePublisher {
+		private int publications;
+		private String lastEventType;
 
 		@Override
-		public UUID createForUser(UUID userId, String fullName, String phone, UUID correlationId) {
-			UUID customerId = UUID.randomUUID();
-			customerByUser.put(userId, customerId);
-			return customerId;
+		public UUID publish(String eventType, int version, UUID correlationId, UUID aggregateId, Object payload) {
+			publications++;
+			lastEventType = eventType;
+			return UUID.randomUUID();
 		}
 
-		@Override
-		public Optional<UUID> findCustomerIdByUserId(UUID userId) {
-			return Optional.ofNullable(customerByUser.get(userId));
-		}
+		int publications() { return publications; }
+		String lastEventType() { return lastEventType; }
 	}
 }

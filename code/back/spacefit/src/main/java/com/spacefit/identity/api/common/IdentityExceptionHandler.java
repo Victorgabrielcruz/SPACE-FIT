@@ -2,6 +2,7 @@ package com.spacefit.identity.api.common;
 
 import com.spacefit.identity.application.ApplicationAccessDeniedException;
 import com.spacefit.identity.application.EmailAlreadyRegisteredException;
+import com.spacefit.identity.application.CustomerRegistrationNotFoundException;
 import com.spacefit.identity.application.InvalidCredentialsException;
 import com.spacefit.identity.application.InvalidRoleSelectionException;
 import com.spacefit.identity.application.RoleNotFoundException;
@@ -94,6 +95,12 @@ public final class IdentityExceptionHandler {
 	@ExceptionHandler(UserNotFoundException.class)
 	ResponseEntity<ApiErrorResponse> userNotFound(UserNotFoundException exception, HttpServletRequest request) {
 		return response(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", exception.getMessage(), List.of(), request);
+	}
+
+	@ExceptionHandler(CustomerRegistrationNotFoundException.class)
+	ResponseEntity<ApiErrorResponse> registrationNotFound(CustomerRegistrationNotFoundException exception,
+			HttpServletRequest request) {
+		return response(HttpStatus.NOT_FOUND, "REGISTRATION_NOT_FOUND", exception.getMessage(), List.of(), request);
 	}
 
 	@ExceptionHandler(RoleNotFoundException.class)

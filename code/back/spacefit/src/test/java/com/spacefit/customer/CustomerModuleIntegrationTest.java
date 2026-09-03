@@ -8,6 +8,7 @@ import com.spacefit.customer.application.model.UpdateAddressCommand;
 import com.spacefit.shared.CorrelationContext;
 import com.spacefit.shared.CurrentActor;
 import com.spacefit.shared.CurrentActorView;
+import com.spacefit.messaging.BusinessMessagePublisher;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
@@ -46,6 +47,7 @@ class CustomerModuleIntegrationTest {
 
 	@MockitoBean CurrentActor currentActor;
 	@MockitoBean CorrelationContext correlationContext;
+	@MockitoBean BusinessMessagePublisher messages;
 
 	@Autowired CustomerRegistrationApi registrationApi;
 	@Autowired CustomerQueryApi queryApi;

@@ -27,12 +27,11 @@ class AuthenticationServiceTest {
 	void successfulLoginResetsCountersAndRotatesSession() {
 		var users = new ApplicationTestFixtures.Users();
 		User user = customer();
+		UUID customerId = user.customerId();
 		user.recordLoginFailure(NOW.minusSeconds(10), 5, Duration.ofMinutes(15));
 		users.save(user);
 		var sessions = new ApplicationTestFixtures.Sessions();
-		var customers = new ApplicationTestFixtures.Customers();
-		UUID customerId = customers.createForUser(user.id(), "Maria", null, UUID.randomUUID());
-		AuthenticationService service = service(users, sessions, customers, true);
+		AuthenticationService service = service(users, sessions, true);
 
 		var result = service.login(login());
 
@@ -50,7 +49,7 @@ class AuthenticationServiceTest {
 		users.save(user);
 
 		assertThrows(InvalidCredentialsException.class,
-				() -> service(users, new ApplicationTestFixtures.Sessions(), new ApplicationTestFixtures.Customers(), false)
+				() -> service(users, new ApplicationTestFixtures.Sessions(), false)
 						.login(login()));
 		assertEquals(1, user.failedLoginAttempts());
 	}
@@ -62,7 +61,7 @@ class AuthenticationServiceTest {
 		AuthenticationService service = new AuthenticationService(users, (email, password) -> {
 			authenticationCalled[0] = true;
 			return false;
-		}, new ApplicationTestFixtures.Sessions(), new ApplicationTestFixtures.Customers(), fixedClock(), 5,
+		}, new ApplicationTestFixtures.Sessions(), fixedClock(), 5,
 				Duration.ofMinutes(15));
 
 		assertThrows(InvalidCredentialsException.class, () -> service.login(login()));
@@ -74,8 +73,7 @@ class AuthenticationServiceTest {
 		var users = new ApplicationTestFixtures.Users();
 		User user = customer();
 		users.save(user);
-		AuthenticationService service = service(users, new ApplicationTestFixtures.Sessions(),
-				new ApplicationTestFixtures.Customers(), false);
+		AuthenticationService service = service(users, new ApplicationTestFixtures.Sessions(), false);
 
 		for (int attempt = 0; attempt < 5; attempt++) {
 			InvalidCredentialsException failure = assertThrows(InvalidCredentialsException.class,
@@ -94,7 +92,7 @@ class AuthenticationServiceTest {
 		var users = new ApplicationTestFixtures.Users();
 		users.save(customer());
 		var sessions = new ApplicationTestFixtures.Sessions();
-		AuthenticationService service = service(users, sessions, new ApplicationTestFixtures.Customers(), true);
+		AuthenticationService service = service(users, sessions, true);
 		service.login(login());
 
 		service.logout();
@@ -103,14 +101,16 @@ class AuthenticationServiceTest {
 	}
 
 	private AuthenticationService service(ApplicationTestFixtures.Users users,
-			ApplicationTestFixtures.Sessions sessions, ApplicationTestFixtures.Customers customers, boolean result) {
-		return new AuthenticationService(users, (email, password) -> result, sessions, customers,
+			ApplicationTestFixtures.Sessions sessions, boolean result) {
+		return new AuthenticationService(users, (email, password) -> result, sessions,
 				fixedClock(), 5, Duration.ofMinutes(15));
 	}
 
 	private User customer() {
-		return User.registerCustomer(UUID.randomUUID(), NormalizedEmail.of("maria@example.com"),
+		User user = User.registerCustomerPending(UUID.randomUUID(), NormalizedEmail.of("maria@example.com"),
 				new PasswordHash("{bcrypt}encoded"), role(RoleCode.CUSTOMER), NOW.minusSeconds(60));
+		user.completeCustomerRegistration(UUID.randomUUID(), NOW.minusSeconds(30));
+		return user;
 	}
 
 	private LoginCommand login() {

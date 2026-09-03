@@ -2,16 +2,16 @@
 
 ## 1. Domain
 
-- [ ] Criar Category com active/hierarquia e impedir ciclos/nome irmão duplicado.
-- [ ] Criar Product com price/promotional/status/featured/version.
-- [ ] Criar ProductVariant com SKU unique, color/size, barcode, cost e price override.
-- [ ] Criar ProductImage com position/primary.
-- [ ] Criar Stock com quantity/reserved/minimum e invariantes.
-- [ ] Criar StockReservation/header/items/status idempotente.
-- [ ] Criar StockMovement append-only com snapshots físico/reservado.
-- [ ] Criar Label uma por Variant e generator code.
-- [ ] Implementar preço efetivo e vendabilidade.
-- [ ] Implementar semântica de cada StockMovementType.
+- [x] Criar Category com active/hierarquia e impedir ciclos/nome irmão duplicado.
+- [x] Criar Product com price/promotional/status/featured/version.
+- [x] Criar ProductVariant com SKU unique, color/size, barcode, cost e price override.
+- [x] Criar ProductImage com position/primary.
+- [x] Criar Stock com quantity/reserved/minimum e invariantes.
+- [x] Criar StockReservation/header/items/status idempotente.
+- [x] Criar StockMovement append-only com snapshots físico/reservado.
+- [x] Criar Label uma por Variant e generator code.
+- [x] Implementar preço efetivo e vendabilidade.
+- [x] Implementar semântica de cada StockMovementType.
 
 ## 2. Application
 
@@ -126,4 +126,3 @@
 - [ ] Cost/entidades/repositories não vazam.
 - [ ] Migrations/testes/Modulith/Event Registry passam.
 - [ ] Documentação está atualizada.
-

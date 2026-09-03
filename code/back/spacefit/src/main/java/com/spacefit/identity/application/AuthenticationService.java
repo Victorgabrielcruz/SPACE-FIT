@@ -3,7 +3,6 @@ package com.spacefit.identity.application;
 import com.spacefit.identity.application.model.AuthSessionView;
 import com.spacefit.identity.application.model.LoginCommand;
 import com.spacefit.identity.application.port.AuthenticationPort;
-import com.spacefit.identity.application.port.CustomerAccountPort;
 import com.spacefit.identity.application.port.SessionPort;
 import com.spacefit.identity.application.port.UserRepository;
 import com.spacefit.identity.domain.user.NormalizedEmail;
@@ -24,17 +23,15 @@ public class AuthenticationService {
 	private final UserRepository users;
 	private final AuthenticationPort authentication;
 	private final SessionPort sessions;
-	private final CustomerAccountPort customers;
 	private final Clock clock;
 	private final int maximumAttempts;
 	private final Duration lockDuration;
 
 	public AuthenticationService(UserRepository users, AuthenticationPort authentication, SessionPort sessions,
-			CustomerAccountPort customers, Clock clock, int maximumAttempts, Duration lockDuration) {
+			Clock clock, int maximumAttempts, Duration lockDuration) {
 		this.users = users;
 		this.authentication = authentication;
 		this.sessions = sessions;
-		this.customers = customers;
 		this.clock = clock;
 		if (maximumAttempts < 1) {
 			throw new IllegalArgumentException("Maximum login attempts must be positive");
@@ -76,8 +73,7 @@ public class AuthenticationService {
 		}
 		user.recordLoginSuccess(now);
 		users.save(user);
-		UUID customerId = customers.findCustomerIdByUserId(user.id()).orElse(null);
-		return sessions.establishOrRotate(user, customerId);
+		return sessions.establishOrRotate(user, user.customerId());
 	}
 
 	public void logout() {
