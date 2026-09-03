@@ -71,13 +71,13 @@
 
 ## 7. Security
 
-- [ ] Configurar permissions por endpoint/caso de uso.
-- [ ] Garantir CUSTOMER create Product → 403.
-- [ ] Garantir CUSTOMER stock movement/adjustment → 403.
-- [ ] Derivar actor do SecurityContext.
-- [ ] Auditar price change, deactivate e adjustment.
-- [ ] Omitir cost/public inactive.
-- [ ] Restringir internal inventory APIs a módulos permitidos.
+- [x] Configurar permissions por endpoint/caso de uso.
+- [x] Garantir CUSTOMER create Product → 403.
+- [x] Garantir CUSTOMER stock movement/adjustment → 403.
+- [x] Derivar actor do SecurityContext.
+- [x] Auditar price change, deactivate e adjustment.
+- [x] Omitir cost/public inactive.
+- [x] Restringir internal inventory APIs a módulos permitidos.
 
 ## 8. Validation
 

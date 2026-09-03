@@ -8,6 +8,7 @@ import com.spacefit.catalog.application.port.CategoryRepository;
 import com.spacefit.catalog.application.port.ProductRepository;
 import com.spacefit.catalog.domain.category.Category;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.time.Clock;
 import java.util.ArrayList;
@@ -34,6 +35,7 @@ public class CategoryApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_CREATE)
 	public CategoryView create(CategoryInput input) {
 		Objects.requireNonNull(input, "Category input is required");
 		Category parent = input.parentId() == null ? null : category(input.parentId());
@@ -43,6 +45,7 @@ public class CategoryApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_UPDATE)
 	public CategoryView update(UUID categoryId, CategoryInput input) {
 		Objects.requireNonNull(input, "Category input is required");
 		Category category = categoryForUpdate(categoryId);
@@ -58,6 +61,7 @@ public class CategoryApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_UPDATE)
 	public CategoryView move(UUID categoryId, UUID parentId) {
 		Category category = categoryForUpdate(categoryId);
 		Category parent = parentId == null ? null : category(parentId);
@@ -66,6 +70,7 @@ public class CategoryApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_STATUS_PERMISSION)
 	public CategoryView setActive(UUID categoryId, boolean active) {
 		Category category = categoryForUpdate(categoryId);
 		if (active) {

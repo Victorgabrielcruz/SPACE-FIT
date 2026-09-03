@@ -4,6 +4,7 @@ import com.spacefit.shared.AuditApi;
 import com.spacefit.shared.AuditCommand;
 import com.spacefit.shared.CurrentActor;
 import com.spacefit.shared.CurrentActorView;
+import com.spacefit.shared.CorrelationContext;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
@@ -26,9 +27,11 @@ class CatalogTechnicalContextTest {
 		UUID resourceId = UUID.randomUUID();
 		UUID correlationId = UUID.randomUUID();
 		when(currentActor.find()).thenReturn(Optional.of(new CurrentActorView(actorId, Set.of("CATALOG_WRITE"))));
-		CatalogTechnicalContext context = new CatalogTechnicalContext(currentActor, audit);
+		CorrelationContext correlations = mock(CorrelationContext.class);
+		when(correlations.correlationId()).thenReturn(correlationId);
+		CatalogTechnicalContext context = new CatalogTechnicalContext(currentActor, audit, correlations);
 
-		context.audit("CATALOG_PRODUCT_UPDATED", "PRODUCT", resourceId, correlationId, Map.of("field", "price"));
+		context.audit("PRODUCT_PRICE_CHANGED", "PRODUCT", resourceId, Map.of("previousPrice", "10.00"));
 
 		ArgumentCaptor<AuditCommand> command = ArgumentCaptor.forClass(AuditCommand.class);
 		verify(audit).record(command.capture());

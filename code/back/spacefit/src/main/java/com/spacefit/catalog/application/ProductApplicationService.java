@@ -13,6 +13,7 @@ import com.spacefit.catalog.application.port.CatalogIdGenerator;
 import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.CategoryRepository;
 import com.spacefit.catalog.application.port.ProductRepository;
+import com.spacefit.catalog.application.port.CatalogSecurityContext;
 import com.spacefit.catalog.application.port.StockRepository;
 import com.spacefit.catalog.domain.category.Category;
 import com.spacefit.catalog.domain.product.Product;
@@ -20,7 +21,9 @@ import com.spacefit.catalog.domain.product.ProductImage;
 import com.spacefit.catalog.domain.product.ProductVariant;
 import com.spacefit.catalog.domain.stock.Stock;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.access.prepost.PreAuthorize;
 
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -35,19 +38,23 @@ public class ProductApplicationService {
 	private final StockRepository stocks;
 	private final CatalogIdGenerator ids;
 	private final CatalogEventPublisher events;
+	private final CatalogSecurityContext security;
 	private final Clock clock;
 
 	public ProductApplicationService(ProductRepository products, CategoryRepository categories,
-			StockRepository stocks, CatalogIdGenerator ids, CatalogEventPublisher events, Clock clock) {
+			StockRepository stocks, CatalogIdGenerator ids, CatalogEventPublisher events,
+			CatalogSecurityContext security, Clock clock) {
 		this.products = products;
 		this.categories = categories;
 		this.stocks = stocks;
 		this.ids = ids;
 		this.events = events;
+		this.security = security;
 		this.clock = clock;
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_CREATE)
 	public ProductView create(CreateProductCommand command) {
 		Objects.requireNonNull(command, "Create product command is required");
 		Category category = category(command.categoryId());
@@ -64,15 +71,25 @@ public class ProductApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_UPDATE)
 	public ProductView update(UUID productId, UpdateProductCommand command) {
 		Objects.requireNonNull(command, "Update product command is required");
 		Product product = productForUpdate(productId);
+		BigDecimal previousPrice = product.price();
 		product.update(category(command.categoryId()), command.name(), command.description(), command.brand(),
 				command.price(), command.promotionalPrice(), clock.instant());
-		return ProductView.from(products.save(product));
+		Product saved = products.save(product);
+		if (previousPrice.compareTo(saved.price()) != 0) {
+			security.audit("PRODUCT_PRICE_CHANGED", "PRODUCT", saved.id(), java.util.Map.of(
+					"previousPrice", previousPrice.toPlainString(),
+					"newPrice", saved.price().toPlainString(),
+					"productId", saved.id().toString()));
+		}
+		return ProductView.from(saved);
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_STATUS_PERMISSION)
 	public ProductView setActive(UUID productId, boolean active) {
 		Product product = productForUpdate(productId);
 		boolean previouslyActive = product.active();
@@ -84,12 +101,17 @@ public class ProductApplicationService {
 		Product saved = products.save(product);
 		if (previouslyActive != saved.active()) {
 			if (saved.active()) events.productActivated(saved);
-			else events.productDeactivated(saved, null);
+			else {
+				events.productDeactivated(saved, "ADMIN_REQUEST");
+				security.audit("PRODUCT_DEACTIVATED", "PRODUCT", saved.id(), java.util.Map.of(
+						"reason", "ADMIN_REQUEST", "productId", saved.id().toString()));
+			}
 		}
 		return ProductView.from(saved);
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_UPDATE)
 	public ProductView setFeatured(UUID productId, boolean featured) {
 		Product product = productForUpdate(productId);
 		product.setFeatured(featured, clock.instant());
@@ -97,6 +119,7 @@ public class ProductApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_VARIANT_MANAGE)
 	public VariantView addVariant(UUID productId, VariantInput input) {
 		Objects.requireNonNull(input, "Variant input is required");
 		Product product = productForUpdate(productId);
@@ -110,6 +133,7 @@ public class ProductApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_VARIANT_MANAGE)
 	public VariantView updateVariant(UUID variantId, VariantInput input) {
 		Objects.requireNonNull(input, "Variant input is required");
 		Product product = productByVariantForUpdate(variantId);
@@ -121,6 +145,7 @@ public class ProductApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_VARIANT_MANAGE)
 	public VariantView setVariantActive(UUID variantId, boolean active) {
 		Product product = productByVariantForUpdate(variantId);
 		if (active) {
@@ -133,6 +158,7 @@ public class ProductApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public ImageView addImage(UUID productId, String url, int position) {
 		Product product = productForUpdate(productId);
 		ProductImage image = ProductImage.create(ids.generate(), productId, url, position);
@@ -142,6 +168,7 @@ public class ProductApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public ImageView updateImage(UUID productId, UUID imageId, String url) {
 		Product product = productForUpdate(productId);
 		product.updateImage(imageId, url, clock.instant());
@@ -150,6 +177,7 @@ public class ProductApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public List<ImageView> reorderImages(UUID productId, List<UUID> orderedImageIds) {
 		Product product = productForUpdate(productId);
 		product.reorderImages(orderedImageIds, clock.instant());
@@ -158,6 +186,7 @@ public class ProductApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public ImageView setPrimaryImage(UUID productId, UUID imageId) {
 		Product product = productForUpdate(productId);
 		product.setPrimaryImage(imageId, clock.instant());
@@ -166,6 +195,7 @@ public class ProductApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public void removeImage(UUID productId, UUID imageId) {
 		Product product = productForUpdate(productId);
 		product.removeImage(imageId, clock.instant());
@@ -173,11 +203,13 @@ public class ProductApplicationService {
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize(CatalogPermissions.HAS_CATALOG_READ)
 	public ProductView get(UUID productId) {
 		return ProductView.from(product(productId));
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize(CatalogPermissions.HAS_CATALOG_READ)
 	public PageResult<ProductView> search(ProductSearchCriteria criteria, PageRequest pageRequest) {
 		PageResult<Product> result = products.search(criteria, pageRequest);
 		return new PageResult<>(result.content().stream().map(ProductView::from).toList(),

@@ -5,7 +5,6 @@ import com.spacefit.catalog.application.InventoryApplicationService;
 import com.spacefit.catalog.application.model.MovementSearchCriteria;
 import com.spacefit.catalog.application.model.PageRequest;
 import com.spacefit.catalog.domain.stock.StockMovementType;
-import com.spacefit.shared.CurrentActor;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -33,11 +32,8 @@ import java.util.UUID;
 public class AdminStockController {
 
 	private final InventoryApplicationService inventory;
-	private final CurrentActor currentActor;
-
-	public AdminStockController(InventoryApplicationService inventory, CurrentActor currentActor) {
+	public AdminStockController(InventoryApplicationService inventory) {
 		this.inventory = inventory;
-		this.currentActor = currentActor;
 	}
 
 	@GetMapping("/variants/{variantId}")
@@ -76,7 +72,7 @@ public class AdminStockController {
 			+ "T(com.spacefit.catalog.domain.stock.StockMovementType).DAMAGE && hasAuthority('STOCK_EXIT'))")
 	public AdminMovementResponse record(@Valid @RequestBody StockMovementRequest request) {
 		return AdminMovementResponse.from(inventory.record(request.productVariantId(), request.type(),
-				request.quantity(), request.referenceType(), request.referenceId(), request.reason(), actorId()));
+				request.quantity(), request.referenceType(), request.referenceId(), request.reason()));
 	}
 
 	@PostMapping("/adjustments")
@@ -84,7 +80,7 @@ public class AdminStockController {
 	@PreAuthorize("hasAuthority('STOCK_ADJUST')")
 	public AdminMovementResponse adjust(@Valid @RequestBody StockAdjustmentRequest request) {
 		return AdminMovementResponse.from(inventory.adjust(request.productVariantId(), request.targetQuantity(),
-				request.reason(), actorId()));
+				request.reason()));
 	}
 
 	@PatchMapping("/variants/{variantId}/minimum")
@@ -94,8 +90,4 @@ public class AdminStockController {
 		return AdminStockResponse.from(inventory.updateMinimum(variantId, request.minimumStock()));
 	}
 
-	private UUID actorId() {
-		return currentActor.find().orElseThrow(() -> new IllegalStateException("Authenticated actor is required"))
-				.userId();
-	}
 }
