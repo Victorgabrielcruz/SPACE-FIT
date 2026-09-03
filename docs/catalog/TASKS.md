@@ -15,17 +15,17 @@
 
 ## 2. Application
 
-- [ ] Implementar CRUD/status/move/tree Category.
-- [ ] Implementar CRUD/status/featured/search Product e Variant.
-- [ ] Criar Product com variants/Stocks atomicamente.
-- [ ] Implementar add/update/reorder/primary/remove Image.
-- [ ] Implementar generate/find/status/print-data Label.
-- [ ] Implementar entry/return/damage/adjust/minimum Stock.
-- [ ] Implementar list stock/low/movements.
-- [ ] Implementar reserve all-or-nothing com locks ordenados.
-- [ ] Implementar consume/release reservation idempotentes.
-- [ ] Implementar consume CounterSale atômico.
-- [ ] Implementar batch quote/search para Order/Cart/Sales.
+- [x] Implementar CRUD/status/move/tree Category.
+- [x] Implementar CRUD/status/featured/search Product e Variant.
+- [x] Criar Product com variants/Stocks atomicamente.
+- [x] Implementar add/update/reorder/primary/remove Image.
+- [x] Implementar generate/find/status/print-data Label.
+- [x] Implementar entry/return/damage/adjust/minimum Stock.
+- [x] Implementar list stock/low/movements.
+- [x] Implementar reserve all-or-nothing com locks ordenados.
+- [x] Implementar consume/release reservation idempotentes.
+- [x] Implementar consume CounterSale atômico.
+- [x] Implementar batch quote/search para Order/Cart/Sales.
 
 ## 3. Infrastructure
 

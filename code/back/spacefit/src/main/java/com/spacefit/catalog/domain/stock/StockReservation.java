@@ -31,7 +31,7 @@ public final class StockReservation {
 		this.createdAt = Objects.requireNonNull(createdAt, "Reservation creation timestamp is required");
 		this.consumedAt = consumedAt;
 		this.releasedAt = releasedAt;
-		this.items = normalizeItems(items);
+		this.items = new ArrayList<>(normalizeItems(items));
 		validateTerminalState();
 	}
 
@@ -79,7 +79,7 @@ public final class StockReservation {
 		return true;
 	}
 
-	private ArrayList<StockReservationItem> normalizeItems(Collection<StockReservationItem> source) {
+	public static List<StockReservationItem> normalizeItems(Collection<StockReservationItem> source) {
 		if (source == null || source.isEmpty()) {
 			throw new DomainValidationException("Reservation requires at least one item");
 		}
@@ -95,7 +95,7 @@ public final class StockReservation {
 		return grouped.entrySet().stream()
 				.map(entry -> new StockReservationItem(entry.getKey(), entry.getValue()))
 				.sorted(Comparator.comparing(item -> item.productVariantId().toString()))
-				.collect(java.util.stream.Collectors.toCollection(ArrayList::new));
+				.toList();
 	}
 
 	private void validateTerminalState() {

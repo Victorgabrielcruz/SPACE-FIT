@@ -194,6 +194,13 @@ public final class Product {
 		updatedAt = now;
 	}
 
+	public void updateImage(UUID imageId, String url, Instant now) {
+		ProductImage image = image(imageId);
+		requireMutationTime(now);
+		image.updateUrl(url);
+		updatedAt = now;
+	}
+
 	public ProductImage removeImage(UUID imageId, Instant now) {
 		ProductImage removed = image(imageId);
 		requireMutationTime(now);

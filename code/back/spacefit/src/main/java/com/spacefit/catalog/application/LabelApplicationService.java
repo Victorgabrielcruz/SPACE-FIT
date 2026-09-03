@@ -1,0 +1,105 @@
+package com.spacefit.catalog.application;
+
+import com.spacefit.catalog.application.model.LabelPrintData;
+import com.spacefit.catalog.application.model.LabelView;
+import com.spacefit.catalog.application.port.CatalogIdGenerator;
+import com.spacefit.catalog.application.port.LabelRepository;
+import com.spacefit.catalog.application.port.LabelSequence;
+import com.spacefit.catalog.application.port.ProductRepository;
+import com.spacefit.catalog.domain.label.Label;
+import com.spacefit.catalog.domain.label.LabelCode;
+import com.spacefit.catalog.domain.product.Product;
+import com.spacefit.catalog.domain.product.ProductVariant;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Clock;
+import java.util.Objects;
+import java.util.UUID;
+
+public class LabelApplicationService {
+
+	private final LabelRepository labels;
+	private final ProductRepository products;
+	private final LabelSequence sequence;
+	private final CatalogIdGenerator ids;
+	private final Clock clock;
+
+	public LabelApplicationService(LabelRepository labels, ProductRepository products,
+			LabelSequence sequence, CatalogIdGenerator ids, Clock clock) {
+		this.labels = labels;
+		this.products = products;
+		this.sequence = sequence;
+		this.ids = ids;
+		this.clock = clock;
+	}
+
+	@Transactional
+	public LabelView generate(UUID variantId) {
+		productByVariantForUpdate(variantId);
+		var existing = labels.findByProductVariantId(variantId);
+		if (existing.isPresent()) {
+			existing.get().activate();
+			return LabelView.from(labels.save(existing.get()));
+		}
+		Label label = Label.create(ids.generate(), variantId,
+				LabelCode.fromSequence(sequence.nextValue()), clock.instant());
+		return LabelView.from(labels.save(label));
+	}
+
+	@Transactional
+	public LabelView setActive(UUID labelId, boolean active) {
+		Label label = label(labelId);
+		if (active) {
+			label.activate();
+		} else {
+			label.deactivate();
+		}
+		return LabelView.from(labels.save(label));
+	}
+
+	@Transactional(readOnly = true)
+	public LabelView get(UUID labelId) {
+		return LabelView.from(label(labelId));
+	}
+
+	@Transactional(readOnly = true)
+	public LabelView findByCode(String code) {
+		String normalized = new LabelCode(code).value();
+		return LabelView.from(labels.findByCode(normalized)
+				.orElseThrow(() -> new CatalogResourceNotFoundException("Label", normalized)));
+	}
+
+	@Transactional(readOnly = true)
+	public LabelView findByBarcode(String barcode) {
+		String normalized = Label.normalizeBarcode(barcode);
+		return LabelView.from(labels.findByBarcode(normalized)
+				.orElseThrow(() -> new CatalogResourceNotFoundException("Label", normalized)));
+	}
+
+	@Transactional(readOnly = true)
+	public LabelPrintData printData(UUID labelId) {
+		Label label = label(labelId);
+		Product product = productByVariant(label.productVariantId());
+		ProductVariant variant = product.variant(label.productVariantId());
+		return new LabelPrintData(label.id(), label.code().value(), label.barcode(), product.id(),
+				product.name(), variant.id(), variant.sku(), variant.color(), variant.size());
+	}
+
+	private Label label(UUID id) {
+		Objects.requireNonNull(id, "Label id is required");
+		return labels.findById(id)
+				.orElseThrow(() -> new CatalogResourceNotFoundException("Label", id));
+	}
+
+	private Product productByVariant(UUID variantId) {
+		Objects.requireNonNull(variantId, "Variant id is required");
+		return products.findByVariantId(variantId)
+				.orElseThrow(() -> new CatalogResourceNotFoundException("Variant", variantId));
+	}
+
+	private Product productByVariantForUpdate(UUID variantId) {
+		Objects.requireNonNull(variantId, "Variant id is required");
+		return products.findByVariantIdForUpdate(variantId)
+				.orElseThrow(() -> new CatalogResourceNotFoundException("Variant", variantId));
+	}
+}

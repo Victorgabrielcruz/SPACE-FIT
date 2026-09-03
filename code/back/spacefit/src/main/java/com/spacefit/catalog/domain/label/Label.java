@@ -38,7 +38,7 @@ public final class Label {
 	public void activate() { active = true; }
 	public void deactivate() { active = false; }
 
-	private static String normalizeBarcode(String value) {
+	public static String normalizeBarcode(String value) {
 		if (value == null || value.isBlank()) {
 			throw new DomainValidationException("Label barcode is required");
 		}

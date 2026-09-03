@@ -71,6 +71,21 @@ public final class Category {
 		this.updatedAt = now;
 	}
 
+	public void updateAndMove(String name, String description, Category newParent,
+			Collection<Category> destinationSiblings, Instant now) {
+		String candidateName = normalizeDisplayName(name);
+		String candidateKey = normalizeKey(candidateName);
+		String candidateDescription = TextValues.optional(description, 500, "Category description");
+		ensureAcyclic(newParent);
+		requireUniqueAmong(destinationSiblings, newParent, candidateKey);
+		requireMutationTime(now);
+		this.name = candidateName;
+		this.normalizedName = candidateKey;
+		this.description = candidateDescription;
+		this.parent = newParent;
+		this.updatedAt = now;
+	}
+
 	public void activate(Instant now) {
 		if (!active) {
 			requireMutationTime(now);
