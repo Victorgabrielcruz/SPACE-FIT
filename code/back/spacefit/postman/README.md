@@ -1,12 +1,13 @@
-# Postman — Identity
+# Postman — Identity e Customer
 
 ## Importação
 
 Importe no Postman, nesta ordem:
 
 1. `SpaceFit-Identity.postman_collection.json`
-2. `SpaceFit-Local.postman_environment.json`
-3. Selecione o environment **SPACE FIT - Local**.
+2. `SpaceFit-Customer.postman_collection.json`
+3. `SpaceFit-Local.postman_environment.json`
+4. Selecione o environment **SPACE FIT - Local**.
 
 O Postman precisa manter habilitado o cookie jar. A API usa os cookies `XSRF-TOKEN` e `SPACEFIT_SESSION`.
 
@@ -26,7 +27,7 @@ O `compose.yaml` provisiona o PostgreSQL local. O Docker Desktop precisa estar a
 
 As credenciais acima correspondem às variáveis iniciais do environment. Troque-as nos dois lugares se desejar usar outros valores e não reutilize essas senhas fora do ambiente local.
 
-## Ordem recomendada
+## Identity — ordem recomendada
 
 1. `00 - Setup > Obter token CSRF`
 2. `01 - Autenticação > Cadastrar CUSTOMER`
@@ -36,8 +37,18 @@ As credenciais acima correspondem às variáveis iniciais do environment. Troque
 6. Faça `Login OWNER` novamente antes dos cenários administrativos `404` e `409`.
 7. Execute `Logout` ao terminar.
 
-Os scripts da collection salvam automaticamente `csrfToken`, `ownerUserId`, `customerUserId`, `customerId`, `targetUserId` e o último correlation ID.
+## Customer — ordem recomendada
 
-## Observação sobre o módulo Customer
+Execute as pastas da collection **SPACE FIT - Customer API** em ordem:
 
-O endpoint de cadastro chama `CustomerRegistrationApi`. Enquanto o módulo Customer ainda não fornecer a implementação concreta desse contrato, o cadastro end-to-end — e o start da aplicação completa — permanecerá dependente dessa próxima implementação. A collection já está preparada para o contrato definitivo.
+1. `00 - Preparação`: obtém o CSRF, cadastra ou reutiliza o CUSTOMER e faz login.
+2. `01 - Meu perfil`: consulta e atualiza o perfil autenticado.
+3. `02 - Meus endereços`: cria dois endereços, troca o principal e exclui o antigo.
+4. `03 - Administração`: troca a sessão para OWNER e consulta clientes.
+5. `04 - Validação e segurança`: valida `400`, `401`, `403`, `404` e mass assignment.
+
+Os scripts salvam automaticamente `csrfToken`, `ownerUserId`, `customerUserId`, `customerId`, `addressId`, `primaryAddressId`, `targetUserId` e o último correlation ID.
+
+## Mensageria AWS
+
+As collections validam a API HTTP vista pelo cliente. SNS e SQS são infraestrutura interna entre módulos e não devem ser chamados diretamente pelo Postman, pois isso contornaria o produtor, a transação e o mecanismo de publicação confiável. Quando o cadastro assíncrono por mensageria for implementado, o request de cadastro deverá ser atualizado para o novo contrato `202 Accepted` e para o endpoint de acompanhamento do processamento.

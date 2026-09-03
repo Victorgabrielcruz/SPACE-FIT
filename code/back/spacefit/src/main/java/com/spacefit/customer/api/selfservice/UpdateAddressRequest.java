@@ -14,7 +14,9 @@ public record UpdateAddressRequest(
 		@Size(max = 120) String complement,
 		@NotBlank @Size(min = 2, max = 100) String neighborhood,
 		@NotBlank @Size(min = 2, max = 100) String city,
-		@NotBlank @Size(min = 2, max = 2) String state,
+		@NotBlank @Pattern(
+				regexp = "(?i)^(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)$",
+				message = "must be a valid Brazilian state code") String state,
 		@NotBlank @Pattern(regexp = "(?i)^BR$", message = "must be BR") String country) {
 
 	@JsonAnySetter

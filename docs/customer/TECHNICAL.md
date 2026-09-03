@@ -273,6 +273,25 @@ O Flyway executa as migrations globais em ordem e mantém os objetos do módulo 
 
 Hibernate usa `ddl-auto=validate`: ele não altera o schema e interrompe a inicialização se as entities divergirem das migrations. `CustomerDatabaseMigrationTest` sobe PostgreSQL 18 real via Testcontainers e valida migrations, mappings, constraints, cascade e índices.
 
+### 16.1 Validação em camadas
+
+- DTOs rejeitam dados malformados antes do caso de uso, incluindo telefone sem 8–15 dígitos, UF fora das 27 unidades federativas, país diferente de BR e limites de texto;
+- domínio normaliza e repete as invariantes para proteger chamadas internas;
+- PostgreSQL mantém checks essenciais para proteger importações e acesso SQL;
+- CEP valida somente o formato de oito dígitos. `99999-999`, por exemplo, é sintaticamente válido; existência real exigiria uma integração externa que não faz parte do MVP.
+
+### 16.2 Integração e concorrência
+
+- `CustomerModuleIntegrationTest` inicializa Customer isoladamente, com apenas contratos de `shared` substituídos;
+- o mesmo teste simula o consumidor Order usando `CustomerQueryApi` e comprova que `AddressSnapshot` não muda após edição do endereço original;
+- `CustomerIdentityTransactionalIntegrationTest` usa Identity e Customer reais: sucesso persiste ambos e falha Customer desfaz também o User e não publica `CustomerCreated`;
+- o teste concorrente no PostgreSQL disputa dois endereços principais simultaneamente e comprova que o índice parcial aceita apenas um;
+- `CustomerPublicApiContractTest` impede que as APIs intermodulares exponham domain objects, application services, infraestrutura ou entities.
+
+### 16.3 Estratégia de testes
+
+A suíte cobre regras de domínio, validação de DTO, mass assignment, authorization, ownership/IDOR, códigos HTTP `400/401/403/404/409`, adapters, migrations, eventos, concorrência, integração transacional e fronteiras do Spring Modulith. O teste de contexto completo também usa PostgreSQL Testcontainers para que `ddl-auto=validate` seja exercitado no build.
+
 Testes obrigatórios:
 
 - um Customer por userId e cadastro idempotente;

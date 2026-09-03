@@ -59,7 +59,7 @@ import static org.mockito.Mockito.when;
 
 @Testcontainers(disabledWithoutDocker = true)
 @DataJpaTest(properties = {
-		"spring.flyway.locations=classpath:db/migration/identity",
+		"spring.flyway.locations=classpath:db/migration/identity,classpath:db/migration/customer",
 		"spring.jpa.hibernate.ddl-auto=validate"
 })
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)

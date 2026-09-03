@@ -17,8 +17,14 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -113,6 +119,30 @@ class CustomerDatabaseMigrationTest {
 	}
 
 	@Test
+	void concurrentPrimaryInsertsCanNeverCreateTwoPrimaryAddresses() throws Exception {
+		UUID customerId = UUID.randomUUID();
+		insertCustomer(customerId, UUID.randomUUID(), "Cliente Concorrente", null);
+		CountDownLatch start = new CountDownLatch(1);
+		ExecutorService executor = Executors.newFixedThreadPool(2);
+		try {
+			Future<Throwable> first = executor.submit(() -> insertPrimaryAfter(start, customerId, "30140071", "MG"));
+			Future<Throwable> second = executor.submit(() -> insertPrimaryAfter(start, customerId, "01310100", "SP"));
+			start.countDown();
+
+			List<Throwable> failures = java.util.Arrays.asList(result(first), result(second)).stream()
+					.filter(java.util.Objects::nonNull).toList();
+			assertEquals(1, failures.size());
+			assertInstanceOf(DataAccessException.class, failures.getFirst());
+			assertEquals(1, jdbc.queryForObject("""
+					select count(*) from customer.address
+					where customer_id = ? and is_primary = true
+					""", Integer.class, customerId));
+		} finally {
+			executor.shutdownNow();
+		}
+	}
+
+	@Test
 	void cascadesOwnedAddressesWhenCustomerIsDeleted() {
 		UUID customerId = UUID.randomUUID();
 		UUID addressId = UUID.randomUUID();
@@ -159,5 +189,21 @@ class CustomerDatabaseMigrationTest {
 				values (?, ?, 'Casa', 'Cliente Teste', ?, 'Rua Teste', '10', null,
 				        'Centro', 'Belo Horizonte', ?, ?, ?, current_timestamp, current_timestamp)
 				""", id, customerId, postalCode, state, country, primary);
+	}
+
+	private Throwable insertPrimaryAfter(CountDownLatch start, UUID customerId,
+			String postalCode, String state) {
+		try {
+			start.await();
+			insertAddress(UUID.randomUUID(), customerId, true, postalCode, state, "BR");
+			return null;
+		} catch (Throwable failure) {
+			return failure;
+		}
+	}
+
+	private static Throwable result(Future<Throwable> attempt)
+			throws InterruptedException, ExecutionException {
+		return attempt.get();
 	}
 }

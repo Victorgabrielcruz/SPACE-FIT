@@ -60,37 +60,37 @@
 
 ## 8. Customer-Validation
 
-- [ ] Validar nome, telefone, CEP, UF e limites.
-- [ ] Rejeitar país diferente de BR no MVP.
-- [ ] Não fingir validação de existência do CEP.
-- [ ] Validar recipient/street/number/neighborhood/city.
+- [x] Validar nome, telefone, CEP, UF e limites.
+- [x] Rejeitar país diferente de BR no MVP.
+- [x] Não fingir validação de existência do CEP.
+- [x] Validar recipient/street/number/neighborhood/city.
 
 ## 9. Customer-Tests
 
-- [ ] Testar regras Customer/Address unitariamente.
-- [ ] Testar um perfil por userId e idempotência.
-- [ ] Testar primary/fallback e concorrência.
-- [ ] Testar Customer A acessando Address B bloqueado.
-- [ ] Testar DTO mass assignment.
-- [ ] Testar CUSTOMER/admin authorities.
-- [ ] Testar repositories/unique partial no PostgreSQL.
-- [ ] Testar controllers 400/401/403/404/409.
-- [ ] Executar module/architecture tests.
+- [x] Testar regras Customer/Address unitariamente.
+- [x] Testar um perfil por userId e idempotência.
+- [x] Testar primary/fallback e concorrência.
+- [x] Testar Customer A acessando Address B bloqueado.
+- [x] Testar DTO mass assignment.
+- [x] Testar CUSTOMER/admin authorities.
+- [x] Testar repositories/unique partial no PostgreSQL.
+- [x] Testar controllers 400/401/403/404/409.
+- [x] Executar module/architecture tests.
 
 ## 10. Customer-Integration
 
-- [ ] Expor `CustomerRegistrationApi` para Identity.
-- [ ] Expor `CustomerQueryApi` para Order.
-- [ ] Garantir que APIs públicas retornem records, não entities.
-- [ ] Testar rollback conjunto de cadastro Identity+Customer.
-- [ ] Testar snapshot de endereço usado pelo Order.
+- [x] Expor `CustomerRegistrationApi` para Identity.
+- [x] Expor `CustomerQueryApi` para Order.
+- [x] Garantir que APIs públicas retornem records, não entities.
+- [x] Testar rollback conjunto de cadastro Identity+Customer.
+- [x] Testar snapshot de endereço usado pelo Order.
 
 ## 11. Customer-Definition of Done
 
-- [ ] Perfil e endereços próprios funcionam com ownership seguro.
-- [ ] Identity cria Customer sem acesso ao repository.
-- [ ] Order obtém snapshots válidos sem importar entity.
-- [ ] Um único endereço principal é garantido sob concorrência.
-- [ ] Sem dados pessoais desnecessários no schema/eventos/logs.
-- [ ] Migrations/testes/Modulith passam.
-- [ ] Documentação está atualizada.
+- [x] Perfil e endereços próprios funcionam com ownership seguro.
+- [x] Identity cria Customer sem acesso ao repository.
+- [x] Order obtém snapshots válidos sem importar entity.
+- [x] Um único endereço principal é garantido sob concorrência.
+- [x] Sem dados pessoais desnecessários no schema/eventos/logs.
+- [x] Migrations/testes/Modulith passam.
+- [x] Documentação está atualizada.
