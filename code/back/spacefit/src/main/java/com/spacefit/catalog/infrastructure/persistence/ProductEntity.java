@@ -33,7 +33,7 @@ class ProductEntity {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "category_id", nullable = false) private CategoryEntity category;
 	@Column(nullable = false, length = 180) private String name;
-	@Column(length = 4000) private String description;
+	@Column(length = 10000) private String description;
 	@Column(length = 120) private String brand;
 	@Column(nullable = false, precision = 19, scale = 2) private BigDecimal price;
 	@Column(name = "promotional_price", precision = 19, scale = 2) private BigDecimal promotionalPrice;

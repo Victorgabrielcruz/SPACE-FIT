@@ -51,14 +51,14 @@
 
 ## 5. Database
 
-- [ ] Criar schema catalog via Flyway.
-- [ ] Criar category/self-FK/unique sibling indexes/checks.
-- [ ] Criar product/variant/image com checks/uniques/indexes.
-- [ ] Criar stock com unique variant e checks.
-- [ ] Criar reservation/header/items e uniques.
-- [ ] Criar stock_movement imutável e índices por variant/reference/date.
-- [ ] Criar label sequence/table/uniques.
-- [ ] Nomear constraints e validar Hibernate schema.
+- [x] Criar schema catalog via Flyway.
+- [x] Criar category/self-FK/unique sibling indexes/checks.
+- [x] Criar product/variant/image com checks/uniques/indexes.
+- [x] Criar stock com unique variant e checks.
+- [x] Criar reservation/header/items e uniques.
+- [x] Criar stock_movement imutável e índices por variant/reference/date.
+- [x] Criar label sequence/table/uniques.
+- [x] Nomear constraints e validar Hibernate schema.
 
 ## 6. Events
 
