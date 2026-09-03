@@ -133,6 +133,11 @@ public class StockReservationApplicationService {
 		}
 		Instant now = clock.instant();
 		Map<UUID, Stock> lockedStocks = lockStocks(normalizedItems);
+		existing = movements.findByReference(reference);
+		if (!existing.isEmpty()) {
+			requireSameCounterSaleItems(existing, normalizedItems);
+			return existing.stream().map(MovementView::from).toList();
+		}
 		requireAvailable(lockedStocks, normalizedItems);
 		List<StockMovement> createdMovements = new ArrayList<>();
 		for (StockReservationItem item : normalizedItems) {

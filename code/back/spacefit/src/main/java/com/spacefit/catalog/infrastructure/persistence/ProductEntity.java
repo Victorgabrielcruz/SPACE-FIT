@@ -1,0 +1,113 @@
+package com.spacefit.catalog.infrastructure.persistence;
+
+import com.spacefit.catalog.domain.product.Product;
+import com.spacefit.catalog.domain.product.ProductImage;
+import com.spacefit.catalog.domain.product.ProductVariant;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import org.hibernate.annotations.BatchSize;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+@Entity
+@Table(name = "product", schema = "catalog")
+class ProductEntity {
+
+	@Id private UUID id;
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "category_id", nullable = false) private CategoryEntity category;
+	@Column(nullable = false, length = 180) private String name;
+	@Column(length = 4000) private String description;
+	@Column(length = 120) private String brand;
+	@Column(nullable = false, precision = 19, scale = 2) private BigDecimal price;
+	@Column(name = "promotional_price", precision = 19, scale = 2) private BigDecimal promotionalPrice;
+	@Column(nullable = false) private boolean active;
+	@Column(nullable = false) private boolean featured;
+	@Column(name = "created_at", nullable = false, updatable = false) private Instant createdAt;
+	@Column(name = "updated_at", nullable = false) private Instant updatedAt;
+	@Version @Column(nullable = false) private long version;
+
+	@OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+	@BatchSize(size = 50)
+	private Set<ProductVariantEntity> variants = new LinkedHashSet<>();
+
+	@OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
+	@BatchSize(size = 50)
+	private Set<ProductImageEntity> images = new LinkedHashSet<>();
+
+	protected ProductEntity() {}
+
+	ProductEntity(Product product, CategoryEntity category) {
+		id = product.id();
+		version = product.version();
+		apply(product, category);
+	}
+
+	void apply(Product product, CategoryEntity category) {
+		this.category = category;
+		name = product.name();
+		description = product.description();
+		brand = product.brand();
+		price = product.price();
+		promotionalPrice = product.promotionalPrice();
+		active = product.active();
+		featured = product.featured();
+		createdAt = product.createdAt();
+		updatedAt = product.updatedAt();
+		syncVariants(product.variants());
+		syncImages(product.images());
+	}
+
+	private void syncVariants(java.util.List<ProductVariant> source) {
+		var existing = variants.stream().collect(Collectors.toMap(ProductVariantEntity::id, Function.identity()));
+		var sourceIds = source.stream().map(ProductVariant::id).collect(Collectors.toCollection(HashSet::new));
+		variants.removeIf(entity -> !sourceIds.contains(entity.id()));
+		source.forEach(variant -> {
+			ProductVariantEntity entity = existing.get(variant.id());
+			if (entity == null) variants.add(new ProductVariantEntity(this, variant));
+			else entity.apply(variant);
+		});
+	}
+
+	private void syncImages(java.util.List<ProductImage> source) {
+		var existing = images.stream().collect(Collectors.toMap(ProductImageEntity::id, Function.identity()));
+		var sourceIds = source.stream().map(ProductImage::id).collect(Collectors.toCollection(HashSet::new));
+		images.removeIf(entity -> !sourceIds.contains(entity.id()));
+		source.forEach(image -> {
+			ProductImageEntity entity = existing.get(image.id());
+			if (entity == null) images.add(new ProductImageEntity(this, image));
+			else entity.apply(image);
+		});
+	}
+
+	UUID id() { return id; }
+	CategoryEntity category() { return category; }
+	String name() { return name; }
+	String description() { return description; }
+	String brand() { return brand; }
+	BigDecimal price() { return price; }
+	BigDecimal promotionalPrice() { return promotionalPrice; }
+	boolean active() { return active; }
+	boolean featured() { return featured; }
+	Instant createdAt() { return createdAt; }
+	Instant updatedAt() { return updatedAt; }
+	long version() { return version; }
+	java.util.List<ProductVariantEntity> variants() { return variants.stream().sorted(Comparator.comparing(ProductVariantEntity::id)).toList(); }
+	java.util.List<ProductImageEntity> images() { return images.stream().sorted(Comparator.comparingInt(ProductImageEntity::position)).toList(); }
+}

@@ -1,0 +1,56 @@
+package com.spacefit.catalog.infrastructure.persistence;
+
+import com.spacefit.catalog.domain.category.Category;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import org.hibernate.annotations.BatchSize;
+
+import java.time.Instant;
+import java.util.UUID;
+
+@Entity
+@Table(name = "category", schema = "catalog")
+@BatchSize(size = 50)
+class CategoryEntity {
+
+	@Id private UUID id;
+	@Column(nullable = false, length = 120) private String name;
+	@Column(name = "normalized_name", nullable = false, length = 120) private String normalizedName;
+	@Column(length = 500) private String description;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "parent_id") private CategoryEntity parent;
+	@Column(nullable = false) private boolean active;
+	@Column(name = "created_at", nullable = false, updatable = false) private Instant createdAt;
+	@Column(name = "updated_at", nullable = false) private Instant updatedAt;
+
+	protected CategoryEntity() {}
+
+	CategoryEntity(Category category, CategoryEntity parent) {
+		this.id = category.id();
+		apply(category, parent);
+	}
+
+	void apply(Category category, CategoryEntity parent) {
+		name = category.name();
+		normalizedName = category.normalizedName();
+		description = category.description();
+		this.parent = parent;
+		active = category.active();
+		createdAt = category.createdAt();
+		updatedAt = category.updatedAt();
+	}
+
+	UUID id() { return id; }
+	String name() { return name; }
+	String description() { return description; }
+	CategoryEntity parent() { return parent; }
+	UUID parentId() { return parent == null ? null : parent.id; }
+	boolean active() { return active; }
+	Instant createdAt() { return createdAt; }
+	Instant updatedAt() { return updatedAt; }
+}

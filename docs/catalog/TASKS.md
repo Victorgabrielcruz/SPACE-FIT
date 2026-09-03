@@ -29,13 +29,13 @@
 
 ## 3. Infrastructure
 
-- [ ] Criar packages/ports/adapters/repositories internos.
-- [ ] Implementar JPA mappings lazy/projections/specifications.
-- [ ] Implementar pessimistic lock Stock e lock de hierarchy/images.
-- [ ] Implementar label sequence adapter.
-- [ ] Traduzir constraint violations por nome.
-- [ ] Evitar N+1 em public/admin details.
-- [ ] Integrar Clock/CurrentActor/AuditApi.
+- [x] Criar packages/ports/adapters/repositories internos.
+- [x] Implementar JPA mappings lazy/projections/specifications.
+- [x] Implementar pessimistic lock Stock e lock de hierarchy/images.
+- [x] Implementar label sequence adapter.
+- [x] Traduzir constraint violations por nome.
+- [x] Evitar N+1 em public/admin details.
+- [x] Integrar Clock/CurrentActor/AuditApi.
 
 ## 4. API
 
