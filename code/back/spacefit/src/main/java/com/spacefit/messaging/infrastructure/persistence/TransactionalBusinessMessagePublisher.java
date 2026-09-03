@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
+import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -28,9 +29,17 @@ class TransactionalBusinessMessagePublisher implements BusinessMessagePublisher 
 	@Override
 	@Transactional
 	public UUID publish(String eventType, int version, UUID correlationId, UUID aggregateId, Object payload) {
+		return publish(UUID.randomUUID(), eventType, version, clock.instant(),
+				correlationId, aggregateId, payload);
+	}
+
+	@Override
+	@Transactional
+	public UUID publish(UUID eventId, String eventType, int version, Instant occurredAt,
+			UUID correlationId, UUID aggregateId, Object payload) {
 		Objects.requireNonNull(payload, "Message payload is required");
 		JsonNode tree = mapper.valueToTree(payload);
-		EventEnvelope envelope = new EventEnvelope(UUID.randomUUID(), eventType, version, clock.instant(),
+		EventEnvelope envelope = new EventEnvelope(eventId, eventType, version, occurredAt,
 				correlationId, aggregateId, tree);
 		try {
 			messages.save(new OutboundMessageEntity(envelope, mapper.writeValueAsString(tree)));

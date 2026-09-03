@@ -20,6 +20,7 @@ import com.spacefit.identity.domain.user.NormalizedEmail;
 import com.spacefit.identity.domain.user.User;
 import com.spacefit.messaging.BusinessMessagePublisher;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -172,6 +173,14 @@ final class ApplicationTestFixtures {
 			publications++;
 			lastEventType = eventType;
 			return UUID.randomUUID();
+		}
+
+		@Override
+		public UUID publish(UUID eventId, String eventType, int version, Instant occurredAt,
+				UUID correlationId, UUID aggregateId, Object payload) {
+			publications++;
+			lastEventType = eventType;
+			return eventId;
 		}
 
 		int publications() { return publications; }

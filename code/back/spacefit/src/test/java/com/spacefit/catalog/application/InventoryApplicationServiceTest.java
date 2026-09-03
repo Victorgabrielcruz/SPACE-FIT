@@ -1,6 +1,7 @@
 package com.spacefit.catalog.application;
 
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
+import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.StockMovementRepository;
 import com.spacefit.catalog.application.port.StockRepository;
 import com.spacefit.catalog.domain.DomainValidationException;
@@ -18,6 +19,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -31,19 +33,22 @@ class InventoryApplicationServiceTest {
 		StockRepository stocks = mock(StockRepository.class);
 		StockMovementRepository movements = mock(StockMovementRepository.class);
 		CatalogIdGenerator ids = mock(CatalogIdGenerator.class);
+		CatalogEventPublisher events = mock(CatalogEventPublisher.class);
 		Stock stock = Stock.create(UUID.randomUUID(), UUID.randomUUID(), NOW);
 		when(stocks.findByVariantIdForUpdate(stock.productVariantId())).thenReturn(Optional.of(stock));
 		when(ids.generate()).thenReturn(UUID.randomUUID());
 		when(stocks.save(stock)).thenReturn(stock);
 		when(movements.save(any(StockMovement.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-		var result = service(stocks, movements, ids).record(stock.productVariantId(),
+		var result = new InventoryApplicationService(stocks, movements, ids, events,
+				Clock.fixed(NOW.plusSeconds(1), ZoneOffset.UTC)).record(stock.productVariantId(),
 				StockMovementType.ENTRY, 10, null, null, null, UUID.randomUUID());
 
 		assertEquals(10, stock.quantity());
 		assertEquals(StockMovementType.ENTRY, result.type());
 		verify(stocks).save(stock);
 		verify(movements).save(any(StockMovement.class));
+		verify(events).stockChanged(eq(stock), any(StockMovement.class));
 	}
 
 	@Test
@@ -70,6 +75,7 @@ class InventoryApplicationServiceTest {
 		when(stocks.save(stock)).thenReturn(stock);
 		when(movements.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
 		InventoryApplicationService service = new InventoryApplicationService(stocks, movements, ids,
+				mock(CatalogEventPublisher.class),
 				Clock.fixed(NOW.plusSeconds(2), ZoneOffset.UTC));
 
 		service.adjust(stock.productVariantId(), 3, "Contagem", UUID.randomUUID());
@@ -82,6 +88,7 @@ class InventoryApplicationServiceTest {
 	private static InventoryApplicationService service(StockRepository stocks,
 			StockMovementRepository movements, CatalogIdGenerator ids) {
 		return new InventoryApplicationService(stocks, movements, ids,
+				mock(CatalogEventPublisher.class),
 				Clock.fixed(NOW.plusSeconds(1), ZoneOffset.UTC));
 	}
 }

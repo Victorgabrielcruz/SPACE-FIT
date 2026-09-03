@@ -5,6 +5,7 @@ import com.spacefit.catalog.application.model.ReservationCommand;
 import com.spacefit.catalog.application.model.ReservationView;
 import com.spacefit.catalog.application.model.StockItemInput;
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
+import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.StockMovementRepository;
 import com.spacefit.catalog.application.port.StockRepository;
 import com.spacefit.catalog.application.port.StockReservationRepository;
@@ -37,15 +38,17 @@ public class StockReservationApplicationService {
 	private final StockRepository stocks;
 	private final StockMovementRepository movements;
 	private final CatalogIdGenerator ids;
+	private final CatalogEventPublisher events;
 	private final Clock clock;
 
 	public StockReservationApplicationService(StockReservationRepository reservations,
 			StockRepository stocks, StockMovementRepository movements,
-			CatalogIdGenerator ids, Clock clock) {
+			CatalogIdGenerator ids, CatalogEventPublisher events, Clock clock) {
 		this.reservations = reservations;
 		this.stocks = stocks;
 		this.movements = movements;
 		this.ids = ids;
+		this.events = events;
 		this.clock = clock;
 	}
 
@@ -70,7 +73,10 @@ public class StockReservationApplicationService {
 		}
 		stocks.saveAll(lockedStocks.values());
 		movements.saveAll(createdMovements);
-		return ReservationView.from(reservations.save(reservation));
+		StockReservation saved = reservations.save(reservation);
+		publishStockChanges(lockedStocks, createdMovements);
+		events.stockReserved(saved);
+		return ReservationView.from(saved);
 	}
 
 	@Transactional
@@ -94,7 +100,9 @@ public class StockReservationApplicationService {
 		reservation.consume(now);
 		stocks.saveAll(lockedStocks.values());
 		movements.saveAll(createdMovements);
-		return ReservationView.from(reservations.save(reservation));
+		StockReservation saved = reservations.save(reservation);
+		publishStockChanges(lockedStocks, createdMovements);
+		return ReservationView.from(saved);
 	}
 
 	@Transactional
@@ -118,7 +126,10 @@ public class StockReservationApplicationService {
 		reservation.release(now);
 		stocks.saveAll(lockedStocks.values());
 		movements.saveAll(createdMovements);
-		return ReservationView.from(reservations.save(reservation));
+		StockReservation saved = reservations.save(reservation);
+		publishStockChanges(lockedStocks, createdMovements);
+		events.stockReleased(saved, "REQUESTED");
+		return ReservationView.from(saved);
 	}
 
 	@Transactional
@@ -146,7 +157,14 @@ public class StockReservationApplicationService {
 		}
 		stocks.saveAll(lockedStocks.values());
 		movements.saveAll(createdMovements);
+		publishStockChanges(lockedStocks, createdMovements);
 		return createdMovements.stream().map(MovementView::from).toList();
+	}
+
+	private void publishStockChanges(Map<UUID, Stock> stocksByVariant,
+			Collection<StockMovement> createdMovements) {
+		createdMovements.forEach(movement ->
+				events.stockChanged(stocksByVariant.get(movement.productVariantId()), movement));
 	}
 
 	private static void requireSameCounterSaleItems(List<StockMovement> existing,

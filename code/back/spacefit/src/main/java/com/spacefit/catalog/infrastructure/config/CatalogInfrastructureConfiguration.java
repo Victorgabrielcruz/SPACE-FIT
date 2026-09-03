@@ -7,6 +7,8 @@ import com.spacefit.catalog.application.LabelApplicationService;
 import com.spacefit.catalog.application.ProductApplicationService;
 import com.spacefit.catalog.application.StockReservationApplicationService;
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
+import com.spacefit.catalog.application.port.CatalogEventIdGenerator;
+import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.CategoryRepository;
 import com.spacefit.catalog.application.port.LabelRepository;
 import com.spacefit.catalog.application.port.LabelSequence;
@@ -30,6 +32,11 @@ public class CatalogInfrastructureConfiguration {
 	}
 
 	@Bean
+	CatalogEventIdGenerator catalogEventIdGenerator() {
+		return UUID::randomUUID;
+	}
+
+	@Bean
 	@ConditionalOnMissingBean(Clock.class)
 	Clock catalogClock() {
 		return Clock.systemUTC();
@@ -43,21 +50,24 @@ public class CatalogInfrastructureConfiguration {
 
 	@Bean
 	ProductApplicationService productApplicationService(ProductRepository products,
-			CategoryRepository categories, StockRepository stocks, CatalogIdGenerator ids, Clock clock) {
-		return new ProductApplicationService(products, categories, stocks, ids, clock);
+			CategoryRepository categories, StockRepository stocks, CatalogIdGenerator ids,
+			CatalogEventPublisher events, Clock clock) {
+		return new ProductApplicationService(products, categories, stocks, ids, events, clock);
 	}
 
 	@Bean
 	InventoryApplicationService inventoryApplicationService(StockRepository stocks,
-			StockMovementRepository movements, CatalogIdGenerator ids, Clock clock) {
-		return new InventoryApplicationService(stocks, movements, ids, clock);
+			StockMovementRepository movements, CatalogIdGenerator ids,
+			CatalogEventPublisher events, Clock clock) {
+		return new InventoryApplicationService(stocks, movements, ids, events, clock);
 	}
 
 	@Bean
 	StockReservationApplicationService stockReservationApplicationService(
 			StockReservationRepository reservations, StockRepository stocks,
-			StockMovementRepository movements, CatalogIdGenerator ids, Clock clock) {
-		return new StockReservationApplicationService(reservations, stocks, movements, ids, clock);
+			StockMovementRepository movements, CatalogIdGenerator ids,
+			CatalogEventPublisher events, Clock clock) {
+		return new StockReservationApplicationService(reservations, stocks, movements, ids, events, clock);
 	}
 
 	@Bean

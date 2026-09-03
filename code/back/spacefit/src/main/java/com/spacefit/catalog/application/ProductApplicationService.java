@@ -10,6 +10,7 @@ import com.spacefit.catalog.application.model.UpdateProductCommand;
 import com.spacefit.catalog.application.model.VariantInput;
 import com.spacefit.catalog.application.model.VariantView;
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
+import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.CategoryRepository;
 import com.spacefit.catalog.application.port.ProductRepository;
 import com.spacefit.catalog.application.port.StockRepository;
@@ -33,14 +34,16 @@ public class ProductApplicationService {
 	private final CategoryRepository categories;
 	private final StockRepository stocks;
 	private final CatalogIdGenerator ids;
+	private final CatalogEventPublisher events;
 	private final Clock clock;
 
 	public ProductApplicationService(ProductRepository products, CategoryRepository categories,
-			StockRepository stocks, CatalogIdGenerator ids, Clock clock) {
+			StockRepository stocks, CatalogIdGenerator ids, CatalogEventPublisher events, Clock clock) {
 		this.products = products;
 		this.categories = categories;
 		this.stocks = stocks;
 		this.ids = ids;
+		this.events = events;
 		this.clock = clock;
 	}
 
@@ -56,6 +59,7 @@ public class ProductApplicationService {
 		Product saved = products.save(product);
 		stocks.saveAll(variants.stream()
 				.map(variant -> Stock.create(ids.generate(), variant.id(), now)).toList());
+		events.productCreated(saved);
 		return ProductView.from(saved);
 	}
 
@@ -71,12 +75,18 @@ public class ProductApplicationService {
 	@Transactional
 	public ProductView setActive(UUID productId, boolean active) {
 		Product product = productForUpdate(productId);
+		boolean previouslyActive = product.active();
 		if (active) {
 			product.activate(clock.instant());
 		} else {
 			product.deactivate(clock.instant());
 		}
-		return ProductView.from(products.save(product));
+		Product saved = products.save(product);
+		if (previouslyActive != saved.active()) {
+			if (saved.active()) events.productActivated(saved);
+			else events.productDeactivated(saved, null);
+		}
+		return ProductView.from(saved);
 	}
 
 	@Transactional

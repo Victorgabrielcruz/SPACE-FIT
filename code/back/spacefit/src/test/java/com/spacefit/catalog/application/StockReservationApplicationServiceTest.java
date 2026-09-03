@@ -3,6 +3,7 @@ package com.spacefit.catalog.application;
 import com.spacefit.catalog.application.model.ReservationCommand;
 import com.spacefit.catalog.application.model.StockItemInput;
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
+import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.StockMovementRepository;
 import com.spacefit.catalog.application.port.StockRepository;
 import com.spacefit.catalog.application.port.StockReservationRepository;
@@ -27,7 +28,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class StockReservationApplicationServiceTest {
@@ -54,6 +57,8 @@ class StockReservationApplicationServiceTest {
 		assertEquals(2, stockA.reservedQuantity());
 		assertEquals(1, stockB.reservedQuantity());
 		verify(fixtures.movements).saveAll(org.mockito.ArgumentMatchers.argThat(value -> value.size() == 2));
+		verify(fixtures.events).stockReserved(any(StockReservation.class));
+		verify(fixtures.events, org.mockito.Mockito.times(2)).stockChanged(any(Stock.class), any(StockMovement.class));
 	}
 
 	@Test
@@ -90,6 +95,7 @@ class StockReservationApplicationServiceTest {
 
 		assertEquals(existing.id(), result.id());
 		verify(fixtures.stocks, never()).findByVariantIdsForUpdate(any());
+		verify(fixtures.events, never()).stockReserved(any());
 	}
 
 	@Test
@@ -107,9 +113,11 @@ class StockReservationApplicationServiceTest {
 				com.spacefit.catalog.domain.stock.StockMovement.record(first.getFirst().id(), variantId,
 						com.spacefit.catalog.domain.stock.StockMovementType.COUNTER_SALE, 2,
 						5, 3, 0, 0, "COUNTER_SALE", saleId, null, null, NOW.plusSeconds(2))));
+		clearInvocations(fixtures.events);
 		fixtures.service.consumeCounterSale(saleId, List.of(new StockItemInput(variantId, 2)), null);
 
 		assertEquals(3, stock.quantity());
+		verifyNoInteractions(fixtures.events);
 	}
 
 	private static Stock stocked(UUID variantId, long amount) {
@@ -123,13 +131,14 @@ class StockReservationApplicationServiceTest {
 		final StockRepository stocks = mock(StockRepository.class);
 		final StockMovementRepository movements = mock(StockMovementRepository.class);
 		final CatalogIdGenerator ids = mock(CatalogIdGenerator.class);
+		final CatalogEventPublisher events = mock(CatalogEventPublisher.class);
 		final StockReservationApplicationService service;
 
 		Fixtures() {
 			when(ids.generate()).thenAnswer(invocation -> UUID.randomUUID());
 			when(stocks.saveAll(any())).thenAnswer(invocation -> List.copyOf((Collection<Stock>) invocation.getArgument(0)));
 			when(movements.saveAll(any())).thenAnswer(invocation -> List.copyOf((Collection<StockMovement>) invocation.getArgument(0)));
-			service = new StockReservationApplicationService(reservations, stocks, movements, ids,
+			service = new StockReservationApplicationService(reservations, stocks, movements, ids, events,
 					Clock.fixed(NOW.plusSeconds(2), ZoneOffset.UTC));
 		}
 	}

@@ -7,6 +7,7 @@ import com.spacefit.catalog.application.LabelApplicationService;
 import com.spacefit.catalog.application.ProductApplicationService;
 import com.spacefit.catalog.application.StockReservationApplicationService;
 import com.spacefit.catalog.application.port.CategoryRepository;
+import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.LabelRepository;
 import com.spacefit.catalog.application.port.LabelSequence;
 import com.spacefit.catalog.application.port.ProductRepository;
@@ -36,13 +37,16 @@ class CatalogInfrastructureConfigurationTest {
 		StockReservationRepository reservations = mock(StockReservationRepository.class);
 		LabelRepository labels = mock(LabelRepository.class);
 		LabelSequence sequence = mock(LabelSequence.class);
+		CatalogEventPublisher events = mock(CatalogEventPublisher.class);
 
 		assertEquals(ZoneOffset.UTC, clock.getZone());
 		assertNotEquals(ids.generate(), ids.generate());
+		assertNotEquals(configuration.catalogEventIdGenerator().generate(),
+				configuration.catalogEventIdGenerator().generate());
 		assertInstanceOf(CategoryApplicationService.class, configuration.categoryApplicationService(categories, products, ids, clock));
-		assertInstanceOf(ProductApplicationService.class, configuration.productApplicationService(products, categories, stocks, ids, clock));
-		assertInstanceOf(InventoryApplicationService.class, configuration.inventoryApplicationService(stocks, movements, ids, clock));
-		assertInstanceOf(StockReservationApplicationService.class, configuration.stockReservationApplicationService(reservations, stocks, movements, ids, clock));
+		assertInstanceOf(ProductApplicationService.class, configuration.productApplicationService(products, categories, stocks, ids, events, clock));
+		assertInstanceOf(InventoryApplicationService.class, configuration.inventoryApplicationService(stocks, movements, ids, events, clock));
+		assertInstanceOf(StockReservationApplicationService.class, configuration.stockReservationApplicationService(reservations, stocks, movements, ids, events, clock));
 		assertInstanceOf(LabelApplicationService.class, configuration.labelApplicationService(labels, products, sequence, ids, clock));
 		assertInstanceOf(CatalogQueryService.class, configuration.catalogQueryService(products, stocks, labels));
 	}

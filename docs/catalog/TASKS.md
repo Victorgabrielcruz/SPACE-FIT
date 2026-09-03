@@ -62,12 +62,12 @@
 
 ## 6. Events
 
-- [ ] Criar ProductCreated/Activated/Deactivated v1.
-- [ ] Criar StockReserved/Released/Changed v1.
-- [ ] Publicar somente após mudança válida/commit.
-- [ ] Incluir movementId/eventId/correlation sem entities.
-- [ ] Externalizar eventos selecionados via registry/SNS.
-- [ ] Testar duplicatas e payload sem cost sensível desnecessário.
+- [x] Criar ProductCreated/Activated/Deactivated v1.
+- [x] Criar StockReserved/Released/Changed v1.
+- [x] Publicar somente após mudança válida/commit.
+- [x] Incluir movementId/eventId/correlation sem entities.
+- [x] Externalizar eventos selecionados via registry/SNS.
+- [x] Testar duplicatas e payload sem cost sensível desnecessário.
 
 ## 7. Security
 

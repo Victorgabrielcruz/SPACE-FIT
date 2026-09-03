@@ -52,12 +52,32 @@ Resources:
         deadLetterTargetArn: !GetAtt IdentityRegistrationDlq.Arn
         maxReceiveCount: 5
 
+  ReportingDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${Environment}-spacefit-reporting-dlq-v1'
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+
+  ReportingQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${Environment}-spacefit-reporting-v1'
+      MessageRetentionPeriod: 345600
+      ReceiveMessageWaitTimeSeconds: 20
+      VisibilityTimeout: 60
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt ReportingDlq.Arn
+        maxReceiveCount: 5
+
   TopicToQueuesPolicy:
     Type: AWS::SQS::QueuePolicy
     Properties:
       Queues:
         - !Ref CustomerRegistrationQueue
         - !Ref IdentityRegistrationQueue
+        - !Ref ReportingQueue
       PolicyDocument:
         Version: '2012-10-17'
         Statement:
@@ -69,6 +89,7 @@ Resources:
             Resource:
               - !GetAtt CustomerRegistrationQueue.Arn
               - !GetAtt IdentityRegistrationQueue.Arn
+              - !GetAtt ReportingQueue.Arn
             Condition:
               ArnEquals:
                 aws:SourceArn: !Ref BusinessEventsTopic
@@ -98,6 +119,21 @@ Resources:
           - customer.registered
           - customer.registration-failed
 
+  ReportingSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref BusinessEventsTopic
+      Protocol: sqs
+      Endpoint: !GetAtt ReportingQueue.Arn
+      RawMessageDelivery: true
+      FilterPolicyScope: MessageAttributes
+      FilterPolicy:
+        eventType:
+          - StockChanged
+          - ProductCreated
+          - ProductActivated
+          - ProductDeactivated
+
 Outputs:
   TopicArn:
     Value: !Ref BusinessEventsTopic
@@ -109,3 +145,7 @@ Outputs:
     Value: !Ref IdentityRegistrationQueue
   IdentityRegistrationQueueArn:
     Value: !GetAtt IdentityRegistrationQueue.Arn
+  ReportingQueueUrl:
+    Value: !Ref ReportingQueue
+  ReportingQueueArn:
+    Value: !GetAtt ReportingQueue.Arn

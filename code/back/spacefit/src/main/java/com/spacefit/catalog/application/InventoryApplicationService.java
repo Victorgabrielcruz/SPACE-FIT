@@ -6,6 +6,7 @@ import com.spacefit.catalog.application.model.PageRequest;
 import com.spacefit.catalog.application.model.PageResult;
 import com.spacefit.catalog.application.model.StockView;
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
+import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.StockMovementRepository;
 import com.spacefit.catalog.application.port.StockRepository;
 import com.spacefit.catalog.domain.DomainValidationException;
@@ -26,13 +27,15 @@ public class InventoryApplicationService {
 	private final StockRepository stocks;
 	private final StockMovementRepository movements;
 	private final CatalogIdGenerator ids;
+	private final CatalogEventPublisher events;
 	private final Clock clock;
 
 	public InventoryApplicationService(StockRepository stocks, StockMovementRepository movements,
-			CatalogIdGenerator ids, Clock clock) {
+			CatalogIdGenerator ids, CatalogEventPublisher events, Clock clock) {
 		this.stocks = stocks;
 		this.movements = movements;
 		this.ids = ids;
+		this.events = events;
 		this.clock = clock;
 	}
 
@@ -49,16 +52,20 @@ public class InventoryApplicationService {
 			default -> throw new DomainValidationException(
 					"Movement type must be executed by its dedicated business operation");
 		};
-		stocks.save(stock);
-		return MovementView.from(movements.save(movement));
+		Stock savedStock = stocks.save(stock);
+		StockMovement savedMovement = movements.save(movement);
+		events.stockChanged(savedStock, savedMovement);
+		return MovementView.from(savedMovement);
 	}
 
 	@Transactional
 	public MovementView adjust(UUID variantId, long targetQuantity, String reason, UUID actorId) {
 		Stock stock = stockForUpdate(variantId);
 		StockMovement movement = stock.adjust(ids.generate(), targetQuantity, reason, actorId, clock.instant());
-		stocks.save(stock);
-		return MovementView.from(movements.save(movement));
+		Stock savedStock = stocks.save(stock);
+		StockMovement savedMovement = movements.save(movement);
+		events.stockChanged(savedStock, savedMovement);
+		return MovementView.from(savedMovement);
 	}
 
 	@Transactional

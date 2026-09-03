@@ -1,2 +1,4 @@
-@org.springframework.modulith.ApplicationModule(displayName = "Catalog", allowedDependencies = {"shared"})
+@org.springframework.modulith.ApplicationModule(
+		displayName = "Catalog",
+		allowedDependencies = {"messaging", "shared"})
 package com.spacefit.catalog;

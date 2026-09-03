@@ -3,6 +3,7 @@ package com.spacefit.catalog.application;
 import com.spacefit.catalog.application.model.CreateProductCommand;
 import com.spacefit.catalog.application.model.VariantInput;
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
+import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.CategoryRepository;
 import com.spacefit.catalog.application.port.ProductRepository;
 import com.spacefit.catalog.application.port.StockRepository;
@@ -25,6 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class ProductApplicationServiceTest {
@@ -37,6 +39,7 @@ class ProductApplicationServiceTest {
 		CategoryRepository categories = mock(CategoryRepository.class);
 		StockRepository stocks = mock(StockRepository.class);
 		CatalogIdGenerator ids = mock(CatalogIdGenerator.class);
+		CatalogEventPublisher events = mock(CatalogEventPublisher.class);
 		Category category = category();
 		UUID productId = UUID.randomUUID();
 		UUID variantA = UUID.randomUUID();
@@ -44,7 +47,8 @@ class ProductApplicationServiceTest {
 		when(categories.findById(category.id())).thenReturn(Optional.of(category));
 		when(ids.generate()).thenReturn(productId, variantA, variantB, UUID.randomUUID(), UUID.randomUUID());
 		when(products.save(any(Product.class))).thenAnswer(invocation -> invocation.getArgument(0));
-		ProductApplicationService service = service(products, categories, stocks, ids);
+		ProductApplicationService service = new ProductApplicationService(products, categories, stocks,
+				ids, events, Clock.fixed(NOW.plusSeconds(1), ZoneOffset.UTC));
 
 		var view = service.create(new CreateProductCommand(category.id(), "Camiseta", null, null,
 				new BigDecimal("100"), new BigDecimal("80"), List.of(
@@ -54,6 +58,7 @@ class ProductApplicationServiceTest {
 		assertEquals(2, view.variants().size());
 		ArgumentCaptor<List<Stock>> stockCaptor = ArgumentCaptor.forClass(List.class);
 		verify(stocks).saveAll(stockCaptor.capture());
+		verify(events).productCreated(any(Product.class));
 		assertEquals(2, stockCaptor.getValue().size());
 		assertEquals(0, stockCaptor.getValue().getFirst().quantity());
 	}
@@ -96,9 +101,32 @@ class ProductApplicationServiceTest {
 		verify(stocks).save(any(Stock.class));
 	}
 
+	@Test
+	void repeatedProductStatusDoesNotPublishDuplicateEvent() {
+		ProductRepository products = mock(ProductRepository.class);
+		CategoryRepository categories = mock(CategoryRepository.class);
+		StockRepository stocks = mock(StockRepository.class);
+		CatalogEventPublisher events = mock(CatalogEventPublisher.class);
+		UUID productId = UUID.randomUUID();
+		Product product = Product.create(productId, category(), "Produto", null, null,
+				BigDecimal.TEN, null, List.of(com.spacefit.catalog.domain.product.ProductVariant.create(
+						UUID.randomUUID(), productId, "SKU-STATUS", "P", "M", null,
+						BigDecimal.ONE, null)), NOW);
+		when(products.findByIdForUpdate(productId)).thenReturn(Optional.of(product));
+		when(products.save(product)).thenReturn(product);
+		ProductApplicationService service = new ProductApplicationService(products, categories, stocks,
+				mock(CatalogIdGenerator.class), events,
+				Clock.fixed(NOW.plusSeconds(1), ZoneOffset.UTC));
+
+		service.setActive(productId, true);
+
+		verifyNoInteractions(events);
+	}
+
 	private static ProductApplicationService service(ProductRepository products,
 			CategoryRepository categories, StockRepository stocks, CatalogIdGenerator ids) {
 		return new ProductApplicationService(products, categories, stocks, ids,
+				mock(CatalogEventPublisher.class),
 				Clock.fixed(NOW.plusSeconds(1), ZoneOffset.UTC));
 	}
 
