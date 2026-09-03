@@ -56,7 +56,8 @@ public class IdentitySecurityConfiguration {
 						.requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/auth/registrations/*").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
-						.requestMatchers(HttpMethod.GET, "/api/v1/catalog/**").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/catalog/**", "/api/v1/categories/**",
+								"/api/v1/products/**").permitAll()
 						.requestMatchers("/api/v1/auth/session", "/api/v1/auth/logout").authenticated()
 						.requestMatchers("/api/v1/customers/**").authenticated()
 						.requestMatchers("/api/v1/admin/audit-logs/**").hasAuthority("AUDIT_READ")

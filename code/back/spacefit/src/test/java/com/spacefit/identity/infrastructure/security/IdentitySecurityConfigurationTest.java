@@ -72,6 +72,12 @@ class IdentitySecurityConfigurationTest {
 	}
 
 	@Test
+	void allowsPublicCatalogReadsWithoutAuthentication() throws Exception {
+		mvc.perform(get("/api/v1/products"))
+				.andExpect(status().isOk());
+	}
+
+	@Test
 	void deniesUnknownRoutesByDefault() throws Exception {
 		mvc.perform(get("/not-explicitly-allowed").with(user("owner")))
 				.andExpect(status().isForbidden())
@@ -181,6 +187,11 @@ class IdentitySecurityConfigurationTest {
 
 		@GetMapping("/api/v1/customers/me")
 		String customerProfile() {
+			return "ok";
+		}
+
+		@GetMapping("/api/v1/products")
+		String publicProducts() {
 			return "ok";
 		}
 

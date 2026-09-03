@@ -39,15 +39,15 @@
 
 ## 4. API
 
-- [ ] Criar DTOs públicos sem cost/inactive internos.
-- [ ] Criar DTOs admin específicos.
-- [ ] Implementar GET público categories/tree/products/detail.
-- [ ] Implementar endpoints admin Category/Product/Variant.
-- [ ] Implementar endpoints admin Image.
-- [ ] Implementar endpoints admin Stock/Movement/Adjustment.
-- [ ] Implementar endpoints admin Label/search/print-data.
-- [ ] Não criar endpoints REST de reserva/consume genéricos.
-- [ ] Padronizar paginação/filtros/400/403/404/409.
+- [x] Criar DTOs públicos sem cost/inactive internos.
+- [x] Criar DTOs admin específicos.
+- [x] Implementar GET público categories/tree/products/detail.
+- [x] Implementar endpoints admin Category/Product/Variant.
+- [x] Implementar endpoints admin Image.
+- [x] Implementar endpoints admin Stock/Movement/Adjustment.
+- [x] Implementar endpoints admin Label/search/print-data.
+- [x] Não criar endpoints REST de reserva/consume genéricos.
+- [x] Padronizar paginação/filtros/400/403/404/409.
 
 ## 5. Database
 

@@ -1,0 +1,11 @@
+# Google Stitch MCP (project-scoped).
+# Authentication is read from the STITCH_API_KEY environment variable.
+# Never commit the actual key to this file.
+[mcp_servers.stitch]
+url = "https://stitch.googleapis.com/mcp"
+enabled = true
+required = false
+startup_timeout_sec = 20
+tool_timeout_sec = 300
+env_http_headers = { "X-Goog-Api-Key" = "STITCH_API_KEY" }
+default_tools_approval_mode = "writes"

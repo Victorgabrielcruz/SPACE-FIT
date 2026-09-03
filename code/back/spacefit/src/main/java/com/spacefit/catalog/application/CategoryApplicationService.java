@@ -83,6 +83,15 @@ public class CategoryApplicationService {
 	}
 
 	@Transactional(readOnly = true)
+	public List<CategoryView> list(boolean activeOnly) {
+		return categories.findAll().stream()
+				.filter(category -> !activeOnly || category.publiclyVisible())
+				.sorted(Comparator.comparing(Category::normalizedName).thenComparing(Category::id))
+				.map(CategoryView::from)
+				.toList();
+	}
+
+	@Transactional(readOnly = true)
 	public List<CategoryTreeView> tree(boolean activeOnly) {
 		List<Category> selected = categories.findAll().stream()
 				.filter(category -> !activeOnly || category.publiclyVisible())

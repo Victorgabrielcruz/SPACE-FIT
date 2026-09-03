@@ -1,0 +1,48 @@
+package com.spacefit.catalog.api.admin;
+
+import com.spacefit.catalog.domain.stock.StockMovementType;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import org.junit.jupiter.api.Test;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class CatalogRequestValidationTest {
+
+	private final Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
+
+	@Test
+	void validatesProductAndNestedVariantBoundaries() {
+		CreateProductRequest request = new CreateProductRequest(null, " ", "x".repeat(10_001),
+				"x".repeat(121), new BigDecimal("-1.00"), new BigDecimal("1.001"),
+				List.of(new CreateVariantRequest("invalid sku", "", "", "invalid barcode!",
+						new BigDecimal("-1.00"), null)));
+
+		assertFields(request, "categoryId", "name", "description", "brand", "price", "promotionalPrice",
+				"variants[0].sku", "variants[0].color", "variants[0].size", "variants[0].barcode",
+				"variants[0].cost");
+	}
+
+	@Test
+	void validatesInventoryRequestsWithoutAcceptingActorFromTheClient() {
+		assertFields(new StockMovementRequest(null, null, 0, "x".repeat(81), null, "x".repeat(501)),
+				"productVariantId", "type", "quantity", "referenceType", "reason");
+		assertFields(new StockAdjustmentRequest(null, -1, " "),
+				"productVariantId", "targetQuantity", "reason");
+		assertTrue(validator.validate(new StockMovementRequest(UUID.randomUUID(), StockMovementType.ENTRY,
+				10, null, null, null)).isEmpty());
+	}
+
+	private void assertFields(Object request, String... expectedFields) {
+		Set<String> fields = validator.validate(request).stream()
+				.map(violation -> violation.getPropertyPath().toString()).collect(Collectors.toSet());
+		assertEquals(Set.of(expectedFields), fields);
+	}
+}

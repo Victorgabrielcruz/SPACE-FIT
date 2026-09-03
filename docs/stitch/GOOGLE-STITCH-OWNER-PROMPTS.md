@@ -10,6 +10,8 @@ Crie um segundo projeto no Google Stitch chamado `SPACE FIT — Gestão`. Não m
 2. `docs/frontend/logo-sem-fundo.png`;
 3. `docs/frontend/logo-com-fundo.png`.
 
+Compartilhe/exporte as telas em lotes de até 16 conforme [`.stitch/EXPORT-BATCHES.md`](../../.stitch/EXPORT-BATCHES.md). Use os prefixos `GT01` a `GT32` nos nomes das telas para que o MCP consiga conferi-las e retomar operações incompletas.
+
 Gere uma família de telas por vez, nesta ordem:
 
 1. estrutura, login e visão geral;

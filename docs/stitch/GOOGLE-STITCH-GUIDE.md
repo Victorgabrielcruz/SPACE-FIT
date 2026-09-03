@@ -26,6 +26,8 @@ Se o Stitch aceitar apenas uma imagem por geração, use primeiro `desing-system
 
 As telas da proprietária são um produto operacional separado. Depois de concluir ou estabilizar o storefront, use o guia [GOOGLE-STITCH-OWNER-PROMPTS.md](./GOOGLE-STITCH-OWNER-PROMPTS.md) em um segundo projeto do Stitch chamado `SPACE FIT — Gestão`.
 
+Como o Stitch limita cada compartilhamento/exportação a 16 telas selecionadas, siga os lotes definidos em [`.stitch/EXPORT-BATCHES.md`](../../.stitch/EXPORT-BATCHES.md). O limite é por operação; não é necessário reduzir o escopo nem criar projetos duplicados.
+
 ## Prompt 0 — contexto mestre
 
 Cole este prompt antes de pedir a primeira tela:

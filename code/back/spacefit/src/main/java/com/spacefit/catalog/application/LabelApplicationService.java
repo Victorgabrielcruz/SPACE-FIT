@@ -63,6 +63,13 @@ public class LabelApplicationService {
 	}
 
 	@Transactional(readOnly = true)
+	public LabelView getByVariant(UUID variantId) {
+		Objects.requireNonNull(variantId, "Variant id is required");
+		return LabelView.from(labels.findByProductVariantId(variantId)
+				.orElseThrow(() -> new CatalogResourceNotFoundException("Label for variant", variantId)));
+	}
+
+	@Transactional(readOnly = true)
 	public LabelView findByCode(String code) {
 		String normalized = new LabelCode(code).value();
 		return LabelView.from(labels.findByCode(normalized)

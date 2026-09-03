@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "ecommerce": {
+      "title": "SPACE FIT — E-commerce",
+      "projectId": null
+    },
+    "management": {
+      "title": "SPACE FIT — Gestão",
+      "projectId": null
+    }
+  },
+  "lastExportedBatch": null,
+  "screens": {}
+}
