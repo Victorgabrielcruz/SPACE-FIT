@@ -57,10 +57,10 @@
 
 ## 8. Cart-Validation
 
-- [ ] Validar UUID/quantity/limite.
-- [ ] Validar variante ativa e disponibilidade informativa.
-- [ ] Não prometer reserva ao adicionar.
-- [ ] Tratar dados Catalog ausentes/inativos.
+- [x] Validar UUID/quantity/limite.
+- [x] Validar variante ativa e disponibilidade informativa.
+- [x] Não prometer reserva ao adicionar.
+- [x] Tratar dados Catalog ausentes/inativos.
 
 ## 9. Cart-Tests
 

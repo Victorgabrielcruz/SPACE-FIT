@@ -13,6 +13,7 @@ import com.spacefit.cart.domain.cart.CartItemNotFoundException;
 import com.spacefit.cart.domain.cart.CartQuantity;
 import com.spacefit.cart.domain.cart.CartStatus;
 import com.spacefit.catalog.CatalogItemRequest;
+import com.spacefit.catalog.CatalogItemNotFoundException;
 import com.spacefit.catalog.CatalogQueryApi;
 import com.spacefit.catalog.CatalogQuote;
 import org.springframework.transaction.annotation.Transactional;
@@ -159,7 +160,14 @@ public class CartApplicationService implements CartCheckoutApi {
 		}
 		List<CatalogItemRequest> request = quantities.entrySet().stream()
 				.map(entry -> new CatalogItemRequest(entry.getKey(), entry.getValue())).toList();
-		List<CatalogQuote> response = catalog.quoteVariants(request);
+		List<CatalogQuote> response;
+		try {
+			response = catalog.quoteVariants(request);
+		} catch (CatalogItemNotFoundException exception) {
+			throw exception;
+		} catch (RuntimeException exception) {
+			throw new CatalogQuoteUnavailableException(exception);
+		}
 		if (response == null) {
 			throw new CatalogQuoteMismatchException("Catalog returned no quote response");
 		}
@@ -182,6 +190,10 @@ public class CartApplicationService implements CartCheckoutApi {
 					|| !quantities.containsKey(quote.productVariantId())) {
 				throw new CatalogQuoteMismatchException("Catalog quote contains an unexpected variant");
 			}
+			if (quote.productId() == null || quote.productName() == null || quote.productName().isBlank()
+					|| quote.sku() == null || quote.sku().isBlank()) {
+				throw new CatalogQuoteMismatchException("Catalog quote contains incomplete product data");
+			}
 			if (result.putIfAbsent(quote.productVariantId(), quote) != null) {
 				throw new CatalogQuoteMismatchException("Catalog quote contains a duplicate variant");
 			}
@@ -191,6 +203,10 @@ public class CartApplicationService implements CartCheckoutApi {
 			normalizedPrice(quote.unitPrice());
 			if (quote.availableQuantity() < 0) {
 				throw new CatalogQuoteMismatchException("Catalog availability cannot be negative");
+			}
+			if (quote.sellable() && quote.availableQuantity() < quote.requestedQuantity()) {
+				throw new CatalogQuoteMismatchException(
+						"Catalog quote cannot be sellable below the requested availability");
 			}
 		}
 		return result;
@@ -219,6 +235,9 @@ public class CartApplicationService implements CartCheckoutApi {
 	}
 
 	private static UUID requireId(UUID id, String message) {
-		return Objects.requireNonNull(id, message);
+		if (id == null) {
+			throw new DomainValidationException(message);
+		}
+		return id;
 	}
 }

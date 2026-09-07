@@ -10,6 +10,7 @@ import com.spacefit.cart.domain.cart.CartItemNotFoundException;
 import com.spacefit.cart.domain.cart.CartQuantity;
 import com.spacefit.cart.domain.cart.CartStatus;
 import com.spacefit.catalog.CatalogItemRequest;
+import com.spacefit.catalog.CatalogItemNotFoundException;
 import com.spacefit.catalog.CatalogQueryApi;
 import com.spacefit.catalog.CatalogQuote;
 import org.junit.jupiter.api.Test;
@@ -25,6 +26,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -115,6 +117,82 @@ class CartApplicationServiceTest {
 
 		assertEquals(2, cart.items().getFirst().quantity().value());
 		verify(fixtures.carts, never()).save(any());
+	}
+
+	@Test
+	void existingInactiveVariantRemainsVisibleWithAdvisoryAvailability() {
+		Fixtures fixtures = new Fixtures();
+		UUID customerId = UUID.randomUUID();
+		UUID variantId = UUID.randomUUID();
+		Cart cart = cart(customerId, variantId, 2);
+		when(fixtures.carts.findActiveByCustomerId(customerId)).thenReturn(Optional.of(cart));
+		when(fixtures.catalog.quoteVariants(any())).thenReturn(List.of(
+				quote(variantId, 2, "12.00", 20, false)));
+
+		var view = fixtures.service().getCart(customerId);
+
+		assertEquals(20, view.items().getFirst().availableQuantity());
+		assertFalse(view.items().getFirst().sellable());
+		assertEquals(new BigDecimal("24.00"), view.subtotal());
+	}
+
+	@Test
+	void missingVariantAndCatalogFailureNeverMutateTheCart() {
+		Fixtures fixtures = new Fixtures();
+		UUID customerId = UUID.randomUUID();
+		UUID variantId = UUID.randomUUID();
+		Cart cart = cart(customerId, variantId, 1);
+		when(fixtures.carts.findActiveByCustomerIdForUpdate(customerId)).thenReturn(Optional.of(cart));
+		when(fixtures.catalog.quoteVariants(any()))
+				.thenThrow(new CatalogItemNotFoundException("Variant not found"))
+				.thenThrow(new IllegalStateException("Catalog database unavailable"));
+
+		assertThrows(CatalogItemNotFoundException.class,
+				() -> fixtures.service().addItem(customerId, variantId, 1));
+		CatalogQuoteUnavailableException unavailable = assertThrows(CatalogQuoteUnavailableException.class,
+				() -> fixtures.service().addItem(customerId, variantId, 1));
+
+		assertTrue(unavailable.getCause() instanceof IllegalStateException);
+		assertEquals(1, cart.items().getFirst().quantity().value());
+		verify(fixtures.carts, never()).save(any());
+	}
+
+	@Test
+	void rejectsIncompleteOrInconsistentCatalogQuotes() {
+		Fixtures fixtures = new Fixtures();
+		UUID customerId = UUID.randomUUID();
+		UUID variantId = UUID.randomUUID();
+		Cart cart = cart(customerId, variantId, 2);
+		when(fixtures.carts.findActiveByCustomerId(customerId)).thenReturn(Optional.of(cart));
+		CatalogQuote incomplete = new CatalogQuote(null, variantId, "Camiseta", "SKU-1", null,
+				new BigDecimal("10.00"), 2, 2, true);
+		CatalogQuote wrongQuantity = quote(variantId, 3, "10.00", 3, true);
+		CatalogQuote impossibleAvailability = quote(variantId, 2, "10.00", 1, true);
+		when(fixtures.catalog.quoteVariants(any()))
+				.thenReturn(List.of(incomplete), List.of(wrongQuantity), List.of(impossibleAvailability));
+
+		assertThrows(CatalogQuoteMismatchException.class,
+				() -> fixtures.service().getCart(customerId));
+		assertThrows(CatalogQuoteMismatchException.class,
+				() -> fixtures.service().getCart(customerId));
+		assertThrows(CatalogQuoteMismatchException.class,
+				() -> fixtures.service().getCart(customerId));
+	}
+
+	@Test
+	void rejectsMissingIdentifiersAndQuantityAboveConfiguredLimitBeforeDependencies() {
+		Fixtures fixtures = new Fixtures();
+		UUID customerId = UUID.randomUUID();
+
+		assertThrows(com.spacefit.cart.domain.DomainValidationException.class,
+				() -> fixtures.service().getCart(null));
+		assertThrows(com.spacefit.cart.domain.DomainValidationException.class,
+				() -> fixtures.service().addItem(customerId, null, 1));
+		assertThrows(com.spacefit.cart.domain.cart.InvalidCartQuantityException.class,
+				() -> fixtures.service().addItem(customerId, UUID.randomUUID(), LIMIT + 1));
+
+		verify(fixtures.carts, never()).findActiveByCustomerIdForUpdate(any());
+		verify(fixtures.catalog, never()).quoteVariants(any());
 	}
 
 	@Test

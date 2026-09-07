@@ -4,6 +4,7 @@ import com.spacefit.cart.application.ActiveCartNotFoundException;
 import com.spacefit.cart.application.CartConcurrentUpdateException;
 import com.spacefit.cart.application.CartNotFoundException;
 import com.spacefit.cart.application.CatalogQuoteMismatchException;
+import com.spacefit.cart.application.CatalogQuoteUnavailableException;
 import com.spacefit.cart.application.UnauthenticatedCartException;
 import com.spacefit.cart.application.VariantUnavailableForCartException;
 import com.spacefit.cart.domain.CartConflictException;
@@ -83,10 +84,23 @@ public final class CartExceptionHandler {
 				List.of(), request);
 	}
 
-	@ExceptionHandler({CartConflictException.class, VariantUnavailableForCartException.class,
-			CatalogQuoteMismatchException.class})
+	@ExceptionHandler({CartConflictException.class, VariantUnavailableForCartException.class})
 	ResponseEntity<ApiErrorResponse> stateConflict(RuntimeException exception, HttpServletRequest request) {
 		return response(HttpStatus.CONFLICT, "CART_CONFLICT", exception.getMessage(), List.of(), request);
+	}
+
+	@ExceptionHandler(CatalogQuoteMismatchException.class)
+	ResponseEntity<ApiErrorResponse> invalidCatalogQuote(CatalogQuoteMismatchException exception,
+			HttpServletRequest request) {
+		return response(HttpStatus.BAD_GATEWAY, "CATALOG_QUOTE_INVALID",
+				"Catalog returned an invalid quote", List.of(), request);
+	}
+
+	@ExceptionHandler(CatalogQuoteUnavailableException.class)
+	ResponseEntity<ApiErrorResponse> catalogUnavailable(CatalogQuoteUnavailableException exception,
+			HttpServletRequest request) {
+		return response(HttpStatus.SERVICE_UNAVAILABLE, "CATALOG_UNAVAILABLE",
+				exception.getMessage(), List.of(), request);
 	}
 
 	@ExceptionHandler(AccessDeniedException.class)

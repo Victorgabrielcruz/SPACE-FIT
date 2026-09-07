@@ -17,8 +17,10 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -93,10 +95,46 @@ class CartControllerTest {
 						+ "\",\"unitPrice\":0.01}"))
 				.andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.error").value("INVALID_REQUEST"));
+		mvc.perform(post("/api/v1/cart/items").contentType(MediaType.APPLICATION_JSON)
+				.content("{\"productVariantId\":\"not-a-uuid\",\"quantity\":1}"))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.error").value("INVALID_REQUEST"));
+		mvc.perform(patch("/api/v1/cart/items/not-a-uuid")
+				.contentType(MediaType.APPLICATION_JSON).content("{\"quantity\":1}"))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.error").value("INVALID_REQUEST"));
 
 		verify(fixtures.carts, never()).addItem(any(), any(), org.mockito.ArgumentMatchers.anyInt());
 		verify(fixtures.carts, never()).changeItemQuantity(any(), any(),
 				org.mockito.ArgumentMatchers.anyInt());
+	}
+
+	@Test
+	void responseExposesAdvisoryAvailabilityWithoutClaimingAReservation() {
+		Set<String> fields = java.util.Arrays.stream(CartItemResponse.class.getRecordComponents())
+				.map(java.lang.reflect.RecordComponent::getName)
+				.collect(java.util.stream.Collectors.toSet());
+
+		assertTrue(fields.containsAll(Set.of("availableQuantity", "sellable")));
+		assertTrue(fields.stream().noneMatch(field -> field.toLowerCase().contains("reserv")));
+	}
+
+	@Test
+	void mapsInvalidAndUnavailableCatalogQuotesToRetryableUpstreamStatuses() throws Exception {
+		Fixtures invalid = new Fixtures(Optional.of(CUSTOMER_ID));
+		when(invalid.carts.getCart(CUSTOMER_ID))
+				.thenThrow(new com.spacefit.cart.application.CatalogQuoteMismatchException("bad quote"));
+		invalid.mvc().perform(get("/api/v1/cart"))
+				.andExpect(status().isBadGateway())
+				.andExpect(jsonPath("$.error").value("CATALOG_QUOTE_INVALID"));
+
+		Fixtures unavailable = new Fixtures(Optional.of(CUSTOMER_ID));
+		when(unavailable.carts.getCart(CUSTOMER_ID)).thenThrow(
+				new com.spacefit.cart.application.CatalogQuoteUnavailableException(
+						new IllegalStateException("down")));
+		unavailable.mvc().perform(get("/api/v1/cart"))
+				.andExpect(status().isServiceUnavailable())
+				.andExpect(jsonPath("$.error").value("CATALOG_UNAVAILABLE"));
 	}
 
 	@Test
