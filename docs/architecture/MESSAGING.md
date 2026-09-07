@@ -86,7 +86,7 @@ Não criar uma queue por evento. Uma queue representa ownership/ritmo de um cons
 | `{env}-spacefit-identity-registration-dlq-v1` | SQS DLQ | Isolar resultados de cadastro não processáveis |
 | `{env}-spacefit-reporting-v1` | SQS Standard Queue | Atualizar projeções gerenciais |
 | `{env}-spacefit-reporting-dlq-v1` | SQS DLQ | Isolar mensagens de reporting não processáveis |
-| `{env}-spacefit-notification-v1` | SQS Standard Queue | Preparar notificações/WhatsApp |
+| `{env}-spacefit-notification-v1` | SQS Standard Queue | Preparar WhatsApp e enviar e-mails operacionais da loja |
 | `{env}-spacefit-notification-dlq-v1` | SQS DLQ | Isolar falhas de notification |
 
 `{env}` é `dev`, `stg` ou `prod`. Nomes nunca misturam ambientes.
@@ -169,8 +169,8 @@ DLQ não é arquivo morto nem substitui correção.
 |---|---|
 | Customer registration queue | `identity.customer-registration-requested` |
 | Identity registration queue | `customer.registered`, `customer.registration-failed` |
-| Reporting queue | OrderConfirmed, OrderCancelled, OrderDelivered, SaleCompleted, StockChanged, ProductCreated, ProductActivated, ProductDeactivated |
-| Notification queue | OrderConfirmed, OrderReadyForPickup, OrderCancelled, OrderDelivered |
+| Reporting queue | OrderConfirmed, OrderCancelled, OrderDelivered, SaleCompleted, SaleUpdated, SaleDeleted, StockChanged, ProductCreated, ProductActivated, ProductDeactivated |
+| Notification queue | OrderConfirmed, OrderReadyForPickup, OrderCancelled, OrderDelivered, SaleCompleted, StockChanged |
 
 Filter policy usa o message attribute `eventType`. Alterar a lista exige atualizar [`EVENTS.md`](./EVENTS.md), testes de infraestrutura e configuração do ambiente.
 
@@ -497,7 +497,9 @@ Sales --> Owner : 201 SaleResponse
 @enduml
 ```
 
-Venda não usa Order online nem PickupCode. Reutiliza preço/estoque/payment/reporting através de APIs/eventos.
+Venda de balcão não usa Cart, Checkout, Order online nem PickupCode. A tela revisa os itens e chama Sales diretamente. Reutiliza preço/estoque/payment/reporting através de APIs/eventos; depois do commit, `SaleCompleted` também chega à fila Notification para envio do e-mail-recibo da loja.
+
+Edição e exclusão são exclusivas de CounterSale. `PUT /api/v1/admin/sales/{id}` aplica delta de estoque e publica `SaleUpdated`; `DELETE` faz exclusão lógica, devolve estoque e publica `SaleDeleted`. Ambas exigem `expectedVersion`, motivo e auditoria. Nenhum desses fluxos pode receber ou alterar um `orderId` online.
 
 ## 18. Tratamento de falhas parciais
 
@@ -509,7 +511,7 @@ Venda não usa Order online nem PickupCode. Reutiliza preço/estoque/payment/rep
 | Payment aprovado, handler Order falha | Payment APPROVED, Order ainda pendente, reserva mantida | registry reenvia PaymentApproved |
 | SNS indisponível | transação de negócio confirmada, publication incompleta | resubmission externalizer |
 | Reporting falha | venda/pedido válidos, dashboard atrasado | SQS retry/DLQ |
-| Notification falha | pedido válido, WhatsApp ainda não preparado | SQS retry/DLQ |
+| Notification/e-mail falha | pedido/venda/estoque continuam válidos; comunicação pendente | SQS retry/DLQ, sem rollback do negócio |
 | DeleteMessage falha após commit | mensagem reaparece | processed_message evita repetição |
 
 ## 19. Testes obrigatórios
@@ -525,4 +527,6 @@ Venda não usa Order online nem PickupCode. Reutiliza preço/estoque/payment/rep
 - PaymentRejected libera uma vez.
 - Duas reservas da última unidade: somente uma confirma.
 - Reporting/Notification local e AWS executam os mesmos handlers, nunca simultaneamente no mesmo profile.
+- OrderConfirmed e SaleCompleted duplicados não enviam dois recibos à loja.
+- StockChanged só envia alerta no cruzamento para estoque baixo e rearma após reposição.
 - Nenhum payload contém PickupCode, senha ou entidade JPA.

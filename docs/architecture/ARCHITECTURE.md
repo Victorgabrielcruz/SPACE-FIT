@@ -143,9 +143,9 @@ com.spacefit
 - `cart`: carrinho autenticado e itens ainda não reservados.
 - `order`: checkout, pedido online, snapshots, ticket, entrega e retirada.
 - `payment`: pagamentos desacoplados por provider; Fake no MVP.
-- `sales`: venda presencial/balcão.
+- `sales`: venda presencial/balcão sem checkout, incluindo correção e exclusão lógica exclusivas desse canal.
 - `reporting`: projeções gerenciais, dashboard e relatórios básicos.
-- `notification`: preparação de mensagens e integrações de comunicação.
+- `notification`: preparação de WhatsApp e envio assíncrono de recibos/alertas por e-mail à loja.
 - `shared`: contratos técnicos realmente transversais; não contém domínio de negócio genérico.
 
 Ownership, APIs e dependências completas estão em [`MODULES.md`](./MODULES.md).
@@ -443,8 +443,8 @@ Proibido:
 6. Order: aggregate, snapshots, fulfillment, ticket e checkout até pagamento pendente.
 7. Payment Fake: provider, processamento e eventos.
 8. Checkout completo: confirmação/rejeição, consumo/liberação e testes concorrentes.
-9. Notification/WhatsApp: mensagem preparada após pedido persistido/confirmado.
-10. Sales/POS: venda balcão e baixa de estoque.
+9. Notification: WhatsApp preparado e e-mails operacionais idempotentes para compra confirmada/estoque baixo.
+10. Sales/POS: venda balcão sem checkout, baixa de estoque e correções/exclusões compensadas.
 11. Reporting: projeções, dashboard, faturamento, custo e lucro estimado.
 12. SNS/SQS em profile AWS: externalização, filas, DLQs e testes de contrato.
 

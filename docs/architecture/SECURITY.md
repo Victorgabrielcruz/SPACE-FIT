@@ -191,7 +191,7 @@ Cadastro público sempre atribui CUSTOMER. Somente OWNER com `USER_MANAGE` pode 
 
 ### Sales/Payment/Reporting/Admin
 
-- `SALE_CREATE`, `SALE_READ`;
+- `SALE_CREATE`, `SALE_READ`, `SALE_UPDATE`, `SALE_DELETE`;
 - `PAYMENT_READ`, `PAYMENT_REFUND` (refund futuro);
 - `REPORT_READ`;
 - `USER_MANAGE`;
@@ -235,6 +235,8 @@ Legenda: `✓` concedida; `—` não concedida; `F` proposta futura, sem efeito 
 | ORDER_MANUAL_COMPLETE | — | — | F | ✓ |
 | SALE_CREATE | — | F | F | ✓ |
 | SALE_READ | — | F | F | ✓ |
+| SALE_UPDATE | — | — | F | ✓ |
+| SALE_DELETE | — | — | F | ✓ |
 | PAYMENT_READ | — | — | F | ✓ |
 | PAYMENT_REFUND | — | — | — | ✓ (futuro) |
 | REPORT_READ | — | — | F | ✓ |
@@ -274,7 +276,7 @@ OWNER pode, pelas permissions correspondentes:
 - gerenciar catálogo, variantes, imagens, etiquetas;
 - consultar/movimentar/ajustar estoque com auditoria;
 - gerenciar pedidos e retirada;
-- registrar venda presencial;
+- registrar, corrigir e excluir logicamente venda presencial;
 - consultar clientes quando necessário à operação;
 - consultar pagamentos, dashboard e relatórios;
 - gerenciar usuários/roles conforme regras;
@@ -292,6 +294,8 @@ Exemplos conceituais:
 createProduct       -> hasAuthority('PRODUCT_CREATE')
 adjustStock         -> hasAuthority('STOCK_ADJUST')
 createCounterSale   -> hasAuthority('SALE_CREATE')
+updateCounterSale   -> hasAuthority('SALE_UPDATE')
+deleteCounterSale   -> hasAuthority('SALE_DELETE')
 readDashboard       -> hasAuthority('REPORT_READ')
 manageUser          -> hasAuthority('USER_MANAGE')
 ```

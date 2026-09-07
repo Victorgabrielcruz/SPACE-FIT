@@ -26,7 +26,7 @@ Definir ownership, API pública, dependências e eventos de cada módulo. Esta �
 | Payment | Pagamento desacoplado | Payment, provider/status |
 | Sales | Venda presencial | CounterSale, SaleItem |
 | Reporting | Leitura gerencial | projeções de receita/custo/produto/eventos |
-| Notification | Comunicação preparada | PreparedNotification/WhatsApp message |
+| Notification | Comunicação assíncrona | PreparedNotification, WhatsApp e e-mail operacional |
 | Shared | Contratos técnicos mínimos | envelope, correlation, erro, idempotência técnica |
 
 ## 4. Catalog
@@ -227,7 +227,7 @@ O processamento pendente é disparado por evento interno do próprio Payment. N�
 
 ### Responsabilidade
 
-Registrar venda presencial concluída pelo OWNER, com snapshots e baixa imediata de estoque.
+Registrar, corrigir e excluir logicamente venda presencial pelo OWNER, com snapshots, baixa/recomposição imediata de estoque e sem passar pelo checkout online.
 
 ### Ownership
 
@@ -247,7 +247,7 @@ Inicialmente nenhuma além do REST administrativo. Reporting consome evento e n�
 
 ### Eventos publicados
 
-`SaleCompleted` e, se cancelamento/reversão entrar no MVP, `SaleCancelled`.
+`SaleCompleted`, `SaleUpdated` e `SaleDeleted`.
 
 ### Eventos consumidos
 
@@ -282,17 +282,18 @@ Nenhum evento de negócio no MVP.
 
 ### Eventos consumidos
 
-Via SQS no profile AWS ou listener local mutuamente exclusivo: `OrderConfirmed`, `OrderCancelled`, `OrderDelivered`, `SaleCompleted`, `StockChanged`, eventos de Product relevantes.
+Via SQS no profile AWS ou listener local mutuamente exclusivo: `OrderConfirmed`, `OrderCancelled`, `OrderDelivered`, `SaleCompleted`, `SaleUpdated`, `SaleDeleted`, `StockChanged`, eventos de Product relevantes.
 
 ## 12. Notification
 
 ### Responsabilidade
 
-Preparar mensagens/canais de comunicação sem tornar WhatsApp fonte oficial de pedido.
+Preparar o link WhatsApp do cliente e enviar e-mails operacionais à loja sem se tornar fonte oficial do pedido, venda ou estoque.
 
 ### Ownership
 
-- `PreparedNotification`/mensagem WhatsApp preparada;
+- `PreparedNotification` para WhatsApp e e-mail;
+- `EmailDelivery` e estado de envio/retry;
 - status de preparação e eventId processado;
 - templates versionados de canal.
 
@@ -304,7 +305,7 @@ Preparar mensagens/canais de comunicação sem tornar WhatsApp fonte oficial de 
 
 - `shared`.
 
-O payload de OrderConfirmed contém os dados mínimos para preparar a mensagem, sem PickupCode. Notification não consulta OrderRepository.
+Os payloads contêm os dados mínimos para renderizar cada comunicação, sem PickupCode ou custo. Notification não consulta repositories de Order, Sales ou Catalog.
 
 ### Eventos publicados
 
@@ -312,7 +313,7 @@ O payload de OrderConfirmed contém os dados mínimos para preparar a mensagem, 
 
 ### Eventos consumidos
 
-Via SQS ou listener local: `OrderConfirmed`, `OrderReadyForPickup`, `OrderCancelled`. No MVP apenas prepara WhatsApp para pedido confirmado; não envia mensagem oficial.
+Via SQS ou listener local: `OrderConfirmed`, `OrderReadyForPickup`, `OrderCancelled`, `SaleCompleted` e `StockChanged`. No MVP prepara WhatsApp para o cliente e envia à loja um recibo de compra confirmada e um alerta quando a variante cruza o estoque mínimo.
 
 ## 13. Shared
 

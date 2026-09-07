@@ -44,8 +44,8 @@
 
 ## 6. Cart-Events
 
-- [ ] Confirmar que não há evento sem consumer no MVP.
-- [ ] Não usar evento para conversão que exige atomicidade.
+- [x] Confirmar que não há evento sem consumer no MVP.
+- [x] Não usar evento para conversão que exige atomicidade.
 
 ## 7. Cart-Security
 

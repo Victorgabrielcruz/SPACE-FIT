@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-O módulo `sales` registra vendas presenciais/balcão realizadas por usuário autorizado. Ele reutiliza Catalog para busca/preço/custo/estoque, Payment para processamento Fake e eventos para Reporting.
+O módulo `sales` registra e mantém vendas presenciais/balcão realizadas por usuário autorizado. A venda é lançada diretamente no POS, sem carrinho e sem checkout. O módulo reutiliza Catalog para busca/preço/custo/estoque, Payment para processamento Fake e eventos para Reporting e Notification.
 
 ## 2. Decisão Online versus POS
 
@@ -12,7 +12,7 @@ Vantagem: um aggregate/relatório aparente. Desvantagem: Order acumularia cart, 
 
 ### Alternativa B: Order e CounterSale separados
 
-Vantagem: lifecycles coesos. CounterSale conclui na hora; Order possui pagamento eventual e fulfillment. Reuso ocorre nas APIs de preço/estoque/payment e eventos, não por herança.
+Vantagem: lifecycles coesos. CounterSale é registrada na hora, sem checkout; Order possui carrinho, checkout, pagamento eventual e fulfillment. Reuso ocorre nas APIs de preço/estoque/payment e eventos, não por herança.
 
 ### Escolha
 
@@ -28,14 +28,17 @@ Vantagem: lifecycles coesos. CounterSale conclui na hora; Order possui pagamento
 - pagamento Fake;
 - baixa de estoque `COUNTER_SALE`;
 - número público e evento SaleCompleted;
-- lista/detalhe administrativo.
+- lista/detalhe administrativo;
+- correção de itens/quantidades de uma venda de balcão já registrada;
+- exclusão lógica e auditável somente de venda de balcão, com recomposição de estoque e projeções.
 
 ### Não incluído
 
 - caixa fiscal/NFC-e;
 - terminal/cartão/PIX real;
 - cliente obrigatório;
-- refund/cancelamento após conclusão no primeiro MVP;
+- edição ou exclusão de pedidos/compras online;
+- hard delete de venda, movimento de estoque, pagamento ou trilha de auditoria;
 - abertura/fechamento de caixa;
 - comissão.
 
@@ -49,13 +52,16 @@ Vantagem: lifecycles coesos. CounterSale conclui na hora; Order possui pagamento
 | `saleNumber` | String | único, `VD-00000128` |
 | `actorUserId` | UUID | OWNER/authorized |
 | `paymentId` | UUID | externo Payment, único |
-| `status` | CounterSaleStatus | COMPLETED no MVP; CANCELLED reservado |
+| `status` | CounterSaleStatus | COMPLETED ou DELETED |
 | `subtotal` | BigDecimal | soma itens |
 | `discount` | BigDecimal | zero no primeiro incremento, não negativo |
 | `total` | BigDecimal | subtotal-discount |
 | `costTotalSnapshot` | BigDecimal | custo histórico |
 | `paymentMethod` | SalePaymentMethod | FAKE ativo |
 | `completedAt` | Instant | obrigatório |
+| `updatedAt` | Instant | UTC; alterado em correção/exclusão |
+| `deletedAt` | Instant? | preenchido na exclusão lógica |
+| `deletionReason` | String? | obrigatório na exclusão |
 | `createdAt` | Instant | UTC |
 | `version` | long | concorrência/admin |
 
@@ -65,7 +71,7 @@ Mesmos snapshots comerciais de OrderItem: productVariantId, productName, variant
 
 ### Enums/value objects
 
-- `CounterSaleStatus`: COMPLETED; CANCELLED reservado para reversão formal.
+- `CounterSaleStatus`: COMPLETED, DELETED.
 - `SalePaymentMethod`: FAKE; CASH/CARD/PIX somente quando registro real for definido.
 - `SaleNumber`, `SaleItemSnapshot`, Money BRL.
 
@@ -88,6 +94,9 @@ class CounterSale <<Aggregate>> {
   paymentMethod: SalePaymentMethod
   completedAt: Instant
   createdAt: Instant
+  updatedAt: Instant
+  deletedAt: Instant?
+  deletionReason: String?
   version: long
 }
 
@@ -118,17 +127,21 @@ CounterSale "1" *-- "1..*" CounterSaleItem
 8. Pagamento precisa ser aprovado antes do commit final.
 9. Payment, baixa e Sale persistem na mesma transação com Fake local.
 10. StockMovement COUNTER_SALE é criado para cada item.
-11. Snapshots não mudam depois.
-12. `SaleCompleted` só publica após commit.
-13. Falha em qualquer item reverte toda a venda.
-14. Cancelar/reverter venda concluída não é delete; exige fluxo futuro de refund/RETURN e audit.
+11. Apenas `CounterSale` pode ser editada ou excluída; `Order` online nunca é alterado por endpoints de Sales.
+12. A edição substitui o conjunto de itens, recalcula valores oficiais e aplica somente o delta de estoque em uma transação, com `expectedVersion` para concorrência.
+13. A exclusão é lógica, exige motivo, recompõe o estoque com movimentos `RETURN` referenciando a `COUNTER_SALE` e preserva o registro para auditoria.
+14. Venda `DELETED` não pode ser editada nem excluída novamente.
+15. O Payment Fake original permanece imutável; a correção administrativa da venda registra o valor antes/depois na auditoria, sem operação financeira externa. Providers reais exigirão refund/ajuste financeiro antes de permitir correção/exclusão.
+16. `SaleCompleted`, `SaleUpdated` e `SaleDeleted` só publicam após commit.
+17. Falha em qualquer item reverte toda a criação, edição ou exclusão.
 
 ## 7. Casos de uso
 
 - `SearchSaleProducts`: facade de CatalogSalesApi.
 - `CreateCounterSale`: quote, payment, consume, persist, event.
+- `UpdateCounterSale`: re-quote, validar versão, aplicar delta de estoque, persistir snapshots e publicar evento.
+- `DeleteCounterSale`: validar versão/motivo, devolver estoque, marcar `DELETED` e publicar evento.
 - `GetCounterSale`, `ListCounterSales`.
-- `CancelCounterSale` reservado, não implementado até reversão/refund.
 
 ## 8. API pública interna
 
@@ -142,6 +155,8 @@ Nenhuma necessária no MVP. Reporting consome SaleCompleted. Outros módulos nã
 | `POST /api/v1/admin/sales` | SALE_CREATE | criar/concluir venda |
 | `GET /api/v1/admin/sales` | SALE_READ | listar por data/status |
 | `GET /api/v1/admin/sales/{saleId}` | SALE_READ | detalhe/snapshots |
+| `PUT /api/v1/admin/sales/{saleId}` | SALE_UPDATE | corrigir somente venda de balcão |
+| `DELETE /api/v1/admin/sales/{saleId}` | SALE_DELETE | excluir logicamente somente venda de balcão |
 
 Request conceitual:
 
@@ -154,11 +169,11 @@ Request conceitual:
 }
 ```
 
-Sem price, cost, total, stock ou status.
+Sem price, cost, total, stock ou status. A atualização envia a lista completa corrigida, `expectedVersion` e uma razão de auditoria. A exclusão envia `expectedVersion` e razão obrigatória. Não existe rota equivalente em `/orders`.
 
 ## 10. DTOs
 
-- `CreateCounterSaleRequest`, `CounterSaleItemRequest`;
+- `CreateCounterSaleRequest`, `UpdateCounterSaleRequest`, `DeleteCounterSaleRequest`, `CounterSaleItemRequest`;
 - `CatalogSaleSearchResponse`;
 - `CounterSaleResponse`, `CounterSaleSummaryResponse`, `CounterSaleItemResponse`;
 - CUSTOMER não tem DTO/endpoint de Sales;
@@ -181,20 +196,22 @@ Create é uma transação:
 7. publish SaleCompleted;
 8. commit.
 
+Update/Delete também são transações únicas: bloqueiam a venda e os estoques envolvidos, validam `expectedVersion`, preservam o Payment Fake original, registram movimentos compensatórios/delta, mantêm o antes/depois na auditoria e só então publicam o evento correspondente. Aumentos usam `COUNTER_SALE`; reduções/exclusão usam `RETURN` com referência à venda.
+
 Nenhuma chamada de rede. Mercado futuro exigirá redesenho async antes de ativar no POS.
 
 ## 12. Eventos
 
-`SaleCompleted v1` externalizado ao SNS/Reporting com totals/cost/items snapshots mínimos. Consumer idempotente por eventId/saleId. `SaleCancelled` só quando reversão existir.
+`SaleCompleted v1`, `SaleUpdated v1` e `SaleDeleted v1` são externalizados pelo SNS. Reporting mantém as projeções dos três eventos. Notification consome `SaleCompleted` para enviar à loja um e-mail-recibo com número, itens, quantidades e totais. Consumers são idempotentes por eventId/saleId/aggregateVersion.
 
 ## 13. Segurança/auditoria
 
 - endpoints somente admin;
-- SALE_CREATE/SALE_READ;
+- SALE_CREATE/SALE_READ/SALE_UPDATE/SALE_DELETE;
 - actorUserId deriva da sessão;
 - cost nunca vem do request;
-- venda concluída gera AuditLog opcional `COUNTER_SALE_COMPLETED`/correlation;
-- futura reversão exige razão e audit;
+- conclusão, edição e exclusão geram AuditLog `COUNTER_SALE_COMPLETED`, `COUNTER_SALE_UPDATED` e `COUNTER_SALE_DELETED`;
+- edição/exclusão exigem razão, versão esperada e registram antes/depois;
 - busca label/barcode não expõe endpoint público indevido.
 
 ## 14. Exceptions
@@ -204,8 +221,9 @@ Nenhuma chamada de rede. Mercado futuro exigirá redesenho async antes de ativar
 - `CounterSaleStockUnavailableException` → 409;
 - `CounterSalePaymentRejectedException` → 409/422;
 - `CounterSaleConcurrentException` → 409;
+- `CounterSaleAlreadyDeletedException` → 409;
 - `UnsupportedSalePaymentMethodException` → 422;
-- `SaleCancellationNotSupportedException` → 409.
+- `CounterSaleCorrectionNotSupportedForProviderException` → 409.
 
 ## 15. Migrations/testes
 
@@ -221,6 +239,10 @@ Testes:
 - duas vendas última unidade: uma;
 - Fake rejected não baixa;
 - SaleCompleted duplicado não duplica Reporting;
+- edição aplica apenas o delta e publica SaleUpdated;
+- exclusão recompõe estoque, preserva auditoria e publica SaleDeleted;
+- endpoints de Sales rejeitam qualquer referência de Order online;
+- evento SaleCompleted envia um único e-mail-recibo idempotente à loja;
 - CUSTOMER 403, OWNER permitido/auditado;
 - repository/controller/integration/Modulith.
 
@@ -228,6 +250,6 @@ Testes:
 
 - Aggregate separado de Order.
 - Sem cliente obrigatório no balcão.
-- Sem cancelamento incompleto; futura reversão usa Payment refund + Stock RETURN + evento.
-- Futuro: métodos cash/card/pix, caixa, comprovante/PDF, cliente opcional, desconto autorizado e fiscal.
-
+- Não há checkout no balcão: busca, revisão e registro acontecem em um único fluxo POS.
+- Edição/exclusão administrativa existe apenas para CounterSale e usa compensação auditável; pedido online permanece imutável fora das transições próprias de Order.
+- Futuro: métodos cash/card/pix, caixa, comprovante/PDF para cliente, cliente opcional, desconto autorizado e fiscal. Provider real exigirá refund antes de habilitar correções pós-venda.

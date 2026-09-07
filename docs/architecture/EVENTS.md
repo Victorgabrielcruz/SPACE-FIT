@@ -77,12 +77,14 @@ Eventos externalizados são persistidos na outbox na mesma transação da mudan�
 | `StockReserved` | Catalog | nenhum listener obrigatório | INTERNAL |
 | `StockReservationFailed` | Catalog/Application | observabilidade futura | RESERVED |
 | `StockReleased` | Catalog | nenhum listener obrigatório | INTERNAL |
-| `StockChanged` | Catalog | Reporting | EXTERNAL |
+| `StockChanged` | Catalog | Reporting, Notification | EXTERNAL |
 | `PaymentCreated` | Payment | Payment processor interno | INTERNAL |
 | `PaymentApproved` | Payment | Order | INTERNAL |
 | `PaymentRejected` | Payment | Order | INTERNAL |
 | `PaymentRefunded` | Payment | Order, Reporting futuro | INTERNAL/RESERVED |
-| `SaleCompleted` | Sales | Reporting | EXTERNAL |
+| `SaleCompleted` | Sales | Reporting, Notification | EXTERNAL |
+| `SaleUpdated` | Sales | Reporting | EXTERNAL |
+| `SaleDeleted` | Sales | Reporting | EXTERNAL |
 | `ProductCreated` | Catalog | Reporting | EXTERNAL |
 | `ProductActivated` | Catalog | Reporting | EXTERNAL |
 | `ProductDeactivated` | Catalog | Reporting | EXTERNAL |
@@ -233,12 +235,14 @@ Contrato reservado para observabilidade futura. Se implementado, deve ser public
 |---|---|
 | Publisher | Catalog, após movimento persistido |
 | Aggregate | Stock |
-| Consumer | Reporting |
+| Consumers | Reporting, Notification |
 | Transporte | EXTERNAL |
-| Topic/queue | business topic → reporting |
-| Payload | `stockMovementId`, `productVariantId`, `movementType`, `quantity`, `previousQuantity`, `newQuantity`, `previousReservedQuantity`, `newReservedQuantity`, `availableQuantity`, `minimumStock`, `referenceType?`, `referenceId?`, `changedAt` |
-| Retry/DLQ | 5 + reporting DLQ |
+| Topic/queue | business topic → reporting e notification |
+| Payload | `stockMovementId`, `productVariantId`, `productName`, `variantDescription`, `sku`, `movementType`, `quantity`, `previousQuantity`, `newQuantity`, `previousReservedQuantity`, `newReservedQuantity`, `previousAvailableQuantity`, `availableQuantity`, `minimumStock`, `referenceType?`, `referenceId?`, `changedAt` |
+| Retry/DLQ | 5 receives; reporting/notification DLQs próprias |
 | Idempotência | `stockMovementId` e `eventId` únicos |
+
+Notification envia alerta somente quando o saldo disponível cruza de acima de `minimumStock` para `<= minimumStock`. Movimentos seguintes enquanto a variante continuar baixa não geram novo e-mail; uma reposição acima do mínimo rearma o alerta.
 
 ## 8. Eventos de Payment
 
@@ -302,14 +306,44 @@ Refund não é implementado com Fake no primeiro incremento, mas o estado/contra
 |---|---|
 | Publisher | Sales, depois de pagamento aprovado/registrado e baixa de estoque |
 | Aggregate | CounterSale |
-| Consumer | Reporting |
+| Consumers | Reporting, Notification |
 | Transporte | EXTERNAL |
-| Topic/queue | business topic → reporting |
+| Topic/queue | business topic → reporting e notification |
 | Payload | `saleId`, `saleNumber`, `actorUserId`, `subtotal`, `discount`, `total`, `costTotalSnapshot`, `currency`, `paymentMethod`, `aggregateVersion`, `completedAt`, `items[]` |
-| Retry/DLQ | 5 + reporting DLQ |
+| Retry/DLQ | 5 receives; reporting/notification DLQs próprias |
 | Idempotência | saleId/eventId únicos; projeção upsert controlado |
 
 Itens usam snapshots equivalentes aos de Order. Dados de cliente são opcionais e não entram no evento se venda balcão for anônima.
+
+Notification usa `SaleCompleted` para enviar à loja um e-mail-recibo idempotente com o canal Balcão, número, itens, quantidades e totais. O e-mail não é documento fiscal.
+
+### 9.2 SaleUpdated v1
+
+| Item | Definição |
+|---|---|
+| Publisher | Sales, após correção transacional de uma CounterSale |
+| Aggregate | CounterSale |
+| Consumer | Reporting |
+| Transporte | EXTERNAL |
+| Topic/queue | business topic → reporting |
+| Payload | mesmos snapshots financeiros/de itens de SaleCompleted, mais `aggregateVersion`, `updatedAt`, `actorUserId` e `reason` |
+| Retry/DLQ | 5 + reporting DLQ |
+| Idempotência | eventId e aplicação somente de aggregateVersion mais nova |
+
+### 9.3 SaleDeleted v1
+
+| Item | Definição |
+|---|---|
+| Publisher | Sales, após exclusão lógica e devolução de estoque de uma CounterSale |
+| Aggregate | CounterSale |
+| Consumer | Reporting |
+| Transporte | EXTERNAL |
+| Topic/queue | business topic → reporting |
+| Payload | `saleId`, `saleNumber`, `aggregateVersion`, `deletedAt`, `actorUserId`, `reason` |
+| Retry/DLQ | 5 + reporting DLQ |
+| Idempotência | eventId; projeção marca a origem como excluída uma única vez |
+
+`SaleUpdated` e `SaleDeleted` existem apenas para venda de balcão. Não há eventos equivalentes para editar ou excluir `Order` online.
 
 ## 10. Eventos de Product
 
@@ -357,8 +391,8 @@ Topic: `{env}-spacefit-business-events-v1`.
 |---|---|
 | `{env}-spacefit-customer-registration-v1` | `identity.customer-registration-requested` |
 | `{env}-spacefit-identity-registration-v1` | `customer.registered`, `customer.registration-failed` |
-| `{env}-spacefit-reporting-v1` | `OrderConfirmed`, `OrderCancelled`, `OrderDelivered`, `SaleCompleted`, `StockChanged`, `ProductCreated`, `ProductActivated`, `ProductDeactivated` |
-| `{env}-spacefit-notification-v1` | `OrderConfirmed`, `OrderReadyForPickup`, `OrderCancelled`, `OrderDelivered` |
+| `{env}-spacefit-reporting-v1` | `OrderConfirmed`, `OrderCancelled`, `OrderDelivered`, `SaleCompleted`, `SaleUpdated`, `SaleDeleted`, `StockChanged`, `ProductCreated`, `ProductActivated`, `ProductDeactivated` |
+| `{env}-spacefit-notification-v1` | `OrderConfirmed`, `OrderReadyForPickup`, `OrderCancelled`, `OrderDelivered`, `SaleCompleted`, `StockChanged` |
 
 Raw message delivery deve ser habilitado para que o body SQS seja diretamente o EventEnvelope. `eventType`, `version` e `correlationId` também são message attributes para filtro/diagnóstico.
 

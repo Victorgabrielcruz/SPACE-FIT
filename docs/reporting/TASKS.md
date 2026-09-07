@@ -12,7 +12,8 @@
 ## 2. Application
 
 - [ ] Implementar handlers OrderConfirmed/Cancelled/Delivered.
-- [ ] Implementar handler SaleCompleted.
+- [ ] Implementar handlers SaleCompleted/SaleUpdated/SaleDeleted com aggregateVersion.
+- [ ] Recalcular projeções por delta na edição e remover contribuição na exclusão lógica da venda de balcão.
 - [ ] Implementar handlers Product/Stock necessários.
 - [ ] Implementar dashboard/sales summary/top products.
 - [ ] Implementar low stock via Catalog API.
@@ -96,4 +97,3 @@
 - [ ] Segurança e limites estão corretos.
 - [ ] Migrations/testes/Modulith/SQS profile passam.
 - [ ] Documentação está atualizada.
-

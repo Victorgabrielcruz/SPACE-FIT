@@ -181,7 +181,7 @@ Referência genérica suporta `ORDER` e `COUNTER_SALE` sem FK ou dependência de
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
-| `sales.counter_sale` | id, sale_number, actor_user_id, payment_id, status, subtotal, discount, total, cost_total_snapshot, payment_method, completed_at, created_at, version | unique number/payment; checks; idx date/status/actor |
+| `sales.counter_sale` | id, sale_number, actor_user_id, payment_id, status, subtotal, discount, total, cost_total_snapshot, payment_method, completed_at, created_at, updated_at, deleted_at, deletion_reason, version | unique number/payment; checks; idx date/status/actor; exclusão lógica |
 | `sales.counter_sale_item` | id, sale_id, product_variant_id, product_name, variant_description, sku, quantity, unit_price, total_price, unit_cost_snapshot | FK sale; checks; idx sale/variant |
 
 ### 6.8 Reporting
@@ -203,8 +203,9 @@ Projeções podem ser descartadas/reconstruídas por procedimento controlado. N�
 |---|---|---|
 | `notification.prepared_notification` | id, event_id, type, channel, customer_id, reference_type, reference_id, template_version, content, status, created_at, updated_at | unique event/type/channel; idx customer/reference/status |
 | `notification.processed_message` | consumer_name, event_id, event_type, aggregate_id, processed_at | unique consumer/event |
+| `notification.email_delivery` | id, notification_id, recipient, status, attempt_count, provider_message_id, last_error_code, next_retry_at, sent_at, created_at, updated_at | unique notification; idx status/retry |
 
-`content` preparado não inclui PickupCode. Telefone da loja é configuração, não tabela obrigatória.
+`content` preparado não inclui PickupCode. Telefone e e-mail operacional da loja são configuração, não tabelas obrigatórias. O registro de entrega permite idempotência/retry sem transformar Notification em fonte oficial da compra.
 
 ### 6.10 Shared/Modulith
 

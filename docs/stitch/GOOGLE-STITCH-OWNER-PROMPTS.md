@@ -66,12 +66,13 @@ PADRÕES
 
 LIMITES DO MVP — NÃO INVENTAR
 - Pagamento disponível no MVP: provedor Fake; não desenhar integração Mercado Pago como ativa.
-- Venda de balcão é concluída imediatamente; não há caixa, fiscal, comprovante PDF, desconto livre, refund ou cancelamento pós-conclusão.
+- Venda de balcão é registrada diretamente, sem carrinho ou checkout; não há caixa, fiscal, comprovante PDF ou desconto livre.
+- Somente compras feitas no balcão podem ser editadas ou excluídas. Pedido online não oferece essas ações. Edição/exclusão exige confirmação, motivo e deixa trilha de auditoria; exclusão é lógica e recompõe o estoque.
 - Não há transportadora nem rastreamento de entrega.
 - Não há CSV/exportação de relatórios no MVP.
 - Não há edição arbitrária do catálogo de permissions.
 - Roles ativas: CUSTOMER e OWNER. EMPLOYEE e MANAGER são futuras e não devem aparecer como disponíveis.
-- Notificações WhatsApp apenas preparam texto/link; o sistema não envia mensagem automaticamente.
+- WhatsApp apenas prepara texto/link para o cliente. E-mails operacionais são enviados automaticamente à loja, via fluxo assíncrono, com recibo da compra confirmada e alerta de estoque baixo.
 - Ajustes de estoque exigem razão e auditoria.
 - O último OWNER ativo não pode ser desativado nem perder a role OWNER.
 
@@ -211,7 +212,8 @@ CANCELAMENTO
 
 NOTIFICAÇÕES
 - Mostrar status das mensagens WhatsApp preparadas e ação segura para abrir/copiar link quando disponível.
-- Deixar claro que o sistema não envia automaticamente.
+- Deixar claro que o WhatsApp não é enviado automaticamente.
+- Mostrar separadamente o status do e-mail-recibo enviado à loja, sem expor endereço completo ou corpo sensível.
 ```
 
 ## Prompt F — Venda no balcão
@@ -225,7 +227,7 @@ NOVA VENDA
 - Inclusão rápida de itens e ajuste de quantidade.
 - Resumo lateral no Desktop e resumo inferior/recolhível no Mobile.
 - Linhas com item, cor, tamanho, quantidade, preço e total.
-- Totais claros e CTA “CONCLUIR VENDA”.
+- Totais claros e CTA “REGISTRAR VENDA”. Não criar etapas, carrinho ou CTA de checkout.
 - Cliente não é obrigatório.
 - Provedor de pagamento Fake no MVP; não mostrar dinheiro, cartão ou Pix como métodos ativos.
 - Não permitir desconto manual.
@@ -242,7 +244,11 @@ ERROS
 
 HISTÓRICO
 - Lista filtrável por período e status; detalhe com snapshots dos itens, totais, usuário responsável e horário.
-- Venda concluída não oferece exclusão nem cancelamento no MVP.
+- Oferecer editar e excluir somente para registros de venda no balcão.
+- Editar abre a venda com os itens atuais, exige revisão, motivo e confirmação; a interface explica o ajuste de estoque.
+- Excluir exige motivo e confirmação reforçada; informar que o estoque será recomposto e que a operação ficará na auditoria.
+- Nunca mostrar essas ações em pedidos/compras online.
+- Mostrar o status do e-mail-recibo da loja após o registro, sem tratar o e-mail como comprovante fiscal.
 ```
 
 ## Prompt G — Pagamentos e Relatórios

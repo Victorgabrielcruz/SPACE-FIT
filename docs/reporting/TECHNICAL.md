@@ -34,8 +34,8 @@ Revenue = soma do total das vendas válidas reconhecidas
 ```
 
 - ONLINE é reconhecida em `OrderConfirmed`;
-- POS é reconhecida em `SaleCompleted`;
-- cancellation/refund futuro subtrai somente fato antes reconhecido;
+- POS é reconhecida em `SaleCompleted`, substituída pela versão mais nova em `SaleUpdated` e removida dos totais por `SaleDeleted`;
+- cancelamento/refund de Order futuro subtrai somente fato antes reconhecido;
 - deliveryFee incluída no total pago/faturamento;
 - não contar OrderCreated/PENDING_PAYMENT;
 - não contar OrderDelivered novamente.
@@ -153,11 +153,13 @@ SalesFactItem ..> ProductSalesSummary : rebuild/update
 5. OrderCancelled só subtrai se fact estava RECOGNIZED; senão registra tombstone/version para não reconhecer evento mais antigo posterior.
 6. OrderDelivered atualiza dimensão operacional, não revenue.
 7. SaleCompleted cria fact POS.
-8. StockChanged não altera revenue; pode alimentar indicadores operacionais.
-9. Todos cálculos usam BigDecimal/scale explícita.
-10. Business date converte occurredAt para `America/Sao_Paulo`.
-11. Projection failure não reverte venda.
-12. Dashboard informa `lastUpdatedAt` e pode estar eventual.
+8. SaleUpdated substitui fact/itens POS e recalcula resumos pela diferença, somente se aggregateVersion for mais nova.
+9. SaleDeleted marca o fact POS como excluído e remove sua contribuição dos resumos sem apagar a trilha projetada.
+10. StockChanged não altera revenue; pode alimentar indicadores operacionais.
+11. Todos cálculos usam BigDecimal/scale explícita.
+12. Business date converte occurredAt para `America/Sao_Paulo`.
+13. Projection failure não reverte venda.
+14. Dashboard informa `lastUpdatedAt` e pode estar eventual.
 
 ## 7. Consumo de eventos
 
@@ -166,7 +168,7 @@ Profile local: listeners Spring Modulith chamam handlers. Profile AWS: `{env}-sp
 Eventos:
 
 - OrderConfirmed, OrderCancelled, OrderDelivered;
-- SaleCompleted;
+- SaleCompleted, SaleUpdated, SaleDeleted;
 - StockChanged;
 - ProductCreated/Activated/Deactivated.
 
@@ -180,7 +182,7 @@ Transação por mensagem:
 
 ## 8. Casos de uso
 
-- `ApplyOrderConfirmed`, `ApplyOrderCancelled`, `ApplySaleCompleted`.
+- `ApplyOrderConfirmed`, `ApplyOrderCancelled`, `ApplySaleCompleted`, `ApplySaleUpdated`, `ApplySaleDeleted`.
 - `ApplyProductEvent`, `ApplyStockChanged` quando projeção exigir.
 - `GetDashboard(period)`.
 - `GetSalesSummary(from,to,channel)`.
