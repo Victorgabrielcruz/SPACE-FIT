@@ -1,7 +1,10 @@
 package com.spacefit.catalog.api.admin;
 
 import com.spacefit.catalog.application.ProductApplicationService;
+import com.spacefit.catalog.application.ProductImageUploadService;
+import com.spacefit.catalog.application.model.ImageUploadCommand;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.PositiveOrZero;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -15,7 +18,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
@@ -25,9 +31,11 @@ import java.util.UUID;
 public class AdminImageController {
 
 	private final ProductApplicationService products;
+	private final ProductImageUploadService uploads;
 
-	public AdminImageController(ProductApplicationService products) {
+	public AdminImageController(ProductApplicationService products, ProductImageUploadService uploads) {
 		this.products = products;
+		this.uploads = uploads;
 	}
 
 	@GetMapping
@@ -41,6 +49,15 @@ public class AdminImageController {
 	@PreAuthorize("hasAuthority('IMAGE_MANAGE')")
 	public AdminImageResponse add(@PathVariable UUID productId, @Valid @RequestBody AddImageRequest request) {
 		return AdminImageResponse.from(products.addImage(productId, request.url(), request.position()));
+	}
+
+	@PostMapping(path = "/upload", consumes = "multipart/form-data")
+	@ResponseStatus(HttpStatus.CREATED)
+	@PreAuthorize("hasAuthority('IMAGE_MANAGE')")
+	public AdminImageResponse upload(@PathVariable UUID productId, @RequestParam MultipartFile file,
+			@RequestParam @PositiveOrZero int position) throws IOException {
+		return AdminImageResponse.from(uploads.upload(productId,
+				new ImageUploadCommand(file.getContentType(), file.getBytes(), position)));
 	}
 
 	@PutMapping("/{imageId}")

@@ -20,7 +20,7 @@ O módulo `catalog` é a fonte de verdade para catálogo comercial, identificaç
 ### Não incluído
 
 - carrinho, Order, Payment ou CounterSale;
-- armazenamento/upload de imagem;
+- armazenamento de objetos de imagem fora do banco (S3 em AWS; API S3 compatível no ambiente local);
 - impressão física da label;
 - múltiplos depósitos;
 - fornecedor/compra;
@@ -370,6 +370,7 @@ eventos/outbox produzidos dentro da transação do catálogo.
 ### Images
 
 - `POST /api/v1/admin/products/{id}/images`;
+- `POST /api/v1/admin/products/{id}/images/upload` (`multipart/form-data`, JPEG/PNG);
 - `GET /api/v1/admin/products/{id}/images`;
 - `PUT /api/v1/admin/products/{id}/images/{imageId}`;
 - `PUT /api/v1/admin/products/{id}/images/order`;
@@ -474,6 +475,8 @@ Schema/tabelas completos em DATABASE.md. Pontos obrigatórios:
 - Stock por Variant e reservation por referência.
 - Movement é ledger auditável; Stock é estado atual.
 - color/size texto agora, atributos configuráveis depois.
-- image URL, sem AWS S3.
+- upload JPEG/PNG validado por assinatura e tamanho, persistido em bucket S3 privado;
+- leitura pública mediada por `GET /api/v1/catalog/image-content/{storageId}`;
+- LocalStack simula a API S3 no Docker local, sem conexão com a AWS.
 - Label por variante, sem serialização unitária.
 - Futuro: depósitos, fornecedores, inventário, expiração de reserva, impressão, QR, busca avançada/cache, somente com requisito.

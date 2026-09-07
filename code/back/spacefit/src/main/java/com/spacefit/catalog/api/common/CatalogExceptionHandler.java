@@ -1,6 +1,8 @@
 package com.spacefit.catalog.api.common;
 
 import com.spacefit.catalog.application.CatalogResourceNotFoundException;
+import com.spacefit.catalog.application.CatalogImageStorageException;
+import com.spacefit.catalog.application.InvalidImageUploadException;
 import com.spacefit.catalog.application.DuplicateCatalogValueException;
 import com.spacefit.catalog.domain.CatalogConflictException;
 import com.spacefit.catalog.domain.DomainValidationException;
@@ -18,6 +20,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
@@ -53,6 +56,20 @@ public final class CatalogExceptionHandler {
 	@ExceptionHandler(DomainValidationException.class)
 	ResponseEntity<ApiErrorResponse> invalidDomain(DomainValidationException exception, HttpServletRequest request) {
 		return response(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", exception.getMessage(), List.of(), request);
+	}
+
+	@ExceptionHandler({InvalidImageUploadException.class, MaxUploadSizeExceededException.class})
+	ResponseEntity<ApiErrorResponse> invalidImage(Exception exception, HttpServletRequest request) {
+		String message = exception instanceof MaxUploadSizeExceededException
+				? "Image file exceeds the maximum allowed size" : exception.getMessage();
+		return response(HttpStatus.BAD_REQUEST, "INVALID_IMAGE_UPLOAD", message, List.of(), request);
+	}
+
+	@ExceptionHandler(CatalogImageStorageException.class)
+	ResponseEntity<ApiErrorResponse> imageStorageUnavailable(CatalogImageStorageException exception,
+			HttpServletRequest request) {
+		return response(HttpStatus.SERVICE_UNAVAILABLE, "IMAGE_STORAGE_UNAVAILABLE",
+				"Image storage is temporarily unavailable", List.of(), request);
 	}
 
 	@ExceptionHandler(CatalogResourceNotFoundException.class)

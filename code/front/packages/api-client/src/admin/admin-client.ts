@@ -269,6 +269,23 @@ export class AdminClient {
     });
   }
 
+  uploadImage(
+    productId: UUID,
+    file: File,
+    position: number,
+    signal?: AbortSignal,
+  ): Promise<AdminImageResponse> {
+    const formData = new FormData();
+    formData.append('file', file, file.name);
+    formData.append('position', String(position));
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}/images/upload`, {
+      method: 'POST',
+      formData,
+      signal,
+      timeoutMs: 30_000,
+    });
+  }
+
   updateImage(
     productId: UUID,
     imageId: UUID,

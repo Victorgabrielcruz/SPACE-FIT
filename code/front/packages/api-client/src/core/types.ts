@@ -9,6 +9,7 @@ export interface RequestOptions<TBody = unknown> {
   method?: HttpMethod | undefined;
   query?: object | undefined;
   body?: TBody | undefined;
+  formData?: FormData | undefined;
   headers?: Readonly<Record<string, string>> | undefined;
   correlationId?: string | undefined;
   signal?: AbortSignal | undefined;

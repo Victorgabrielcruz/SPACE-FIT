@@ -12,3 +12,22 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  localstack:
+    image: 'localstack/localstack:4.7.0'
+    environment:
+      SERVICES: s3
+      SPACEFIT_CATALOG_IMAGES_S3_BUCKET: spacefit-local-images
+    ports:
+      - '${SPACEFIT_LOCALSTACK_PORT:-4566}:4566'
+    volumes:
+      - './docker/localstack/init-s3.sh:/etc/localstack/init/ready.d/init-s3.sh:ro'
+      - 'spacefit_localstack_data:/var/lib/localstack'
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fsS http://localhost:4566/_localstack/health | grep -q ''"s3": "running"''']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  spacefit_localstack_data:

@@ -102,6 +102,26 @@ describe('HttpClient', () => {
     expect(calls[1]?.init?.credentials).toBe('include');
   });
 
+  it('sends multipart form data without overriding its generated content type', async () => {
+    const fetchFn = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const headers = new Headers(init?.headers);
+      expect(headers.has('Content-Type')).toBe(false);
+      expect(init?.body).toBeInstanceOf(FormData);
+      return jsonResponse({ ok: true });
+    });
+    const client = new HttpClient({ fetchFn });
+    client.setCsrfProvider({
+      getToken: async () => ({ token: 'csrf', headerName: 'X-XSRF-TOKEN', parameterName: '_csrf' }),
+      clear: () => undefined,
+    });
+    const formData = new FormData();
+    formData.append('position', '0');
+
+    await client.request('/images/upload', { method: 'POST', formData });
+
+    expect(fetchFn).toHaveBeenCalledOnce();
+  });
+
   it('cancels with a caller AbortSignal', async () => {
     const fetchFn = vi.fn(
       (_input: RequestInfo | URL, init?: RequestInit) =>

@@ -26,12 +26,13 @@ Developer --> API : localhost:8080
 @enduml
 ```
 
-Somente dois services:
+Três services compõem o ambiente local completo:
 
 - `spacefit-api`;
-- `spacefit-db`.
+- `spacefit-db`;
+- `localstack`, limitado à simulação do S3 para imagens do catálogo.
 
-Não adicionar LocalStack, S3, Redis, Elasticsearch ou outro serviço. O profile local usa a mesma outbox PostgreSQL e um transporte em processo em vez de SNS/SQS.
+Não adicionar Redis, Elasticsearch ou simulações de SNS/SQS. O profile local usa a mesma outbox PostgreSQL e um transporte em processo para mensagens; somente o armazenamento S3 é simulado pelo LocalStack.
 
 ## 3. Arquivos-alvo
 
@@ -333,3 +334,18 @@ health/smoke test
 - [ ] `docker compose up -d --build` inicia stack limpa.
 - [ ] Restart preserva dados/sessões conforme esperado.
 - [ ] Logs não expõem dados sensíveis.
+
+## 15. S3 local para imagens de catálogo
+
+O ambiente local inclui LocalStack somente com o serviço S3 habilitado. O bucket
+`spacefit-local-images` é criado por `docker/localstack/init-s3.sh`, permanece
+privado e persiste seus objetos no volume `spacefit_localstack_data`.
+
+A API recebe JPEG/PNG por `multipart/form-data`, valida tamanho e assinatura,
+grava o objeto via AWS SDK e salva no catálogo uma URL HTTP estável. Essa URL
+aponta para a própria API, que faz a leitura do bucket privado. Assim, navegador
+nenhum recebe credenciais do S3 e o frontend não depende do endpoint do LocalStack.
+
+Em AWS, `application-aws.properties` remove o endpoint local e usa a cadeia de
+credenciais temporárias do SDK. Bucket, região e URL pública são fornecidos pelo
+ambiente, e o bucket deve ser criado por infraestrutura como código.

@@ -19,6 +19,7 @@ export function ProductAssets({ product }: { product: AdminProductResponse }) {
   });
   const [editingVariantId, setEditingVariantId] = useState<string | null>(null);
   const [imageUrl, setImageUrl] = useState('');
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const [editingImageId, setEditingImageId] = useState<string | null>(null);
   const refresh = () => void qc.invalidateQueries({ queryKey: ['product', product.id] });
   const saveVariant = useMutation({
@@ -55,9 +56,12 @@ export function ProductAssets({ product }: { product: AdminProductResponse }) {
     mutationFn: () =>
       editingImageId
         ? api.admin.updateImage(product.id, editingImageId, { url: imageUrl })
-        : api.admin.addImage(product.id, { url: imageUrl, position: product.images.length }),
+        : imageFile
+          ? api.admin.uploadImage(product.id, imageFile, product.images.length)
+          : Promise.reject(new Error('Selecione uma imagem.')),
     onSuccess: () => {
       setImageUrl('');
+      setImageFile(null);
       setEditingImageId(null);
       refresh();
     },
@@ -262,16 +266,27 @@ export function ProductAssets({ product }: { product: AdminProductResponse }) {
             onSubmit={submitImage}
             style={{ gridTemplateColumns: '1fr', marginTop: 18 }}
           >
-            <Field label="URL da imagem">
-              <input
-                type="url"
-                value={imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
-                required
-              />
-            </Field>
+            {editingImageId ? (
+              <Field label="URL da imagem">
+                <input
+                  type="url"
+                  value={imageUrl}
+                  onChange={(e) => setImageUrl(e.target.value)}
+                  required
+                />
+              </Field>
+            ) : (
+              <Field label="Arquivo da imagem">
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png"
+                  onChange={(event) => setImageFile(event.target.files?.[0] ?? null)}
+                  required
+                />
+              </Field>
+            )}
             <Button type="submit" busy={saveImage.isPending}>
-              {editingImageId ? 'Salvar URL' : 'Adicionar imagem'}
+              {editingImageId ? 'Salvar URL' : 'Enviar imagem'}
             </Button>
             {editingImageId && (
               <Button
@@ -280,6 +295,7 @@ export function ProductAssets({ product }: { product: AdminProductResponse }) {
                 onClick={() => {
                   setEditingImageId(null);
                   setImageUrl('');
+                  setImageFile(null);
                 }}
               >
                 Cancelar edição

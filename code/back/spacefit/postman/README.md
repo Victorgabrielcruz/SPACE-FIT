@@ -23,7 +23,7 @@ $env:SPACEFIT_BOOTSTRAP_OWNER_PASSWORD='OwnerLocal123!'
 .\mvnw.cmd spring-boot:run
 ```
 
-O `compose.yaml` provisiona o PostgreSQL local. O Docker Desktop precisa estar ativo.
+O `compose.yaml` provisiona o PostgreSQL e um S3 compatível via LocalStack. O Docker Desktop precisa estar ativo.
 
 As credenciais acima correspondem às variáveis iniciais do environment. Troque-as nos dois lugares se desejar usar outros valores e não reutilize essas senhas fora do ambiente local.
 

@@ -57,8 +57,12 @@ export class HttpClient {
       headers.set('Accept', 'application/json');
       if (options.correlationId) headers.set('X-Correlation-ID', options.correlationId);
 
-      const hasBody = options.body !== undefined;
-      if (hasBody) headers.set('Content-Type', 'application/json');
+      if (options.body !== undefined && options.formData !== undefined) {
+        throw new Error('Use either body or formData, not both');
+      }
+      const hasJsonBody = options.body !== undefined;
+      const hasFormData = options.formData !== undefined;
+      if (hasJsonBody) headers.set('Content-Type', 'application/json');
 
       if (MUTATING_METHODS.has(method) && options.csrf !== false) {
         if (!this.csrfProvider) throw new Error('CSRF provider is not configured');
@@ -72,7 +76,8 @@ export class HttpClient {
         credentials: 'include',
         signal: controller.signal,
       };
-      if (hasBody) init.body = JSON.stringify(options.body);
+      if (hasJsonBody) init.body = JSON.stringify(options.body);
+      if (hasFormData) init.body = options.formData!;
 
       const response = await this.fetchFn(buildUrl(this.baseUrl, path, options.query), init);
       const payload = await parseResponseBody(response);
