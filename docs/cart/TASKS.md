@@ -64,30 +64,34 @@
 
 ## 9. Cart-Tests
 
-- [ ] Testar regras domain e casos de uso.
-- [ ] Testar add repetido incrementando sem duplicar.
-- [ ] Testar subtotal oficial e BigDecimal.
-- [ ] Testar preço manipulado ignorado/rejeitado.
-- [ ] Testar cart não reserva stock.
-- [ ] Testar ownership/IDOR.
-- [ ] Testar optimistic concurrency e unique active.
-- [ ] Testar conversão idempotente/expected version.
-- [ ] Testar controllers/repositories/PostgreSQL.
-- [ ] Executar module/architecture tests.
+- [x] Testar regras domain e casos de uso.
+- [x] Testar add repetido incrementando sem duplicar.
+- [x] Testar subtotal oficial e BigDecimal.
+- [x] Testar preço manipulado ignorado/rejeitado.
+- [x] Testar cart não reserva stock.
+- [x] Testar ownership/IDOR.
+- [x] Testar optimistic concurrency e unique active.
+- [x] Testar conversão idempotente/expected version.
+- [x] Testar controllers/repositories/PostgreSQL.
+- [x] Executar module/architecture tests.
 
 ## 10. Cart-Integration
 
-- [ ] Consumir CatalogQueryApi em batch, sem repository Catalog.
-- [ ] Expor CartCheckoutApi apenas ao Order.
-- [ ] Testar checkout contra cart alterado simultaneamente.
-- [ ] Testar novo cart após Order criado.
+- [x] Consumir CatalogQueryApi em batch, sem repository Catalog.
+- [ ] Expor CartCheckoutApi apenas ao Order (bloqueado até o módulo Order existir).
+- [x] Testar checkout contra cart alterado simultaneamente.
+- [ ] Testar novo cart após Order criado (bloqueado até o módulo Order existir).
 
 ## 11. Cart-Definition of Done
 
-- [ ] Carrinho próprio funciona e não reserva estoque.
-- [ ] Preços/subtotal vêm do Catalog e são apenas informativos.
-- [ ] Checkout obtém snapshot e converte atomicamente.
-- [ ] Ownership e concorrência estão cobertos.
-- [ ] DTOs/entities/repositories respeitam fronteiras.
-- [ ] Migrations/testes/Modulith passam.
-- [ ] Documentação está atualizada.
+- [x] Carrinho próprio funciona e não reserva estoque.
+- [x] Preços/subtotal vêm do Catalog e são apenas informativos.
+- [ ] Checkout obtém snapshot e converte atomicamente com Order (bloqueado até o módulo Order existir).
+- [x] Ownership e concorrência estão cobertos.
+- [x] DTOs/entities/repositories respeitam fronteiras.
+- [x] Migrations/testes/Modulith passam.
+- [x] Documentação está atualizada.
+
+As pendências restantes pertencem à orquestração transacional do módulo Order. O Cart já
+expõe `CartCheckoutApi`, valida `expectedVersion`, converte idempotentemente e cria o próximo
+carrinho ativo; a integração definitiva deve ser concluída pelo consumer real em Order.

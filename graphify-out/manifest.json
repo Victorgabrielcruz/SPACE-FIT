@@ -2922,16 +2922,16 @@
     "semantic_hash": "f6b815450c9a93ccde3eb01255f10598"
   },
   "docs/cart/TASKS.md": {
-    "mtime": 1788750104.5640025,
-    "seen": 1788750190.90169,
-    "ast_hash": "73ef518981518f9e9dfcae655d73f21a",
+    "mtime": 1788752071.89461,
+    "seen": 1788752262.2878952,
+    "ast_hash": "898e0ee9cd80862aed44c38addd9a192",
     "semantic_hash": ""
   },
   "docs/cart/TECHNICAL.md": {
-    "mtime": 1788298886.190054,
-    "seen": 1788727733.9955394,
-    "ast_hash": "1b09bb052edc896bb89be2a426454cc5",
-    "semantic_hash": "1b09bb052edc896bb89be2a426454cc5"
+    "mtime": 1788752228.2110748,
+    "seen": 1788752262.2878962,
+    "ast_hash": "aaafd1eb7bf558362da914089add8be8",
+    "semantic_hash": ""
   },
   "docs/catalog/TASKS.md": {
     "mtime": 1788464271.3365266,
@@ -4113,6 +4113,18 @@
     "mtime": 1788750172.6902866,
     "seen": 1788750190.9017208,
     "ast_hash": "0a174d1e6442d02aad16ed0c7d0c6479",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/cart/CartCatalogIntegrationTest.java": {
+    "mtime": 1788751839.113403,
+    "seen": 1788752262.2877238,
+    "ast_hash": "03e95d3eb5e0b1c2bb350b97de387815",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/cart/CartModuleIntegrationTest.java": {
+    "mtime": 1788751937.6598566,
+    "seen": 1788752262.287726,
+    "ast_hash": "c112d5bfa964aa6735f5cf9e8aade0f2",
     "semantic_hash": ""
   }
 }

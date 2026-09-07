@@ -233,12 +233,18 @@ Testes:
 - zero/negativo/max;
 - nenhum preço do frontend é aceito;
 - subtotal usa preço efetivo oficial BigDecimal;
-- add não reserva estoque;
-- checkout revalida estoque/preço;
+- integração real Cart–Catalog confirma que add não altera nem reserva estoque;
+- snapshot desatualizado é rejeitado por `expectedVersion`;
 - ownership Customer A/B;
 - duas abas/version conflict;
 - conversão idempotente e novo cart posterior;
 - repository/controller/integration/Modulith.
+
+`CartModuleIntegrationTest` valida o módulo isolado com PostgreSQL e a fronteira
+`CartCheckoutApi`. `CartCatalogIntegrationTest` valida cotação oficial em lote contra o
+Catalog real e comprova ausência de `stock_reservation` e `stock_movement` ao adicionar.
+A revalidação final de preço/estoque e a atomicidade entre criação do pedido e conversão
+do carrinho serão testadas pelo módulo Order quando ele for implementado.
 
 ## 18. Decisões/evoluções
 
@@ -246,4 +252,3 @@ Testes:
 - Preço não é snapshot no Cart.
 - Sem reserva antes do checkout.
 - Futuro: guest cart/merge, cupom, expiração/abandono e analytics, apenas com requisitos reais.
-
