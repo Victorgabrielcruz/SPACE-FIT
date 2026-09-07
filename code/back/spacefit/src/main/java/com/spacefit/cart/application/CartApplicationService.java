@@ -3,13 +3,13 @@ package com.spacefit.cart.application;
 import com.spacefit.cart.CartCheckoutApi;
 import com.spacefit.cart.CartSnapshot;
 import com.spacefit.cart.CartSnapshotItem;
-import com.spacefit.cart.application.model.CartItemView;
 import com.spacefit.cart.application.model.CartView;
 import com.spacefit.cart.application.port.CartIdGenerator;
 import com.spacefit.cart.application.port.CartRepository;
 import com.spacefit.cart.domain.DomainValidationException;
 import com.spacefit.cart.domain.cart.Cart;
 import com.spacefit.cart.domain.cart.CartItem;
+import com.spacefit.cart.domain.cart.CartItemNotFoundException;
 import com.spacefit.cart.domain.cart.CartQuantity;
 import com.spacefit.cart.domain.cart.CartStatus;
 import com.spacefit.catalog.CatalogItemRequest;
@@ -31,8 +31,6 @@ import java.util.UUID;
 public class CartApplicationService implements CartCheckoutApi {
 
 	public static final int DEFAULT_MAXIMUM_ITEM_QUANTITY = 99;
-	private static final String CURRENCY = "BRL";
-
 	private final CartRepository carts;
 	private final CartIdGenerator ids;
 	private final CatalogQueryApi catalog;
@@ -61,7 +59,7 @@ public class CartApplicationService implements CartCheckoutApi {
 		UUID ownerId = requireId(customerId, "Cart customer id is required");
 		Cart cart = carts.findActiveByCustomerId(ownerId)
 				.orElseGet(() -> carts.save(Cart.create(ids.generate(), ownerId, clock.instant())));
-		return view(cart, quote(currentQuantities(cart), null));
+		return CartViewMapper.toView(cart, quote(currentQuantities(cart), null));
 	}
 
 	@Transactional
@@ -82,7 +80,7 @@ public class CartApplicationService implements CartCheckoutApi {
 		UUID itemId = cart.items().stream().filter(item -> item.productVariantId().equals(variantId))
 				.map(CartItem::id).findFirst().orElseGet(ids::generate);
 		cart.addItem(itemId, variantId, increment, clock.instant());
-		return view(carts.save(cart), quotes);
+		return CartViewMapper.toView(carts.save(cart), quotes);
 	}
 
 	@Transactional
@@ -90,19 +88,21 @@ public class CartApplicationService implements CartCheckoutApi {
 		UUID ownerId = requireId(customerId, "Cart customer id is required");
 		UUID ownedItemId = requireId(itemId, "Cart item id is required");
 		CartQuantity changed = CartQuantity.of(quantity, maximumItemQuantity);
-		Cart cart = activeCartForUpdate(ownerId);
+		Cart cart = ownedItemCartForUpdate(ownerId, ownedItemId);
 		CartItem item = cart.item(ownedItemId);
 		Map<UUID, Integer> quantities = currentQuantities(cart);
 		quantities.put(item.productVariantId(), quantity);
 		Map<UUID, CatalogQuote> quotes = quote(quantities, item.productVariantId());
 		cart.changeQuantity(ownedItemId, changed, clock.instant());
-		return view(carts.save(cart), quotes);
+		return CartViewMapper.toView(carts.save(cart), quotes);
 	}
 
 	@Transactional
 	public void removeItem(UUID customerId, UUID itemId) {
-		Cart cart = activeCartForUpdate(requireId(customerId, "Cart customer id is required"));
-		cart.removeItem(requireId(itemId, "Cart item id is required"), clock.instant());
+		UUID ownerId = requireId(customerId, "Cart customer id is required");
+		UUID ownedItemId = requireId(itemId, "Cart item id is required");
+		Cart cart = ownedItemCartForUpdate(ownerId, ownedItemId);
+		cart.removeItem(ownedItemId, clock.instant());
 		carts.save(cart);
 	}
 
@@ -148,6 +148,11 @@ public class CartApplicationService implements CartCheckoutApi {
 				.orElseThrow(() -> new ActiveCartNotFoundException(customerId));
 	}
 
+	private Cart ownedItemCartForUpdate(UUID customerId, UUID itemId) {
+		return carts.findActiveByCustomerIdAndItemIdForUpdate(customerId, itemId)
+				.orElseThrow(() -> new CartItemNotFoundException(itemId));
+	}
+
 	private Map<UUID, CatalogQuote> quote(Map<UUID, Integer> quantities, UUID requiredSellableVariant) {
 		if (quantities.isEmpty()) {
 			return Map.of();
@@ -189,26 +194,6 @@ public class CartApplicationService implements CartCheckoutApi {
 			}
 		}
 		return result;
-	}
-
-	private static CartView view(Cart cart, Map<UUID, CatalogQuote> quotes) {
-		BigDecimal subtotal = new BigDecimal("0.00");
-		List<CartItemView> items = new java.util.ArrayList<>();
-		for (CartItem item : cart.items()) {
-			CatalogQuote quote = quotes.get(item.productVariantId());
-			if (quote == null) {
-				throw new CatalogQuoteMismatchException("Catalog quote is missing a cart variant");
-			}
-			BigDecimal unitPrice = normalizedPrice(quote.unitPrice());
-			BigDecimal lineTotal = unitPrice.multiply(BigDecimal.valueOf(item.quantity().value()))
-					.setScale(2, RoundingMode.UNNECESSARY);
-			subtotal = subtotal.add(lineTotal);
-			items.add(new CartItemView(item.id(), quote.productId(), item.productVariantId(),
-					quote.productName(), quote.sku(), item.quantity().value(), unitPrice,
-					lineTotal, quote.availableQuantity(), quote.sellable()));
-		}
-		return new CartView(cart.id(), items, subtotal.setScale(2, RoundingMode.UNNECESSARY),
-				CURRENCY, cart.updatedAt(), cart.version());
 	}
 
 	private static BigDecimal normalizedPrice(BigDecimal price) {

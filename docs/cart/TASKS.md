@@ -20,10 +20,10 @@
 
 ## 3. Cart-Infrastructure
 
-- [ ] Criar adapters JPA internos.
-- [ ] Implementar query por customerId e item ownership.
-- [ ] Tratar optimistic/unique conflicts como conflito de cart.
-- [ ] Implementar mapper de Catalog views para response.
+- [x] Criar adapters JPA internos.
+- [x] Implementar query por customerId e item ownership.
+- [x] Tratar optimistic/unique conflicts como conflito de cart.
+- [x] Implementar mapper de Catalog views para response.
 
 ## 4. Cart-API
 

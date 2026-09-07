@@ -124,7 +124,8 @@ class CartApplicationServiceTest {
 		UUID variantId = UUID.randomUUID();
 		Cart cart = cart(customerId, variantId, 1);
 		CartItem item = cart.items().getFirst();
-		when(fixtures.carts.findActiveByCustomerIdForUpdate(customerId)).thenReturn(Optional.of(cart));
+		when(fixtures.carts.findActiveByCustomerIdAndItemIdForUpdate(customerId, item.id()))
+				.thenReturn(Optional.of(cart));
 		when(fixtures.catalog.quoteVariants(any())).thenReturn(List.of(
 				quote(variantId, 4, "7.50", 10, true)));
 
@@ -142,6 +143,8 @@ class CartApplicationServiceTest {
 		Fixtures fixtures = new Fixtures();
 		UUID customerId = UUID.randomUUID();
 		Cart cart = cart(customerId, UUID.randomUUID(), 1, UUID.randomUUID(), 2);
+		when(fixtures.carts.findActiveByCustomerIdAndItemIdForUpdate(customerId,
+				cart.items().getFirst().id())).thenReturn(Optional.of(cart));
 		when(fixtures.carts.findActiveByCustomerIdForUpdate(customerId)).thenReturn(Optional.of(cart));
 
 		fixtures.service().removeItem(customerId, cart.items().getFirst().id());

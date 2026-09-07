@@ -8,4 +8,8 @@ public final class CartConcurrentUpdateException extends CartApplicationExceptio
 		super("Cart " + cartId + " version mismatch: expected " + expectedVersion
 				+ " but was " + actualVersion);
 	}
+
+	public CartConcurrentUpdateException(UUID cartId, Throwable cause) {
+		super("Cart " + cartId + " has a concurrent persistence conflict", cause);
+	}
 }
