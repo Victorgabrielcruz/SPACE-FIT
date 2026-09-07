@@ -37,4 +37,21 @@ class SpringSessionCurrentCustomerTest {
 
 		assertEquals(customerId, currentCustomer.findCustomerId().orElseThrow());
 	}
+
+	@Test
+	void ignoresMissingOrUntrustedSessionCustomerValues() {
+		SpringSessionCurrentCustomer currentCustomer = new SpringSessionCurrentCustomer();
+		SecurityContextHolder.getContext().setAuthentication(
+				new UsernamePasswordAuthenticationToken("customer", null, List.of()));
+
+		assertTrue(currentCustomer.findCustomerId().isEmpty());
+
+		MockHttpServletRequest request = new MockHttpServletRequest();
+		RequestContextHolder.setRequestAttributes(new ServletRequestAttributes(request));
+		assertTrue(currentCustomer.findCustomerId().isEmpty());
+
+		request.getSession().setAttribute(SpringSessionAdapter.CUSTOMER_ID_ATTRIBUTE,
+				UUID.randomUUID().toString());
+		assertTrue(currentCustomer.findCustomerId().isEmpty());
+	}
 }

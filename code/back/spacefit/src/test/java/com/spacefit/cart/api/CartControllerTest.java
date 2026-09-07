@@ -84,11 +84,19 @@ class CartControllerTest {
 		mvc.perform(post("/api/v1/cart/items").contentType(MediaType.APPLICATION_JSON)
 				.content("{\"productVariantId\":\"" + VARIANT_ID
 						+ "\",\"quantity\":1,\"customerId\":\"" + UUID.randomUUID()
+						+ "\",\"unitPrice\":0.01,\"status\":\"CONVERTED\"}"))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.error").value("INVALID_REQUEST"));
+		mvc.perform(patch("/api/v1/cart/items/{itemId}", ITEM_ID)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{\"quantity\":1,\"customerId\":\"" + UUID.randomUUID()
 						+ "\",\"unitPrice\":0.01}"))
 				.andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.error").value("INVALID_REQUEST"));
 
 		verify(fixtures.carts, never()).addItem(any(), any(), org.mockito.ArgumentMatchers.anyInt());
+		verify(fixtures.carts, never()).changeItemQuantity(any(), any(),
+				org.mockito.ArgumentMatchers.anyInt());
 	}
 
 	@Test

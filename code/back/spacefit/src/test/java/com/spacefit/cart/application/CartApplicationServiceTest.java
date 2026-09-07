@@ -155,6 +155,25 @@ class CartApplicationServiceTest {
 	}
 
 	@Test
+	void foreignItemIsHiddenAsNotFoundAndNeverMutated() {
+		Fixtures fixtures = new Fixtures();
+		UUID customerA = UUID.randomUUID();
+		UUID customerB = UUID.randomUUID();
+		Cart cartB = cart(customerB, UUID.randomUUID(), 1);
+		UUID foreignItemId = cartB.items().getFirst().id();
+		when(fixtures.carts.findActiveByCustomerIdAndItemIdForUpdate(customerA, foreignItemId))
+				.thenReturn(Optional.empty());
+
+		assertThrows(CartItemNotFoundException.class,
+				() -> fixtures.service().changeItemQuantity(customerA, foreignItemId, 2));
+		assertThrows(CartItemNotFoundException.class,
+				() -> fixtures.service().removeItem(customerA, foreignItemId));
+
+		assertEquals(1, cartB.items().getFirst().quantity().value());
+		verify(fixtures.carts, never()).save(any());
+	}
+
+	@Test
 	void checkoutSnapshotContainsOnlyIdsQuantitiesAndVersionWithoutCatalogCall() {
 		Fixtures fixtures = new Fixtures();
 		UUID customerId = UUID.randomUUID();

@@ -77,6 +77,10 @@ class IdentitySecurityConfigurationTest {
 				.andExpect(status().isUnauthorized());
 
 		mvc.perform(get("/api/v1/cart").with(user("customer")))
+				.andExpect(status().isForbidden());
+
+		mvc.perform(get("/api/v1/cart").with(user("customer").authorities(
+				new SimpleGrantedAuthority("CART_MANAGE_OWN"))))
 				.andExpect(status().isOk());
 	}
 

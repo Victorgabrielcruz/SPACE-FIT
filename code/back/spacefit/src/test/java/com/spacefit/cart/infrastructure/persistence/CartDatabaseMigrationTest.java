@@ -48,6 +48,9 @@ class CartDatabaseMigrationTest {
 	@Autowired
 	JdbcTemplate jdbc;
 
+	@Autowired
+	SpringDataCartRepository carts;
+
 	@Test
 	void appliesCartMigrationsAndValidatesJpaMappings() {
 		Integer migrations = jdbc.queryForObject("""
@@ -112,6 +115,24 @@ class CartDatabaseMigrationTest {
 
 		assertEquals(0, jdbc.queryForObject(
 				"select count(*) from cart.cart_item where id = ?", Integer.class, itemId));
+	}
+
+	@Test
+	@Transactional
+	void itemLookupCannotCrossCustomerOwnershipBoundary() {
+		UUID customerA = UUID.randomUUID();
+		UUID customerB = UUID.randomUUID();
+		UUID cartA = UUID.randomUUID();
+		UUID cartB = UUID.randomUUID();
+		UUID itemB = UUID.randomUUID();
+		insertCart(cartA, customerA, "ACTIVE", null);
+		insertCart(cartB, customerB, "ACTIVE", null);
+		insertItem(itemB, cartB, UUID.randomUUID(), 1);
+
+		assertTrue(carts.findByCustomerIdAndStatusAndItemIdForUpdate(
+				customerA, com.spacefit.cart.domain.cart.CartStatus.ACTIVE, itemB).isEmpty());
+		assertEquals(cartB, carts.findByCustomerIdAndStatusAndItemIdForUpdate(
+				customerB, com.spacefit.cart.domain.cart.CartStatus.ACTIVE, itemB).orElseThrow().id());
 	}
 
 	@Test

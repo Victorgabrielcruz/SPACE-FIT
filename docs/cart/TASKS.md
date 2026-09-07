@@ -49,11 +49,11 @@
 
 ## 7. Cart-Security
 
-- [ ] Exigir CART_MANAGE_OWN.
-- [ ] Derivar customerId da sessão.
-- [ ] Incluir customer ownership em toda query.
-- [ ] Bloquear Customer A em item/cart B.
-- [ ] Rejeitar mass assignment de preço/status/customer.
+- [x] Exigir CART_MANAGE_OWN.
+- [x] Derivar customerId da sessão.
+- [x] Incluir customer ownership em toda query.
+- [x] Bloquear Customer A em item/cart B.
+- [x] Rejeitar mass assignment de preço/status/customer.
 
 ## 8. Cart-Validation
 
