@@ -36,11 +36,11 @@
 
 ## 5. Cart-Database
 
-- [ ] Criar schema `cart` via Flyway.
-- [ ] Criar cart com status/version/external IDs.
-- [ ] Criar partial unique de cart ACTIVE por customer.
-- [ ] Criar cart_item com FK interna, quantity check e unique cart/variant.
-- [ ] Criar índices e validar schema.
+- [x] Criar schema `cart` via Flyway.
+- [x] Criar cart com status/version/external IDs.
+- [x] Criar partial unique de cart ACTIVE por customer.
+- [x] Criar cart_item com FK interna, quantity check e unique cart/variant.
+- [x] Criar índices e validar schema.
 
 ## 6. Cart-Events
 
