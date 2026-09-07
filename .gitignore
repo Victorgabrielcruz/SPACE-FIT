@@ -26,3 +26,42 @@ replay_pid*
 # Google Stitch local synchronization artifacts
 .stitch/metadata.json
 .stitch/exports/
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Graphify: keep the root graph/report/manifest, ignore reproducible local state
+/code/graphify-out/
+/graphify-out/cache/
+/graphify-out/memory/
+/graphify-out/reflections/
+/graphify-out/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/
+/graphify-out/graph.html
+/graphify-out/.graphify_python
+/graphify-out/.graphify_root
+/graphify-out/.graphify_labels.json.sig
+/graphify-out/.graphify_learning.json
+/graphify-out/.vocab.txt

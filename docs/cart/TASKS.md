@@ -11,12 +11,12 @@
 
 ## 2. Cart-Application
 
-- [ ] Implementar get/create lazy de cart ativo.
-- [ ] Implementar CRUD de itens com CatalogQueryApi.
-- [ ] Implementar quote batch e subtotal BigDecimal.
-- [ ] Implementar snapshot para checkout.
-- [ ] Implementar conversão com expected version.
-- [ ] Criar novo cart ativo após conversão quando necessário.
+- [x] Implementar get/create lazy de cart ativo.
+- [x] Implementar CRUD de itens com CatalogQueryApi.
+- [x] Implementar quote batch e subtotal BigDecimal.
+- [x] Implementar snapshot para checkout.
+- [x] Implementar conversão com expected version.
+- [x] Criar novo cart ativo após conversão quando necessário.
 
 ## 3. Cart-Infrastructure
 
