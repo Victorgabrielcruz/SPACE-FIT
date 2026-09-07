@@ -65,7 +65,7 @@ PADRÕES
 - Dados sensíveis, segredos, senha, hash, token e código de retirada não aparecem indevidamente.
 
 LIMITES DO MVP — NÃO INVENTAR
-- Pagamento disponível no MVP: provedor Fake; não desenhar integração Mercado Pago como ativa.
+- Pagamento padrão local: provedor Fake. Checkout Transparente do Mercado Pago usa tentativa assíncrona via SQS quando habilitado; o OWNER vê apenas status operacional allowlisted, nunca credenciais ou token.
 - Venda de balcão é registrada diretamente, sem carrinho ou checkout; não há caixa, fiscal, comprovante PDF ou desconto livre.
 - Somente compras feitas no balcão podem ser editadas ou excluídas. Pedido online não oferece essas ações. Edição/exclusão exige confirmação, motivo e deixa trilha de auditoria; exclusão é lógica e recompõe o estoque.
 - Não há transportadora nem rastreamento de entrega.
@@ -261,7 +261,7 @@ PAGAMENTOS
 - Colunas: pagamento, referência, provider, valor, status, criado em e atualizado em.
 - Detalhe operacional seguro com histórico de status e referência ao pedido/venda.
 - Nunca mostrar senha, token, dados de cartão ou segredo.
-- Provider ativo no MVP: FAKE. Mercado Pago e refund não aparecem como funcionalidades disponíveis.
+- Provider padrão local: FAKE. Mercado Pago aparece como Checkout Transparente quando habilitado, com estados de fila/processamento/provider e sem expor payload bruto; refund não aparece como funcionalidade disponível.
 
 RELATÓRIOS
 - Filtros de período e canal Online/Balcão.

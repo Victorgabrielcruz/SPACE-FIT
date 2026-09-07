@@ -274,7 +274,7 @@ Transições inválidas, como DELIVERED → PREPARING, sempre retornam `409`.
   "cartVersion": 4,
   "fulfillmentType": "DELIVERY",
   "addressId": "2fbb06a2-1eaa-49de-8744-51ce9ae9685c",
-  "paymentProvider": "FAKE"
+  "paymentProvider": "MERCADO_PAGO"
 }
 ```
 
@@ -298,9 +298,57 @@ Itens vêm do cart server-side. Se um endpoint futuro aceitar itens diretamente,
 14. converter cart usando expected version;
 15. publicar fatos internos e commit;
 16. retornar `201` com Order PENDING_PAYMENT;
-17. Payment processa Fake após commit.
+17. Fake pode ser processado localmente após commit; Mercado Pago aguarda uma tentativa explícita do frontend.
 
 Qualquer falha até o commit reverte Order, Payment, reserva e conversão do Cart.
+
+### Tentativa de pagamento assíncrona
+
+Depois do `201` do checkout, o storefront envia:
+
+```http
+POST /api/v1/orders/{orderId}/payment-attempts
+```
+
+```json
+{
+  "clientRequestId": "0af98c60-17ef-4a52-b1f0-25a2f6af7027",
+  "method": "CREDIT_CARD",
+  "cardToken": "token-efemero",
+  "paymentMethodId": "master",
+  "issuerId": "123",
+  "installments": 3,
+  "payer": {
+    "email": "cliente@example.com",
+    "identificationType": "CPF",
+    "identificationNumber": "somente-quando-exigido"
+  }
+}
+```
+
+Para Pix, `method=PIX` não contém cardToken/issuer/installments. Order valida ownership, estado `PENDING_PAYMENT` e compatibilidade do paymentId; Payment valida o método, persiste PaymentAttempt/Outbox e retorna:
+
+```http
+HTTP/1.1 202 Accepted
+```
+
+```json
+{
+  "orderId": "...",
+  "paymentId": "...",
+  "attemptId": "...",
+  "status": "QUEUED",
+  "statusUrl": "/api/v1/orders/{orderId}"
+}
+```
+
+Repetir o request com o mesmo `clientRequestId` retorna a mesma tentativa. Um novo retry comercial usa novo `clientRequestId` e, para cartão, novo token. O endpoint não aceita amount, currency, status ou outcome.
+
+### Consulta pelo storefront
+
+`GET /api/v1/orders/{orderId}` inclui uma projeção mínima do pagamento: `paymentId`, status do Payment, tentativa ativa, método, status da tentativa, `lastUpdatedAt`, expiração e, para Pix pendente, QR Code/copia-e-cola allowlisted. Nunca inclui token, IDs internos desnecessários ou payload bruto do provider.
+
+O storefront faz polling enquanto a tentativa estiver `QUEUED`, `PROCESSING`, `RETRYABLE_ERROR` ou `PENDING_PROVIDER`. `APPROVED` conduz à confirmação; `REJECTED` permite nova tentativa conforme a política. Falha técnica/DLQ não cancela a Order automaticamente.
 
 ### Delivery fee
 
@@ -329,6 +377,8 @@ Handler transacional/idempotente:
 ### PaymentRejected
 
 Se PENDING_PAYMENT: liberar reserva idempotente, marcar paymentStatus REJECTED, status CANCELLED, publicar OrderCancelled. Duplicata não libera duas vezes.
+
+Uma tentativa individual rejeitada só produz `PaymentRejected` quando a política encerrar o Payment. Se retries comerciais forem permitidos, a Order permanece `PENDING_PAYMENT` e o storefront pode criar nova tentativa antes da expiração da reserva.
 
 ### Amount mismatch
 

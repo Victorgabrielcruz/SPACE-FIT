@@ -33,7 +33,7 @@ Usar quando:
 - não é necessário bloquear a resposta original;
 - desacoplamento reduz dependência sem exigir broker externo.
 
-Exemplos: `PaymentCreated` dispara Fake provider; `PaymentApproved` aciona Order.
+Exemplos: `PaymentCreated` pode disparar Fake provider no profile local; `PaymentApproved` aciona Order.
 
 Listeners críticos usam Event Publication Registry para registrar publicação na transação original e permitir resubmission de listeners incompletos.
 
@@ -46,7 +46,7 @@ Usar quando:
 - duplicidade pode ser tratada;
 - falha do consumer não pode bloquear o produtor.
 
-No fluxo implementado, SQS atende também a coordenação assíncrona entre Identity e Customer. Reporting e Notification permanecem consumidores previstos para os respectivos módulos.
+No fluxo implementado, SQS atende também a coordenação assíncrona entre Identity e Customer. A topologia alvo adiciona `payment-processing` para tirar a chamada ao Mercado Pago da request HTTP. Reporting e Notification permanecem consumidores previstos para os respectivos módulos.
 
 ### 2.4 SNS + SQS
 
@@ -75,7 +75,7 @@ Não criar uma queue por evento. Uma queue representa ownership/ritmo de um cons
 
 ## 3. Topologia AWS
 
-### 3.1 Recursos ativos
+### 3.1 Topologia ativa e alvo
 
 | Recurso | Tipo | Responsabilidade |
 |---|---|---|
@@ -88,17 +88,19 @@ Não criar uma queue por evento. Uma queue representa ownership/ritmo de um cons
 | `{env}-spacefit-reporting-dlq-v1` | SQS DLQ | Isolar mensagens de reporting não processáveis |
 | `{env}-spacefit-notification-v1` | SQS Standard Queue | Preparar WhatsApp e enviar e-mails operacionais da loja |
 | `{env}-spacefit-notification-dlq-v1` | SQS DLQ | Isolar falhas de notification |
+| `{env}-spacefit-payment-processing-v1` | SQS Standard Queue | Processar PaymentAttempt e chamar o Mercado Pago fora da request |
+| `{env}-spacefit-payment-processing-dlq-v1` | SQS DLQ | Isolar falhas técnicas de processamento; nunca representar recusa comercial |
 
 `{env}` é `dev`, `stg` ou `prod`. Nomes nunca misturam ambientes.
 
-### 3.2 Recurso futuro, não provisionado no MVP
+### 3.2 Recurso de Payment a provisionar
 
 ```text
 {env}-spacefit-payment-processing-v1
 {env}-spacefit-payment-processing-dlq-v1
 ```
 
-Essa fila só será criada se Mercado Pago/webhooks ou volume justificarem processamento externo ao event listener local. FakePaymentProvider usa Spring Modulith; não se cria fila apenas para demonstrar SQS.
+Essa fila faz parte do Checkout Transparente. A tentativa e a Outbox são persistidas antes da publicação; o worker chama a Orders API usando `attemptId` como idempotency key. O template AWS deve provisioná-la antes de habilitar Mercado Pago no profile `aws`. FakePaymentProvider pode continuar usando o mesmo handler por transporte local.
 
 ### 3.3 Standard versus FIFO
 
@@ -130,6 +132,7 @@ Visibility timeout deve ser maior que o percentil alto de processamento. O consu
 Classificação:
 
 - **transitório:** timeout PostgreSQL, conexão temporária; retry;
+- **provider ambíguo:** timeout/5xx do Mercado Pago; reconciliar pelo attemptId/externalOrderId antes de reenviar;
 - **concorrência:** retry com backoff se seguro;
 - **permanente:** schema version desconhecida, payload inválido, referência incompatível; não repetir indefinidamente;
 - **duplicata:** ACK como sucesso sem repetir efeito.
@@ -171,6 +174,7 @@ DLQ não é arquivo morto nem substitui correção.
 | Identity registration queue | `customer.registered`, `customer.registration-failed` |
 | Reporting queue | OrderConfirmed, OrderCancelled, OrderDelivered, SaleCompleted, SaleUpdated, SaleDeleted, StockChanged, ProductCreated, ProductActivated, ProductDeactivated |
 | Notification queue | OrderConfirmed, OrderReadyForPickup, OrderCancelled, OrderDelivered, SaleCompleted, StockChanged |
+| Payment processing queue | `payment.attempt-requested` |
 
 Filter policy usa o message attribute `eventType`. Alterar a lista exige atualizar [`EVENTS.md`](./EVENTS.md), testes de infraestrutura e configuração do ambiente.
 
@@ -223,16 +227,20 @@ INSERT processed_message(consumer,eventId)
 
 Se `DeleteMessage` falhar depois do commit, a próxima entrega encontra a chave e confirma sem repetir efeito.
 
-### 7.2 Efeito externo futuro
+### 7.2 Efeito externo Mercado Pago
 
-Para um futuro envio oficial WhatsApp:
+Para cada PaymentAttempt:
 
 - persistir intenção antes de chamar provider;
-- usar `eventId`/notificationId como idempotency key se o provider suportar;
+- publicar somente `attemptId`/`paymentId` e metadados não sensíveis;
+- carregar do banco a instrução efêmera cifrada;
+- usar `attemptId` em `X-Idempotency-Key` e `external_reference`;
 - reconciliar timeout ambíguo antes de reenviar;
-- nunca marcar enviado apenas porque request foi iniciado.
+- persistir resultado e IDs externos antes de `DeleteMessage`;
+- nunca marcar `REJECTED` apenas porque request falhou;
+- apagar token cifrado depois do consumo ou expiração.
 
-No MVP não há chamada à API WhatsApp; apenas link/mensagem preparada.
+Webhook pode chegar antes ou depois do worker. Ambos usam lock/versão e a mesma regra de reconciliação, sem regredir `APPROVED`/`REJECTED`. DLQ indica falha técnica e exige redrive controlado; não encerra Payment automaticamente.
 
 ## 8. Correlation e tracing lógico
 
@@ -249,7 +257,7 @@ Correlation ID não é credencial e não concede acesso.
 
 ## 9. Consistência eventual
 
-Reporting e Notification podem atrasar alguns segundos. Suas APIs retornam `lastUpdatedAt` quando útil. O estado transacional de Order/Catalog/Payment continua oficial.
+Payment, Reporting e Notification podem atrasar alguns segundos. Suas APIs retornam `lastUpdatedAt` quando útil. O estado transacional de Order/Catalog/Payment continua oficial.
 
 - Dashboard não confirma pedido nem altera estoque.
 - Mensagem WhatsApp não é prova de pedido; Order no banco é fonte oficial.
@@ -263,6 +271,7 @@ Reporting e Notification podem atrasar alguns segundos. Suas APIs retornam `last
 
 - SNS/SQS externalization desabilitada;
 - listeners Spring Modulith locais chamam os mesmos application handlers de Reporting/Notification;
+- o handler de Payment pode usar transporte local após commit com provider Fake; testes do Mercado Pago usam servidor HTTP simulado;
 - registry ainda pode ser testado;
 - nenhuma credencial AWS é necessária;
 - apenas API e PostgreSQL sobem.
@@ -271,6 +280,7 @@ Reporting e Notification podem atrasar alguns segundos. Suas APIs retornam `last
 
 - externalizer SNS habilitado;
 - consumers SQS habilitados;
+- o consumer `payment-processing` é o único caminho ativo para chamar Mercado Pago;
 - listeners locais equivalentes de Reporting/Notification desabilitados;
 - handlers de application são os mesmos;
 - startup falha de forma clara se configuração obrigatória estiver ausente.
@@ -311,11 +321,50 @@ Payment -> DB : insert Payment PENDING\npublish PaymentCreated
 OrderApp -> Cart : markConverted(cartId, orderId)
 OrderApp -> DB : commit
 OrderApp --> API : Order PENDING_PAYMENT
-API --> Customer : 201 Created
+API --> Customer : 201 Created + paymentId
 @enduml
 ```
 
 Preço enviado pelo frontend é ignorado/rejeitado; somente variantId e quantity participam.
+
+### 11.1 Tentativa assíncrona do Checkout Transparente
+
+```plantuml
+@startuml
+title Checkout Transparente - tentativa assíncrona
+
+actor Customer
+participant Storefront
+participant "Order API" as API
+participant Payment
+database PostgreSQL as DB
+participant Outbox
+cloud SNS
+queue "payment-processing" as SQS
+participant "Payment Worker" as Worker
+participant "Mercado Pago Orders API" as MP
+
+Customer -> Storefront : escolhe cartão ou Pix
+Storefront -> Storefront : tokeniza cartão com MercadoPago.js
+Storefront -> API : POST /orders/{id}/payment-attempts\nclientRequestId + token/método
+API -> Payment : queueAttempt(paymentId, ...)
+Payment -> DB : PaymentAttempt QUEUED\ninstrução efêmera cifrada
+Payment -> Outbox : payment.attempt-requested
+Payment -> DB : commit
+API --> Storefront : 202 + attemptId + statusUrl
+Outbox -> SNS : após commit
+SNS -> SQS : filter payment.attempt-requested
+SQS -> Worker : EventEnvelope sem token
+Worker -> DB : lock; QUEUED -> PROCESSING\ncarrega instrução cifrada
+Worker -> MP : POST /v1/orders\nX-Idempotency-Key=attemptId
+MP --> Worker : approved/rejected/pending + IDs/QR
+Worker -> DB : persiste resultado\nremove instrução efêmera
+Worker -> SQS : DeleteMessage após commit
+Storefront -> API : GET /orders/{id} (polling)
+@enduml
+```
+
+O polling não confirma pagamento por conta própria; ele apenas apresenta o estado oficial persistido. O webhook do tópico `order` consulta `GET /v1/orders/{id}` e pode concluir a mesma tentativa de forma idempotente.
 
 ## 12. Fluxo de reserva de estoque
 
@@ -351,7 +400,7 @@ Somente uma transação confirma. A segunda retorna `409` e seu checkout reverte
 @startuml
 title Pagamento aprovado e confirmação
 
-participant "Payment Processor" as Processor
+participant "Payment Worker/Webhook Reconciler" as Processor
 participant Payment
 database PostgreSQL as DB
 participant "Spring Modulith Registry" as Registry
@@ -506,7 +555,9 @@ Edição e exclusão são exclusivas de CounterSale. `PUT /api/v1/admin/sales/{i
 | Falha | Estado esperado | Recuperação |
 |---|---|---|
 | Estoque insuficiente no checkout | transação revertida, sem Order/Payment | `409`, cliente ajusta carrinho |
-| Fake provider falha temporariamente | Payment PENDING, Order PENDING_PAYMENT, reserva mantida | retry registry com política/expiração futura |
+| Provider falha temporariamente | Payment PENDING, Attempt RETRYABLE_ERROR, reserva mantida | SQS retry/backoff e reconciliação antes de reenviar |
+| Mensagem Payment vai para DLQ | Payment PENDING, Order PENDING_PAYMENT | alerta e redrive; DLQ não equivale a recusa |
+| Webhook chega antes da resposta do worker | estado remoto reconciliado primeiro | lock/versão impedem regressão quando worker concluir |
 | Payment rejeita | Payment REJECTED, Order CANCELLED, reserva RELEASED | fluxo idempotente |
 | Payment aprovado, handler Order falha | Payment APPROVED, Order ainda pendente, reserva mantida | registry reenvia PaymentApproved |
 | SNS indisponível | transação de negócio confirmada, publication incompleta | resubmission externalizer |
@@ -520,6 +571,10 @@ Edição e exclusão são exclusivas de CounterSale. `PUT /api/v1/admin/sales/{i
 - Externalizer não publica antes do commit.
 - Rollback não externaliza evento.
 - Mesma mensagem SQS duas vezes atualiza projeção uma vez.
+- Mesma tentativa SQS duas vezes usa a mesma `X-Idempotency-Key` e não duplica cobrança.
+- EventEnvelope/SQS de Payment não contém token, PAN, CVV ou CPF completo.
+- Timeout ambíguo consulta a Orders API antes de nova chamada.
+- Webhook e worker concorrentes não regridem estado terminal.
 - Mensagem inválida chega à DLQ após política.
 - Filter policy não entrega evento irrelevante.
 - Correlation/eventId permanecem no retry.

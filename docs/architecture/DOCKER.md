@@ -242,7 +242,7 @@ docker compose down
 - logs legíveis, sem segredo;
 - CORS local allowlisted;
 - Secure cookie pode ser relaxado somente para HTTP local por configuração explícita;
-- FakePaymentProvider ativo.
+- FakePaymentProvider ativo por padrão; Mercado Pago opcional permanece desabilitado sem configuração externa.
 
 ### `test`
 
@@ -257,7 +257,7 @@ docker compose down
 - listeners locais equivalentes desabilitados;
 - names/region/credentials por ambiente;
 - nenhum recurso AWS além de SNS/SQS configurado pela aplicação;
-- Fake provider continua até Mercado Pago ser implementado.
+- Fake provider permanece padrão; Mercado Pago exige credenciais/URL HTTPS, Outbox ativa e queue `payment-processing` provisionada.
 
 ### `prod`
 

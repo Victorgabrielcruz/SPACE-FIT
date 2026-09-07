@@ -247,7 +247,7 @@ CheckoutService -> CatalogCheckoutApi -> Catalog application service
 |---|---|---|
 | Resposta imediata/invariante crítica | API Java pública síncrona | Checkout consulta preço e reserva estoque |
 | Reação local pós-commit sem resposta imediata | Evento Spring Modulith | PaymentApproved aciona confirmação do pedido |
-| Trabalho durável, eventual e isolável | SQS | projeção de reporting e preparação de notification |
+| Trabalho durável, eventual e isolável | SQS | chamada ao Mercado Pago, projeção de reporting e preparação de notification |
 | Mesmo evento para consumidores independentes | SNS com subscriptions SQS | OrderConfirmed para Reporting e Notification |
 
 Mensageria não substitui uma chamada Java simples. O custo de consistência eventual, duplicidade, retry e operação deve ser justificado.
@@ -266,14 +266,19 @@ O checkout usa orquestração no módulo Order:
 8. cria Payment `PENDING` pelo Payment API;
 9. conclui/limpa o carrinho;
 10. confirma a transação;
-11. Payment processa o provider Fake por evento interno pós-commit;
-12. PaymentApproved ou PaymentRejected conduz o restante de forma idempotente.
+11. Fake pode ser processado por handler local pós-commit;
+12. no Checkout Transparente, o frontend tokeniza/escolhe o método e solicita uma PaymentAttempt separada;
+13. Payment persiste a tentativa `QUEUED` e a Outbox, retornando `202` sem chamar o Mercado Pago na request;
+14. SNS/SQS aciona o worker, que chama a Orders API com idempotência;
+15. PaymentApproved ou PaymentRejected conduz o restante de forma idempotente; webhook reconcilia o resultado definitivo.
 
 Validação, criação do pedido, reserva e criação do pagamento pendente participam da mesma transação PostgreSQL do monólito. Se a reserva falhar, o checkout inteiro é revertido e retorna `409`; não sobra pedido inconsistente.
 
-### 8.3 Por que não usar SQS no núcleo do checkout
+### 8.3 Limite síncrono e processamento SQS
 
-Reserva exige resposta imediata, e todos os módulos estão na mesma aplicação/banco. SQS tornaria o checkout mais lento e criaria compensações sem benefício atual. SNS/SQS são usados para reações eventuais, incluindo cadastro Identity/Customer, reporting e notification.
+Reserva e criação de Order/Payment exigem resposta imediata e permanecem na mesma transação PostgreSQL. A SQS não entra nessa transação. Ela começa depois que uma PaymentAttempt e sua Outbox são confirmadas, isolando latência, timeout e indisponibilidade da API externa. O cliente recebe `202 Accepted` e acompanha o estado pelo Order; Pix recebe QR Code quando o worker concluir a criação da cobrança.
+
+Mensagens são at-least-once. `attemptId` é simultaneamente chave de deduplicação interna, `X-Idempotency-Key` e `external_reference` no Mercado Pago. DLQ é falha técnica e não autoriza rejeitar/cancelar o pedido. O webhook pode vencer corrida com o worker e sempre reconcilia pela Orders API antes de mudar estado.
 
 ## 9. Eventos e consistência
 
@@ -441,12 +446,12 @@ Proibido:
 4. Customer: perfil/endereço e integração de cadastro.
 5. Cart: carrinho autenticado e integração com catálogo.
 6. Order: aggregate, snapshots, fulfillment, ticket e checkout até pagamento pendente.
-7. Payment Fake: provider, processamento e eventos.
+7. Payment: core, PaymentAttempt, provider Fake e Checkout Transparente/Orders API opcional.
 8. Checkout completo: confirmação/rejeição, consumo/liberação e testes concorrentes.
 9. Notification: WhatsApp preparado e e-mails operacionais idempotentes para compra confirmada/estoque baixo.
 10. Sales/POS: venda balcão sem checkout, baixa de estoque e correções/exclusões compensadas.
 11. Reporting: projeções, dashboard, faturamento, custo e lucro estimado.
-12. SNS/SQS em profile AWS: externalização, filas, DLQs e testes de contrato.
+12. SNS/SQS em profile AWS: externalização, fila payment-processing, demais filas, DLQs e testes de contrato.
 
 O ajuste em relação à ordem sugerida é separar a fundação do transporte AWS: primeiro o comportamento correto funciona localmente; depois o adapter externo é habilitado sem alterar regras de domínio.
 
@@ -455,15 +460,15 @@ O ajuste em relação à ordem sugerida é separar a fundação do transporte AW
 | Decisão | Alternativas | Escolha/justificativa |
 |---|---|---|
 | Deploy | microserviços ou monólito | Monólito modular; menor custo e transação local |
-| Checkout | core assíncrono ou síncrono | Reserva/criação síncronas; precisa de resposta imediata |
+| Checkout | core assíncrono ou síncrono | Reserva/criação síncronas; tentativa do provider assíncrona via SQS e acompanhada por polling |
 | Eventos locais | listener simples ou registry | Spring Modulith Event Publication Registry para retry pós-commit |
-| AWS | tudo por fila ou uso seletivo | SNS/SQS em fluxos eventuais justificados; cadastro Identity/Customer já está implementado |
+| AWS | tudo por fila ou uso seletivo | SNS/SQS em fluxos eventuais justificados; Payment usa fila própria para isolar chamada externa |
 | Online/POS | Order único ou aggregates separados | Order online e CounterSale separado; lifecycles distintos, serviços centrais reutilizados |
 | Autenticação | JWT ou sessão | Sessão server-side Spring Security no MVP; logout/revogação simples e menor superfície |
 | Estoque | saldo no Product ou Variant | sempre por ProductVariant |
 | Reservation | apenas contador ou referência | contador + StockReservation por referência para idempotência |
 | Imagem | storage próprio ou URL | somente URL; S3 não permitido |
-| Pagamento | Order acoplado ou provider | PaymentProvider; Fake agora, Mercado Pago futuro |
+| Pagamento | Order acoplado ou provider | PaymentProvider; Fake padrão, Checkout Transparente via Orders API, PaymentAttempt e SQS |
 | Banco | schema único informal ou ownership | schema/tabelas por módulo, sem FK cross-module |
 
 ## 20. Cenários obrigatórios de aceitação

@@ -78,7 +78,8 @@ Eventos externalizados são persistidos na outbox na mesma transação da mudan�
 | `StockReservationFailed` | Catalog/Application | observabilidade futura | RESERVED |
 | `StockReleased` | Catalog | nenhum listener obrigatório | INTERNAL |
 | `StockChanged` | Catalog | Reporting, Notification | EXTERNAL |
-| `PaymentCreated` | Payment | Payment processor interno | INTERNAL |
+| `PaymentCreated` | Payment | auditoria/processamento Fake local | INTERNAL |
+| `payment.attempt-requested` | Payment | Payment worker | EXTERNAL/local |
 | `PaymentApproved` | Payment | Order | INTERNAL |
 | `PaymentRejected` | Payment | Order | INTERNAL |
 | `PaymentRefunded` | Payment | Order, Reporting futuro | INTERNAL/RESERVED |
@@ -252,15 +253,30 @@ Notification envia alerta somente quando o saldo disponível cruza de acima de `
 |---|---|
 | Publisher | Payment |
 | Aggregate | Payment |
-| Consumer | processor interno do próprio Payment |
+| Consumer | handler Fake local quando configurado; nenhum para Checkout Transparente |
 | Transporte | INTERNAL via Event Publication Registry |
 | Payload | `paymentId`, `referenceType`, `referenceId`, `provider`, `amount`, `currency`, `createdAt` |
-| Retry/DLQ | Registry resubmission; não SQS no MVP |
-| Idempotência | processor só processa `PENDING`; provider recebe paymentId como chave |
+| Retry/DLQ | Registry resubmission no fluxo local |
+| Idempotência | handler só processa estado compatível |
 
-Esse evento substitui dependência Payment → Order. O processor conhece somente Payment.
+Esse evento registra a criação do aggregate e não carrega instrução de pagamento.
 
-### 8.2 PaymentApproved v1
+### 8.2 payment.attempt-requested v1
+
+| Item | Definição |
+|---|---|
+| Publisher | Payment, na mesma transação que cria/reutiliza PaymentAttempt QUEUED |
+| Aggregate | PaymentAttempt |
+| Consumer | Payment worker |
+| Transporte | EXTERNAL via Outbox → SNS → SQS; transporte local equivalente no profile local |
+| Topic/queue | business topic → `{env}-spacefit-payment-processing-v1` |
+| Payload | `attemptId`, `paymentId`, `provider`, `method`, `requestedAt` |
+| Retry/DLQ | visibility/backoff; 5 receives; payment-processing DLQ |
+| Idempotência | `eventId` no consumer e `attemptId` como `X-Idempotency-Key`/`external_reference` |
+
+Token de cartão, PAN, CVV, CPF e payload bruto do provider são proibidos no envelope. O worker carrega a instrução efêmera cifrada por `attemptId`. DLQ significa falha técnica e não publica PaymentRejected.
+
+### 8.3 PaymentApproved v1
 
 | Item | Definição |
 |---|---|
@@ -272,7 +288,7 @@ Esse evento substitui dependência Payment → Order. O processor conhece soment
 | Retry/DLQ | Event Publication Registry; operação administrativa reenvia publicação incompleta |
 | Idempotência | Order verifica paymentId/status; reserva CONSUMED apenas uma vez |
 
-### 8.3 PaymentRejected v1
+### 8.4 PaymentRejected v1
 
 | Item | Definição |
 |---|---|
@@ -284,7 +300,7 @@ Esse evento substitui dependência Payment → Order. O processor conhece soment
 | Retry/DLQ | Registry |
 | Idempotência | Order cancela/libera apenas se ainda aplicável; release é idempotente |
 
-### 8.4 PaymentRefunded v1
+### 8.5 PaymentRefunded v1
 
 | Item | Definição |
 |---|---|
@@ -393,6 +409,7 @@ Topic: `{env}-spacefit-business-events-v1`.
 | `{env}-spacefit-identity-registration-v1` | `customer.registered`, `customer.registration-failed` |
 | `{env}-spacefit-reporting-v1` | `OrderConfirmed`, `OrderCancelled`, `OrderDelivered`, `SaleCompleted`, `SaleUpdated`, `SaleDeleted`, `StockChanged`, `ProductCreated`, `ProductActivated`, `ProductDeactivated` |
 | `{env}-spacefit-notification-v1` | `OrderConfirmed`, `OrderReadyForPickup`, `OrderCancelled`, `OrderDelivered`, `SaleCompleted`, `StockChanged` |
+| `{env}-spacefit-payment-processing-v1` | `payment.attempt-requested` |
 
 Raw message delivery deve ser habilitado para que o body SQS seja diretamente o EventEnvelope. `eventType`, `version` e `correlationId` também são message attributes para filtro/diagnóstico.
 
@@ -412,6 +429,7 @@ Raw message delivery deve ser habilitado para que o body SQS seja diretamente o 
 - estado do aggregate é a primeira defesa;
 - reservation tem unique por referência/variante;
 - Payment só transiciona uma vez;
+- PaymentAttempt deduplica `(paymentId, clientRequestId)` e o provider recebe sempre o mesmo attemptId;
 - Order ignora aprovação já aplicada;
 - A outbox evita perder a publicação pós-commit, mas o handler continua idempotente.
 
@@ -451,5 +469,7 @@ Se a transação falhar, a chave também reverte e a mensagem reaparece.
 - filter policies entregam ao consumer correto;
 - falha antes/depois do commit é recuperável;
 - PaymentApproved duplicado não confirma Order duas vezes;
+- payment.attempt-requested duplicado não cria duas Orders no Mercado Pago;
+- payload de PaymentAttempt nunca contém token, PAN, CVV ou CPF;
 - OrderConfirmed duplicado não soma receita duas vezes;
 - PickupCode nunca aparece em evento ou mensagem.

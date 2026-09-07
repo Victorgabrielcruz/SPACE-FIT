@@ -148,7 +148,9 @@ Política de rotas:
 | catálogo GET público | `permitAll`, retorna somente ativos |
 | `/api/v1/cart/**` | CUSTOMER autenticado + ownership |
 | `/api/v1/checkout` | CUSTOMER + `ORDER_CREATE` |
+| `POST /api/v1/orders/{orderId}/payment-attempts` | CUSTOMER own + `ORDER_CREATE` + CSRF; amount/status/outcome proibidos |
 | `/api/v1/orders/**` | CUSTOMER own ou permission admin específica |
+| `POST /api/v1/payments/webhooks/mercado-pago` | público sem sessão/CSRF, mas assinatura `x-signature` e `x-request-id` obrigatória |
 | `/api/v1/customers/me/**` | CUSTOMER own |
 | `/api/v1/admin/**` | autenticado + authority por método/caso de uso |
 | qualquer outra | deny by default |
@@ -406,7 +408,7 @@ Ações mínimas:
 - `USER_PERMISSION_CHANGED`;
 - `OWNER_BOOTSTRAPPED`.
 
-Não armazenar senha, PickupCode, session ID, token, chave, corpo completo de request ou dados de pagamento.
+Não armazenar em AuditLog senha, PickupCode, session ID, token, chave, corpo completo de request ou dados de pagamento. A única persistência permitida para token Mercado Pago é a instrução efêmera cifrada, associada à PaymentAttempt, com expiração e remoção após consumo; ela nunca entra em evento, SQS, log, response ou analytics.
 
 ## 17. Bootstrap do primeiro OWNER
 

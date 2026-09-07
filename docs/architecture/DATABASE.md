@@ -173,9 +173,11 @@ Endereço usa colunas explícitas para validação/consulta. Pedido faz snapshot
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
-| `payment.payment` | id, reference_type, reference_id, provider, status, amount, currency, external_payment_id, failure_code, created_at, updated_at, version | unique reference no MVP; partial unique external id; checks amount/status; idx status/date |
+| `payment.payment` | id, reference_type, reference_id, provider, status, amount, currency, failure_code, created_at, updated_at, version | unique reference; checks amount/status; idx status/date |
+| `payment.payment_attempt` | id, payment_id, client_request_id, method, status, external_order_id, external_payment_id, failure_code, provider_expires_at, created_at, updated_at, version | FK interna; unique payment/client request; partial unique external order; idx payment/status/date |
+| `payment.provider_instruction` | attempt_id, ciphertext, iv, expires_at, created_at | unique FK attempt; ciphertext obrigatório; remoção após consumo/expiração |
 
-Referência genérica suporta `ORDER` e `COUNTER_SALE` sem FK ou dependência de módulo.
+Referência genérica suporta `ORDER` e `COUNTER_SALE` sem FK ou dependência de módulo. Uma Payment por referência pode possuir múltiplas PaymentAttempt. Token efêmero nunca entra em coluna plaintext, Outbox ou histórico permanente.
 
 ### 6.7 Sales
 

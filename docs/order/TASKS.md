@@ -19,6 +19,8 @@
 - [ ] Cotar variants/preços/custos em batch no backend.
 - [ ] Reservar stock de todos itens atomicamente.
 - [ ] Criar Order/Payment pending e converter Cart na mesma transação.
+- [ ] Criar endpoint idempotente `POST /orders/{orderId}/payment-attempts` com ownership e `202`.
+- [ ] Delegar tentativa ao PaymentApi sem enviar amount/status/outcome do frontend.
 - [ ] Implementar handler idempotente PaymentApproved.
 - [ ] Consumir reservation antes de confirmar Order.
 - [ ] Implementar handler idempotente PaymentRejected/release/cancel.
@@ -41,6 +43,7 @@
 - [ ] Criar CheckoutRequest sem prices/items manipuláveis.
 - [ ] Criar Order/Item/Ticket/Pickup/Admin DTOs específicos.
 - [ ] Implementar POST `/api/v1/checkout`.
+- [ ] Incluir projeção mínima de PaymentAttempt e Pix em GET Order para polling.
 - [ ] Implementar GET próprios `/api/v1/orders` e detalhe/ticket/pickup-code.
 - [ ] Implementar GETs `/api/v1/admin/orders`.
 - [ ] Implementar comandos admin preparation/ready/out-for-delivery/complete.
@@ -93,6 +96,9 @@
 - [ ] Testar rollback de checkout em qualquer dependência.
 - [ ] Testar duas compras disputando última unidade.
 - [ ] Testar PaymentApproved e PaymentRejected completos.
+- [ ] Testar tentativa QUEUED/PROCESSING/PENDING_PROVIDER sem bloquear request.
+- [ ] Testar mesmo clientRequestId retorna mesma tentativa e novo retry cria nova tentativa.
+- [ ] Testar falha técnica/DLQ mantém Order pendente até política de expiração.
 - [ ] Testar PaymentApproved duplicado/idempotente.
 - [ ] Testar registry retry após falha entre Payment e Order.
 - [ ] Testar Customer A acessando Order B bloqueado.
@@ -121,4 +127,3 @@
 - [ ] Ownership/permissions/auditoria passam nos testes.
 - [ ] Migrations/Modulith/registry/Docker profile local passam.
 - [ ] Documentação está atualizada.
-

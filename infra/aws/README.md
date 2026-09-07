@@ -38,3 +38,7 @@ A identidade usada pela aplicação precisa apenas de `sns:Publish` no tópico e
 role/usuário da aplicação não é criada pelo template para não acoplar a infraestrutura ao ambiente.
 
 O profile local não requer AWS: ele persiste no mesmo outbox e entrega aos mesmos handlers por transporte local.
+
+## Checkout Transparente
+
+A especificação de Payment requer uma SQS Standard e DLQ adicionais para o consumer `payment-processing`, com filtro `eventType=payment.attempt-requested`. O template atual ainda não provisiona esses recursos; Mercado Pago não deve ser habilitado no profile `aws` até o template, outputs, IAM e `SPACEFIT_PAYMENT_PROCESSING_QUEUE_URL` serem implementados conforme [`docs/architecture/MESSAGING.md`](../../docs/architecture/MESSAGING.md).

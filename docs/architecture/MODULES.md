@@ -199,12 +199,13 @@ Manter tentativa/estado de pagamento e executar provider sem acoplar domínios c
 ### Ownership
 
 - `Payment`;
-- provider, status, valor e externalPaymentId;
-- idempotência de callback/provider futuro.
+- provider, status, valor e PaymentAttempt;
+- IDs externos, idempotência de worker/webhook e instrução efêmera cifrada.
 
 ### API pública interna
 
 - `PaymentApi.createPending(referenceType, referenceId, amount, correlationId)`;
+- `PaymentApi.queueAttempt(paymentId, clientRequestId, method, providerInput, correlationId)`;
 - `PaymentApi.cancelPending(...)`;
 - `PaymentQueryApi` para status mínimo autorizado;
 - `PaymentProvider` é porta interna de infrastructure, não API de módulo.
@@ -217,11 +218,11 @@ Payment usa referência genérica e não depende de Order/Sales.
 
 ### Eventos publicados
 
-`PaymentCreated`, `PaymentApproved`, `PaymentRejected`, `PaymentRefunded`.
+`PaymentCreated`, `payment.attempt-requested`, `PaymentApproved`, `PaymentRejected`, `PaymentRefunded`.
 
 ### Eventos consumidos
 
-O processamento pendente é disparado por evento interno do próprio Payment. Não consome `OrderCreated`, evitando ciclo Order ↔ Payment.
+O processamento Fake pode usar evento interno. Checkout Transparente persiste PaymentAttempt e Outbox; o worker consome `payment.attempt-requested` por transporte local/AWS e chama a Orders API. Payment não consome `OrderCreated`, evitando ciclo Order ↔ Payment.
 
 ## 10. Sales
 

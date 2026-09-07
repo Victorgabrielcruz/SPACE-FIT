@@ -15,7 +15,7 @@ Este arquivo é uma especificação, não uma implementação. Os exemplos CSS d
 - estados, acessibilidade, animação e integração futura com API;
 - seção editorial `MusasSpaceFit`.
 
-Checkout completo, área administrativa, autenticação e tecnologia de framework serão documentados quando seus módulos forem definidos.
+O checkout de pagamento é especificado separadamente em [payment-checkout.md](./payment-checkout.md). Área administrativa, autenticação e tecnologia de framework serão documentadas quando seus módulos forem definidos.
 
 ## 1. Direção de experiência
 
