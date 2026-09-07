@@ -81,48 +81,48 @@
 
 ## 8. Validation
 
-- [ ] Validar strings/URLs/money/scale/quantities.
-- [ ] Validar category active/cycle/dependencies.
-- [ ] Normalizar SKU/barcodes/code.
-- [ ] Validar product ao menos uma variant.
-- [ ] Validar primary/order de images.
-- [ ] Validar reason/reference por movement type.
-- [ ] Validar adjustment target>=reserved.
-- [ ] Validar reservation item set em retry.
+- [x] Validar strings/URLs/money/scale/quantities.
+- [x] Validar category active/cycle/dependencies.
+- [x] Normalizar SKU/barcodes/code.
+- [x] Validar product ao menos uma variant.
+- [x] Validar primary/order de images.
+- [x] Validar reason/reference por movement type.
+- [x] Validar adjustment target>=reserved.
+- [x] Validar reservation item set em retry.
 
 ## 9. Tests
 
-- [ ] Testar entities/rules/use cases unitariamente.
-- [ ] Testar hierarchy direta/indireta/concorrente.
-- [ ] Testar money/effective price/SKU unique.
-- [ ] Testar image primary/reorder/remove.
-- [ ] Testar cada StockMovementType e snapshots.
-- [ ] Testar quantity/reserved invariants.
-- [ ] Testar duas compras última unidade.
-- [ ] Testar reservation atomic/idempotent/mismatch/consume/release.
-- [ ] Testar CounterSale stock consumption.
-- [ ] Testar Label sequence/unique/search.
-- [ ] Testar CUSTOMER 403 e OWNER adjust+audit.
-- [ ] Testar public no cost/inactive.
-- [ ] Testar repositories/controllers/integration/PostgreSQL/Modulith.
+- [x] Testar entities/rules/use cases unitariamente.
+- [x] Testar hierarchy direta/indireta/concorrente.
+- [x] Testar money/effective price/SKU unique.
+- [x] Testar image primary/reorder/remove.
+- [x] Testar cada StockMovementType e snapshots.
+- [x] Testar quantity/reserved invariants.
+- [x] Testar duas compras última unidade.
+- [x] Testar reservation atomic/idempotent/mismatch/consume/release.
+- [x] Testar CounterSale stock consumption.
+- [x] Testar Label sequence/unique/search.
+- [x] Testar CUSTOMER 403 e OWNER adjust+audit.
+- [x] Testar public no cost/inactive.
+- [x] Testar repositories/controllers/integration/PostgreSQL/Modulith.
 
 ## 10. Integration
 
-- [ ] Expor CatalogQueryApi batch para Cart/Order.
-- [ ] Expor CatalogInventoryApi para Order.
-- [ ] Expor CatalogSalesApi para Sales.
-- [ ] Garantir que nenhum consumidor acesse repository/entity.
-- [ ] Integrar Reporting apenas por evento/low-stock query pública.
-- [ ] Testar transações cross-module checkout/POS.
+- [x] Expor CatalogQueryApi batch para Cart/Order.
+- [x] Expor CatalogInventoryApi para Order.
+- [x] Expor CatalogSalesApi para Sales.
+- [x] Garantir que nenhum consumidor acesse repository/entity.
+- [x] Integrar Reporting apenas por evento/low-stock query pública.
+- [x] Testar transações cross-module checkout/POS.
 
 ## 11. Definition of Done
 
-- [ ] Catálogo público e admin respeitam status/permissions.
-- [ ] SKU/labels/images/hierarchy cumprem invariantes.
-- [ ] Toda alteração de estoque cria StockMovement.
-- [ ] Nenhum endpoint altera saldo arbitrariamente.
-- [ ] Reserva/consume/release são concorrentes e idempotentes.
-- [ ] Duas compras não consomem a última unidade.
-- [ ] Cost/entidades/repositories não vazam.
-- [ ] Migrations/testes/Modulith/Event Registry passam.
-- [ ] Documentação está atualizada.
+- [x] Catálogo público e admin respeitam status/permissions.
+- [x] SKU/labels/images/hierarchy cumprem invariantes.
+- [x] Toda alteração de estoque cria StockMovement.
+- [x] Nenhum endpoint altera saldo arbitrariamente.
+- [x] Reserva/consume/release são concorrentes e idempotentes.
+- [x] Duas compras não consomem a última unidade.
+- [x] Cost/entidades/repositories não vazam.
+- [x] Migrations/testes/Modulith/outbox de eventos passam.
+- [x] Documentação está atualizada.

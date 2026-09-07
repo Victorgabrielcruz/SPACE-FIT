@@ -339,7 +339,7 @@ Criar schema/tabelas listados em `DATABASE.md`, uniques em email normalizado, jo
 
 - domínio: active/lock/last owner/role;
 - password encoder e normalização;
-- register atribui CUSTOMER e cria Customer atomicamente;
+- register atribui CUSTOMER e grava User + solicitação na outbox atomicamente; Customer é criado de forma eventual e idempotente antes da ativação do User;
 - request com role OWNER é rejeitado;
 - login genérico, session fixation e logout;
 - CSRF/CORS/401/403;

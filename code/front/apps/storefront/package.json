@@ -1,0 +1,19 @@
+{
+  "name": "@space-fit/storefront",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@space-fit/api-client": "workspace:*",
+    "@space-fit/auth": "workspace:*",
+    "@space-fit/config": "workspace:*",
+    "@space-fit/contracts": "workspace:*",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  }
+}

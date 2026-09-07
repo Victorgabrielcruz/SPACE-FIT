@@ -284,7 +284,7 @@ Hibernate usa `ddl-auto=validate`: ele não altera o schema e interrompe a inici
 
 - `CustomerModuleIntegrationTest` inicializa Customer isoladamente, com apenas contratos de `shared` substituídos;
 - o mesmo teste simula o consumidor Order usando `CustomerQueryApi` e comprova que `AddressSnapshot` não muda após edição do endereço original;
-- `CustomerIdentityTransactionalIntegrationTest` usa Identity e Customer reais: sucesso persiste ambos e falha Customer desfaz também o User e não publica `CustomerCreated`;
+- `CustomerIdentityTransactionalIntegrationTest` usa Identity e Customer reais: sucesso conclui o fluxo eventual e ativa o User; falha permanente preserva o User inativo com status `FAILED`, sem criar Customer nem publicar `CustomerCreated`;
 - o teste concorrente no PostgreSQL disputa dois endereços principais simultaneamente e comprova que o índice parcial aceita apenas um;
 - `CustomerPublicApiContractTest` impede que as APIs intermodulares exponham domain objects, application services, infraestrutura ou entities.
 

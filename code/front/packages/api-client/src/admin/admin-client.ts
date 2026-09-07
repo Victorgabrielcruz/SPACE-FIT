@@ -1,0 +1,408 @@
+import type {
+  AddImageRequest,
+  AdminCategoryResponse,
+  AdminCategoryTreeResponse,
+  AdminImageResponse,
+  AdminLabelResponse,
+  AdminMovementResponse,
+  AdminProductResponse,
+  AdminProductSearchQuery,
+  AdminStockResponse,
+  AdminVariantResponse,
+  AuditLogResponse,
+  AuditSearchQuery,
+  CategoryStatusRequest,
+  CreateCategoryRequest,
+  CreateProductRequest,
+  CreateVariantRequest,
+  CustomerAdminResponse,
+  CustomerSearchQuery,
+  LabelPrintDataResponse,
+  LabelStatusRequest,
+  MovementSearchQuery,
+  MoveCategoryRequest,
+  PageResponse,
+  ProductFeaturedRequest,
+  ProductStatusRequest,
+  ReorderImagesRequest,
+  ReplaceUserRolesRequest,
+  RoleResponse,
+  StockAdjustmentRequest,
+  StockMovementRequest,
+  UpdateCategoryRequest,
+  UpdateImageRequest,
+  UpdateMinimumStockRequest,
+  UpdateProductRequest,
+  UpdateUserStatusRequest,
+  UpdateVariantRequest,
+  UserAdminResponse,
+  UserSearchQuery,
+  UUID,
+  VariantStatusRequest,
+} from '@space-fit/contracts';
+
+import type { HttpClient } from '../core/http-client';
+
+const ADMIN = '/admin';
+
+export class AdminClient {
+  constructor(private readonly http: HttpClient) {}
+
+  listUsers(
+    query: UserSearchQuery = {},
+    signal?: AbortSignal,
+  ): Promise<PageResponse<UserAdminResponse>> {
+    return this.http.request(`${ADMIN}/users`, { query, signal });
+  }
+
+  getUser(userId: UUID, signal?: AbortSignal): Promise<UserAdminResponse> {
+    return this.http.request(`${ADMIN}/users/${encodeURIComponent(userId)}`, { signal });
+  }
+
+  updateUserStatus(
+    userId: UUID,
+    body: UpdateUserStatusRequest,
+    signal?: AbortSignal,
+  ): Promise<UserAdminResponse> {
+    return this.http.request(`${ADMIN}/users/${encodeURIComponent(userId)}/status`, {
+      method: 'PATCH',
+      body,
+      signal,
+    });
+  }
+
+  replaceUserRoles(
+    userId: UUID,
+    body: ReplaceUserRolesRequest,
+    signal?: AbortSignal,
+  ): Promise<UserAdminResponse> {
+    return this.http.request(`${ADMIN}/users/${encodeURIComponent(userId)}/roles`, {
+      method: 'PUT',
+      body,
+      signal,
+    });
+  }
+
+  listRoles(signal?: AbortSignal): Promise<RoleResponse[]> {
+    return this.http.request(`${ADMIN}/roles`, { signal });
+  }
+
+  searchAuditLogs(
+    query: AuditSearchQuery = {},
+    signal?: AbortSignal,
+  ): Promise<PageResponse<AuditLogResponse>> {
+    return this.http.request(`${ADMIN}/audit-logs`, { query, signal });
+  }
+
+  listCustomers(
+    query: CustomerSearchQuery = {},
+    signal?: AbortSignal,
+  ): Promise<PageResponse<CustomerAdminResponse>> {
+    return this.http.request(`${ADMIN}/customers`, { query, signal });
+  }
+
+  getCustomer(customerId: UUID, signal?: AbortSignal): Promise<CustomerAdminResponse> {
+    return this.http.request(`${ADMIN}/customers/${encodeURIComponent(customerId)}`, { signal });
+  }
+
+  listCategories(signal?: AbortSignal): Promise<AdminCategoryResponse[]> {
+    return this.http.request(`${ADMIN}/categories`, { signal });
+  }
+
+  getCategoryTree(signal?: AbortSignal): Promise<AdminCategoryTreeResponse[]> {
+    return this.http.request(`${ADMIN}/categories/tree`, { signal });
+  }
+
+  getCategory(categoryId: UUID, signal?: AbortSignal): Promise<AdminCategoryResponse> {
+    return this.http.request(`${ADMIN}/categories/${encodeURIComponent(categoryId)}`, { signal });
+  }
+
+  createCategory(
+    body: CreateCategoryRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminCategoryResponse> {
+    return this.http.request(`${ADMIN}/categories`, { method: 'POST', body, signal });
+  }
+
+  updateCategory(
+    categoryId: UUID,
+    body: UpdateCategoryRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminCategoryResponse> {
+    return this.http.request(`${ADMIN}/categories/${encodeURIComponent(categoryId)}`, {
+      method: 'PUT',
+      body,
+      signal,
+    });
+  }
+
+  moveCategory(
+    categoryId: UUID,
+    body: MoveCategoryRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminCategoryResponse> {
+    return this.http.request(`${ADMIN}/categories/${encodeURIComponent(categoryId)}/move`, {
+      method: 'PATCH',
+      body,
+      signal,
+    });
+  }
+
+  updateCategoryStatus(
+    categoryId: UUID,
+    body: CategoryStatusRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminCategoryResponse> {
+    return this.http.request(`${ADMIN}/categories/${encodeURIComponent(categoryId)}/status`, {
+      method: 'PATCH',
+      body,
+      signal,
+    });
+  }
+
+  listProducts(
+    query: AdminProductSearchQuery = {},
+    signal?: AbortSignal,
+  ): Promise<PageResponse<AdminProductResponse>> {
+    return this.http.request(`${ADMIN}/products`, { query, signal });
+  }
+
+  getProduct(productId: UUID, signal?: AbortSignal): Promise<AdminProductResponse> {
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}`, { signal });
+  }
+
+  createProduct(body: CreateProductRequest, signal?: AbortSignal): Promise<AdminProductResponse> {
+    return this.http.request(`${ADMIN}/products`, { method: 'POST', body, signal });
+  }
+
+  updateProduct(
+    productId: UUID,
+    body: UpdateProductRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminProductResponse> {
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}`, {
+      method: 'PUT',
+      body,
+      signal,
+    });
+  }
+
+  updateProductStatus(
+    productId: UUID,
+    body: ProductStatusRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminProductResponse> {
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}/status`, {
+      method: 'PATCH',
+      body,
+      signal,
+    });
+  }
+
+  updateProductFeatured(
+    productId: UUID,
+    body: ProductFeaturedRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminProductResponse> {
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}/featured`, {
+      method: 'PATCH',
+      body,
+      signal,
+    });
+  }
+
+  addVariant(
+    productId: UUID,
+    body: CreateVariantRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminVariantResponse> {
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}/variants`, {
+      method: 'POST',
+      body,
+      signal,
+    });
+  }
+
+  updateVariant(
+    variantId: UUID,
+    body: UpdateVariantRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminVariantResponse> {
+    return this.http.request(`${ADMIN}/variants/${encodeURIComponent(variantId)}`, {
+      method: 'PUT',
+      body,
+      signal,
+    });
+  }
+
+  updateVariantStatus(
+    variantId: UUID,
+    body: VariantStatusRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminVariantResponse> {
+    return this.http.request(`${ADMIN}/variants/${encodeURIComponent(variantId)}/status`, {
+      method: 'PATCH',
+      body,
+      signal,
+    });
+  }
+
+  getVariantBySku(sku: string, signal?: AbortSignal): Promise<AdminVariantResponse> {
+    return this.http.request(`${ADMIN}/variants/by-sku/${encodeURIComponent(sku)}`, { signal });
+  }
+
+  listImages(productId: UUID, signal?: AbortSignal): Promise<AdminImageResponse[]> {
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}/images`, {
+      signal,
+    });
+  }
+
+  addImage(
+    productId: UUID,
+    body: AddImageRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminImageResponse> {
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}/images`, {
+      method: 'POST',
+      body,
+      signal,
+    });
+  }
+
+  updateImage(
+    productId: UUID,
+    imageId: UUID,
+    body: UpdateImageRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminImageResponse> {
+    return this.http.request(
+      `${ADMIN}/products/${encodeURIComponent(productId)}/images/${encodeURIComponent(imageId)}`,
+      {
+        method: 'PUT',
+        body,
+        signal,
+      },
+    );
+  }
+
+  reorderImages(
+    productId: UUID,
+    body: ReorderImagesRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminImageResponse[]> {
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}/images/order`, {
+      method: 'PUT',
+      body,
+      signal,
+    });
+  }
+
+  setPrimaryImage(
+    productId: UUID,
+    imageId: UUID,
+    signal?: AbortSignal,
+  ): Promise<AdminImageResponse> {
+    return this.http.request(
+      `${ADMIN}/products/${encodeURIComponent(productId)}/images/${encodeURIComponent(imageId)}/primary`,
+      {
+        method: 'PATCH',
+        signal,
+      },
+    );
+  }
+
+  removeImage(productId: UUID, imageId: UUID, signal?: AbortSignal): Promise<void> {
+    return this.http.request(
+      `${ADMIN}/products/${encodeURIComponent(productId)}/images/${encodeURIComponent(imageId)}`,
+      {
+        method: 'DELETE',
+        signal,
+      },
+    );
+  }
+
+  getStock(variantId: UUID, signal?: AbortSignal): Promise<AdminStockResponse> {
+    return this.http.request(`${ADMIN}/stock/variants/${encodeURIComponent(variantId)}`, {
+      signal,
+    });
+  }
+
+  listLowStock(signal?: AbortSignal): Promise<AdminStockResponse[]> {
+    return this.http.request(`${ADMIN}/stock/low`, { signal });
+  }
+
+  listStockMovements(
+    query: MovementSearchQuery = {},
+    signal?: AbortSignal,
+  ): Promise<PageResponse<AdminMovementResponse>> {
+    return this.http.request(`${ADMIN}/stock/movements`, { query, signal });
+  }
+
+  recordStockMovement(
+    body: StockMovementRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminMovementResponse> {
+    return this.http.request(`${ADMIN}/stock/movements`, { method: 'POST', body, signal });
+  }
+
+  adjustStock(body: StockAdjustmentRequest, signal?: AbortSignal): Promise<AdminMovementResponse> {
+    return this.http.request(`${ADMIN}/stock/adjustments`, { method: 'POST', body, signal });
+  }
+
+  updateMinimumStock(
+    variantId: UUID,
+    body: UpdateMinimumStockRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminStockResponse> {
+    return this.http.request(`${ADMIN}/stock/variants/${encodeURIComponent(variantId)}/minimum`, {
+      method: 'PATCH',
+      body,
+      signal,
+    });
+  }
+
+  generateLabel(variantId: UUID, signal?: AbortSignal): Promise<AdminLabelResponse> {
+    return this.http.request(`${ADMIN}/variants/${encodeURIComponent(variantId)}/label`, {
+      method: 'POST',
+      signal,
+    });
+  }
+
+  getLabelByVariant(variantId: UUID, signal?: AbortSignal): Promise<AdminLabelResponse> {
+    return this.http.request(`${ADMIN}/variants/${encodeURIComponent(variantId)}/label`, {
+      signal,
+    });
+  }
+
+  getLabel(labelId: UUID, signal?: AbortSignal): Promise<AdminLabelResponse> {
+    return this.http.request(`${ADMIN}/labels/${encodeURIComponent(labelId)}`, { signal });
+  }
+
+  getLabelByCode(code: string, signal?: AbortSignal): Promise<AdminLabelResponse> {
+    return this.http.request(`${ADMIN}/labels/by-code/${encodeURIComponent(code)}`, { signal });
+  }
+
+  getLabelByBarcode(barcode: string, signal?: AbortSignal): Promise<AdminLabelResponse> {
+    return this.http.request(`${ADMIN}/labels/by-barcode/${encodeURIComponent(barcode)}`, {
+      signal,
+    });
+  }
+
+  updateLabelStatus(
+    labelId: UUID,
+    body: LabelStatusRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminLabelResponse> {
+    return this.http.request(`${ADMIN}/labels/${encodeURIComponent(labelId)}/status`, {
+      method: 'PATCH',
+      body,
+      signal,
+    });
+  }
+
+  getLabelPrintData(labelId: UUID, signal?: AbortSignal): Promise<LabelPrintDataResponse> {
+    return this.http.request(`${ADMIN}/labels/${encodeURIComponent(labelId)}/print-data`, {
+      signal,
+    });
+  }
+}

@@ -316,12 +316,13 @@ AddStock, ReturnStock, RecordDamage, AdjustStock, UpdateMinimumStock, GetStock, 
 
 ### `CatalogQueryApi`
 
-- `quoteVariants(List<VariantQuantity>)`: batch, product/variant active, effective price, cost internal, availability;
-- `getProduct/variant` projections;
-- cost só para módulos autorizados de Order/Sales e nunca REST público.
+- `quoteVariants(Collection<CatalogItemRequest>)`: batch para Cart/Order com preço efetivo e disponibilidade, sem custo;
+- `getProduct/findVariant`: projeções imutáveis sem entities ou estado de persistência;
+- `lowStock`: projeção pública de leitura usada por Reporting, sem acesso a repository.
 
 ### `CatalogInventoryApi`
 
+- `quoteForOrder(...)`: cotação oficial com `unitCost` para o snapshot histórico de Order;
 - `reserve(referenceType,referenceId,items,actor/correlation)`;
 - `consumeReservation(...)`;
 - `releaseReservation(...)`;
@@ -330,10 +331,12 @@ AddStock, ReturnStock, RecordDamage, AdjustStock, UpdateMinimumStock, GetStock, 
 ### `CatalogSalesApi`
 
 - busca por name/SKU/label/barcode;
-- quote oficial;
+- `quoteForSale(...)` com preço/custo oficial;
 - `consumeCounterSale(saleId,items,actor)` atômico.
 
-Todas retornam records, não entities/repositories.
+Todas retornam records, não entities/repositories. Custo existe somente nos contratos específicos de Order e Sales,
+nunca em `CatalogQueryApi` ou REST. Chamadas mutáveis exigem `actorId` e `correlationId`; a correlação é propagada aos
+eventos/outbox produzidos dentro da transação do catálogo.
 
 ## 16. REST API
 
@@ -474,4 +477,3 @@ Schema/tabelas completos em DATABASE.md. Pontos obrigatórios:
 - image URL, sem AWS S3.
 - Label por variante, sem serialização unitária.
 - Futuro: depósitos, fornecedores, inventário, expiração de reserva, impressão, QR, busca avançada/cache, somente com requisito.
-

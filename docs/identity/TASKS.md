@@ -14,7 +14,7 @@
 
 ## 2. Identity-Application
 
-- [x] Implementar `RegisterCustomerAccount` criando User CUSTOMER e Customer atomicamente.
+- [x] Implementar `RegisterCustomerAccount` criando User CUSTOMER e solicitação na outbox atomicamente, com conclusão eventual pelo Customer.
 - [x] Implementar `Login` com AuthenticationManager, counters e rotação de sessão.
 - [x] Implementar `Logout` e invalidação server-side.
 - [x] Implementar `GetCurrentSession`.
@@ -108,13 +108,13 @@
 
 ## 11. Identity-Definition of Done
 
-- [ ] Cadastro público sempre gera CUSTOMER e perfil Customer consistente.
-- [ ] Login/logout/sessão funcionam com CSRF e cookie seguro.
-- [ ] Passwords existem apenas como hash persistido.
-- [ ] Role × Permission corresponde a SECURITY.md.
-- [ ] Último OWNER está protegido.
-- [ ] Endpoints admin exigem permissions corretas.
-- [ ] AuditLog registra ações críticas sem secrets.
-- [ ] Migrations, testes, Modulith e Docker profile local passam.
-- [ ] Repositories/entities permanecem internos.
-- [ ] Documentação reflete a implementação.
+- [x] Cadastro público sempre gera CUSTOMER e perfil Customer consistente.
+- [x] Login/logout/sessão funcionam com CSRF e cookie seguro.
+- [x] Passwords existem apenas como hash persistido.
+- [x] Role × Permission corresponde a SECURITY.md.
+- [x] Último OWNER está protegido.
+- [x] Endpoints admin exigem permissions corretas.
+- [x] AuditLog registra ações críticas sem secrets.
+- [x] Migrations, testes, Modulith e Docker profile local passam.
+- [x] Repositories/entities permanecem internos.
+- [x] Documentação reflete a implementação.
