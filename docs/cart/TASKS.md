@@ -1,15 +1,15 @@
 # Cart Module — Implementation Tasks
 
-## 1. Domain
+## 1. Cart-Domain
 
-- [ ] Criar aggregate `Cart`, `CartItem` e enum ACTIVE/CONVERTED.
-- [ ] Criar `CartQuantity` positivo com limite configurado.
-- [ ] Implementar add/increment/change/remove/clear/convert.
-- [ ] Impedir alteração de cart convertido.
-- [ ] Implementar conversão idempotente pelo mesmo orderId.
-- [ ] Garantir que Cart não armazene preço confiável/snapshot de produto.
+- [x] Criar aggregate `Cart`, `CartItem` e enum ACTIVE/CONVERTED.
+- [x] Criar `CartQuantity` positivo com limite configurado.
+- [x] Implementar add/increment/change/remove/clear/convert.
+- [x] Impedir alteração de cart convertido.
+- [x] Implementar conversão idempotente pelo mesmo orderId.
+- [x] Garantir que Cart não armazene preço confiável/snapshot de produto.
 
-## 2. Application
+## 2. Cart-Application
 
 - [ ] Implementar get/create lazy de cart ativo.
 - [ ] Implementar CRUD de itens com CatalogQueryApi.
@@ -18,14 +18,14 @@
 - [ ] Implementar conversão com expected version.
 - [ ] Criar novo cart ativo após conversão quando necessário.
 
-## 3. Infrastructure
+## 3. Cart-Infrastructure
 
 - [ ] Criar adapters JPA internos.
 - [ ] Implementar query por customerId e item ownership.
 - [ ] Tratar optimistic/unique conflicts como conflito de cart.
 - [ ] Implementar mapper de Catalog views para response.
 
-## 4. API
+## 4. Cart-API
 
 - [ ] Criar Add/Update requests sem preço/customerId.
 - [ ] Criar Cart/CartItem responses.
@@ -34,7 +34,7 @@
 - [ ] Implementar DELETE de cart para clear.
 - [ ] Padronizar 400/401/403/404/409.
 
-## 5. Database
+## 5. Cart-Database
 
 - [ ] Criar schema `cart` via Flyway.
 - [ ] Criar cart com status/version/external IDs.
@@ -42,12 +42,12 @@
 - [ ] Criar cart_item com FK interna, quantity check e unique cart/variant.
 - [ ] Criar índices e validar schema.
 
-## 6. Events
+## 6. Cart-Events
 
 - [ ] Confirmar que não há evento sem consumer no MVP.
 - [ ] Não usar evento para conversão que exige atomicidade.
 
-## 7. Security
+## 7. Cart-Security
 
 - [ ] Exigir CART_MANAGE_OWN.
 - [ ] Derivar customerId da sessão.
@@ -55,14 +55,14 @@
 - [ ] Bloquear Customer A em item/cart B.
 - [ ] Rejeitar mass assignment de preço/status/customer.
 
-## 8. Validation
+## 8. Cart-Validation
 
 - [ ] Validar UUID/quantity/limite.
 - [ ] Validar variante ativa e disponibilidade informativa.
 - [ ] Não prometer reserva ao adicionar.
 - [ ] Tratar dados Catalog ausentes/inativos.
 
-## 9. Tests
+## 9. Cart-Tests
 
 - [ ] Testar regras domain e casos de uso.
 - [ ] Testar add repetido incrementando sem duplicar.
@@ -75,14 +75,14 @@
 - [ ] Testar controllers/repositories/PostgreSQL.
 - [ ] Executar module/architecture tests.
 
-## 10. Integration
+## 10. Cart-Integration
 
 - [ ] Consumir CatalogQueryApi em batch, sem repository Catalog.
 - [ ] Expor CartCheckoutApi apenas ao Order.
 - [ ] Testar checkout contra cart alterado simultaneamente.
 - [ ] Testar novo cart após Order criado.
 
-## 11. Definition of Done
+## 11. Cart-Definition of Done
 
 - [ ] Carrinho próprio funciona e não reserva estoque.
 - [ ] Preços/subtotal vêm do Catalog e são apenas informativos.
@@ -91,4 +91,3 @@
 - [ ] DTOs/entities/repositories respeitam fronteiras.
 - [ ] Migrations/testes/Modulith passam.
 - [ ] Documentação está atualizada.
-
