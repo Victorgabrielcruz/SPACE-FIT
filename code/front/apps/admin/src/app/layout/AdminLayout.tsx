@@ -1,86 +1,156 @@
 import type { PermissionCode } from '@space-fit/contracts';
-import { Button, IconButton } from '@space-fit/ui';
-import { useState } from 'react';
+import { IconButton } from '@space-fit/ui';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../providers/AuthProvider';
 import { AppErrorBoundary } from '../../components/AppErrorBoundary';
+import { SPACE_FIT_LOGO_URL } from '../../assets/brand';
+import { useAuth } from '../providers/AuthProvider';
+import { NotificationPopover } from './NotificationPopover';
 
-const nav: Array<{ to: string; label: string; icon: string; permission?: PermissionCode }> = [
-  { to: '/', label: 'Visão geral', icon: '▦' },
-  { to: '/products', label: 'Catálogo', icon: '◇', permission: 'CATALOG_READ' },
-  { to: '/categories', label: 'Categorias', icon: '◫', permission: 'CATALOG_READ' },
-  { to: '/stock', label: 'Estoque', icon: '▤', permission: 'STOCK_READ' },
-  { to: '/labels', label: 'Etiquetas', icon: '⌑', permission: 'CATALOG_READ' },
-  { to: '/orders', label: 'Pedidos', icon: '□', permission: 'ORDER_READ_ALL' },
-  { to: '/sales/new', label: 'Venda no balcão', icon: '◫', permission: 'SALE_CREATE' },
-  { to: '/payments', label: 'Pagamentos', icon: '◉', permission: 'PAYMENT_READ' },
-  { to: '/reports', label: 'Relatórios', icon: '⌁', permission: 'REPORT_READ' },
-  { to: '/customers', label: 'Clientes', icon: '♧', permission: 'CUSTOMER_READ_ALL' },
-  { to: '/users', label: 'Usuários', icon: '◎', permission: 'USER_MANAGE' },
-  { to: '/roles', label: 'Roles', icon: '⌘', permission: 'USER_MANAGE' },
-  { to: '/audit', label: 'Auditoria', icon: '↶', permission: 'AUDIT_READ' },
+type NavigationItem = {
+  to: string;
+  label: string;
+  icon: string;
+  section?: string;
+  permission?: PermissionCode;
+};
+
+const navigation: NavigationItem[] = [
+  { to: '/', label: 'Visão Geral', icon: 'dashboard', section: 'Gestão & Operações' },
+  { to: '/products', label: 'Catálogo', icon: 'styler', permission: 'CATALOG_READ' },
+  { to: '/stock', label: 'Estoque', icon: 'inventory_2', permission: 'STOCK_READ' },
+  { to: '/orders', label: 'Pedidos', icon: 'shopping_bag', permission: 'ORDER_READ_ALL' },
+  { to: '/sales/new', label: 'Venda no Balcão', icon: 'point_of_sale', permission: 'SALE_CREATE' },
+  { to: '/payments', label: 'Pagamentos', icon: 'payments', permission: 'PAYMENT_READ' },
+  { to: '/reports', label: 'Relatórios', icon: 'query_stats', permission: 'REPORT_READ' },
+  { to: '/customers', label: 'Clientes', icon: 'group', permission: 'CUSTOMER_READ_ALL' },
+  {
+    to: '/users',
+    label: 'Usuários',
+    icon: 'admin_panel_settings',
+    section: 'Administração',
+    permission: 'USER_MANAGE',
+  },
+  { to: '/audit', label: 'Auditoria', icon: 'history_toggle_off', permission: 'AUDIT_READ' },
 ];
+
 export function AdminLayout() {
   const { can, logout } = useAuth();
   const [open, setOpen] = useState(false);
-  const loc = useLocation();
+  const sidebarRef = useRef<HTMLElement>(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!open) return;
+    const focusable = sidebarRef.current?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled])',
+    );
+    focusable?.[0]?.focus();
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        document.querySelector<HTMLButtonElement>('.sf-menu')?.focus();
+        return;
+      }
+      if (event.key !== 'Tab' || !focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
+
+  function closeMenu() {
+    setOpen(false);
+    document.querySelector<HTMLButtonElement>('.sf-menu')?.focus();
+  }
   return (
     <div className="sf-shell">
       <a className="sf-skip" href="#main">
         Pular para o conteúdo
       </a>
       <aside
+        ref={sidebarRef}
         className={`sf-sidebar ${open ? 'is-open' : ''}`}
         aria-label="Navegação administrativa"
       >
         <div className="sf-brand">
-          <span className="sf-brand-mark">SF</span>
-          <span>
-            SPACE FIT<small>BOUTIQUE BACKOFFICE</small>
-          </span>
+          <img src={SPACE_FIT_LOGO_URL} alt="SPACE FIT" />
+          <small>BACKOFFICE LUXO</small>
         </div>
         <nav>
-          {nav
-            .filter((x) => !x.permission || can(x.permission))
-            .map((x) => (
-              <NavLink key={x.to} end={x.to === '/'} to={x.to} onClick={() => setOpen(false)}>
-                <span aria-hidden="true">{x.icon}</span>
-                {x.label}
-              </NavLink>
+          {navigation
+            .filter((item) => !item.permission || can(item.permission))
+            .map((item) => (
+              <div className="sf-nav-entry" key={item.to}>
+                {item.section && <span className="sf-nav-section">{item.section}</span>}
+                <NavLink end={item.to === '/'} to={item.to} onClick={closeMenu}>
+                  <span className="material-symbols-outlined" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  {item.label}
+                </NavLink>
+              </div>
             ))}
         </nav>
         <div className="sf-owner">
-          <span>Proprietária</span>
-          <small>Ambiente seguro</small>
+          <span>Moda Feminina Ativa</span>
+          <small>Unidade Matriz SP</small>
         </div>
       </aside>
       <div className="sf-workspace">
         <header className="sf-topbar">
           <IconButton
             className="sf-menu"
-            aria-label="Abrir menu"
-            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
           >
-            ☰
+            <span className="material-symbols-outlined" aria-hidden="true">
+              menu
+            </span>
           </IconButton>
           <div className="sf-crumb">
-            Administração <span>/</span>{' '}
-            {nav.find((x) => x.to === loc.pathname)?.label ?? 'Operação'}
+            <strong>Space Fit</strong>
+            <span>›</span>Administração
           </div>
-          <div className="sf-env">Ambiente Produção · Pagamento Fake</div>
-          <Button variant="ghost" onClick={() => void logout()}>
-            Sair
-          </Button>
+          <button className="sf-global-search">
+            <span className="material-symbols-outlined" aria-hidden="true">
+              search
+            </span>
+            <span>Buscar produto, pedido, cliente...</span>
+            <kbd>CTRL+K</kbd>
+          </button>
+          <NotificationPopover />
+          <IconButton className="sf-topbar-icon sf-help" aria-label="Suporte e documentação">
+            <span className="material-symbols-outlined" aria-hidden="true">
+              help
+            </span>
+          </IconButton>
+          <button className="sf-profile" onClick={() => void logout()} title="Sair">
+            <span>
+              <strong>Camila Fontes</strong>
+              <small>Proprietária (OWNER)</small>
+            </span>
+            <i className="material-symbols-outlined" aria-hidden="true">
+              person
+            </i>
+          </button>
         </header>
         <main id="main" className="sf-main">
-          <AppErrorBoundary resetKey={loc.pathname}>
+          <AppErrorBoundary resetKey={location.pathname}>
             <Outlet />
           </AppErrorBoundary>
         </main>
       </div>
-      {open && (
-        <button className="sf-scrim" aria-label="Fechar menu" onClick={() => setOpen(false)} />
-      )}
+      {open && <button className="sf-scrim" aria-label="Fechar menu" onClick={closeMenu} />}
     </div>
   );
 }

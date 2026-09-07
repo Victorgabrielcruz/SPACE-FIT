@@ -1,6 +1,7 @@
 import {
   useEffect,
   useRef,
+  type MouseEvent,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type ReactNode,
@@ -170,6 +171,7 @@ type OverlayProps = {
   title: string;
   children: ReactNode;
   actions?: ReactNode | undefined;
+  surfaceClassName?: string;
   onClose: () => void;
 };
 function DialogSurface({
@@ -177,6 +179,7 @@ function DialogSurface({
   title,
   children,
   actions,
+  surfaceClassName = '',
   onClose,
   className,
 }: { className: string } & OverlayProps) {
@@ -187,16 +190,27 @@ function DialogSurface({
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
+  function closeFromBackdrop(event: MouseEvent<HTMLDialogElement>) {
+    if (event.target !== event.currentTarget) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const outside =
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom;
+    if (outside) onClose();
+  }
   return (
     <dialog
       ref={ref}
-      className={className}
+      className={`${className} ${surfaceClassName}`.trim()}
       aria-labelledby={`${className}-title`}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
       }}
       onClose={onClose}
+      onClick={closeFromBackdrop}
     >
       <header>
         <h2 id={`${className}-title`}>{title}</h2>

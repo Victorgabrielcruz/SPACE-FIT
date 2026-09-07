@@ -3516,9 +3516,9 @@
     "semantic_hash": ""
   },
   "code/front/apps/admin/src/app/layout/AdminLayout.tsx": {
-    "mtime": 1788737161.0222132,
-    "seen": 1788737371.5952501,
-    "ast_hash": "bebd53bcfc655b2e427a9bb9513defad",
+    "mtime": 1788809501.7515695,
+    "seen": 1788810113.5935314,
+    "ast_hash": "a58a4de83ace62fb8fb9a82b90e46ff1",
     "semantic_hash": ""
   },
   "code/front/apps/admin/src/app/providers/AppProviders.tsx": {
@@ -3564,9 +3564,9 @@
     "semantic_hash": ""
   },
   "code/front/apps/admin/src/features/auth/LoginPage.tsx": {
-    "mtime": 1788737231.6568859,
-    "seen": 1788737371.5952659,
-    "ast_hash": "6d06bd799d78f0d1bfe15f68bcee461c",
+    "mtime": 1788796902.8542802,
+    "seen": 1788797432.386036,
+    "ast_hash": "94800d72aef5d7a45e1268d8c7445e63",
     "semantic_hash": ""
   },
   "code/front/apps/admin/src/features/categories/CategoriesPage.tsx": {
@@ -3588,9 +3588,9 @@
     "semantic_hash": ""
   },
   "code/front/apps/admin/src/features/dashboard/DashboardPage.tsx": {
-    "mtime": 1788737231.724681,
-    "seen": 1788737371.5952718,
-    "ast_hash": "1bf425c54658d21c861b13d7a2677ba4",
+    "mtime": 1788809884.2970228,
+    "seen": 1788810113.5935702,
+    "ast_hash": "fd502c3bb86c89b4ded39bed555eadc5",
     "semantic_hash": ""
   },
   "code/front/apps/admin/src/features/labels/LabelsPage.tsx": {
@@ -3666,15 +3666,15 @@
     "semantic_hash": ""
   },
   "code/front/packages/ui/src/index.tsx": {
-    "mtime": 1788734474.5448673,
-    "seen": 1788734534.3760011,
-    "ast_hash": "741527dd285801a7863338a3de6a71a5",
+    "mtime": 1788810566.1994562,
+    "seen": 1788810853.5762033,
+    "ast_hash": "36fc966c8f850d7a5198dc205ce3bc46",
     "semantic_hash": ""
   },
   "code/front/apps/admin/IMPLEMENTATION.md": {
-    "mtime": 1788734789.8439336,
-    "seen": 1788734881.5868444,
-    "ast_hash": "dbabd938d9cfe18566ab4831cc1d9a45",
+    "mtime": 1788809886.8214948,
+    "seen": 1788810113.5936825,
+    "ast_hash": "b27385d9b6b48ef524432034922c9656",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20260906_220529_2bcef157_fassa_o_prompt_para_que_crie_as_telas_do_admin_do.md": {
@@ -4227,6 +4227,114 @@
     "mtime": 1788756073.073459,
     "seen": 1788791320.1730728,
     "ast_hash": "17a60274d99235ee2b6fb527c8ede22c",
+    "semantic_hash": ""
+  },
+  "code/front/vitest.config.ts": {
+    "mtime": 1788796001.9213438,
+    "seen": 1788796296.6091502,
+    "ast_hash": "ef1735a9795a4ba6c5220839dfe6b339",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/auth/components/LoginBrand.tsx": {
+    "mtime": 1788805182.9929407,
+    "seen": 1788806249.9464288,
+    "ast_hash": "dfd77d8d2162872235f754d95e77f49e",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/auth/components/LoginErrorAlert.tsx": {
+    "mtime": 1788796979.409681,
+    "seen": 1788797432.3860393,
+    "ast_hash": "97e59eaac86ddd216ad141cc6c05f9a5",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/auth/components/LoginFooter.tsx": {
+    "mtime": 1788797010.289819,
+    "seen": 1788797432.3860402,
+    "ast_hash": "883f9a1f4428844367724e480582855f",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/auth/components/LoginForm.tsx": {
+    "mtime": 1788796980.6032329,
+    "seen": 1788797432.3860412,
+    "ast_hash": "e33ab233e1fde4a130bf04b7ab5f4cd2",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/auth/components/LoginSecurityNotice.tsx": {
+    "mtime": 1788797009.1728196,
+    "seen": 1788797432.3860416,
+    "ast_hash": "fcd52266fa03dd53b349fee709545750",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/dashboard/DashboardModal.tsx": {
+    "mtime": 1788810567.6100526,
+    "seen": 1788810853.576146,
+    "ast_hash": "22ad4b6a49e6cdc676ec631143d6a3dc",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/dashboard/DashboardSections.tsx": {
+    "mtime": 1788811178.856635,
+    "seen": 1788811448.7638745,
+    "ast_hash": "c27b399e7ef932685ba48a85343fb9fe",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/dashboard/dashboard-mocks.ts": {
+    "mtime": 1788803863.176867,
+    "seen": 1788804083.1849403,
+    "ast_hash": "8d6c6e9bba40f54f7cd9e6b29c432acc",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/dashboard/dashboard-model.ts": {
+    "mtime": 1788809548.8620112,
+    "seen": 1788810113.5935738,
+    "ast_hash": "0745a9760e374bb0f79e1b4ad87a1376",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/dashboard/dashboard-repository.test.ts": {
+    "mtime": 1788809550.958109,
+    "seen": 1788810113.593575,
+    "ast_hash": "c71d17be1f6cde9fc78bc5743a097fd3",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/features/dashboard/dashboard-repository.ts": {
+    "mtime": 1788809549.9013762,
+    "seen": 1788810113.593576,
+    "ast_hash": "2a11f4917f36686eeb80104db304e814",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/assets/brand.ts": {
+    "mtime": 1788805181.9365814,
+    "seen": 1788806249.946422,
+    "ast_hash": "5cb1d670207facc0a96dcb39c3790bf4",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/app/layout/NotificationPopover.tsx": {
+    "mtime": 1788809883.0826526,
+    "seen": 1788810113.5935347,
+    "ast_hash": "3c05a532d309363de326cf2ae0424e22",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/app/layout/notification-mocks.ts": {
+    "mtime": 1788809482.545819,
+    "seen": 1788810113.5935361,
+    "ast_hash": "e7d8aafc623603e895290c836b25d7ab",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/app/layout/notification-model.ts": {
+    "mtime": 1788809481.486611,
+    "seen": 1788810113.5935376,
+    "ast_hash": "aa6f1a6af67d37e8bea74e0d07a5cbf8",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/app/layout/notification-repository.test.ts": {
+    "mtime": 1788810035.0723102,
+    "seen": 1788810113.5935385,
+    "ast_hash": "e49d3288c8df377758b7186f72592e94",
+    "semantic_hash": ""
+  },
+  "code/front/apps/admin/src/app/layout/notification-repository.ts": {
+    "mtime": 1788809483.7314587,
+    "seen": 1788810113.59354,
+    "ast_hash": "7ed55c3ddaf96cfe703ee1cdcb39bd70",
     "semantic_hash": ""
   }
 }

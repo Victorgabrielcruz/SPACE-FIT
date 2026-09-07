@@ -1,87 +1,79 @@
 import { ApiClientError } from '@space-fit/api-client';
-import { Button, Field } from '@space-fit/ui';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+
 import { api } from '../../app/providers/api';
 import { useAuth } from '../../app/providers/AuthProvider';
+import { LoginBrand } from './components/LoginBrand';
+import { LoginErrorAlert } from './components/LoginErrorAlert';
+import { LoginFooter } from './components/LoginFooter';
+import { LoginForm } from './components/LoginForm';
+import { LoginSecurityNotice } from './components/LoginSecurityNotice';
+
+function loginErrorMessage(error: unknown): string {
+  if (!(error instanceof ApiClientError)) return 'Não foi possível conectar ao servidor.';
+  if (error.status === 401 || error.response?.error === 'INVALID_CREDENTIALS') {
+    return 'Credencial inválida: E-mail ou senha incorretos.';
+  }
+  return error.response?.message ?? error.message ?? 'Não foi possível autenticar.';
+}
 
 export function LoginPage() {
   const auth = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const qc = useQueryClient();
+  const queryClient = useQueryClient();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const mutation = useMutation({
-    mutationFn: () => api.auth.login({ email, password }),
+
+  const login = useMutation({
+    mutationFn: () => api.auth.login({ email: email.trim(), password }),
     onSuccess: (session) => {
-      qc.setQueryData(['session'], session);
-      void auth.refresh();
+      queryClient.setQueryData(['session'], session);
       const from = (location.state as { from?: string } | null)?.from;
       navigate(from || '/', { replace: true });
     },
   });
+
   if (auth.session?.authenticated) return <Navigate to="/" replace />;
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    mutation.mutate();
+
+  function resetFeedback() {
+    if (login.isError) login.reset();
   }
-  const message =
-    mutation.error instanceof ApiClientError
-      ? (mutation.error.response?.message ?? mutation.error.message ?? 'A API recusou o login.')
-      : 'Não foi possível conectar ao servidor.';
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    login.mutate();
+  }
+
+  const errorMessage = login.isError ? loginErrorMessage(login.error) : null;
+
   return (
     <main className="sf-login">
-      <section className="sf-login-brand">
-        <div>
-          <span className="sf-eyebrow">SPACE FIT · ÁREA SEGURA</span>
-          <h1>Gestão com elegância e precisão.</h1>
-          <p>Catálogo, estoque, clientes e acessos em um único ambiente operacional.</p>
-        </div>
-      </section>
-      <section className="sf-login-panel">
-        <form className="sf-login-form" onSubmit={submit}>
-          <div>
-            <span className="sf-eyebrow">ADMINISTRAÇÃO</span>
-            <h2>Acessar gestão</h2>
-            <p>Use as credenciais da sua conta administrativa.</p>
-          </div>
-          {mutation.isError && (
-            <div className="sf-alert" role="alert">
-              {message}
-            </div>
-          )}
-          <Field label="E-mail">
-            <input
-              type="email"
-              autoComplete="username"
-              value={email}
-              onChange={(e) => {
-                mutation.reset();
-                setEmail(e.target.value);
-              }}
-              required
-            />
-          </Field>
-          <Field label="Senha" help="A recuperação de senha ainda não está disponível.">
-            <input
-              type="password"
-              autoComplete="current-password"
-              minLength={12}
-              value={password}
-              onChange={(e) => {
-                mutation.reset();
-                setPassword(e.target.value);
-              }}
-              required
-            />
-          </Field>
-          <Button type="submit" busy={mutation.isPending}>
-            Entrar
-          </Button>
-        </form>
-      </section>
+      <div className="sf-login-layout">
+        <section className="sf-login-card" aria-labelledby="login-title">
+          <LoginBrand />
+          <LoginErrorAlert message={errorMessage} />
+          <LoginForm
+            email={email}
+            password={password}
+            isSubmitting={login.isPending}
+            hasError={Boolean(errorMessage)}
+            onEmailChange={(value) => {
+              resetFeedback();
+              setEmail(value);
+            }}
+            onPasswordChange={(value) => {
+              resetFeedback();
+              setPassword(value);
+            }}
+            onSubmit={submit}
+          />
+          <LoginSecurityNotice />
+        </section>
+        <LoginFooter />
+      </div>
     </main>
   );
 }
