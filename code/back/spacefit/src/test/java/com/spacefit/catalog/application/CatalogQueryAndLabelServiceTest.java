@@ -10,6 +10,7 @@ import com.spacefit.catalog.domain.category.Category;
 import com.spacefit.catalog.domain.label.Label;
 import com.spacefit.catalog.domain.label.LabelCode;
 import com.spacefit.catalog.domain.product.Product;
+import com.spacefit.catalog.domain.product.ProductImage;
 import com.spacefit.catalog.domain.product.ProductVariant;
 import com.spacefit.catalog.domain.stock.Stock;
 import org.junit.jupiter.api.Test;
@@ -53,6 +54,7 @@ class CatalogQueryAndLabelServiceTest {
 		assertEquals(3, quote.requestedQuantity());
 		assertEquals(new BigDecimal("80.00"), quote.unitPrice());
 		assertEquals(new BigDecimal("40.00"), quote.unitCost());
+		assertEquals("https://cdn.spacefit.test/camiseta.jpg", quote.imageUrl());
 		assertTrue(quote.sellable());
 	}
 
@@ -129,7 +131,10 @@ class CatalogQueryAndLabelServiceTest {
 		Category category = Category.create(UUID.randomUUID(), "Roupas", null, null, List.of(), NOW);
 		ProductVariant variant = ProductVariant.create(UUID.randomUUID(), productId, "CAM-P-M",
 				"Preto", "M", null, new BigDecimal("40"), null);
-		return Product.create(productId, category, "Camiseta", null, null,
+		Product product = Product.create(productId, category, "Camiseta", null, null,
 				new BigDecimal("100"), new BigDecimal("80"), List.of(variant), NOW);
+		product.addImage(ProductImage.create(UUID.randomUUID(), productId,
+				"https://cdn.spacefit.test/camiseta.jpg", 0), NOW.plusSeconds(1));
+		return product;
 	}
 }

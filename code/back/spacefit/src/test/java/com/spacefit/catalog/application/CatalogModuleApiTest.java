@@ -39,12 +39,14 @@ class CatalogModuleApiTest {
 		CatalogQueryService queries = mock(CatalogQueryService.class);
 		UUID variantId = UUID.randomUUID();
 		when(queries.quoteVariants(any())).thenReturn(List.of(new QuoteView(UUID.randomUUID(), variantId,
-				"Camiseta", "CAM-01", new BigDecimal("79.90"), new BigDecimal("30.00"), 2, 5, true)));
+				"Camiseta", "CAM-01", "https://cdn.example/item.jpg",
+				new BigDecimal("79.90"), new BigDecimal("30.00"), 2, 5, true)));
 		CatalogQueryApi api = api(queries, mock(StockReservationApplicationService.class), scope());
 
 		List<CatalogQuote> result = api.quoteVariants(List.of(new CatalogItemRequest(variantId, 2)));
 
 		assertEquals(new BigDecimal("79.90"), result.getFirst().unitPrice());
+		assertEquals("https://cdn.example/item.jpg", result.getFirst().imageUrl());
 		assertFalse(hasComponent(CatalogQuote.class, "unitCost"));
 		assertFalse(hasComponent(CatalogProductSnapshot.class, "cost"));
 		assertFalse(hasComponent(CatalogVariantSnapshot.class, "cost"));

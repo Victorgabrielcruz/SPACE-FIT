@@ -27,12 +27,12 @@
 
 ## 4. Cart-API
 
-- [ ] Criar Add/Update requests sem preço/customerId.
-- [ ] Criar Cart/CartItem responses.
-- [ ] Implementar GET `/api/v1/cart`.
-- [ ] Implementar POST/PATCH/DELETE de cart items.
-- [ ] Implementar DELETE de cart para clear.
-- [ ] Padronizar 400/401/403/404/409.
+- [x] Criar Add/Update requests sem preço/customerId.
+- [x] Criar Cart/CartItem responses.
+- [x] Implementar GET `/api/v1/cart`.
+- [x] Implementar POST/PATCH/DELETE de cart items.
+- [x] Implementar DELETE de cart para clear.
+- [x] Padronizar 400/401/403/404/409.
 
 ## 5. Cart-Database
 

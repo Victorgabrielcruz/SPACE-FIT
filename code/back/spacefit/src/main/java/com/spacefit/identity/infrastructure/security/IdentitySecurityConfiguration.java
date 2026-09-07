@@ -60,6 +60,7 @@ public class IdentitySecurityConfiguration {
 								"/api/v1/products/**").permitAll()
 						.requestMatchers("/api/v1/auth/session", "/api/v1/auth/logout").authenticated()
 						.requestMatchers("/api/v1/customers/**").authenticated()
+						.requestMatchers("/api/v1/cart/**", "/api/v1/cart").authenticated()
 						.requestMatchers("/api/v1/admin/audit-logs/**").hasAuthority("AUDIT_READ")
 						.requestMatchers("/api/v1/admin/users/**", "/api/v1/admin/roles/**")
 								.hasAuthority("USER_MANAGE")

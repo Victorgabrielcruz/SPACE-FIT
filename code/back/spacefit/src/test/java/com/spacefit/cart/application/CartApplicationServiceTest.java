@@ -227,7 +227,7 @@ class CartApplicationServiceTest {
 
 	private static CatalogQuote quote(UUID variantId, long requestedQuantity, String price,
 			long availableQuantity, boolean sellable) {
-		return new CatalogQuote(UUID.randomUUID(), variantId, "Camiseta", "SKU-1",
+		return new CatalogQuote(UUID.randomUUID(), variantId, "Camiseta", "SKU-1", null,
 				new BigDecimal(price), requestedQuantity, availableQuantity, sellable);
 	}
 

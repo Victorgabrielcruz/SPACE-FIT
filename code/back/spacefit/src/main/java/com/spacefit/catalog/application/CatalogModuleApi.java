@@ -2,6 +2,7 @@ package com.spacefit.catalog.application;
 
 import com.spacefit.catalog.CatalogInventoryApi;
 import com.spacefit.catalog.CatalogInventoryMovement;
+import com.spacefit.catalog.CatalogItemNotFoundException;
 import com.spacefit.catalog.CatalogItemRequest;
 import com.spacefit.catalog.CatalogOrderQuote;
 import com.spacefit.catalog.CatalogProductSnapshot;
@@ -42,9 +43,13 @@ public class CatalogModuleApi implements CatalogQueryApi, CatalogInventoryApi, C
 
 	@Override
 	public List<CatalogQuote> quoteVariants(Collection<CatalogItemRequest> items) {
-		return queries.quoteVariants(inputs(items)).stream().map(quote -> new CatalogQuote(
-				quote.productId(), quote.productVariantId(), quote.productName(), quote.sku(), quote.unitPrice(),
-				quote.requestedQuantity(), quote.availableQuantity(), quote.sellable())).toList();
+		try {
+			return queries.quoteVariants(inputs(items)).stream().map(quote -> new CatalogQuote(
+					quote.productId(), quote.productVariantId(), quote.productName(), quote.sku(), quote.imageUrl(),
+					quote.unitPrice(), quote.requestedQuantity(), quote.availableQuantity(), quote.sellable())).toList();
+		} catch (CatalogResourceNotFoundException exception) {
+			throw new CatalogItemNotFoundException(exception.getMessage());
+		}
 	}
 
 	@Override

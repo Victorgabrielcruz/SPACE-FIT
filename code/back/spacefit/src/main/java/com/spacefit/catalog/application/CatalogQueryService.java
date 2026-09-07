@@ -67,7 +67,10 @@ public class CatalogQueryService {
 			}
 			long requested = entry.getValue();
 			boolean sellable = product.sellable(variantId, stock) && stock.availableQuantity() >= requested;
-			return new QuoteView(product.id(), variantId, product.name(), variant.sku(),
+			String imageUrl = product.images().stream().filter(image -> image.primary())
+					.map(image -> image.url()).findFirst()
+					.orElseGet(() -> product.images().stream().findFirst().map(image -> image.url()).orElse(null));
+			return new QuoteView(product.id(), variantId, product.name(), variant.sku(), imageUrl,
 					product.effectivePrice(variantId), variant.cost(), requested,
 					stock.availableQuantity(), sellable);
 		}).toList();

@@ -24,7 +24,7 @@ import java.util.UUID;
 @Component
 final class SpringSessionAdapter implements SessionPort {
 
-	private static final String CUSTOMER_ID_ATTRIBUTE = "SPACEFIT_CUSTOMER_ID";
+	static final String CUSTOMER_ID_ATTRIBUTE = "SPACEFIT_CUSTOMER_ID";
 
 	private final Clock clock;
 	private final FindByIndexNameSessionRepository<? extends Session> sessionRepository;

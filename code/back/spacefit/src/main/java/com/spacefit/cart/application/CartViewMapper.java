@@ -33,7 +33,7 @@ final class CartViewMapper {
 					.setScale(2, RoundingMode.UNNECESSARY);
 			subtotal = subtotal.add(lineTotal);
 			items.add(new CartItemView(item.id(), quote.productId(), item.productVariantId(),
-					quote.productName(), quote.sku(), item.quantity().value(), unitPrice,
+					quote.productName(), quote.sku(), quote.imageUrl(), item.quantity().value(), unitPrice,
 					lineTotal, quote.availableQuantity(), quote.sellable()));
 		}
 		return new CartView(cart.id(), items, subtotal.setScale(2, RoundingMode.UNNECESSARY),
