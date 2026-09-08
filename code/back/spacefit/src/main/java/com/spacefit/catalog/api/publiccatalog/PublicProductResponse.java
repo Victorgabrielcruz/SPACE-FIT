@@ -8,17 +8,18 @@ import java.util.UUID;
 
 public record PublicProductResponse(UUID id, UUID categoryId, String name, String description,
 		String brand, BigDecimal price, BigDecimal promotionalPrice, boolean featured,
-		List<PublicVariantResponse> variants, List<PublicImageResponse> images) {
+		List<String> tags, List<PublicVariantResponse> variants, List<PublicImageResponse> images) {
 
 	public PublicProductResponse {
 		variants = List.copyOf(variants);
 		images = List.copyOf(images);
+		tags = List.copyOf(tags);
 	}
 
 	static PublicProductResponse from(ProductView view) {
 		BigDecimal effectiveProductPrice = view.promotionalPrice() == null ? view.price() : view.promotionalPrice();
 		return new PublicProductResponse(view.id(), view.categoryId(), view.name(), view.description(), view.brand(),
-				view.price(), view.promotionalPrice(), view.featured(),
+				view.price(), view.promotionalPrice(), view.featured(), view.tags(),
 				view.variants().stream().filter(variant -> variant.active())
 						.map(variant -> PublicVariantResponse.from(variant, effectiveProductPrice)).toList(),
 				view.images().stream().map(PublicImageResponse::from).toList());

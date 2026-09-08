@@ -24,6 +24,7 @@ class CategoryEntity {
 	@Column(length = 500) private String description;
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "parent_id") private CategoryEntity parent;
+	@Column(nullable = false) private int position;
 	@Column(nullable = false) private boolean active;
 	@Column(name = "created_at", nullable = false, updatable = false) private Instant createdAt;
 	@Column(name = "updated_at", nullable = false) private Instant updatedAt;
@@ -40,6 +41,7 @@ class CategoryEntity {
 		normalizedName = category.normalizedName();
 		description = category.description();
 		this.parent = parent;
+		position = category.position();
 		active = category.active();
 		createdAt = category.createdAt();
 		updatedAt = category.updatedAt();
@@ -50,6 +52,7 @@ class CategoryEntity {
 	String description() { return description; }
 	CategoryEntity parent() { return parent; }
 	UUID parentId() { return parent == null ? null : parent.id; }
+	int position() { return position; }
 	boolean active() { return active; }
 	Instant createdAt() { return createdAt; }
 	Instant updatedAt() { return updatedAt; }

@@ -37,6 +37,7 @@ export interface PublicProductResponse {
   brand: string | null;
   price: Decimal;
   promotionalPrice: Decimal | null;
+  tags: string[];
   featured: boolean;
   variants: PublicVariantResponse[];
   images: PublicImageResponse[];

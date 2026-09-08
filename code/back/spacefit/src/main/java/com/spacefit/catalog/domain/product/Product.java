@@ -13,6 +13,7 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
@@ -26,6 +27,7 @@ public final class Product {
 	private String brand;
 	private BigDecimal price;
 	private BigDecimal promotionalPrice;
+	private Set<String> tags;
 	private boolean active;
 	private boolean featured;
 	private final Instant createdAt;
@@ -35,7 +37,7 @@ public final class Product {
 	private final List<ProductImage> images;
 
 	private Product(UUID id, Category category, String name, String description, String brand,
-			BigDecimal price, BigDecimal promotionalPrice, boolean active, boolean featured,
+			BigDecimal price, BigDecimal promotionalPrice, Collection<String> tags, boolean active, boolean featured,
 			Instant createdAt, Instant updatedAt, long version, List<ProductVariant> variants,
 			List<ProductImage> images) {
 		this.id = Objects.requireNonNull(id, "Product id is required");
@@ -44,6 +46,7 @@ public final class Product {
 		this.description = optionalDescription(description);
 		this.brand = TextValues.optional(brand, 120, "Product brand");
 		setPrices(price, promotionalPrice);
+		this.tags = normalizeTags(tags);
 		if (active && !category.publiclyVisible()) {
 			throw new DomainValidationException("Active product requires an active category hierarchy");
 		}
@@ -68,20 +71,39 @@ public final class Product {
 	public static Product create(UUID id, Category category, String name, String description,
 			String brand, BigDecimal price, BigDecimal promotionalPrice,
 			List<ProductVariant> variants, Instant now) {
+		return create(id, category, name, description, brand, price, promotionalPrice, List.of(), variants, now);
+	}
+
+	public static Product create(UUID id, Category category, String name, String description,
+			String brand, BigDecimal price, BigDecimal promotionalPrice, Collection<String> tags,
+			List<ProductVariant> variants, Instant now) {
 		return new Product(id, category, name, description, brand, price, promotionalPrice,
-				true, false, now, now, 0, variants, List.of());
+				tags, true, false, now, now, 0, variants, List.of());
 	}
 
 	public static Product restore(UUID id, Category category, String name, String description,
 			String brand, BigDecimal price, BigDecimal promotionalPrice, boolean active,
 			boolean featured, Instant createdAt, Instant updatedAt, long version,
 			List<ProductVariant> variants, List<ProductImage> images) {
+		return restore(id, category, name, description, brand, price, promotionalPrice, List.of(), active,
+				featured, createdAt, updatedAt, version, variants, images);
+	}
+
+	public static Product restore(UUID id, Category category, String name, String description,
+			String brand, BigDecimal price, BigDecimal promotionalPrice, Collection<String> tags, boolean active,
+			boolean featured, Instant createdAt, Instant updatedAt, long version,
+			List<ProductVariant> variants, List<ProductImage> images) {
 		return new Product(id, category, name, description, brand, price, promotionalPrice,
-				active, featured, createdAt, updatedAt, version, variants, images);
+				tags, active, featured, createdAt, updatedAt, version, variants, images);
 	}
 
 	public void update(Category category, String name, String description, String brand,
 			BigDecimal price, BigDecimal promotionalPrice, Instant now) {
+		update(category, name, description, brand, price, promotionalPrice, tags, now);
+	}
+
+	public void update(Category category, String name, String description, String brand,
+			BigDecimal price, BigDecimal promotionalPrice, Collection<String> tags, Instant now) {
 		Category candidateCategory = Objects.requireNonNull(category, "Product category is required");
 		if (active && !candidateCategory.publiclyVisible()) {
 			throw new DomainValidationException("Active product requires an active category hierarchy");
@@ -90,6 +112,7 @@ public final class Product {
 		String candidateDescription = optionalDescription(description);
 		String candidateBrand = TextValues.optional(brand, 120, "Product brand");
 		Prices candidatePrices = validatePrices(price, promotionalPrice);
+		Set<String> candidateTags = normalizeTags(tags);
 		requireMutationTime(now);
 		this.category = candidateCategory;
 		this.name = candidateName;
@@ -97,6 +120,7 @@ public final class Product {
 		this.brand = candidateBrand;
 		this.price = candidatePrices.regular();
 		this.promotionalPrice = candidatePrices.promotional();
+		this.tags = candidateTags;
 		updatedAt = now;
 	}
 
@@ -140,6 +164,17 @@ public final class Product {
 		requireMutationTime(now);
 		variants.add(variant);
 		updatedAt = now;
+	}
+
+	public ProductVariant removeVariant(UUID variantId, Instant now) {
+		ProductVariant removed = variant(variantId);
+		if (variants.size() == 1) {
+			throw new ProductVariantConflictException("The last product variant cannot be removed");
+		}
+		requireMutationTime(now);
+		variants.remove(removed);
+		updatedAt = now;
+		return removed;
 	}
 
 	public void activateVariant(UUID variantId, Instant now) {
@@ -318,6 +353,21 @@ public final class Product {
 		return TextValues.optional(value, 10_000, "Product description");
 	}
 
+	private static Set<String> normalizeTags(Collection<String> source) {
+		if (source == null || source.isEmpty()) {
+			return Set.of();
+		}
+		if (source.size() > 20) {
+			throw new DomainValidationException("Product supports at most 20 tags");
+		}
+		Set<String> normalized = new LinkedHashSet<>();
+		for (String tag : source) {
+			String value = TextValues.required(tag, 50, "Product tag").toLowerCase(java.util.Locale.ROOT);
+			normalized.add(value);
+		}
+		return Set.copyOf(normalized);
+	}
+
 	private void requireMutationTime(Instant now) {
 		Objects.requireNonNull(now, "Current timestamp is required");
 		if (now.isBefore(updatedAt)) {
@@ -333,6 +383,7 @@ public final class Product {
 	public String brand() { return brand; }
 	public BigDecimal price() { return price; }
 	public BigDecimal promotionalPrice() { return promotionalPrice; }
+	public Set<String> tags() { return Set.copyOf(tags); }
 	public boolean active() { return active; }
 	public boolean featured() { return featured; }
 	public Instant createdAt() { return createdAt; }

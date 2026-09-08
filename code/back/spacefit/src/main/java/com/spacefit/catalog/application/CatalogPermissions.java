@@ -8,10 +8,12 @@ public final class CatalogPermissions {
 	public static final String CATEGORY_UPDATE = "CATEGORY_UPDATE";
 	public static final String CATEGORY_ACTIVATE = "CATEGORY_ACTIVATE";
 	public static final String CATEGORY_DEACTIVATE = "CATEGORY_DEACTIVATE";
+	public static final String CATEGORY_DELETE = "CATEGORY_DELETE";
 	public static final String PRODUCT_CREATE = "PRODUCT_CREATE";
 	public static final String PRODUCT_UPDATE = "PRODUCT_UPDATE";
 	public static final String PRODUCT_ACTIVATE = "PRODUCT_ACTIVATE";
 	public static final String PRODUCT_DEACTIVATE = "PRODUCT_DEACTIVATE";
+	public static final String PRODUCT_DELETE = "PRODUCT_DELETE";
 	public static final String VARIANT_MANAGE = "VARIANT_MANAGE";
 	public static final String IMAGE_MANAGE = "IMAGE_MANAGE";
 	public static final String LABEL_MANAGE = "LABEL_MANAGE";
@@ -24,8 +26,10 @@ public final class CatalogPermissions {
 	public static final String HAS_CATALOG_READ = "hasAuthority('CATALOG_READ')";
 	public static final String HAS_CATEGORY_CREATE = "hasAuthority('CATEGORY_CREATE')";
 	public static final String HAS_CATEGORY_UPDATE = "hasAuthority('CATEGORY_UPDATE')";
+	public static final String HAS_CATEGORY_DELETE = "hasAuthority('CATEGORY_DELETE')";
 	public static final String HAS_PRODUCT_CREATE = "hasAuthority('PRODUCT_CREATE')";
 	public static final String HAS_PRODUCT_UPDATE = "hasAuthority('PRODUCT_UPDATE')";
+	public static final String HAS_PRODUCT_DELETE = "hasAuthority('PRODUCT_DELETE')";
 	public static final String HAS_VARIANT_MANAGE = "hasAuthority('VARIANT_MANAGE')";
 	public static final String HAS_IMAGE_MANAGE = "hasAuthority('IMAGE_MANAGE')";
 	public static final String HAS_LABEL_MANAGE = "hasAuthority('LABEL_MANAGE')";

@@ -2,6 +2,7 @@ import type {
   AddImageRequest,
   AdminCategoryResponse,
   AdminCategoryTreeResponse,
+  AdminCatalogSummaryResponse,
   AdminImageResponse,
   AdminLabelResponse,
   AdminMovementResponse,
@@ -17,10 +18,12 @@ import type {
   CreateVariantRequest,
   CustomerAdminResponse,
   CustomerSearchQuery,
+  DuplicateProductRequest,
   LabelPrintDataResponse,
   LabelStatusRequest,
   MovementSearchQuery,
   MoveCategoryRequest,
+  ReorderCategoriesRequest,
   PageResponse,
   ProductFeaturedRequest,
   ProductStatusRequest,
@@ -148,6 +151,13 @@ export class AdminClient {
     });
   }
 
+  reorderCategories(
+    body: ReorderCategoriesRequest,
+    signal?: AbortSignal,
+  ): Promise<AdminCategoryResponse[]> {
+    return this.http.request(`${ADMIN}/categories/order`, { method: 'PUT', body, signal });
+  }
+
   updateCategoryStatus(
     categoryId: UUID,
     body: CategoryStatusRequest,
@@ -156,6 +166,13 @@ export class AdminClient {
     return this.http.request(`${ADMIN}/categories/${encodeURIComponent(categoryId)}/status`, {
       method: 'PATCH',
       body,
+      signal,
+    });
+  }
+
+  deleteCategory(categoryId: UUID, signal?: AbortSignal): Promise<void> {
+    return this.http.request(`${ADMIN}/categories/${encodeURIComponent(categoryId)}`, {
+      method: 'DELETE',
       signal,
     });
   }
@@ -169,6 +186,29 @@ export class AdminClient {
 
   getProduct(productId: UUID, signal?: AbortSignal): Promise<AdminProductResponse> {
     return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}`, { signal });
+  }
+
+  getCatalogSummary(signal?: AbortSignal): Promise<AdminCatalogSummaryResponse> {
+    return this.http.request(`${ADMIN}/products/summary`, { signal });
+  }
+
+  duplicateProduct(
+    productId: UUID,
+    body: DuplicateProductRequest = {},
+    signal?: AbortSignal,
+  ): Promise<AdminProductResponse> {
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}/duplicate`, {
+      method: 'POST',
+      body,
+      signal,
+    });
+  }
+
+  deleteProduct(productId: UUID, signal?: AbortSignal): Promise<void> {
+    return this.http.request(`${ADMIN}/products/${encodeURIComponent(productId)}`, {
+      method: 'DELETE',
+      signal,
+    });
   }
 
   createProduct(body: CreateProductRequest, signal?: AbortSignal): Promise<AdminProductResponse> {
@@ -231,6 +271,13 @@ export class AdminClient {
     return this.http.request(`${ADMIN}/variants/${encodeURIComponent(variantId)}`, {
       method: 'PUT',
       body,
+      signal,
+    });
+  }
+
+  deleteVariant(variantId: UUID, signal?: AbortSignal): Promise<void> {
+    return this.http.request(`${ADMIN}/variants/${encodeURIComponent(variantId)}`, {
+      method: 'DELETE',
       signal,
     });
   }
@@ -340,6 +387,13 @@ export class AdminClient {
 
   getStock(variantId: UUID, signal?: AbortSignal): Promise<AdminStockResponse> {
     return this.http.request(`${ADMIN}/stock/variants/${encodeURIComponent(variantId)}`, {
+      signal,
+    });
+  }
+
+  listStocks(variantIds: readonly UUID[], signal?: AbortSignal): Promise<AdminStockResponse[]> {
+    return this.http.request(`${ADMIN}/stock/variants`, {
+      query: { variantId: variantIds },
       signal,
     });
   }

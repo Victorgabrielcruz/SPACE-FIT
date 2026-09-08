@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useRef,
   type MouseEvent,
   type ButtonHTMLAttributes,
@@ -129,12 +130,21 @@ export function Field({
   help?: string | undefined;
   children: ReactNode;
 }) {
+  const helpId = useId();
+
   return (
     <label className="sf-field">
-      <span>{label}</span>
+      <span className="sf-field-label">
+        <span>{label}</span>
+        {help && (
+          <span className="sf-field-help" tabIndex={0} aria-describedby={helpId} aria-label={`Ajuda sobre ${label}`}>
+            <span className="material-symbols-outlined" aria-hidden="true">help</span>
+            <span id={helpId} className="sf-field-tooltip" role="tooltip">{help}</span>
+          </span>
+        )}
+      </span>
       {children}
       {error && <small className="sf-field-error">{error}</small>}
-      {!error && help && <small>{help}</small>}
     </label>
   );
 }

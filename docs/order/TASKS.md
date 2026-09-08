@@ -37,6 +37,7 @@
 - [ ] Mascarar endpoint/body de PickupCode nos logs.
 - [ ] Configurar delivery fee server-side BigDecimal.
 - [ ] Implementar projections/queries admin paginadas.
+- [ ] Implementar query administrativa com filtros combináveis `date`, `search` e `status`, paginação e ordenação padrão por `placedAt` decrescente.
 
 ## 4. API
 
@@ -46,6 +47,8 @@
 - [ ] Incluir projeção mínima de PaymentAttempt e Pix em GET Order para polling.
 - [ ] Implementar GET próprios `/api/v1/orders` e detalhe/ticket/pickup-code.
 - [ ] Implementar GETs `/api/v1/admin/orders`.
+- [ ] Especificar `GET /api/v1/admin/orders` com `date`, `search`, `status`, `page` e `size`, filtros executados no servidor e resposta paginada tipada.
+- [ ] Implementar `GET /api/v1/admin/orders/{orderId}` com cliente, data/hora, itens, quantidades, valores, total, pagamento, status e observações disponíveis, sem expor secrets ou PickupCode plaintext.
 - [ ] Implementar comandos admin preparation/ready/out-for-delivery/complete.
 - [ ] Implementar pickup validate, cancel e manual completion.
 - [ ] Definir Cache-Control no-store para PickupCode.
@@ -105,6 +108,8 @@
 - [ ] Testar PickupCode wrong/correct/reused/rate limit/encryption/no logs.
 - [ ] Testar todas transições e permissions admin.
 - [ ] Testar migrations/repositories/controllers/integration/Modulith.
+- [ ] Testar filtros administrativos isolados e combinados, paginação, ordenação, datas em `America/Sao_Paulo` e busca sem distinção indevida de caixa.
+- [ ] Testar detalhe administrativo existente/inexistente e permissões `ORDER_READ_ALL` nos endpoints de lista e detalhe.
 
 ## 10. Integration
 

@@ -59,9 +59,9 @@ class CatalogDatabaseMigrationTest {
 				where table_schema = 'catalog'
 				""", String.class);
 
-		assertEquals(2, migrations);
+		assertEquals(5, migrations);
 		assertEquals(Set.of("category", "product", "product_variant", "product_image",
-				"stock", "stock_reservation", "stock_reservation_item", "stock_movement", "label"),
+				"product_tag", "stock", "stock_reservation", "stock_reservation_item", "stock_movement", "label"),
 				Set.copyOf(tables));
 	}
 
@@ -177,6 +177,7 @@ class CatalogDatabaseMigrationTest {
 		assertTrue(constraints.containsAll(Set.of("uk_product_variant_sku", "uk_stock_variant",
 				"uk_reservation_reference", "uk_label_variant", "uk_label_code", "uk_label_barcode")));
 		assertTrue(indexes.containsAll(Set.of("uk_category_root_name", "uk_category_parent_name",
+				"ix_catalog_category_parent_position",
 				"ix_catalog_product_image_primary", "ix_catalog_stock_movement_variant_date",
 				"ix_catalog_stock_movement_reference", "ix_catalog_stock_movement_date")));
 		assertEquals(1, jdbc.queryForObject("""

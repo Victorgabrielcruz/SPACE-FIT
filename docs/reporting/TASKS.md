@@ -19,6 +19,8 @@
 - [ ] Implementar low stock via Catalog API.
 - [ ] Implementar projection status/freshness.
 - [ ] Implementar rebuild de summaries a partir dos facts.
+- [ ] Implementar consulta da visão geral da proprietária pela data de negócio selecionada, combinando indicadores do dia e do mês correspondente.
+- [ ] Implementar criação/atualização da meta mensal com valor monetário positivo e histórico de `updatedAt`.
 
 ## 3. Infrastructure
 
@@ -35,6 +37,9 @@
 - [ ] Validar ranges/channel/limit/paginação.
 - [ ] Expor lastUpdatedAt/timezone.
 - [ ] Não expor PII ou entities.
+- [ ] Definir e implementar o contrato consumido pelo painel em `GET /api/v1/admin/dashboard/summary?date=YYYY-MM-DD`, conciliando-o com o prefixo público de Reporting sem duplicar regra de negócio.
+- [ ] Implementar `PUT /api/v1/admin/dashboard/monthly-goals/{yyyy-MM}` com body `{ "amount": number }` e resposta contendo `month`, `amount` e `updatedAt`.
+- [ ] Documentar os DTOs da visão geral, inclusive faturamento diário/mensal, meta, pedidos a despachar, estoque crítico, timezone e freshness da projeção.
 
 ## 5. Database
 
@@ -44,6 +49,7 @@
 - [ ] Criar processed_message unique consumer/event.
 - [ ] Criar projection_checkpoint e índices.
 - [ ] Validar migrations/PostgreSQL.
+- [ ] Persistir metas mensais com mês único, valor `BigDecimal`, auditoria de criação/alteração e migration correspondente.
 
 ## 6. Events
 
@@ -60,6 +66,7 @@
 - [ ] Testar CUSTOMER dashboard → 403.
 - [ ] Limitar ranges/volumes.
 - [ ] Garantir respostas agregadas sem PII.
+- [ ] Restringir a alteração da meta mensal à proprietária ou a uma permission administrativa específica de Reporting.
 
 ## 8. Validation
 
@@ -80,6 +87,8 @@
 - [ ] Testar DLQ/retry/schema desconhecido.
 - [ ] Testar CUSTOMER 403/OWNER permitido.
 - [ ] Testar repository/controller/module architecture.
+- [ ] Testar o filtro `date` da visão geral nos limites de dia e mês em `America/Sao_Paulo`.
+- [ ] Testar criação e atualização idempotente da meta mensal, valor inválido, concorrência e autorização.
 
 ## 10. Integration
 

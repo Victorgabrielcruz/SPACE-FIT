@@ -13,6 +13,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.math.BigDecimal;
 
 interface SpringDataCategoryRepository extends JpaRepository<CategoryEntity, UUID> {
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -23,18 +24,19 @@ interface SpringDataCategoryRepository extends JpaRepository<CategoryEntity, UUI
 	List<CategoryEntity> findSiblings(@Param("parentId") UUID parentId);
 
 	boolean existsByParentIdAndActiveTrue(UUID parentId);
+	boolean existsByParentId(UUID parentId);
 }
 
 interface SpringDataProductRepository extends JpaRepository<ProductEntity, UUID>, JpaSpecificationExecutor<ProductEntity> {
 	@Override
-	@EntityGraph(attributePaths = {"category", "variants", "images"})
+	@EntityGraph(attributePaths = {"category", "variants", "images", "tags"})
 	Optional<ProductEntity> findById(UUID id);
 
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("select p from ProductEntity p where p.id = :id")
 	Optional<ProductEntity> findByIdForUpdate(@Param("id") UUID id);
 
-	@EntityGraph(attributePaths = {"category", "variants", "images"})
+	@EntityGraph(attributePaths = {"category", "variants", "images", "tags"})
 	@Query("select distinct p from ProductEntity p join p.variants v where v.id = :variantId")
 	Optional<ProductEntity> findByVariantId(@Param("variantId") UUID variantId);
 
@@ -42,25 +44,50 @@ interface SpringDataProductRepository extends JpaRepository<ProductEntity, UUID>
 	@Query("select distinct p from ProductEntity p join p.variants v where v.id = :variantId")
 	Optional<ProductEntity> findByVariantIdForUpdate(@Param("variantId") UUID variantId);
 
-	@EntityGraph(attributePaths = {"category", "variants", "images"})
+	@EntityGraph(attributePaths = {"category", "variants", "images", "tags"})
 	@Query("select distinct p from ProductEntity p join p.variants v where v.sku = :sku")
 	Optional<ProductEntity> findBySku(@Param("sku") String sku);
 
-	@EntityGraph(attributePaths = {"category", "variants", "images"})
+	@EntityGraph(attributePaths = {"category", "variants", "images", "tags"})
 	@Query("select distinct p from ProductEntity p join p.variants v where v.barcode = :barcode")
 	Optional<ProductEntity> findByBarcode(@Param("barcode") String barcode);
 
-	@EntityGraph(attributePaths = {"category", "variants", "images"})
+	@EntityGraph(attributePaths = {"category", "variants", "images", "tags"})
 	@Query("select distinct p from ProductEntity p join p.variants v where v.id in :variantIds")
 	List<ProductEntity> findByVariantIds(@Param("variantIds") Collection<UUID> variantIds);
 
 	boolean existsByCategoryIdAndActiveTrue(UUID categoryId);
+	boolean existsByCategoryId(UUID categoryId);
+
+	@Query("""
+			select p.category.id as categoryId, count(p.id) as total,
+			       sum(case when p.active = true then 1 else 0 end) as active
+			from ProductEntity p
+			where p.category.id in :categoryIds
+			group by p.category.id
+			""")
+	List<CategoryProductCountProjection> countByCategoryIds(@Param("categoryIds") Collection<UUID> categoryIds);
+	long countByActiveTrue();
+	long countByFeaturedTrue();
+	long countByCreatedAtGreaterThanEqual(Instant createdFrom);
+
+	@Query("select count(v) from ProductVariantEntity v")
+	long countVariants();
+
+	@Query("select avg(p.price) from ProductEntity p")
+	BigDecimal averagePrice();
 
 	@Query("select count(v) > 0 from ProductVariantEntity v where v.sku = :sku and (:excludedId is null or v.id <> :excludedId)")
 	boolean existsSku(@Param("sku") String sku, @Param("excludedId") UUID excludedId);
 
 	@Query("select count(v) > 0 from ProductVariantEntity v where v.barcode = :barcode and (:excludedId is null or v.id <> :excludedId)")
 	boolean existsBarcode(@Param("barcode") String barcode, @Param("excludedId") UUID excludedId);
+}
+
+interface CategoryProductCountProjection {
+	UUID getCategoryId();
+	long getTotal();
+	long getActive();
 }
 
 interface SpringDataStockRepository extends JpaRepository<StockEntity, UUID> {

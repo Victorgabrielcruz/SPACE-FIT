@@ -18,16 +18,18 @@ public final class Category {
 	private String normalizedName;
 	private String description;
 	private Category parent;
+	private int position;
 	private boolean active;
 	private final Instant createdAt;
 	private Instant updatedAt;
 
-	private Category(UUID id, String name, String description, Category parent, boolean active,
+	private Category(UUID id, String name, String description, Category parent, int position, boolean active,
 			Instant createdAt, Instant updatedAt) {
 		this.id = Objects.requireNonNull(id, "Category id is required");
 		setName(name);
 		this.description = TextValues.optional(description, 500, "Category description");
 		this.parent = parent;
+		this.position = requirePosition(position);
 		this.active = active;
 		this.createdAt = Objects.requireNonNull(createdAt, "Category creation timestamp is required");
 		this.updatedAt = Objects.requireNonNull(updatedAt, "Category update timestamp is required");
@@ -40,14 +42,21 @@ public final class Category {
 	public static Category create(UUID id, String name, String description, Category parent,
 			Collection<Category> siblings, Instant now) {
 		requireActiveParent(parent);
-		Category category = new Category(id, name, description, parent, true, now, now);
+		int position = siblings == null ? 0 : siblings.stream().filter(Objects::nonNull)
+				.mapToInt(Category::position).max().orElse(-1) + 1;
+		Category category = new Category(id, name, description, parent, position, true, now, now);
 		category.requireUniqueAmong(siblings, parent);
 		return category;
 	}
 
 	public static Category restore(UUID id, String name, String description, Category parent,
+			int position, boolean active, Instant createdAt, Instant updatedAt) {
+		return new Category(id, name, description, parent, position, active, createdAt, updatedAt);
+	}
+
+	public static Category restore(UUID id, String name, String description, Category parent,
 			boolean active, Instant createdAt, Instant updatedAt) {
-		return new Category(id, name, description, parent, active, createdAt, updatedAt);
+		return restore(id, name, description, parent, 0, active, createdAt, updatedAt);
 	}
 
 	public void update(String name, String description, Collection<Category> siblings, Instant now) {
@@ -72,6 +81,8 @@ public final class Category {
 		}
 		requireMutationTime(now);
 		this.parent = newParent;
+		this.position = destinationSiblings.stream().filter(Objects::nonNull)
+				.mapToInt(Category::position).max().orElse(-1) + 1;
 		this.updatedAt = now;
 	}
 
@@ -90,7 +101,22 @@ public final class Category {
 		this.normalizedName = candidateKey;
 		this.description = candidateDescription;
 		this.parent = newParent;
+		this.position = destinationSiblings.stream().filter(Objects::nonNull)
+				.mapToInt(Category::position).max().orElse(-1) + 1;
 		this.updatedAt = now;
+	}
+
+	public void reorder(int position, Instant now) {
+		int candidate = requirePosition(position);
+		if (this.position == candidate) return;
+		requireMutationTime(now);
+		this.position = candidate;
+		this.updatedAt = now;
+	}
+
+	private static int requirePosition(int value) {
+		if (value < 0) throw new DomainValidationException("Category position cannot be negative");
+		return value;
 	}
 
 	public void activate(Instant now) {
@@ -195,6 +221,7 @@ public final class Category {
 	public String description() { return description; }
 	public Category parent() { return parent; }
 	public UUID parentId() { return parent == null ? null : parent.id; }
+	public int position() { return position; }
 	public boolean active() { return active; }
 	public Instant createdAt() { return createdAt; }
 	public Instant updatedAt() { return updatedAt; }

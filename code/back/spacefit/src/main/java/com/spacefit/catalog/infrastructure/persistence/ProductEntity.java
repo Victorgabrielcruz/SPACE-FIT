@@ -6,6 +6,8 @@ import com.spacefit.catalog.domain.product.ProductVariant;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -37,6 +39,10 @@ class ProductEntity {
 	@Column(length = 120) private String brand;
 	@Column(nullable = false, precision = 19, scale = 2) private BigDecimal price;
 	@Column(name = "promotional_price", precision = 19, scale = 2) private BigDecimal promotionalPrice;
+	@ElementCollection(fetch = FetchType.LAZY)
+	@CollectionTable(name = "product_tag", schema = "catalog", joinColumns = @JoinColumn(name = "product_id"))
+	@Column(name = "tag", nullable = false, length = 50)
+	private Set<String> tags = new LinkedHashSet<>();
 	@Column(nullable = false) private boolean active;
 	@Column(nullable = false) private boolean featured;
 	@Column(name = "created_at", nullable = false, updatable = false) private Instant createdAt;
@@ -66,6 +72,8 @@ class ProductEntity {
 		brand = product.brand();
 		price = product.price();
 		promotionalPrice = product.promotionalPrice();
+		tags.clear();
+		tags.addAll(product.tags());
 		active = product.active();
 		featured = product.featured();
 		createdAt = product.createdAt();
@@ -103,6 +111,7 @@ class ProductEntity {
 	String brand() { return brand; }
 	BigDecimal price() { return price; }
 	BigDecimal promotionalPrice() { return promotionalPrice; }
+	Set<String> tags() { return Set.copyOf(tags); }
 	boolean active() { return active; }
 	boolean featured() { return featured; }
 	Instant createdAt() { return createdAt; }

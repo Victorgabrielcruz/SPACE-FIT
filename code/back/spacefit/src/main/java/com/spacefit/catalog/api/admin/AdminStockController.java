@@ -8,6 +8,7 @@ import com.spacefit.catalog.domain.stock.StockMovementType;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Size;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -40,6 +41,12 @@ public class AdminStockController {
 	@PreAuthorize("hasAuthority('STOCK_READ')")
 	public AdminStockResponse get(@PathVariable UUID variantId) {
 		return AdminStockResponse.from(inventory.get(variantId));
+	}
+
+	@GetMapping("/variants")
+	@PreAuthorize("hasAuthority('STOCK_READ')")
+	public List<AdminStockResponse> list(@RequestParam @Size(min = 1, max = 500) List<UUID> variantId) {
+		return inventory.list(variantId).stream().map(AdminStockResponse::from).toList();
 	}
 
 	@GetMapping("/low")

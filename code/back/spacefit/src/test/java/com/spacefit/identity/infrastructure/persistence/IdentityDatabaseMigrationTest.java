@@ -57,7 +57,7 @@ class IdentityDatabaseMigrationTest {
 				where table_schema = 'identity'
 				""", String.class);
 
-		assertEquals(6, migrations);
+		assertEquals(7, migrations);
 		assertTrue(tables.containsAll(Set.of("app_user", "role", "permission", "user_role",
 				"role_permission", "audit_log", "spring_session", "spring_session_attributes")));
 	}
@@ -65,8 +65,8 @@ class IdentityDatabaseMigrationTest {
 	@Test
 	void seedsOnlyTheAuthorizationCatalogWithTheDocumentedMatrix() {
 		assertEquals(4, count("select count(*) from identity.role"));
-		assertEquals(37, count("select count(*) from identity.permission"));
-		assertEquals(37, count("""
+		assertEquals(39, count("select count(*) from identity.permission"));
+		assertEquals(39, count("""
 				select count(*) from identity.role_permission rp
 				join identity.role r on r.id = rp.role_id
 				where r.code = 'OWNER'

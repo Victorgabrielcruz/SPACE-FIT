@@ -124,6 +124,21 @@ class ProductTest {
 						List.of(inactive), List.of()));
 	}
 
+	@Test
+	void normalizesTagsAndAllowsRemovingOnlyNonLastVariant() {
+		UUID productId = UUID.randomUUID();
+		ProductVariant first = variant(productId, "SKU-1", null);
+		ProductVariant second = variant(productId, "SKU-2", null);
+		Product product = Product.create(productId, category(), "Produto", null, null,
+				BigDecimal.TEN, null, List.of(" Fitness ", "FEMININO", "fitness"),
+				List.of(first, second), NOW);
+
+		assertEquals(java.util.Set.of("fitness", "feminino"), product.tags());
+		assertEquals(first, product.removeVariant(first.id(), NOW.plusSeconds(1)));
+		assertThrows(ProductVariantConflictException.class,
+				() -> product.removeVariant(second.id(), NOW.plusSeconds(2)));
+	}
+
 	private static Product product(UUID id, List<ProductVariant> variants) {
 		return Product.create(id, category(), "Camiseta", null, null,
 				new BigDecimal("100.00"), new BigDecimal("80.00"), variants, NOW);

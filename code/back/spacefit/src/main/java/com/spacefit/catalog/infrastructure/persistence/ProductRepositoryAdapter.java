@@ -3,6 +3,9 @@ package com.spacefit.catalog.infrastructure.persistence;
 import com.spacefit.catalog.application.model.PageRequest;
 import com.spacefit.catalog.application.model.PageResult;
 import com.spacefit.catalog.application.model.ProductSearchCriteria;
+import com.spacefit.catalog.application.model.CatalogSummaryView;
+import com.spacefit.catalog.application.model.CategoryProductCount;
+import com.spacefit.catalog.application.model.SortDirection;
 import com.spacefit.catalog.application.port.ProductRepository;
 import com.spacefit.catalog.domain.product.Product;
 import jakarta.persistence.criteria.JoinType;
@@ -17,8 +20,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.stream.Collectors;
 import java.util.Optional;
 import java.util.UUID;
+import java.time.Instant;
 
 @Repository
 class ProductRepositoryAdapter implements ProductRepository {
@@ -43,6 +49,15 @@ class ProductRepositoryAdapter implements ProductRepository {
 	@Override @Transactional(readOnly = true)
 	public boolean existsActiveByCategoryId(UUID categoryId) { return products.existsByCategoryIdAndActiveTrue(categoryId); }
 	@Override @Transactional(readOnly = true)
+	public boolean existsByCategoryId(UUID categoryId) { return products.existsByCategoryId(categoryId); }
+	@Override @Transactional(readOnly = true)
+	public Map<UUID, CategoryProductCount> countByCategoryIds(Collection<UUID> categoryIds) {
+		if (categoryIds == null || categoryIds.isEmpty()) return Map.of();
+		return products.countByCategoryIds(categoryIds).stream().collect(Collectors.toUnmodifiableMap(
+				CategoryProductCountProjection::getCategoryId,
+				row -> new CategoryProductCount(row.getTotal(), row.getActive())));
+	}
+	@Override @Transactional(readOnly = true)
 	public boolean existsSku(String sku, UUID excludedVariantId) { return products.existsSku(sku, excludedVariantId); }
 	@Override @Transactional(readOnly = true)
 	public boolean existsBarcode(String barcode, UUID excludedVariantId) { return products.existsBarcode(barcode, excludedVariantId); }
@@ -58,23 +73,47 @@ class ProductRepositoryAdapter implements ProductRepository {
 		catch (DataIntegrityViolationException failure) { throw CatalogConstraintTranslator.translate(failure); }
 	}
 
+	@Override @Transactional
+	public void delete(Product product) {
+		try {
+			products.deleteById(product.id());
+			products.flush();
+		} catch (DataIntegrityViolationException failure) {
+			throw CatalogConstraintTranslator.translate(failure);
+		}
+	}
+
+	@Override @Transactional(readOnly = true)
+	public CatalogSummaryView summary(Instant createdFrom) {
+		return new CatalogSummaryView(products.count(), products.countByActiveTrue(),
+				products.countByFeaturedTrue(), products.countVariants(), products.averagePrice(),
+				products.countByCreatedAtGreaterThanEqual(createdFrom));
+	}
+
 	@Override @Transactional(readOnly = true)
 	public PageResult<Product> search(ProductSearchCriteria criteria, PageRequest request) {
 		Specification<ProductEntity> specification = Specification.unrestricted();
 		if (criteria != null && criteria.query() != null && !criteria.query().isBlank()) {
 			String value = "%" + criteria.query().strip().toLowerCase(Locale.ROOT) + "%";
-			specification = specification.and((root, query, builder) -> {
+				specification = specification.and((root, query, builder) -> {
 				query.distinct(true);
 				var variants = root.join("variants", JoinType.LEFT);
+				jakarta.persistence.criteria.SetJoin<ProductEntity, String> tags =
+						root.joinSet("tags", JoinType.LEFT);
 				return builder.or(builder.like(builder.lower(root.get("name")), value),
 						builder.like(builder.lower(root.get("brand")), value),
-						builder.like(builder.lower(variants.get("sku")), value));
+						builder.like(builder.lower(variants.get("sku")), value),
+						builder.like(builder.lower(tags), value));
 			});
 		}
 		if (criteria != null && criteria.categoryId() != null) specification = specification.and((root, query, builder) -> builder.equal(root.get("category").get("id"), criteria.categoryId()));
 		if (criteria != null && criteria.active() != null) specification = specification.and((root, query, builder) -> builder.equal(root.get("active"), criteria.active()));
 		if (criteria != null && criteria.featured() != null) specification = specification.and((root, query, builder) -> builder.equal(root.get("featured"), criteria.featured()));
-		var pageable = org.springframework.data.domain.PageRequest.of(request.page(), request.size(), Sort.by(Sort.Direction.DESC, "createdAt").and(Sort.by("id")));
+		Sort.Direction direction = criteria != null && criteria.sortDirection() == SortDirection.ASC
+				? Sort.Direction.ASC : Sort.Direction.DESC;
+		String property = criteria == null ? "createdAt" : criteria.sortBy().property();
+		var pageable = org.springframework.data.domain.PageRequest.of(request.page(), request.size(),
+				Sort.by(direction, property).and(Sort.by(direction, "id")));
 		Page<ProductEntity> result = products.findAll(specification, pageable);
 		return new PageResult<>(result.getContent().stream().map(CatalogPersistenceMapper::toDomain).toList(), result.getNumber(), result.getSize(), result.getTotalElements());
 	}

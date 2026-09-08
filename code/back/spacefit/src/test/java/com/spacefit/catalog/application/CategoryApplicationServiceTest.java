@@ -1,6 +1,7 @@
 package com.spacefit.catalog.application;
 
 import com.spacefit.catalog.application.model.CategoryInput;
+import com.spacefit.catalog.application.model.CategoryProductCount;
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
 import com.spacefit.catalog.application.port.CategoryRepository;
 import com.spacefit.catalog.application.port.ProductRepository;
@@ -12,6 +13,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -78,6 +80,44 @@ class CategoryApplicationServiceTest {
 		assertEquals(destination.id(), view.parentId());
 		assertEquals("Novo", view.name());
 		verify(categories).save(category);
+	}
+
+	@Test
+	void listsCategoriesWithCanonicalPathAndAggregatedProductCounts() {
+		CategoryRepository categories = mock(CategoryRepository.class);
+		ProductRepository products = mock(ProductRepository.class);
+		Category root = Category.create(UUID.randomUUID(), "Moda Fitness", null, null, List.of(), NOW);
+		Category child = Category.create(UUID.randomUUID(), "Alta Sustentação", null, root, List.of(), NOW);
+		when(categories.findAll()).thenReturn(List.of(root, child));
+		when(products.countByCategoryIds(List.of(root.id(), child.id()))).thenReturn(Map.of(
+				root.id(), new CategoryProductCount(8, 7),
+				child.id(), new CategoryProductCount(4, 4)));
+
+		var views = service(categories, products, mock(CatalogIdGenerator.class)).list(false);
+
+		assertEquals(8, views.getFirst().productCount());
+		assertEquals(7, views.getFirst().activeProductCount());
+		assertEquals("/categoria/moda-fitness/alta-sustentacao", views.get(1).publicPath());
+		verify(products).countByCategoryIds(List.of(root.id(), child.id()));
+	}
+
+	@Test
+	void persistsCompleteSiblingOrder() {
+		CategoryRepository categories = mock(CategoryRepository.class);
+		ProductRepository products = mock(ProductRepository.class);
+		Category first = Category.create(UUID.randomUUID(), "Primeira", null, null, List.of(), NOW);
+		Category second = Category.create(UUID.randomUUID(), "Segunda", null, null, List.of(first), NOW);
+		when(categories.findSiblings(null)).thenReturn(List.of(first, second));
+		when(categories.saveAll(org.mockito.ArgumentMatchers.anyList()))
+				.thenAnswer(invocation -> invocation.getArgument(0));
+
+		var reordered = service(categories, products, mock(CatalogIdGenerator.class))
+				.reorder(null, List.of(second.id(), first.id()));
+
+		assertEquals(second.id(), reordered.getFirst().id());
+		assertEquals(0, reordered.getFirst().position());
+		assertEquals(1, reordered.get(1).position());
+		verify(categories).saveAll(List.of(second, first));
 	}
 
 	private static CategoryApplicationService service(CategoryRepository categories,

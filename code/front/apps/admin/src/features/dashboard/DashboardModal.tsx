@@ -127,6 +127,7 @@ export function OrderDetailsModal({
     <Modal
       open={Boolean(order)}
       title={order ? `Pedido #${order.id}` : 'Detalhes do pedido'}
+      surfaceClassName="sf-order-details-modal"
       onClose={onClose}
     >
       {query.isLoading ? (

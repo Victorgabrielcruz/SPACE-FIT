@@ -9,6 +9,7 @@
 - [ ] Proibir PickupCode/secret no conteúdo.
 - [ ] Criar tipos STORE_PURCHASE_RECEIPT e STORE_LOW_STOCK_ALERT com canal EMAIL.
 - [ ] Criar EmailDelivery e estados PREPARED/SENT/FAILED.
+- [ ] Modelar notificações exibidas no painel administrativo e o estado de leitura por destinatário, com `readAt` opcional.
 
 ## 2. Application
 
@@ -21,6 +22,8 @@
 - [ ] Implementar OrderConfirmed/SaleCompleted → e-mail-recibo da loja.
 - [ ] Implementar StockChanged → alerta somente no cruzamento do estoque mínimo.
 - [ ] Implementar rearme do alerta após reposição acima do mínimo.
+- [ ] Implementar listagem das notificações da usuária administrativa autenticada, ordenada por `createdAt` decrescente.
+- [ ] Implementar marcação de leitura idempotente sem alterar o fato operacional que originou a notificação.
 
 ## 3. Infrastructure
 
@@ -38,6 +41,8 @@
 - [ ] Criar WhatsAppShareResponse/AdminResponse.
 - [ ] Implementar GET own `/api/v1/orders/{id}/whatsapp-share`.
 - [ ] Implementar GET admin notifications.
+- [ ] Implementar `GET /api/v1/admin/notifications` com `id`, `title`, `description`, `createdAt`, `href`, `icon`, `tone` e `read`.
+- [ ] Implementar `PATCH /api/v1/admin/notifications/{notificationId}/read` de forma idempotente para a usuária autenticada.
 - [ ] Não criar endpoint de send no MVP.
 - [ ] Definir 404 not-ready/not-own, 409 superseded e 503 config.
 
@@ -49,6 +54,7 @@
 - [ ] Criar email_delivery com tentativa/status/provider_message_id/erro.
 - [ ] Criar índices ownership/reference/status.
 - [ ] Validar migrations/PostgreSQL.
+- [ ] Persistir destinatário e leitura das notificações administrativas com uniques e índices adequados, sem duplicar eventos já processados.
 
 ## 6. Events
 
@@ -67,6 +73,7 @@
 - [ ] Evitar logs de URL/message/PII.
 - [ ] Criar teste que PickupCode nunca aparece.
 - [ ] Mascarar destinatário e não registrar corpo do e-mail em logs.
+- [ ] Garantir que a usuária administrativa somente liste ou marque como lidas notificações destinadas a ela ou ao seu escopo autorizado.
 
 ## 8. Validation
 
@@ -89,6 +96,8 @@
 - [ ] Testar recibo de compra online e de balcão.
 - [ ] Testar alerta no cruzamento do mínimo, ausência de spam e rearme após reposição.
 - [ ] Testar que duplicata SQS não duplica e-mail e falha segue retry/DLQ.
+- [ ] Testar ordenação, estado vazio, autorização e isolamento por destinatário na listagem administrativa.
+- [ ] Testar leitura idempotente, notificação inexistente e tentativa de leitura fora do escopo autorizado.
 
 ## 10. Integration
 

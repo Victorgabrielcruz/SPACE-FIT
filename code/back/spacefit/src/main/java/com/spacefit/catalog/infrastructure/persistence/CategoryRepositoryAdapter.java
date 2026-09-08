@@ -25,6 +25,17 @@ class CategoryRepositoryAdapter implements CategoryRepository {
 	public List<Category> findAll() { return categories.findAll().stream().map(CatalogPersistenceMapper::toDomain).toList(); }
 	@Override @Transactional(readOnly = true)
 	public boolean existsActiveChild(UUID categoryId) { return categories.existsByParentIdAndActiveTrue(categoryId); }
+	@Override @Transactional(readOnly = true)
+	public boolean existsChild(UUID categoryId) { return categories.existsByParentId(categoryId); }
+	@Override @Transactional
+	public void delete(Category category) {
+		try {
+			categories.deleteById(category.id());
+			categories.flush();
+		} catch (DataIntegrityViolationException failure) {
+			throw CatalogConstraintTranslator.translate(failure);
+		}
+	}
 
 	@Override @Transactional
 	public Category save(Category category) {
@@ -33,5 +44,10 @@ class CategoryRepositoryAdapter implements CategoryRepository {
 				.orElseGet(() -> new CategoryEntity(category, parent));
 		try { return CatalogPersistenceMapper.toDomain(categories.saveAndFlush(entity)); }
 		catch (DataIntegrityViolationException failure) { throw CatalogConstraintTranslator.translate(failure); }
+	}
+
+	@Override @Transactional
+	public List<Category> saveAll(List<Category> values) {
+		return values.stream().map(this::save).toList();
 	}
 }

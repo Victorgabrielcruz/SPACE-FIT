@@ -17,6 +17,10 @@ public interface CategoryRepository {
 	List<Category> findAll();
 
 	boolean existsActiveChild(UUID categoryId);
+	boolean existsChild(UUID categoryId);
+
+	void delete(Category category);
+	List<Category> saveAll(List<Category> categories);
 
 	Category save(Category category);
 }

@@ -1,6 +1,7 @@
 package com.spacefit.catalog.application;
 
 import com.spacefit.catalog.application.model.CreateProductCommand;
+import com.spacefit.catalog.application.model.CatalogSummaryView;
 import com.spacefit.catalog.application.model.ImageView;
 import com.spacefit.catalog.application.model.PageRequest;
 import com.spacefit.catalog.application.model.PageResult;
@@ -20,16 +21,20 @@ import com.spacefit.catalog.domain.product.Product;
 import com.spacefit.catalog.domain.product.ProductImage;
 import com.spacefit.catalog.domain.product.ProductVariant;
 import com.spacefit.catalog.domain.stock.Stock;
+import com.spacefit.catalog.domain.CatalogConflictException;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ProductApplicationService {
 
@@ -62,7 +67,7 @@ public class ProductApplicationService {
 		List<ProductVariant> variants = createVariants(productId, command.variants());
 		Instant now = clock.instant();
 		Product product = Product.create(productId, category, command.name(), command.description(),
-				command.brand(), command.price(), command.promotionalPrice(), variants, now);
+				command.brand(), command.price(), command.promotionalPrice(), command.tags(), variants, now);
 		Product saved = products.save(product);
 		stocks.saveAll(variants.stream()
 				.map(variant -> Stock.create(ids.generate(), variant.id(), now)).toList());
@@ -77,7 +82,7 @@ public class ProductApplicationService {
 		Product product = productForUpdate(productId);
 		BigDecimal previousPrice = product.price();
 		product.update(category(command.categoryId()), command.name(), command.description(), command.brand(),
-				command.price(), command.promotionalPrice(), clock.instant());
+				command.price(), command.promotionalPrice(), command.tags(), clock.instant());
 		Product saved = products.save(product);
 		if (previousPrice.compareTo(saved.price()) != 0) {
 			security.audit("PRODUCT_PRICE_CHANGED", "PRODUCT", saved.id(), java.util.Map.of(
@@ -158,6 +163,47 @@ public class ProductApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_VARIANT_MANAGE)
+	public void removeVariant(UUID variantId) {
+		Product product = productByVariantForUpdate(variantId);
+		product.removeVariant(variantId, clock.instant());
+		products.save(product);
+		security.audit("PRODUCT_VARIANT_DELETED", "PRODUCT_VARIANT", variantId,
+				java.util.Map.of("productId", product.id().toString()));
+	}
+
+	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_DELETE)
+	public void delete(UUID productId) {
+		Product product = productForUpdate(productId);
+		products.delete(product);
+		security.audit("PRODUCT_DELETED", "PRODUCT", productId,
+				java.util.Map.of("productName", product.name()));
+	}
+
+	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_CREATE)
+	public ProductView duplicate(UUID sourceProductId, String requestedName) {
+		Product source = product(sourceProductId);
+		UUID productId = ids.generate();
+		Set<String> reservedSkus = new HashSet<>();
+		List<ProductVariant> variants = source.variants().stream().map(variant -> ProductVariant.create(
+				ids.generate(), productId, nextCopySku(variant.sku(), reservedSkus), variant.color(), variant.size(),
+				null, variant.cost(), variant.price())).toList();
+		Instant now = clock.instant();
+		String name = requestedName == null || requestedName.isBlank() ? copyName(source.name()) : requestedName;
+		Product duplicate = Product.create(productId, source.category(), name, source.description(), source.brand(),
+				source.price(), source.promotionalPrice(), source.tags(), variants, now);
+		duplicate.deactivate(now);
+		Product saved = products.save(duplicate);
+		stocks.saveAll(variants.stream().map(variant -> Stock.create(ids.generate(), variant.id(), now)).toList());
+		events.productCreated(saved);
+		security.audit("PRODUCT_DUPLICATED", "PRODUCT", saved.id(),
+				java.util.Map.of("sourceProductId", sourceProductId.toString()));
+		return ProductView.from(saved);
+	}
+
+	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public ImageView addImage(UUID productId, String url, int position) {
 		Product product = productForUpdate(productId);
@@ -216,6 +262,13 @@ public class ProductApplicationService {
 				result.page(), result.size(), result.totalElements());
 	}
 
+	@Transactional(readOnly = true)
+	@PreAuthorize(CatalogPermissions.HAS_CATALOG_READ)
+	public CatalogSummaryView summary() {
+		Instant monthStart = YearMonth.now(clock).atDay(1).atStartOfDay(clock.getZone()).toInstant();
+		return products.summary(monthStart);
+	}
+
 	private List<ProductVariant> createVariants(UUID productId, List<VariantInput> inputs) {
 		if (inputs == null) {
 			return List.of();
@@ -232,6 +285,24 @@ public class ProductApplicationService {
 	private ProductVariant createVariant(UUID productId, VariantInput input) {
 		return ProductVariant.create(ids.generate(), productId, input.sku(), input.color(), input.size(),
 				input.barcode(), input.cost(), input.price());
+	}
+
+	private String nextCopySku(String sourceSku, Set<String> reservedSkus) {
+		for (int sequence = 1; sequence <= 999; sequence++) {
+			String suffix = sequence == 1 ? "-COPY" : "-COPY-" + sequence;
+			String prefix = sourceSku.substring(0, Math.min(sourceSku.length(), 64 - suffix.length()));
+			String candidate = prefix + suffix;
+			if (!reservedSkus.contains(candidate) && !products.existsSku(candidate, null)) {
+				reservedSkus.add(candidate);
+				return candidate;
+			}
+		}
+		throw new CatalogConflictException("Unable to generate a unique SKU for the duplicated product");
+	}
+
+	private static String copyName(String sourceName) {
+		String suffix = " (Cópia)";
+		return sourceName.substring(0, Math.min(sourceName.length(), 180 - suffix.length())) + suffix;
 	}
 
 	private void validateUniqueVariantValues(VariantInput input, UUID excludedVariantId) {

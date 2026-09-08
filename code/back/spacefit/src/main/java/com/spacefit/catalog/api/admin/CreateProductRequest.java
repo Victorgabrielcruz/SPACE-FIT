@@ -20,14 +20,21 @@ public record CreateProductRequest(
 		@Size(max = 120) String brand,
 		@NotNull @DecimalMin("0.00") @Digits(integer = 17, fraction = 2) BigDecimal price,
 		@DecimalMin("0.00") @Digits(integer = 17, fraction = 2) BigDecimal promotionalPrice,
+		@Size(max = 20) List<@NotBlank @Size(max = 50) String> tags,
 		@NotEmpty List<@Valid @NotNull CreateVariantRequest> variants) {
+
+	public CreateProductRequest(UUID categoryId, String name, String description, String brand,
+			BigDecimal price, BigDecimal promotionalPrice, List<CreateVariantRequest> variants) {
+		this(categoryId, name, description, brand, price, promotionalPrice, List.of(), variants);
+	}
 
 	public CreateProductRequest {
 		variants = variants == null ? null : List.copyOf(variants);
+		tags = tags == null ? List.of() : List.copyOf(tags);
 	}
 
 	CreateProductCommand toCommand() {
-		return new CreateProductCommand(categoryId, name, description, brand, price, promotionalPrice,
+		return new CreateProductCommand(categoryId, name, description, brand, price, promotionalPrice, tags,
 				variants.stream().map(CreateVariantRequest::toInput).toList());
 	}
 }

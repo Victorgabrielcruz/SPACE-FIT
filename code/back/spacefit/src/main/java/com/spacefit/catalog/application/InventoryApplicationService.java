@@ -105,11 +105,20 @@ public class InventoryApplicationService {
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize(CatalogPermissions.HAS_STOCK_READ)
 	public List<StockView> list(Collection<UUID> variantIds) {
 		if (variantIds == null || variantIds.isEmpty()) {
 			throw new DomainValidationException("At least one variant id is required");
 		}
-		return stocks.findByVariantIds(variantIds).stream().map(StockView::from).toList();
+		List<UUID> requested = variantIds.stream().distinct().toList();
+		List<Stock> found = stocks.findByVariantIds(requested);
+		if (found.size() != requested.size()) {
+			java.util.Set<UUID> available = found.stream().map(Stock::productVariantId)
+					.collect(java.util.stream.Collectors.toSet());
+			UUID missing = requested.stream().filter(id -> !available.contains(id)).findFirst().orElseThrow();
+			throw new CatalogResourceNotFoundException("Stock for variant", missing);
+		}
+		return found.stream().map(StockView::from).toList();
 	}
 
 	@Transactional(readOnly = true)

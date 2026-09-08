@@ -39,6 +39,11 @@ export function AdminLayout() {
   const [open, setOpen] = useState(false);
   const sidebarRef = useRef<HTMLElement>(null);
   const location = useLocation();
+  const dashboardContext = location.pathname === '/';
+  const catalogContext =
+    location.pathname.startsWith('/products') ||
+    location.pathname.startsWith('/categories') ||
+    location.pathname.startsWith('/labels');
 
   useEffect(() => {
     if (!open) return;
@@ -83,15 +88,26 @@ export function AdminLayout() {
       >
         <div className="sf-brand">
           <img src={SPACE_FIT_LOGO_URL} alt="SPACE FIT" />
-          <small>BACKOFFICE LUXO</small>
+          <small>{catalogContext ? 'BOUTIQUE BACKOFFICE' : 'BACKOFFICE LUXO'}</small>
         </div>
         <nav>
           {navigation
             .filter((item) => !item.permission || can(item.permission))
             .map((item) => (
               <div className="sf-nav-entry" key={item.to}>
-                {item.section && <span className="sf-nav-section">{item.section}</span>}
-                <NavLink end={item.to === '/'} to={item.to} onClick={closeMenu}>
+                {item.section && (
+                  <span className="sf-nav-section">
+                    {catalogContext && item.to === '/' ? 'Menu Operacional' : item.section}
+                  </span>
+                )}
+                <NavLink
+                  end={item.to === '/'}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    isActive || (item.to === '/products' && catalogContext) ? 'active' : undefined
+                  }
+                  onClick={closeMenu}
+                >
                   <span className="material-symbols-outlined" aria-hidden="true">
                     {item.icon}
                   </span>
@@ -101,11 +117,22 @@ export function AdminLayout() {
             ))}
         </nav>
         <div className="sf-owner">
-          <span>Moda Feminina Ativa</span>
-          <small>Unidade Matriz SP</small>
+          {catalogContext ? (
+            <>
+              <i aria-hidden="true">CF</i>
+              <span>Camila Fontes<small>OWNER</small></span>
+            </>
+          ) : (
+            <>
+              <span>Moda Feminina Ativa</span>
+              <small>Unidade Matriz SP</small>
+            </>
+          )}
         </div>
       </aside>
-      <div className="sf-workspace">
+      <div
+        className={`sf-workspace ${catalogContext ? 'is-catalog-context' : ''} ${dashboardContext ? 'is-dashboard-context' : ''}`}
+      >
         <header className="sf-topbar">
           <IconButton
             className="sf-menu"
@@ -118,8 +145,8 @@ export function AdminLayout() {
             </span>
           </IconButton>
           <div className="sf-crumb">
-            <strong>Space Fit</strong>
-            <span>›</span>Administração
+            <strong>{catalogContext ? 'Administração' : 'Space Fit'}</strong>
+            <span>›</span>{catalogContext ? 'Catálogo' : 'Administração'}
           </div>
           <button className="sf-global-search">
             <span className="material-symbols-outlined" aria-hidden="true">
@@ -135,10 +162,7 @@ export function AdminLayout() {
             </span>
           </IconButton>
           <button className="sf-profile" onClick={() => void logout()} title="Sair">
-            <span>
-              <strong>Camila Fontes</strong>
-              <small>Proprietária (OWNER)</small>
-            </span>
+            {!catalogContext && <span><strong>Camila Fontes</strong><small>Proprietária (OWNER)</small></span>}
             <i className="material-symbols-outlined" aria-hidden="true">
               person
             </i>

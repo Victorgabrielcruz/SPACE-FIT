@@ -109,6 +109,10 @@ export interface AdminCategoryResponse {
   name: string;
   description: string | null;
   parentId: UUID | null;
+  position: number;
+  publicPath: string;
+  productCount: number;
+  activeProductCount: number;
   active: boolean;
   publiclyVisible: boolean;
   createdAt: InstantString;
@@ -134,6 +138,11 @@ export interface MoveCategoryRequest {
 }
 export interface CategoryStatusRequest {
   active: boolean;
+}
+
+export interface ReorderCategoriesRequest {
+  parentId: UUID | null;
+  orderedCategoryIds: UUID[];
 }
 
 export interface AdminImageResponse {
@@ -190,6 +199,7 @@ export interface AdminProductResponse {
   brand: string | null;
   price: Decimal;
   promotionalPrice: Decimal | null;
+  tags: string[];
   active: boolean;
   featured: boolean;
   createdAt: InstantString;
@@ -206,6 +216,7 @@ export interface CreateProductRequest {
   brand: string | null;
   price: Decimal;
   promotionalPrice: Decimal | null;
+  tags: string[];
   variants: CreateVariantRequest[];
 }
 
@@ -222,8 +233,23 @@ export interface AdminProductSearchQuery {
   categoryId?: UUID;
   active?: boolean;
   featured?: boolean;
+  sortBy?: 'CREATED_AT' | 'UPDATED_AT' | 'NAME' | 'PRICE';
+  sortDirection?: 'ASC' | 'DESC';
   page?: number;
   size?: number;
+}
+
+export interface AdminCatalogSummaryResponse {
+  totalProducts: number;
+  activeProducts: number;
+  featuredProducts: number;
+  totalVariants: number;
+  averagePrice: Decimal;
+  newThisMonth: number;
+}
+
+export interface DuplicateProductRequest {
+  name?: string;
 }
 
 export interface AdminStockResponse {
