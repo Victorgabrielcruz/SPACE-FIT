@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -77,6 +78,28 @@ class CartPersistenceAdaptersTest {
 		assertEquals(cart.id(), saved.id());
 		assertEquals(cart.version(), saved.version());
 		verify(springData).saveAndFlush(existing);
+	}
+
+	@Test
+	void conversionFlushesOriginalBeforeInsertingActiveSuccessor() {
+		SpringDataCartRepository springData = mock(SpringDataCartRepository.class);
+		Cart converted = cart(1);
+		converted.addItem(UUID.randomUUID(), UUID.randomUUID(),
+				CartQuantity.of(2, MAXIMUM_QUANTITY), NOW.minusSeconds(4));
+		CartEntity existing = new CartEntity(converted);
+		UUID selected = converted.items().getFirst().id();
+		UUID successorCartId = UUID.randomUUID();
+		Cart successor = converted.splitAndConvert(java.util.List.of(selected), UUID.randomUUID(),
+				successorCartId, java.util.List.of(UUID.randomUUID()), NOW).orElseThrow();
+		when(springData.findById(converted.id())).thenReturn(Optional.of(existing));
+		when(springData.saveAndFlush(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+		new CartRepositoryAdapter(springData, MAXIMUM_QUANTITY).saveConversion(converted, successor);
+
+		var order = inOrder(springData);
+		order.verify(springData).saveAndFlush(existing);
+		order.verify(springData).saveAndFlush(org.mockito.ArgumentMatchers.argThat(
+				entity -> successorCartId.equals(entity.id())));
 	}
 
 	private static Cart cart(int quantity) {

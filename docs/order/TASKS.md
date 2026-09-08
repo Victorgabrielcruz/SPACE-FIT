@@ -15,10 +15,14 @@
 ## 2. Application
 
 - [ ] Implementar Checkout orquestrando Customer, Cart, Catalog e Payment.
+- [ ] Aceitar `cartItemIds` e validar seleção não vazia, sem duplicatas e sem IDs ignorados.
 - [ ] Validar cartVersion, customer ativo e address ownership.
-- [ ] Cotar variants/preços/custos em batch no backend.
-- [ ] Reservar stock de todos itens atomicamente.
-- [ ] Criar Order/Payment pending e converter Cart na mesma transação.
+- [ ] Obter CartSnapshot parcial somente para `cartItemIds`.
+- [ ] Cotar preços/custos/disponibilidade em batch somente para itens selecionados.
+- [ ] Reservar stock somente dos itens selecionados atomicamente.
+- [ ] Criar OrderItems somente para itens selecionados.
+- [ ] Criar Order/Payment pending e chamar `convertSelection` na mesma transação.
+- [ ] Preservar itens desmarcados no carrinho sucessor ACTIVE.
 - [ ] Criar endpoint idempotente `POST /orders/{orderId}/payment-attempts` com ownership e `202`.
 - [ ] Delegar tentativa ao PaymentApi sem enviar amount/status/outcome do frontend.
 - [ ] Implementar handler idempotente PaymentApproved.
@@ -41,7 +45,7 @@
 
 ## 4. API
 
-- [ ] Criar CheckoutRequest sem prices/items manipuláveis.
+- [ ] Criar CheckoutRequest com `cartItemIds` e sem variantes, quantidades, preços ou estados manipuláveis.
 - [ ] Criar Order/Item/Ticket/Pickup/Admin DTOs específicos.
 - [ ] Implementar POST `/api/v1/checkout`.
 - [ ] Incluir projeção mínima de PaymentAttempt e Pix em GET Order para polling.
@@ -86,7 +90,7 @@
 
 - [ ] Validar fulfillment/address condicional.
 - [ ] Rejeitar price/cost/discount/status/customerId em checkout.
-- [ ] Validar cart não vazio/version.
+- [ ] Validar `cartItemIds` não vazios, seleção integralmente pertencente ao cart e cartVersion.
 - [ ] Validar amount Payment igual ao Order.
 - [ ] Validar transição/fulfillment e reason codes.
 - [ ] Validar code exatamente 4 dígitos sem convertê-lo para número.
@@ -97,6 +101,10 @@
 - [ ] Testar snapshots imutáveis e número público.
 - [ ] Testar preço manipulado: backend usa oficial.
 - [ ] Testar rollback de checkout em qualquer dependência.
+- [ ] Testar rollback da reserva, Order, Payment e divisão/conversão do Cart.
+- [ ] Testar concorrência entre snapshot e conversão com resposta 409 e novo GET.
+- [ ] Testar que itens desmarcados não são cotados, reservados nem viram OrderItem e permanecem no sucessor.
+- [ ] Testar mass assignment de customerId, variant, quantity, prices, totals e statuses.
 - [ ] Testar duas compras disputando última unidade.
 - [ ] Testar PaymentApproved e PaymentRejected completos.
 - [ ] Testar tentativa QUEUED/PROCESSING/PENDING_PROVIDER sem bloquear request.
@@ -114,7 +122,8 @@
 ## 10. Integration
 
 - [ ] Integrar CustomerQueryApi sem repository Customer.
-- [ ] Integrar CartCheckoutApi com expected version.
+- [ ] Integrar CartCheckoutApi com snapshot parcial, `convertSelection`, ownership e expected version.
+- [ ] Testar integração Cart/Order/Catalog/Payment do checkout parcial e rollback atômico.
 - [ ] Integrar Catalog query/reservation/consume/release.
 - [ ] Integrar PaymentApi sem Payment depender de Order.
 - [ ] Expor OrderQueryApi somente se consumer real.

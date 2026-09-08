@@ -14,5 +14,8 @@ public record CartSnapshot(UUID cartId, long version, UUID customerId, List<Cart
 			throw new IllegalArgumentException("Cart snapshot version cannot be negative");
 		}
 		items = List.copyOf(Objects.requireNonNull(items, "Cart snapshot items are required"));
+		if (items.isEmpty()) {
+			throw new IllegalArgumentException("Cart snapshot requires selected items");
+		}
 	}
 }

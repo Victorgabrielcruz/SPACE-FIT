@@ -4,6 +4,8 @@ import com.spacefit.cart.domain.DomainValidationException;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -116,6 +118,61 @@ public final class Cart {
 		return true;
 	}
 
+	public List<CartItem> checkoutSelection(Collection<UUID> selectedCartItemIds) {
+		requireActive();
+		Set<UUID> selectedIds = validateSelectionIds(selectedCartItemIds);
+		List<CartItem> selected = items.stream().filter(item -> selectedIds.contains(item.id()))
+				.sorted(Comparator.comparing(CartItem::id)).toList();
+		if (selected.size() != selectedIds.size()) {
+			throw new CartSelectionItemNotFoundException();
+		}
+		return selected;
+	}
+
+	public java.util.Optional<Cart> splitAndConvert(Collection<UUID> selectedCartItemIds,
+			UUID orderId, UUID successorCartId, Collection<UUID> successorItemIds, Instant now) {
+		Objects.requireNonNull(orderId, "Converted order id is required");
+		Set<UUID> selectedIds = validateSelectionIds(selectedCartItemIds);
+		if (status == CartStatus.CONVERTED) {
+			if (!orderId.equals(convertedOrderId)) {
+				throw new CartAlreadyConvertedException(id, convertedOrderId);
+			}
+			Set<UUID> convertedItemIds = items.stream().map(CartItem::id)
+					.collect(java.util.stream.Collectors.toUnmodifiableSet());
+			if (!convertedItemIds.equals(selectedIds)) {
+				throw new CartSelectionMismatchException(id);
+			}
+			return java.util.Optional.empty();
+		}
+
+		List<CartItem> selected = checkoutSelection(selectedCartItemIds);
+		List<CartItem> remaining = items.stream().filter(item -> !selectedIds.contains(item.id()))
+				.sorted(Comparator.comparing(CartItem::id)).toList();
+		List<UUID> newItemIds = List.copyOf(Objects.requireNonNull(successorItemIds,
+				"Successor cart item ids are required"));
+		Cart successor = null;
+		if (remaining.isEmpty()) {
+			if (successorCartId != null || !newItemIds.isEmpty()) {
+				throw new DomainValidationException("A full conversion cannot create a successor cart");
+			}
+		} else {
+			Objects.requireNonNull(successorCartId, "Successor cart id is required");
+			validateSuccessorIds(successorCartId, newItemIds, remaining.size());
+			successor = Cart.create(successorCartId, customerId, now);
+			for (int index = 0; index < remaining.size(); index++) {
+				CartItem source = remaining.get(index);
+				successor.addItem(newItemIds.get(index), source.productVariantId(), source.quantity(), now);
+			}
+		}
+
+		items.removeIf(item -> !selectedIds.contains(item.id()));
+		if (items.size() != selected.size()) {
+			throw new DomainValidationException("Cart selection partition is inconsistent");
+		}
+		convert(orderId, now);
+		return java.util.Optional.ofNullable(successor);
+	}
+
 	public CartItem item(UUID itemId) {
 		Objects.requireNonNull(itemId, "Cart item id is required");
 		return items.stream().filter(item -> item.id().equals(itemId)).findFirst()
@@ -125,6 +182,38 @@ public final class Cart {
 	private CartItem itemByVariant(UUID productVariantId) {
 		return items.stream().filter(item -> item.productVariantId().equals(productVariantId))
 				.findFirst().orElse(null);
+	}
+
+	private static Set<UUID> validateSelectionIds(Collection<UUID> source) {
+		if (source == null || source.isEmpty()) {
+			throw new EmptyCartSelectionException();
+		}
+		Set<UUID> selectedIds = new HashSet<>();
+		for (UUID itemId : source) {
+			if (itemId == null) {
+				throw new CartSelectionItemNotFoundException();
+			}
+			if (!selectedIds.add(itemId)) {
+				throw new DuplicateCartSelectionItemException();
+			}
+		}
+		return selectedIds;
+	}
+
+	private void validateSuccessorIds(UUID successorCartId, List<UUID> newItemIds, int expectedSize) {
+		if (successorCartId.equals(id)) {
+			throw new DomainValidationException("Successor cart id must be new");
+		}
+		if (newItemIds.size() != expectedSize || newItemIds.stream().anyMatch(Objects::isNull)) {
+			throw new DomainValidationException("Successor cart item ids do not match remaining items");
+		}
+		Set<UUID> ids = new HashSet<>(newItemIds);
+		Set<UUID> currentIds = items.stream().map(CartItem::id)
+				.collect(java.util.stream.Collectors.toUnmodifiableSet());
+		if (ids.size() != newItemIds.size() || ids.contains(successorCartId)
+				|| ids.stream().anyMatch(currentIds::contains)) {
+			throw new DomainValidationException("Successor cart item ids must be new and unique");
+		}
 	}
 
 	private ArrayList<CartItem> validateItems(List<CartItem> source) {

@@ -272,35 +272,50 @@ Transições inválidas, como DELIVERED → PREPARING, sempre retornam `409`.
 ```json
 {
   "cartVersion": 4,
+  "cartItemIds": [
+    "9587893d-d4a9-4058-905e-01daf558879a",
+    "0d94e510-1428-45f0-b06c-86c09d930343"
+  ],
   "fulfillmentType": "DELIVERY",
   "addressId": "2fbb06a2-1eaa-49de-8744-51ce9ae9685c",
   "paymentProvider": "MERCADO_PAGO"
 }
 ```
 
-Itens vêm do cart server-side. Se um endpoint futuro aceitar itens diretamente, aceita somente variantId/quantity. Preços, descontos, custo, total, status e customerId não são aceitos.
+`cartItemIds` são somente seletores de linhas já existentes no carrinho ativo. A seleção é
+transitória no frontend; o backend carrega `productVariantId` e `quantity` do CartSnapshot.
+O request nunca aceita `customerId`, `productVariantId`, `quantity`, `unitPrice`, `cost`,
+`subtotal`, `discount`, `deliveryFee`, `total`, `orderStatus`, `paymentStatus` ou `availability`.
 
 ### Sequência transacional
 
-1. resolver customerId autenticado;
-2. obter CartSnapshot/version;
-3. validar Customer ativo;
-4. para DELIVERY, validar Address ownership e copiar snapshot;
-5. consultar variants em batch no Catalog;
-6. exigir Product/Variant ativos e disponibilidade;
-7. calcular preço efetivo, linhas, subtotal, fee e total em BigDecimal;
-8. gerar orderId/orderNumber;
-9. iniciar transação;
-10. reservar todas as variantes em ordem determinística com referência ORDER/orderId;
-11. persistir Order/OrderItems/address snapshot PENDING_PAYMENT;
+1. resolver userId/customerId da sessão;
+2. validar `cartItemIds` não vazios e `cartVersion`;
+3. obter CartSnapshot somente da seleção;
+4. validar Customer ativo;
+5. para DELIVERY, validar Address ownership e copiar snapshot;
+6. consultar preço, custo e disponibilidade no Catalog em batch somente para os itens selecionados;
+7. gerar orderId/orderNumber;
+8. reservar estoque somente para os itens selecionados, em ordem determinística;
+9. criar OrderItems somente com os itens selecionados;
+10. calcular subtotal, entrega e total exclusivamente no backend;
+11. criar Order PENDING_PAYMENT;
 12. criar Payment PENDING;
-13. associar paymentId;
-14. converter cart usando expected version;
-15. publicar fatos internos e commit;
-16. retornar `201` com Order PENDING_PAYMENT;
-17. Fake pode ser processado localmente após commit; Mercado Pago aguarda uma tentativa explícita do frontend.
+13. chamar `convertSelection` no Cart com customerId, cartId, cartVersion, orderId e `cartItemIds`;
+14. o Cart converte o original e preserva os itens restantes em um sucessor ACTIVE;
+15. commit;
+16. retornar Order criada;
+17. qualquer falha reverte Order, Payment, reserva e divisão/conversão do carrinho.
 
-Qualquer falha até o commit reverte Order, Payment, reserva e conversão do Cart.
+Item desmarcado não é cotado, reservado nem transformado em OrderItem, mas também não é
+removido definitivamente. Item selecionado indisponível faz o checkout inteiro falhar
+atomicamente. Nenhum `cartItemId` é ignorado silenciosamente. Alteração concorrente do Cart
+retorna `409 CART_CONCURRENTLY_UPDATED` e força novo GET antes de tentar novamente.
+
+Order usa `CartCheckoutApi`/CartSnapshot, nunca CartRepository, e usa `CatalogInventoryApi`,
+nunca StockRepository. Preço e quantidade não vêm do request. `CartCheckoutApi` participa
+da mesma transação local do checkout; o processamento externo do pagamento permanece fora
+da transação longa e só começa após o commit.
 
 ### Tentativa de pagamento assíncrona
 
@@ -465,7 +480,7 @@ Endpoints de transição são comandos explícitos; não existe PATCH genérico 
 
 ## 14. DTOs
 
-- `CheckoutRequest`: cartVersion, fulfillmentType, addressId?, paymentProvider.
+- `CheckoutRequest`: cartVersion, cartItemIds, fulfillmentType, addressId?, paymentProvider.
 - `OrderResponse`, `OrderSummaryResponse`, `OrderItemResponse`.
 - `OrderTicketResponse`.
 - `PickupCodeResponse` somente customer próprio.
@@ -530,7 +545,11 @@ Criar schema `orders`, sequence, customer_order, items, address snapshot, ticket
 - cálculo BigDecimal/snapshots/number;
 - todas transições válidas e inválidas;
 - checkout ignora/rejeita preço frontend;
-- cart version conflict;
+- seleção vazia/duplicada/inexistente/alheia e cart version conflict;
+- checkout parcial cota, reserva e cria OrderItems somente para selecionados;
+- itens desmarcados permanecem no sucessor ACTIVE;
+- rollback inclui reserva, Order, Payment e divisão/conversão do Cart;
+- mass assignment de item/quantidade/preço/status é rejeitado;
 - Customer/address inactive/ownership;
 - duas compras na última unidade: uma;
 - approved consome reservation/confirma/ticket;

@@ -304,28 +304,30 @@ database PostgreSQL as DB
 
 Customer -> API : POST /api/v1/checkout
 API -> OrderApp : checkout(authenticatedCustomer, request)
-OrderApp -> Cart : getActiveCart(customerId)
-Cart --> OrderApp : variantIds + quantities
+OrderApp -> Cart : getCheckoutSnapshot(customerId, cartItemIds)
+Cart --> OrderApp : cartId + version + selected cartItemId/variant/quantity
 OrderApp -> CustomerApi : validate customer/address
 CustomerApi --> OrderApp : customer + address snapshot
-OrderApp -> Catalog : quoteAndValidate(items)
+OrderApp -> Catalog : quoteForOrder(selectedItems)
 Catalog --> OrderApp : official prices/costs/availability
 OrderApp -> OrderApp : calculate subtotal/fee/total
 OrderApp -> DB : begin transaction
-OrderApp -> Catalog : reserve(reference=ORDER/orderId, items)
+OrderApp -> Catalog : reserve(reference=ORDER/orderId, selectedItems)
 Catalog -> DB : lock Stock rows in sorted order\ninsert reservations + movements
 Catalog --> OrderApp : reservationIds
 OrderApp -> DB : insert Order + item/address snapshots
 OrderApp -> Payment : createPending(ORDER, orderId, total)
 Payment -> DB : insert Payment PENDING\npublish PaymentCreated
-OrderApp -> Cart : markConverted(cartId, orderId)
+OrderApp -> Cart : convertSelection(customerId, cartId, version, orderId, cartItemIds)
+Cart -> DB : flush original CONVERTED with selected items\ninsert successor ACTIVE with unselected items
 OrderApp -> DB : commit
 OrderApp --> API : Order PENDING_PAYMENT
 API --> Customer : 201 Created + paymentId
 @enduml
 ```
 
-Preço enviado pelo frontend é ignorado/rejeitado; somente variantId e quantity participam.
+`cartItemIds` são apenas seletores. Variante, quantidade e preço vêm do Cart/Catalog; itens
+desmarcados não são cotados ou reservados e permanecem no sucessor ACTIVE.
 
 ### 11.1 Tentativa assíncrona do Checkout Transparente
 

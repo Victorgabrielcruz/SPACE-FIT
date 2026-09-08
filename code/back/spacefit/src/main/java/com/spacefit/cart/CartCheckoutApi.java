@@ -1,11 +1,13 @@
 package com.spacefit.cart;
 
+import java.util.Collection;
 import java.util.UUID;
 
 /** Public synchronous boundary consumed by the future Order module. */
 public interface CartCheckoutApi {
 
-	CartSnapshot getActiveSnapshot(UUID customerId);
+	CartSnapshot getCheckoutSnapshot(UUID customerId, Collection<UUID> selectedCartItemIds);
 
-	void markConverted(UUID cartId, long expectedVersion, UUID orderId);
+	void convertSelection(UUID customerId, UUID cartId, long expectedVersion, UUID orderId,
+			Collection<UUID> selectedCartItemIds);
 }

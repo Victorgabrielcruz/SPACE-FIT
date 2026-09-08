@@ -142,7 +142,7 @@ Manter o carrinho autenticado, quantidades pretendidas e subtotal informativo at
 
 ### API pública interna
 
-- `CartCheckoutApi`: obter snapshot de itens e marcar carrinho como convertido/limpo após checkout.
+- `CartCheckoutApi`: obter snapshot apenas dos `cartItemIds` selecionados e converter essa seleção, preservando os demais em um sucessor ACTIVE.
 - `CartQueryApi` apenas se houver outro consumidor real.
 
 ### Dependências síncronas
@@ -152,7 +152,8 @@ Manter o carrinho autenticado, quantidades pretendidas e subtotal informativo at
 
 ### Eventos publicados
 
-Nenhum evento externo no MVP. Limpeza/conversão é parte síncrona do checkout.
+Nenhum evento externo no MVP. Divisão/conversão é parte síncrona e transacional do checkout;
+Cart não reserva estoque e não persiste estado `selected` no CartItem.
 
 ### Eventos consumidos
 
@@ -179,7 +180,7 @@ Orquestrar checkout online e manter pedido, snapshots, status, fulfillment, tick
 ### Dependências síncronas
 
 - `customer`: validar perfil/endereço;
-- `cart`: obter/concluir carrinho;
+- `cart`: obter snapshot parcial e converter seleção com ownership/expectedVersion;
 - `catalog`: preço, reserva, consumo e liberação;
 - `payment`: criar pagamento pendente/cancelar quando permitido;
 - `shared`.

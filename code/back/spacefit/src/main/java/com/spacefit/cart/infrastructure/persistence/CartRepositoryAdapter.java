@@ -49,8 +49,8 @@ class CartRepositoryAdapter implements CartRepository {
 
 	@Override
 	@Transactional
-	public Optional<Cart> findByIdForUpdate(UUID cartId) {
-		return carts.findByIdForUpdate(cartId).map(this::toDomain);
+	public Optional<Cart> findByIdAndCustomerIdForUpdate(UUID cartId, UUID customerId) {
+		return carts.findByIdAndCustomerIdForUpdate(cartId, customerId).map(this::toDomain);
 	}
 
 	@Override
@@ -70,6 +70,28 @@ class CartRepositoryAdapter implements CartRepository {
 			throw new CartConcurrentUpdateException(cart.id(), failure);
 		} catch (DataIntegrityViolationException failure) {
 			throw CartConstraintTranslator.translate(cart.id(), failure);
+		}
+	}
+
+	@Override
+	@Transactional
+	public void saveConversion(Cart convertedCart, Cart successorCart) {
+		try {
+			CartEntity converted = carts.findById(convertedCart.id())
+					.orElseThrow(() -> new IllegalStateException("Locked cart disappeared during conversion"));
+			if (converted.version() != convertedCart.version()) {
+				throw new OptimisticLockingFailureException(
+						"Cart was concurrently modified: " + convertedCart.id());
+			}
+			converted.apply(convertedCart);
+			carts.saveAndFlush(converted);
+			if (successorCart != null) {
+				carts.saveAndFlush(new CartEntity(successorCart));
+			}
+		} catch (OptimisticLockingFailureException failure) {
+			throw new CartConcurrentUpdateException(convertedCart.id(), failure);
+		} catch (DataIntegrityViolationException failure) {
+			throw CartConstraintTranslator.translate(convertedCart.id(), failure);
 		}
 	}
 

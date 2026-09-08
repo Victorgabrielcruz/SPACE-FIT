@@ -8,7 +8,8 @@ Esta é uma especificação; os contratos TypeScript serão derivados dos DTOs J
 
 ## 2. Princípios
 
-- o backend é autoridade de itens, preço, desconto, frete, total, moeda e estado;
+- `cartItemIds` é a seleção transitória de linhas; o backend é autoridade de variante, quantidade, preço, desconto, frete, total, moeda e estado;
+- item desmarcado não é cotado, reservado ou enviado à Order e permanece no carrinho sucessor;
 - o checkout síncrono termina depois de criar Order, reserva e Payment PENDING;
 - cada solicitação de pagamento recebe `clientRequestId` UUID;
 - a tentativa retorna `202 Accepted`; o navegador não espera a chamada ao Mercado Pago;
@@ -53,6 +54,7 @@ O usuário pode fechar a página e retomar pelo detalhe do pedido. A UI nunca de
 ```ts
 type CheckoutRequest = {
   cartVersion: number;
+  cartItemIds: string[];
   fulfillmentType: 'DELIVERY' | 'PICKUP';
   addressId?: string;
   paymentProvider: 'FAKE' | 'MERCADO_PAGO';
@@ -68,6 +70,10 @@ type CheckoutResponse = {
   currency: 'BRL';
 };
 ```
+
+`cartItemIds` deve ser não vazio e sem duplicatas. Não persistir checkbox no backend. O frontend
+não envia `customerId`, `productVariantId`, `quantity`, `unitPrice`, `cost`, `subtotal`,
+`discount`, `deliveryFee`, `total`, `orderStatus`, `paymentStatus` ou `availability`.
 
 ### Criar tentativa
 

@@ -13,7 +13,9 @@ public interface CartRepository {
 
 	Optional<Cart> findActiveByCustomerIdAndItemIdForUpdate(UUID customerId, UUID itemId);
 
-	Optional<Cart> findByIdForUpdate(UUID cartId);
+	Optional<Cart> findByIdAndCustomerIdForUpdate(UUID cartId, UUID customerId);
 
 	Cart save(Cart cart);
+
+	void saveConversion(Cart convertedCart, Cart successorCart);
 }

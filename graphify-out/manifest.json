@@ -2874,9 +2874,9 @@
     "semantic_hash": "e241adb4f9c7105470c10d120ebdf6eb"
   },
   "docs/architecture/ARCHITECTURE.md": {
-    "mtime": 1788755919.594021,
-    "seen": 1788791320.1730554,
-    "ast_hash": "39c77fcb5e54dbd8cfcc9fcede0074ca",
+    "mtime": 1788900440.220125,
+    "seen": 1788901833.8870666,
+    "ast_hash": "9eca3c0fafb01103acf15252d7ecbd4d",
     "semantic_hash": ""
   },
   "docs/architecture/DATABASE.md": {
@@ -2898,15 +2898,15 @@
     "semantic_hash": ""
   },
   "docs/architecture/MESSAGING.md": {
-    "mtime": 1788756129.8404348,
-    "seen": 1788791320.1730602,
-    "ast_hash": "39cad52f3816ff738601c890dbf67a0d",
+    "mtime": 1788900443.2390845,
+    "seen": 1788901833.887307,
+    "ast_hash": "da73148d9ab82d2015b782cc15bc7ded",
     "semantic_hash": ""
   },
   "docs/architecture/MODULES.md": {
-    "mtime": 1788895932.0864303,
-    "seen": 1788896640.4193153,
-    "ast_hash": "d5dd06cb1a0cd45ee4e1a3d158fed89a",
+    "mtime": 1788900441.2255735,
+    "seen": 1788901833.8873084,
+    "ast_hash": "30ffbb9e56fe3aacdcb0f0c11eba0ebf",
     "semantic_hash": ""
   },
   "docs/architecture/SECURITY.md": {
@@ -2922,15 +2922,15 @@
     "semantic_hash": "f6b815450c9a93ccde3eb01255f10598"
   },
   "docs/cart/TASKS.md": {
-    "mtime": 1788752071.89461,
-    "seen": 1788752262.2878952,
-    "ast_hash": "898e0ee9cd80862aed44c38addd9a192",
+    "mtime": 1788900341.3858478,
+    "seen": 1788901833.8875043,
+    "ast_hash": "45f3ab2dc60f1474fa0c12ec26fc1f9c",
     "semantic_hash": ""
   },
   "docs/cart/TECHNICAL.md": {
-    "mtime": 1788752228.2110748,
-    "seen": 1788752262.2878962,
-    "ast_hash": "aaafd1eb7bf558362da914089add8be8",
+    "mtime": 1788900320.2828586,
+    "seen": 1788901833.8875065,
+    "ast_hash": "6f7ad27761bced47aaea8e4f382d6609",
     "semantic_hash": ""
   },
   "docs/catalog/TASKS.md": {
@@ -2988,15 +2988,15 @@
     "semantic_hash": ""
   },
   "docs/order/TASKS.md": {
-    "mtime": 1788812603.1148725,
-    "seen": 1788812649.9446785,
-    "ast_hash": "c0432a34883ba3850fa84f3b7f4e40fc",
+    "mtime": 1788900397.501895,
+    "seen": 1788901833.8882678,
+    "ast_hash": "9259087561061989875061744b1229d5",
     "semantic_hash": ""
   },
   "docs/order/TECHNICAL.md": {
-    "mtime": 1788755944.5608022,
-    "seen": 1788791320.17308,
-    "ast_hash": "1c04eaa38507bda15a0568f9a45269f6",
+    "mtime": 1788900396.4969687,
+    "seen": 1788901833.8882694,
+    "ast_hash": "c817b91fb5d3f33f4e431024070e10b2",
     "semantic_hash": ""
   },
   "docs/payment/TASKS.md": {
@@ -3714,9 +3714,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/domain/cart/Cart.java": {
-    "mtime": 1788743205.4064338,
-    "seen": 1788743523.6762478,
-    "ast_hash": "712b2aea64e7713ac21862177d630ed2",
+    "mtime": 1788899309.2024121,
+    "seen": 1788901833.8283505,
+    "ast_hash": "3ebd923d56ef4fe3c549bb997b2af39b",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/domain/cart/CartAlreadyConvertedException.java": {
@@ -3798,21 +3798,21 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/CartCheckoutApi.java": {
-    "mtime": 1788744694.8498993,
-    "seen": 1788745105.7208548,
-    "ast_hash": "10ffa3ab215ec55f62b6d19d359a34dd",
+    "mtime": 1788899304.8844824,
+    "seen": 1788901833.8261547,
+    "ast_hash": "037ecafb8526cb84df04672c49a13aed",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/CartSnapshot.java": {
-    "mtime": 1788744696.0362282,
-    "seen": 1788745105.7208593,
-    "ast_hash": "abc8ed4ab06455bb1dac3b6ebdd1597e",
+    "mtime": 1788899305.9463851,
+    "seen": 1788901833.8261578,
+    "ast_hash": "1ee388557e33ba200b9c88b18f24b614",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/CartSnapshotItem.java": {
-    "mtime": 1788744697.2822566,
-    "seen": 1788745105.7208612,
-    "ast_hash": "ef2b8e513db3b6245ea065aba25d541e",
+    "mtime": 1788899307.105517,
+    "seen": 1788901833.8261597,
+    "ast_hash": "e2c16f09e57dd18d8b5ef2f710bc280c",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/application/ActiveCartNotFoundException.java": {
@@ -3828,9 +3828,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/application/CartApplicationService.java": {
-    "mtime": 1788750050.0545158,
-    "seen": 1788750190.9011338,
-    "ast_hash": "ab05517d12fc768eb0386833e42b3f2e",
+    "mtime": 1788899374.892336,
+    "seen": 1788901833.827071,
+    "ast_hash": "68ba95fc6c864afc80209642fc8ff55a",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/application/CartConcurrentUpdateException.java": {
@@ -3876,15 +3876,15 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/application/port/CartRepository.java": {
-    "mtime": 1788745569.5473604,
-    "seen": 1788745796.4861162,
-    "ast_hash": "ba2183c97dc849f3dc5afc5e1ffb2482",
+    "mtime": 1788899308.1653898,
+    "seen": 1788901833.8280883,
+    "ast_hash": "a8a1cad4f3868005bc831c6128592976",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/cart/application/CartApplicationServiceTest.java": {
-    "mtime": 1788750079.5759182,
-    "seen": 1788750190.9015243,
-    "ast_hash": "ee386c21f25d2d09d09ba0d3875c5577",
+    "mtime": 1788900030.0987663,
+    "seen": 1788901833.8680866,
+    "ast_hash": "f0094e36add9258646f341d4425518a0",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20260907_011632_5337a097_para_o_pagamento_qual_vc_acha_mais_vantajoso.md": {
@@ -3912,9 +3912,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/infrastructure/persistence/CartConstraintTranslator.java": {
-    "mtime": 1788745579.8636205,
-    "seen": 1788745796.4861372,
-    "ast_hash": "7ef1e99bce108a19c85ee3093da8e493",
+    "mtime": 1788900834.4750495,
+    "seen": 1788901833.8291554,
+    "ast_hash": "f4d1bae087a9d122a70a7abdd9a07695",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/infrastructure/persistence/CartEntity.java": {
@@ -3936,15 +3936,15 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/infrastructure/persistence/CartRepositoryAdapter.java": {
-    "mtime": 1788745643.292308,
-    "seen": 1788745796.486142,
-    "ast_hash": "18979d9a28bce1e4b1e7b5a8f5038564",
+    "mtime": 1788899376.9256198,
+    "seen": 1788901833.829422,
+    "ast_hash": "02eb61e72f30e05e0adc6aa7f40b401d",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/infrastructure/persistence/SpringDataCartRepository.java": {
-    "mtime": 1788745578.885539,
-    "seen": 1788745796.4861429,
-    "ast_hash": "51a0387796e63dcf30131d93c584c61d",
+    "mtime": 1788900748.612353,
+    "seen": 1788901833.8294237,
+    "ast_hash": "8beeff9837e782133aaf774fe89dd5d2",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/cart/infrastructure/config/CartInfrastructureConfigurationTest.java": {
@@ -3954,9 +3954,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/cart/infrastructure/persistence/CartPersistenceAdaptersTest.java": {
-    "mtime": 1788745646.882451,
-    "seen": 1788745796.4866,
-    "ast_hash": "c102350e8c406ac7763db9459fa4c201",
+    "mtime": 1788900057.8855789,
+    "seen": 1788901833.8684502,
+    "ast_hash": "4ebad9b336c7dee6bfe17c671b88dc94",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/cart/infrastructure/persistence/CartPersistenceMapperTest.java": {
@@ -3984,9 +3984,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/api/CartExceptionHandler.java": {
-    "mtime": 1788750050.9901197,
-    "seen": 1788750190.9011252,
-    "ast_hash": "71db14c8043e817ca988ed4a7b415f4d",
+    "mtime": 1788900835.5036724,
+    "seen": 1788901833.8265355,
+    "ast_hash": "70beb38fe8790ac72661648d0032bb5f",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/api/CartItemResponse.java": {
@@ -4086,9 +4086,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/cart/event/CartEventPolicyTest.java": {
-    "mtime": 1788747979.1631556,
-    "seen": 1788748055.3768163,
-    "ast_hash": "da31fdd3654e15d48a4bd7c575af2b53",
+    "mtime": 1788899605.052436,
+    "seen": 1788901833.8682594,
+    "ast_hash": "4c6555401b60a40ec057d3ab1ba3ba5a",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20260907_022716_cd379879_implement_cart_events.md": {
@@ -4122,9 +4122,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/cart/CartModuleIntegrationTest.java": {
-    "mtime": 1788751937.6598566,
-    "seen": 1788752262.287726,
-    "ast_hash": "c112d5bfa964aa6735f5cf9e8aade0f2",
+    "mtime": 1788900815.5054443,
+    "seen": 1788901833.8679163,
+    "ast_hash": "2186a294aa899ec2556a11bc04260355",
     "semantic_hash": ""
   },
   "docs/payment/MERCADO_PAGO_SETUP.md": {
@@ -4224,9 +4224,9 @@
     "semantic_hash": ""
   },
   "docs/frontend/payment-checkout.md": {
-    "mtime": 1788756073.073459,
-    "seen": 1788791320.1730728,
-    "ast_hash": "17a60274d99235ee2b6fb527c8ede22c",
+    "mtime": 1788900442.2404482,
+    "seen": 1788901833.887961,
+    "ast_hash": "27c0b3b019e26d98103a397ed72971eb",
     "semantic_hash": ""
   },
   "code/front/vitest.config.ts": {
@@ -4665,6 +4665,54 @@
     "mtime": 1788895930.0631225,
     "seen": 1788896640.421285,
     "ast_hash": "516f9c91caa2a56a87f2b3d90d92e626",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/cart/application/CartOwnershipException.java": {
+    "mtime": 1788899314.5556545,
+    "seen": 1788901833.8272607,
+    "ast_hash": "ae237077364ba8672b633329bd8f21c0",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/cart/domain/cart/CartSelectionItemNotFoundException.java": {
+    "mtime": 1788899312.2890544,
+    "seen": 1788901833.8287933,
+    "ast_hash": "bba99a2d372e0511dd760428f8b9baf4",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/cart/domain/cart/CartSelectionMismatchException.java": {
+    "mtime": 1788899313.364367,
+    "seen": 1788901833.8287947,
+    "ast_hash": "ba59315153959401d9dcec478abe5077",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/cart/domain/cart/DuplicateCartSelectionItemException.java": {
+    "mtime": 1788899311.2097392,
+    "seen": 1788901833.8288822,
+    "ast_hash": "c1149716f1ce27681c3eda0109235df8",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/cart/domain/cart/EmptyCartSelectionException.java": {
+    "mtime": 1788899310.1590357,
+    "seen": 1788901833.8288836,
+    "ast_hash": "d534a84c698cd3db78a7b0b8b9a700a0",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/cart/domain/cart/CartSelectionTest.java": {
+    "mtime": 1788900530.3070734,
+    "seen": 1788901833.8681734,
+    "ast_hash": "9a229429b9018801b5d9c160347bbc42",
+    "semantic_hash": ""
+  },
+  "docs/favorites/TASKS.md": {
+    "mtime": 1788898443.478834,
+    "seen": 1788901833.887803,
+    "ast_hash": "bcc64ec23d10931243b5385a116cec1f",
+    "semantic_hash": ""
+  },
+  "docs/favorites/TECHNICAL.md": {
+    "mtime": 1788898464.5148828,
+    "seen": 1788901833.887805,
+    "ast_hash": "2c5e920c0836f4d836e2f3c6ab07d449",
     "semantic_hash": ""
   }
 }

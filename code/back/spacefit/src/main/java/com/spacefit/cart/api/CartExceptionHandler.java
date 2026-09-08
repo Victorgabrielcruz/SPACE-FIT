@@ -3,6 +3,7 @@ package com.spacefit.cart.api;
 import com.spacefit.cart.application.ActiveCartNotFoundException;
 import com.spacefit.cart.application.CartConcurrentUpdateException;
 import com.spacefit.cart.application.CartNotFoundException;
+import com.spacefit.cart.application.CartOwnershipException;
 import com.spacefit.cart.application.CatalogQuoteMismatchException;
 import com.spacefit.cart.application.CatalogQuoteUnavailableException;
 import com.spacefit.cart.application.UnauthenticatedCartException;
@@ -71,17 +72,25 @@ public final class CartExceptionHandler {
 	}
 
 	@ExceptionHandler({CartItemNotFoundException.class, CartNotFoundException.class,
-			ActiveCartNotFoundException.class, CatalogItemNotFoundException.class})
+			ActiveCartNotFoundException.class, CartOwnershipException.class,
+			CatalogItemNotFoundException.class})
 	ResponseEntity<ApiErrorResponse> notFound(RuntimeException exception, HttpServletRequest request) {
 		return response(HttpStatus.NOT_FOUND, "CART_RESOURCE_NOT_FOUND", "Cart resource not found",
 				List.of(), request);
 	}
 
-	@ExceptionHandler({CartConcurrentUpdateException.class,
-			OptimisticLockingFailureException.class, DataIntegrityViolationException.class})
-	ResponseEntity<ApiErrorResponse> concurrentConflict(RuntimeException exception, HttpServletRequest request) {
+	@ExceptionHandler(CartConcurrentUpdateException.class)
+	ResponseEntity<ApiErrorResponse> concurrentConflict(CartConcurrentUpdateException exception,
+			HttpServletRequest request) {
 		return response(HttpStatus.CONFLICT, "CART_CONCURRENTLY_UPDATED", exception.getMessage(),
 				List.of(), request);
+	}
+
+	@ExceptionHandler({OptimisticLockingFailureException.class, DataIntegrityViolationException.class})
+	ResponseEntity<ApiErrorResponse> rawPersistenceConflict(RuntimeException exception,
+			HttpServletRequest request) {
+		return response(HttpStatus.CONFLICT, "CART_CONCURRENTLY_UPDATED",
+				"Cart was concurrently updated", List.of(), request);
 	}
 
 	@ExceptionHandler({CartConflictException.class, VariantUnavailableForCartException.class})

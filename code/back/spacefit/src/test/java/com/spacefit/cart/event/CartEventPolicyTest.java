@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.lang.reflect.Field;
+import java.util.Collection;
 import java.util.Arrays;
 import java.util.Set;
 import java.util.UUID;
@@ -36,14 +37,16 @@ class CartEventPolicyTest {
 	@Test
 	void checkoutConversionRemainsSynchronousAndTransactional() throws NoSuchMethodException {
 		var contract = CartCheckoutApi.class.getMethod(
-				"markConverted", UUID.class, long.class, UUID.class);
+				"convertSelection", UUID.class, UUID.class, long.class, UUID.class, Collection.class);
 		var implementation = CartApplicationService.class.getMethod(
-				"markConverted", UUID.class, long.class, UUID.class);
+				"convertSelection", UUID.class, UUID.class, long.class, UUID.class, Collection.class);
 
 		assertEquals(void.class, contract.getReturnType());
-		assertArrayEquals(new Class<?>[] {UUID.class, long.class, UUID.class},
+		assertArrayEquals(new Class<?>[] {UUID.class, UUID.class, long.class, UUID.class, Collection.class},
 				contract.getParameterTypes());
 		assertNotNull(implementation.getAnnotation(Transactional.class));
+		assertThrows(NoSuchMethodException.class, () -> CartCheckoutApi.class.getMethod(
+				"markConverted", UUID.class, long.class, UUID.class));
 	}
 
 	@Test

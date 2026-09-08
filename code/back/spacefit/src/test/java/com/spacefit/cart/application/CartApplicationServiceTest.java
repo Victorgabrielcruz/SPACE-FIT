@@ -8,6 +8,9 @@ import com.spacefit.cart.domain.cart.CartAlreadyConvertedException;
 import com.spacefit.cart.domain.cart.CartItem;
 import com.spacefit.cart.domain.cart.CartItemNotFoundException;
 import com.spacefit.cart.domain.cart.CartQuantity;
+import com.spacefit.cart.domain.cart.CartSelectionMismatchException;
+import com.spacefit.cart.domain.cart.DuplicateCartSelectionItemException;
+import com.spacefit.cart.domain.cart.EmptyCartSelectionException;
 import com.spacefit.cart.domain.cart.CartStatus;
 import com.spacefit.catalog.CatalogItemRequest;
 import com.spacefit.catalog.CatalogItemNotFoundException;
@@ -259,12 +262,34 @@ class CartApplicationServiceTest {
 		Cart cart = cart(customerId, variantId, 2);
 		when(fixtures.carts.findActiveByCustomerId(customerId)).thenReturn(Optional.of(cart));
 
-		CartSnapshot snapshot = fixtures.service().getActiveSnapshot(customerId);
+		UUID itemId = cart.items().getFirst().id();
+		CartSnapshot snapshot = fixtures.service().getCheckoutSnapshot(customerId, List.of(itemId));
 
 		assertEquals(cart.id(), snapshot.cartId());
 		assertEquals(customerId, snapshot.customerId());
+		assertEquals(itemId, snapshot.items().getFirst().cartItemId());
 		assertEquals(variantId, snapshot.items().getFirst().productVariantId());
 		assertEquals(2, snapshot.items().getFirst().quantity());
+		verify(fixtures.catalog, never()).quoteVariants(any());
+	}
+
+	@Test
+	void checkoutSnapshotReturnsOnlyRequestedItemsInDeterministicItemIdOrder() {
+		Fixtures fixtures = new Fixtures();
+		UUID customerId = UUID.randomUUID();
+		Cart cart = cart(customerId, UUID.randomUUID(), 1, UUID.randomUUID(), 2,
+				UUID.randomUUID(), 3);
+		List<UUID> selected = cart.items().stream().map(CartItem::id).sorted().toList();
+		UUID omitted = selected.get(1);
+		List<UUID> expected = List.of(selected.get(0), selected.get(2));
+		when(fixtures.carts.findActiveByCustomerId(customerId)).thenReturn(Optional.of(cart));
+
+		CartSnapshot snapshot = fixtures.service().getCheckoutSnapshot(customerId,
+				List.of(expected.get(1), expected.get(0)));
+
+		assertEquals(expected, snapshot.items().stream().map(item -> item.cartItemId()).toList());
+		assertFalse(snapshot.items().stream().anyMatch(item -> item.cartItemId().equals(omitted)));
+		assertEquals(3, cart.items().size());
 		verify(fixtures.catalog, never()).quoteVariants(any());
 	}
 
@@ -273,23 +298,87 @@ class CartApplicationServiceTest {
 		Fixtures fixtures = new Fixtures();
 		UUID customerId = UUID.randomUUID();
 		UUID orderId = UUID.randomUUID();
-		Cart active = Cart.restore(UUID.randomUUID(), customerId, CartStatus.ACTIVE, null,
-				NOW.minusSeconds(1), NOW.minusSeconds(1), 4, List.of());
-		when(fixtures.carts.findByIdForUpdate(active.id())).thenReturn(Optional.of(active));
+		UUID cartId = UUID.randomUUID();
+		UUID itemId = UUID.randomUUID();
+		CartItem item = CartItem.create(itemId, cartId, UUID.randomUUID(),
+				CartQuantity.of(1, LIMIT), NOW.minusSeconds(1));
+		Cart active = Cart.restore(cartId, customerId, CartStatus.ACTIVE, null,
+				NOW.minusSeconds(1), NOW.minusSeconds(1), 4, List.of(item));
+		when(fixtures.carts.findByIdAndCustomerIdForUpdate(active.id(), customerId))
+				.thenReturn(Optional.of(active));
 
 		assertThrows(CartConcurrentUpdateException.class,
-				() -> fixtures.service().markConverted(active.id(), 3, orderId));
-		fixtures.service().markConverted(active.id(), 4, orderId);
+				() -> fixtures.service().convertSelection(customerId, active.id(), 3, orderId,
+						List.of(itemId)));
+		fixtures.service().convertSelection(customerId, active.id(), 4, orderId, List.of(itemId));
 
 		assertEquals(CartStatus.CONVERTED, active.status());
-		verify(fixtures.carts).save(active);
+		verify(fixtures.carts).saveConversion(active, null);
 
 		Cart converted = Cart.restore(active.id(), customerId, CartStatus.CONVERTED, orderId,
-				NOW.minusSeconds(1), NOW, 5, List.of());
-		when(fixtures.carts.findByIdForUpdate(active.id())).thenReturn(Optional.of(converted));
-		fixtures.service().markConverted(active.id(), 4, orderId);
+				NOW.minusSeconds(1), NOW, 5, List.of(item));
+		when(fixtures.carts.findByIdAndCustomerIdForUpdate(active.id(), customerId))
+				.thenReturn(Optional.of(converted));
+		fixtures.service().convertSelection(customerId, active.id(), 4, orderId, List.of(itemId));
+		assertThrows(CartSelectionMismatchException.class,
+				() -> fixtures.service().convertSelection(customerId, active.id(), 5, orderId,
+						List.of(UUID.randomUUID())));
 		assertThrows(CartAlreadyConvertedException.class,
-				() -> fixtures.service().markConverted(active.id(), 5, UUID.randomUUID()));
+				() -> fixtures.service().convertSelection(customerId, active.id(), 5,
+						UUID.randomUUID(), List.of(itemId)));
+	}
+
+	@Test
+	void snapshotRejectsEmptyDuplicateAndMissingSelectionsWithoutCatalogOrMutation() {
+		Fixtures fixtures = new Fixtures();
+		UUID customerId = UUID.randomUUID();
+		Cart cart = cart(customerId, UUID.randomUUID(), 2);
+		UUID itemId = cart.items().getFirst().id();
+		when(fixtures.carts.findActiveByCustomerId(customerId)).thenReturn(Optional.of(cart));
+
+		assertThrows(EmptyCartSelectionException.class,
+				() -> fixtures.service().getCheckoutSnapshot(customerId, List.of()));
+		assertThrows(DuplicateCartSelectionItemException.class,
+				() -> fixtures.service().getCheckoutSnapshot(customerId, List.of(itemId, itemId)));
+		assertThrows(com.spacefit.cart.domain.cart.CartSelectionItemNotFoundException.class,
+				() -> fixtures.service().getCheckoutSnapshot(customerId, List.of(UUID.randomUUID())));
+
+		assertEquals(1, cart.items().size());
+		verify(fixtures.catalog, never()).quoteVariants(any());
+		verify(fixtures.carts, never()).save(any());
+	}
+
+	@Test
+	void partialConversionBuildsSuccessorWithNewIdsAndPreservedVariantQuantities() {
+		Fixtures fixtures = new Fixtures();
+		UUID customerId = UUID.randomUUID();
+		UUID selectedVariant = UUID.randomUUID();
+		UUID remainingVariant = UUID.randomUUID();
+		Cart cart = cart(customerId, selectedVariant, 1, remainingVariant, 4);
+		CartItem selected = cart.items().stream()
+				.filter(item -> item.productVariantId().equals(selectedVariant)).findFirst().orElseThrow();
+		CartItem remaining = cart.items().stream()
+				.filter(item -> item.productVariantId().equals(remainingVariant)).findFirst().orElseThrow();
+		UUID successorCartId = UUID.randomUUID();
+		UUID successorItemId = UUID.randomUUID();
+		when(fixtures.carts.findByIdAndCustomerIdForUpdate(cart.id(), customerId))
+				.thenReturn(Optional.of(cart));
+		when(fixtures.ids.generate()).thenReturn(successorCartId, successorItemId);
+
+		fixtures.service().convertSelection(customerId, cart.id(), cart.version(), UUID.randomUUID(),
+				List.of(selected.id()));
+
+		ArgumentCaptor<Cart> successor = ArgumentCaptor.forClass(Cart.class);
+		verify(fixtures.carts).saveConversion(org.mockito.ArgumentMatchers.same(cart), successor.capture());
+		assertEquals(List.of(selected.id()), cart.items().stream().map(CartItem::id).toList());
+		assertEquals(CartStatus.ACTIVE, successor.getValue().status());
+		assertEquals(customerId, successor.getValue().customerId());
+		assertEquals(successorCartId, successor.getValue().id());
+		assertEquals(successorItemId, successor.getValue().items().getFirst().id());
+		assertFalse(successorItemId.equals(remaining.id()));
+		assertEquals(remainingVariant, successor.getValue().items().getFirst().productVariantId());
+		assertEquals(4, successor.getValue().items().getFirst().quantity().value());
+		verify(fixtures.catalog, never()).quoteVariants(any());
 	}
 
 	@Test

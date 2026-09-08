@@ -116,32 +116,40 @@ public class CartApplicationService implements CartCheckoutApi {
 
 	@Override
 	@Transactional(readOnly = true)
-	public CartSnapshot getActiveSnapshot(UUID customerId) {
+	public CartSnapshot getCheckoutSnapshot(UUID customerId, Collection<UUID> selectedCartItemIds) {
 		UUID ownerId = requireId(customerId, "Cart customer id is required");
 		Cart cart = carts.findActiveByCustomerId(ownerId)
 				.orElseThrow(() -> new ActiveCartNotFoundException(ownerId));
-		return snapshot(cart);
+		return snapshot(cart, selectedCartItemIds);
 	}
 
 	@Override
 	@Transactional
-	public void markConverted(UUID cartId, long expectedVersion, UUID orderId) {
+	public void convertSelection(UUID customerId, UUID cartId, long expectedVersion, UUID orderId,
+			Collection<UUID> selectedCartItemIds) {
+		UUID ownerId = requireId(customerId, "Cart customer id is required");
 		UUID id = requireId(cartId, "Cart id is required");
 		UUID convertedOrderId = requireId(orderId, "Order id is required");
 		if (expectedVersion < 0) {
 			throw new DomainValidationException("Expected cart version cannot be negative");
 		}
-		Cart cart = carts.findByIdForUpdate(id).orElseThrow(() -> new CartNotFoundException(id));
+		Cart cart = carts.findByIdAndCustomerIdForUpdate(id, ownerId)
+				.orElseThrow(CartOwnershipException::new);
 		if (cart.status() == CartStatus.CONVERTED) {
-			cart.convert(convertedOrderId, clock.instant());
+			cart.splitAndConvert(selectedCartItemIds, convertedOrderId, null, List.of(), clock.instant());
 			return;
 		}
+		List<CartItem> selected = cart.checkoutSelection(selectedCartItemIds);
 		if (cart.version() != expectedVersion) {
 			throw new CartConcurrentUpdateException(id, expectedVersion, cart.version());
 		}
-		if (cart.convert(convertedOrderId, clock.instant())) {
-			carts.save(cart);
-		}
+		int remainingItemCount = cart.items().size() - selected.size();
+		UUID successorCartId = remainingItemCount == 0 ? null : ids.generate();
+		List<UUID> successorItemIds = java.util.stream.Stream.generate(ids::generate)
+				.limit(remainingItemCount).toList();
+		Cart successor = cart.splitAndConvert(selectedCartItemIds, convertedOrderId,
+				successorCartId, successorItemIds, clock.instant()).orElse(null);
+		carts.saveConversion(cart, successor);
 	}
 
 	private Cart activeCartForUpdate(UUID customerId) {
@@ -229,9 +237,12 @@ public class CartApplicationService implements CartCheckoutApi {
 		return quantities;
 	}
 
-	private static CartSnapshot snapshot(Cart cart) {
-		return new CartSnapshot(cart.id(), cart.version(), cart.customerId(), cart.items().stream()
-				.map(item -> new CartSnapshotItem(item.productVariantId(), item.quantity().value())).toList());
+	private static CartSnapshot snapshot(Cart cart, Collection<UUID> selectedCartItemIds) {
+		return new CartSnapshot(cart.id(), cart.version(), cart.customerId(),
+				cart.checkoutSelection(selectedCartItemIds).stream()
+						.map(item -> new CartSnapshotItem(item.id(), item.productVariantId(),
+								item.quantity().value()))
+						.toList());
 	}
 
 	private static UUID requireId(UUID id, String message) {

@@ -13,7 +13,8 @@ final class CartConstraintTranslator {
 	static RuntimeException translate(UUID cartId, RuntimeException failure) {
 		String messages = messages(failure);
 		if (contains(messages, "uk_cart_active_customer", "cart_active_customer",
-				"uk_cart_item_variant", "cart_item_cart_id_product_variant_id_key")) {
+				"uk_cart_item_variant", "cart_item_cart_id_product_variant_id_key",
+				"pk_cart_cart", "pk_cart_item")) {
 			return new CartConcurrentUpdateException(cartId, failure);
 		}
 		return failure;

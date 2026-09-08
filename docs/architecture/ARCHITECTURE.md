@@ -257,14 +257,14 @@ Mensageria não substitui uma chamada Java simples. O custo de consistência eve
 O checkout usa orquestração no módulo Order:
 
 1. autentica e identifica o Customer;
-2. obtém carrinho pelo Cart API;
+2. valida `cartItemIds` e obtém do Cart API um snapshot somente das linhas selecionadas;
 3. valida Customer/endereço pelo Customer API;
-4. consulta variantes e preços oficiais em lote pelo Catalog API;
+4. consulta variantes, preços, custos e disponibilidade em lote somente para a seleção pelo Catalog API;
 5. calcula valores no backend;
 6. cria número e snapshot do Order;
-7. reserva estoque no Catalog, com locks em ordem determinística;
+7. reserva no Catalog somente o estoque selecionado, com locks em ordem determinística;
 8. cria Payment `PENDING` pelo Payment API;
-9. conclui/limpa o carrinho;
+9. converte a seleção: o Cart original CONVERTED retém somente itens comprados e os demais são copiados para um sucessor ACTIVE;
 10. confirma a transação;
 11. Fake pode ser processado por handler local pós-commit;
 12. no Checkout Transparente, o frontend tokeniza/escolhe o método e solicita uma PaymentAttempt separada;
@@ -272,7 +272,10 @@ O checkout usa orquestração no módulo Order:
 14. SNS/SQS aciona o worker, que chama a Orders API com idempotência;
 15. PaymentApproved ou PaymentRejected conduz o restante de forma idempotente; webhook reconcilia o resultado definitivo.
 
-Validação, criação do pedido, reserva e criação do pagamento pendente participam da mesma transação PostgreSQL do monólito. Se a reserva falhar, o checkout inteiro é revertido e retorna `409`; não sobra pedido inconsistente.
+Validação, criação do pedido, reserva, criação do pagamento pendente e divisão/conversão do
+Cart participam da mesma transação PostgreSQL do monólito. Se qualquer etapa falhar, o checkout
+inteiro é revertido; não sobra pedido inconsistente nem item desmarcado perdido. Cart não reserva
+estoque e a seleção de checkbox não é persistida.
 
 ### 8.3 Limite síncrono e processamento SQS
 
