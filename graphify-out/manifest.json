@@ -4656,9 +4656,9 @@
     "semantic_hash": ""
   },
   "docs/storefront-content/TASKS.md": {
-    "mtime": 1788895951.4951818,
-    "seen": 1788896640.4212828,
-    "ast_hash": "24ed32cbf8767f40965cc18d28137fbc",
+    "mtime": 1788909207.9283693,
+    "seen": 1788909422.0225081,
+    "ast_hash": "a87bfc05ae3631969ee38909676bb3cd",
     "semantic_hash": ""
   },
   "docs/storefront-content/TECHNICAL.md": {
@@ -4713,6 +4713,198 @@
     "mtime": 1788898464.5148828,
     "seen": 1788901833.887805,
     "ast_hash": "2c5e920c0836f4d836e2f3c6ab07d449",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/ContentLink.java": {
+    "mtime": 1788908408.2484207,
+    "seen": 1788909421.997274,
+    "ast_hash": "df6d0a6b200e7e0bac4d27da9907883a",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/ContentLinkType.java": {
+    "mtime": 1788907460.3651435,
+    "seen": 1788909421.9972775,
+    "ast_hash": "dc0eacef2ca1c4966a86c302ef9ff74d",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/ContentPublicationStateException.java": {
+    "mtime": 1788907454.998932,
+    "seen": 1788909421.9972787,
+    "ast_hash": "e75b719ea5660dc6f40cd6d24c3b70bc",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/DomainValidationException.java": {
+    "mtime": 1788907451.7023256,
+    "seen": 1788909421.9972806,
+    "ast_hash": "172e05967e34484de9f418d68d0cf9f4",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/FocalPoint.java": {
+    "mtime": 1788907459.283242,
+    "seen": 1788909421.9972816,
+    "ast_hash": "d020c806eda58e4bf7958ce664941c60",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/InvalidContentLinkException.java": {
+    "mtime": 1788907452.855775,
+    "seen": 1788909421.9972825,
+    "ast_hash": "6fc6e29a0b32a1277087c7e56b44fbfa",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/InvalidPublicationWindowException.java": {
+    "mtime": 1788907453.9267032,
+    "seen": 1788909421.9972832,
+    "ast_hash": "16a883873fbc4d991737ef600026de74",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/PublicationStatus.java": {
+    "mtime": 1788907457.1163833,
+    "seen": 1788909421.997285,
+    "ast_hash": "53a6688c5b754023001a6991f5d5aa70",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/PublicationWindow.java": {
+    "mtime": 1788909119.7518764,
+    "seen": 1788909421.9972858,
+    "ast_hash": "b69382e8e48c44e170cd0dc1af5336ed",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/StorefrontContentDomainException.java": {
+    "mtime": 1788907450.5325701,
+    "seen": 1788909421.9972878,
+    "ast_hash": "b11811fd979d02d156ce989145d06780",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/TextValues.java": {
+    "mtime": 1788907456.0702505,
+    "seen": 1788909421.9972885,
+    "ast_hash": "e00bbc4cba0001400bddb08ce987832c",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/categoryspotlight/DuplicateFeaturedCategoryException.java": {
+    "mtime": 1788907683.1928837,
+    "seen": 1788909421.9972897,
+    "ast_hash": "39ff567ea106564c0dbbc73ef6397a0d",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/categoryspotlight/FeaturedCategorySlot.java": {
+    "mtime": 1788909123.9059956,
+    "seen": 1788909421.9972913,
+    "ast_hash": "b640141e12274d48c838d7566261e586",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/hero/HeroBanner.java": {
+    "mtime": 1788909120.7387905,
+    "seen": 1788909421.9972928,
+    "ast_hash": "f19d72e4cd72348e9aa41efe1b51144b",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/hero/HeroBannerSelector.java": {
+    "mtime": 1788909121.8151045,
+    "seen": 1788909421.9972937,
+    "ast_hash": "9bd787eb3b22dfff2d45dcfc020e09da",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/home/HomePageConfiguration.java": {
+    "mtime": 1788908285.9507737,
+    "seen": 1788909421.9972956,
+    "ast_hash": "dae51db621472759bab89ea1f6dbda99",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/home/HomeSection.java": {
+    "mtime": 1788907570.681731,
+    "seen": 1788909421.9972963,
+    "ast_hash": "1356575f9a8bf18d8f85bca0d5e1272a",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/home/HomeSectionType.java": {
+    "mtime": 1788907568.620603,
+    "seen": 1788909421.9972978,
+    "ast_hash": "8b23c3fe1fa7fb763fcc407cb36bccd0",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/home/InvalidSectionOrderException.java": {
+    "mtime": 1788907569.6492245,
+    "seen": 1788909421.9972987,
+    "ast_hash": "f5c3a938e9493bbea79eb403277eac4c",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/media/StorefrontMedia.java": {
+    "mtime": 1788907689.1057603,
+    "seen": 1788909421.997301,
+    "ast_hash": "77fb527a6f2906c6c16794c70f126947",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/media/StorefrontMediaInUseException.java": {
+    "mtime": 1788907687.417565,
+    "seen": 1788909421.9973025,
+    "ast_hash": "862e60ff0e1f8f16476489e6cc458888",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/storefrontcontent/domain/musafit/MusaFitFeature.java": {
+    "mtime": 1788909122.8124306,
+    "seen": 1788909421.9973035,
+    "ast_hash": "72627df53d65cc0720e3a419d6fb3e25",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/storefrontcontent/domain/StorefrontValueObjectsTest.java": {
+    "mtime": 1788908524.5243156,
+    "seen": 1788909422.0071466,
+    "ast_hash": "580b970dbe0c7d7dcb0f6e57a93c0098",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/storefrontcontent/domain/categoryspotlight/FeaturedCategorySlotTest.java": {
+    "mtime": 1788908608.6252809,
+    "seen": 1788909422.0071485,
+    "ast_hash": "8e43a90cbcbfa22b9c384bd5dba60a4d",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/storefrontcontent/domain/hero/HeroBannerTest.java": {
+    "mtime": 1788908527.8885038,
+    "seen": 1788909422.0071495,
+    "ast_hash": "f3f16a66d461972fe29c3e345eaf7d14",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/storefrontcontent/domain/home/HomePageConfigurationTest.java": {
+    "mtime": 1788909124.9128315,
+    "seen": 1788909422.007151,
+    "ast_hash": "87ddef25a0a2a2a5db845100026e1375",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/storefrontcontent/domain/media/StorefrontMediaTest.java": {
+    "mtime": 1788908610.587424,
+    "seen": 1788909422.007152,
+    "ast_hash": "b7271f12b5a75d1683a9f47c018a1f0e",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/storefrontcontent/domain/musafit/MusaFitFeatureTest.java": {
+    "mtime": 1788908606.9214854,
+    "seen": 1788909422.0071535,
+    "ast_hash": "3159010683f0ce739abf8cf168b7d1ae",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260908_223115_abc6a003_task_de_store_front.md": {
+    "mtime": 1788906675.1265616,
+    "seen": 1788909422.0239246,
+    "ast_hash": "ef29bb5d3944246e6d5578d574959916",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260908_223405_7191ab24_quero_saber_as_tasks_do_arquivo_tasks_do_storefron.md": {
+    "mtime": 1788906845.9918492,
+    "seen": 1788909422.0239272,
+    "ast_hash": "4d87083c89635b28b50a5add44aa9ca6",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260908_225422_2aa47705_chat_fa\u00e7a_o_calculo_de_pontos_de_fun\u00e7\u00e3o_do_sistema.md": {
+    "mtime": 1788908062.7316368,
+    "seen": 1788909422.0239298,
+    "ast_hash": "7fb8fc172f1d3c4b64d3917ffe9c7b52",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20260908_225854_214dbf21_consegue_estimar_os_pontos_de_fun\u00e7\u00e3o_considerando.md": {
+    "mtime": 1788908334.4879756,
+    "seen": 1788909422.023932,
+    "ast_hash": "fb3a3e8684efab1d9c5641fa598602bc",
     "semantic_hash": ""
   }
 }

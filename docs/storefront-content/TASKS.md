@@ -2,19 +2,19 @@
 
 ## 1. Domain
 
-- [ ] Criar `HomePageConfiguration` com version/audit e regra de singleton lógico.
-- [ ] Criar `HomeSection` com type/title/enabled/position.
-- [ ] Definir `HomeSectionType` somente com HERO, FEATURED_CATEGORIES, NEW_ARRIVALS e MUSA_FIT no MVP.
-- [ ] Criar aggregate `HeroBanner` com conteúdo, mídia responsiva, CTA, publicação, prioridade e version.
-- [ ] Criar aggregate `MusaFitFeature` com conteúdo, mídia responsiva, CTA, posição, publicação e version.
-- [ ] Criar `FeaturedCategorySlot` com referência externa e ordenação.
-- [ ] Criar `StorefrontMedia` com metadata, storageId opaco e audit.
-- [ ] Criar value objects/enums `PublicationStatus`, `ContentLink`, `ContentLinkType` e `FocalPoint`.
-- [ ] Implementar transições DRAFT → PUBLISHED → ARCHIVED sem reativação implícita.
-- [ ] Implementar cálculo de publicação efetiva por Clock e janela `[from, until)`.
-- [ ] Implementar seleção determinística de um Hero em sobreposição.
-- [ ] Impedir delete físico de conteúdo já publicado.
-- [ ] Impedir remoção de mídia referenciada.
+- [x] Criar `HomePageConfiguration` com version/audit e regra de singleton lógico.
+- [x] Criar `HomeSection` com type/title/enabled/position.
+- [x] Definir `HomeSectionType` somente com HERO, FEATURED_CATEGORIES, NEW_ARRIVALS e MUSA_FIT no MVP.
+- [x] Criar aggregate `HeroBanner` com conteúdo, mídia responsiva, CTA, publicação, prioridade e version.
+- [x] Criar aggregate `MusaFitFeature` com conteúdo, mídia responsiva, CTA, posição, publicação e version.
+- [x] Criar `FeaturedCategorySlot` com referência externa e ordenação.
+- [x] Criar `StorefrontMedia` com metadata, storageId opaco e audit.
+- [x] Criar value objects/enums `PublicationStatus`, `ContentLink`, `ContentLinkType` e `FocalPoint`.
+- [x] Implementar transições DRAFT → PUBLISHED → ARCHIVED sem reativação implícita.
+- [x] Implementar cálculo de publicação efetiva por Clock e janela `[from, until)`.
+- [x] Implementar seleção determinística de um Hero em sobreposição.
+- [x] Impedir delete físico de conteúdo já publicado.
+- [x] Impedir remoção de mídia referenciada.
 
 ## 2. Application
 
