@@ -6,6 +6,8 @@ import { AppErrorBoundary } from '../../components/AppErrorBoundary';
 import { SPACE_FIT_LOGO_URL } from '../../assets/brand';
 import { useAuth } from '../providers/AuthProvider';
 import { NotificationPopover } from './NotificationPopover';
+import { HelpPopover } from './HelpPopover';
+import { pageHelpFor } from './page-help';
 
 type NavigationItem = {
   to: string;
@@ -40,10 +42,12 @@ export function AdminLayout() {
   const sidebarRef = useRef<HTMLElement>(null);
   const location = useLocation();
   const dashboardContext = location.pathname === '/';
+  const stockContext = location.pathname.startsWith('/stock') || location.pathname.startsWith('/labels');
+  const pageHelp = pageHelpFor(location.pathname);
   const catalogContext =
     location.pathname.startsWith('/products') ||
     location.pathname.startsWith('/categories') ||
-    location.pathname.startsWith('/labels');
+    stockContext;
 
   useEffect(() => {
     if (!open) return;
@@ -104,7 +108,11 @@ export function AdminLayout() {
                   end={item.to === '/'}
                   to={item.to}
                   className={({ isActive }) =>
-                    isActive || (item.to === '/products' && catalogContext) ? 'active' : undefined
+                    isActive ||
+                    (item.to === '/products' && catalogContext && !stockContext) ||
+                    (item.to === '/stock' && stockContext)
+                      ? 'active'
+                      : undefined
                   }
                   onClick={closeMenu}
                 >
@@ -145,8 +153,8 @@ export function AdminLayout() {
             </span>
           </IconButton>
           <div className="sf-crumb">
-            <strong>{catalogContext ? 'Administração' : 'Space Fit'}</strong>
-            <span>›</span>{catalogContext ? 'Catálogo' : 'Administração'}
+            <strong>{catalogContext || stockContext ? 'Administração' : 'Space Fit'}</strong>
+            <span>›</span>{stockContext ? 'Estoque' : catalogContext ? 'Catálogo' : 'Administração'}
           </div>
           <button className="sf-global-search">
             <span className="material-symbols-outlined" aria-hidden="true">
@@ -156,11 +164,7 @@ export function AdminLayout() {
             <kbd>CTRL+K</kbd>
           </button>
           <NotificationPopover />
-          <IconButton className="sf-topbar-icon sf-help" aria-label="Suporte e documentação">
-            <span className="material-symbols-outlined" aria-hidden="true">
-              help
-            </span>
-          </IconButton>
+          <HelpPopover content={pageHelp} />
           <button className="sf-profile" onClick={() => void logout()} title="Sair">
             {!catalogContext && <span><strong>Camila Fontes</strong><small>Proprietária (OWNER)</small></span>}
             <i className="material-symbols-outlined" aria-hidden="true">

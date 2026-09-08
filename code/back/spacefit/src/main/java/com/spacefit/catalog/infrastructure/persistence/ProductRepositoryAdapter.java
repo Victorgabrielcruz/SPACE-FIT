@@ -106,7 +106,11 @@ class ProductRepositoryAdapter implements ProductRepository {
 						builder.like(builder.lower(tags), value));
 			});
 		}
-		if (criteria != null && criteria.categoryId() != null) specification = specification.and((root, query, builder) -> builder.equal(root.get("category").get("id"), criteria.categoryId()));
+		if (criteria != null && criteria.categoryId() != null) {
+			List<UUID> categoryIds = categories.findHierarchyIds(criteria.categoryId());
+			specification = specification.and((root, query, builder) ->
+					root.get("category").get("id").in(categoryIds));
+		}
 		if (criteria != null && criteria.active() != null) specification = specification.and((root, query, builder) -> builder.equal(root.get("active"), criteria.active()));
 		if (criteria != null && criteria.featured() != null) specification = specification.and((root, query, builder) -> builder.equal(root.get("featured"), criteria.featured()));
 		Sort.Direction direction = criteria != null && criteria.sortDirection() == SortDirection.ASC

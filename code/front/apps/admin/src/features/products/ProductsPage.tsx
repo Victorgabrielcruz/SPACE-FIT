@@ -2,7 +2,7 @@ import type { AdminProductResponse, AdminProductSearchQuery } from '@space-fit/c
 import { Button, Modal, StatusBadge } from '@space-fit/ui';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, NavLink, useSearchParams } from 'react-router-dom';
+import { Link, NavLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../../app/providers/api';
 import { useAuth } from '../../app/providers/AuthProvider';
 import { EmptyState, LoadingState, QueryError } from '../../components/AsyncState';
@@ -85,6 +85,7 @@ function downloadCsv(products: AdminProductResponse[], categoryNames: Map<string
 export function ProductsPage() {
   const { can } = useAuth();
   const qc = useQueryClient();
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const query = params.get('query') ?? '';
   const categoryId = params.get('categoryId') ?? '';
@@ -209,7 +210,20 @@ export function ProductsPage() {
         <div className="sf-products28-table-wrap">
           <table className="sf-products28-table">
             <thead><tr><th>Foto</th><th>Nome & SKU base</th><th>Categoria</th><th>Status</th><th>Destaque</th><th>Variantes</th><th>Preço base</th><th>Ações</th></tr></thead>
-            <tbody>{items.map((product) => <tr key={product.id}>
+            <tbody>{items.map((product) => <tr
+              key={product.id}
+              className={can('PRODUCT_UPDATE') ? 'is-clickable' : undefined}
+              tabIndex={can('PRODUCT_UPDATE') ? 0 : undefined}
+              aria-label={can('PRODUCT_UPDATE') ? `Editar produto ${product.name}` : undefined}
+              onClick={() => { if (can('PRODUCT_UPDATE')) navigate(`/products/${product.id}/edit`); }}
+              onKeyDown={(event) => {
+                if (event.target !== event.currentTarget || !can('PRODUCT_UPDATE')) return;
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  navigate(`/products/${product.id}/edit`);
+                }
+              }}
+            >
               <td><ProductImage product={product} /></td>
               <td><div className="sf-products28-name"><strong>{product.name}</strong><small>SKU: {product.variants[0]?.sku ?? 'Não informado'}</small></div></td>
               <td><span className="sf-products28-category">{categoryNames.get(product.categoryId) ?? 'Sem categoria'}</span></td>
@@ -217,7 +231,7 @@ export function ProductsPage() {
               <td>{product.featured ? <span className="sf-products28-featured"><span className="material-symbols-outlined" aria-hidden="true">star</span>Destaque</span> : '—'}</td>
               <td><span className="sf-products28-variants"><span className="material-symbols-outlined" aria-hidden="true">layers</span>{product.variants.length} {product.variants.length === 1 ? 'variação' : 'variações'}</span></td>
               <td><strong>{money.format(product.price)}</strong></td>
-              <td><div className="sf-products28-actions">
+              <td><div className="sf-products28-actions" onClick={(event) => event.stopPropagation()}>
                 {can('PRODUCT_UPDATE') && <Link to={`/products/${product.id}/edit`} aria-label={`Editar produto ${product.name}`} title="Editar Produto"><span className="material-symbols-outlined" aria-hidden="true">edit</span></Link>}
                 {can('PRODUCT_UPDATE') && <Link to={`/products/${product.id}/edit#gestao-variantes`} aria-label={`Gerenciar variantes de ${product.name}`} title="Gerenciar Variantes"><span className="material-symbols-outlined" aria-hidden="true">tune</span></Link>}
 				{can('PRODUCT_CREATE') && <button type="button" onClick={() => setPendingDuplicate(product)} aria-label={`Duplicar produto ${product.name}`} title="Duplicar Produto"><span className="material-symbols-outlined" aria-hidden="true">content_copy</span></button>}

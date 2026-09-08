@@ -1,5 +1,8 @@
 package com.spacefit.catalog;
 
+import com.spacefit.catalog.application.ProductApplicationService;
+import com.spacefit.catalog.application.model.PageRequest;
+import com.spacefit.catalog.application.model.ProductSearchCriteria;
 import com.spacefit.catalog.domain.stock.InsufficientStockException;
 import com.spacefit.messaging.BusinessMessagePublisher;
 import com.spacefit.shared.AuditApi;
@@ -16,6 +19,7 @@ import org.springframework.modulith.test.ApplicationModuleTest;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -61,6 +65,7 @@ class CatalogModuleIntegrationTest {
 	@Autowired CatalogQueryApi queries;
 	@Autowired CatalogInventoryApi inventory;
 	@Autowired CatalogSalesApi sales;
+	@Autowired ProductApplicationService products;
 	@Autowired JdbcTemplate jdbc;
 	@Autowired PlatformTransactionManager transactionManager;
 
@@ -143,6 +148,26 @@ class CatalogModuleIntegrationTest {
 	}
 
 	@Test
+	@WithMockUser(authorities = "CATALOG_READ")
+	void productSearchByParentCategoryIncludesEveryDescendantButNotSiblings() {
+		UUID root = category("Raiz " + UUID.randomUUID());
+		UUID child = category("Filha " + UUID.randomUUID(), root);
+		UUID grandchild = category("Neta " + UUID.randomUUID(), child);
+		UUID sibling = category("Irma " + UUID.randomUUID());
+		product(root, "Produto raiz");
+		product(child, "Produto filha");
+		product(grandchild, "Produto neta");
+		product(sibling, "Produto irma");
+
+		var result = products.search(new ProductSearchCriteria(null, root, null, null),
+				new PageRequest(0, 20));
+
+		assertEquals(3, result.totalElements());
+		assertEquals(List.of("Produto filha", "Produto neta", "Produto raiz"), result.content().stream()
+				.map(product -> product.name()).sorted().toList());
+	}
+
+	@Test
 	void concurrentCategoryMovesCannotCommitACycle() throws Exception {
 		UUID first = category("Primeira " + UUID.randomUUID());
 		UUID second = category("Segunda " + UUID.randomUUID());
@@ -207,11 +232,27 @@ class CatalogModuleIntegrationTest {
 	}
 
 	private UUID category(String name) {
+		return category(name, null);
+	}
+
+	private UUID category(String name, UUID parentId) {
 		UUID id = UUID.randomUUID();
-		jdbc.update("insert into catalog.category (id,name,normalized_name,active,created_at,updated_at) "
-				+ "values (?,?,?,true,current_timestamp,current_timestamp)",
-				id, name, name.strip().toLowerCase());
+		jdbc.update("insert into catalog.category (id,name,normalized_name,parent_id,active,created_at,updated_at) "
+				+ "values (?,?,?,?,true,current_timestamp,current_timestamp)",
+				id, name, name.strip().toLowerCase(), parentId);
 		return id;
+	}
+
+	private UUID product(UUID categoryId, String name) {
+		UUID productId = UUID.randomUUID();
+		UUID variantId = UUID.randomUUID();
+		jdbc.update("insert into catalog.product (id,category_id,name,price,active,featured,created_at,updated_at,version) "
+				+ "values (?,?,?,100.00,true,false,current_timestamp,current_timestamp,0)",
+				productId, categoryId, name);
+		jdbc.update("insert into catalog.product_variant (id,product_id,sku,color,size,cost,active,version) "
+				+ "values (?,?,?,'PRETO','M',30.00,true,0)", variantId, productId,
+				"SKU-" + variantId.toString().toUpperCase(java.util.Locale.ROOT));
+		return productId;
 	}
 
 	private long quantity(UUID variantId) {

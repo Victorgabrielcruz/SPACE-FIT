@@ -224,8 +224,8 @@ function DialogSurface({
     >
       <header>
         <h2 id={`${className}-title`}>{title}</h2>
-        <IconButton aria-label="Fechar" onClick={onClose}>
-          ×
+        <IconButton className="sf-overlay-close" aria-label="Fechar" onClick={onClose}>
+          <span aria-hidden="true">×</span>
         </IconButton>
       </header>
       <div className="sf-overlay-body">{children}</div>

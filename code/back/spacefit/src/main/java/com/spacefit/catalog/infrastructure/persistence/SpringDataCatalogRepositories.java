@@ -16,6 +16,18 @@ import java.util.UUID;
 import java.math.BigDecimal;
 
 interface SpringDataCategoryRepository extends JpaRepository<CategoryEntity, UUID> {
+	@Query(value = """
+			with recursive category_tree(id) as (
+				select id from catalog.category where id = :categoryId
+				union
+				select child.id
+				from catalog.category child
+				join category_tree parent on child.parent_id = parent.id
+			)
+			select id from category_tree
+			""", nativeQuery = true)
+	List<UUID> findHierarchyIds(@Param("categoryId") UUID categoryId);
+
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("select c from CategoryEntity c where c.id = :id")
 	Optional<CategoryEntity> findByIdForUpdate(@Param("id") UUID id);

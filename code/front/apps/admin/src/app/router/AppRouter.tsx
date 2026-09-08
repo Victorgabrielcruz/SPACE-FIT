@@ -9,7 +9,6 @@ import { DashboardPage } from '../../features/dashboard/DashboardPage';
 import { LabelsPage } from '../../features/labels/LabelsPage';
 import { ProductFormPage } from '../../features/products/ProductFormPage';
 import { ProductsPage } from '../../features/products/ProductsPage';
-import { StockDetailPage } from '../../features/stock/StockDetailPage';
 import { StockPage } from '../../features/stock/StockPage';
 import { UnavailablePage } from '../../features/unavailable/UnavailablePage';
 import { RolesPage } from '../../features/users/RolesPage';
@@ -38,7 +37,7 @@ export function AppRouter() {
             </Route>
             <Route element={<RequirePermission permission="STOCK_READ" />}>
               <Route path="stock" element={<StockPage />} />
-              <Route path="stock/:variantId" element={<StockDetailPage />} />
+              <Route path="stock/:variantId" element={<StockPage />} />
             </Route>
             <Route element={<RequirePermission permission="CUSTOMER_READ_ALL" />}>
               <Route path="customers" element={<CustomersPage />} />

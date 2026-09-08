@@ -1,133 +1,134 @@
-# Graph Report - SPACE-FIT  (2026-09-07)
+# Graph Report - SPACE-FIT  (2026-09-08)
 
 ## Corpus Check
-- 732 files · ~338,491 words
+- 743 files · ~343,385 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4649 nodes · 13750 edges · 243 communities (172 shown, 46 thin omitted)
-- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 1792 edges (avg confidence: 0.81)
+- 4709 nodes · 13942 edges · 233 communities (161 shown, 50 thin omitted)
+- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 1796 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b61e006b`
+- Built from commit: `43cb0f57`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- org.springframework.web.bind.annotation.GetMapping
+- org.springframework.context.annotation.Configuration
 - admin/package.json
-- CartConflictException
-- ReliableCatalogEventPublisherTest.java
+- .cart
+- BusinessMessagePublisher
 - RoleCode
 - com.fasterxml.jackson.annotation.JsonAnySetter
 - .toDomain
-- .context
+- SpringDataProductRepository
 - PermissionCode
 - Label
-- CategoryRepositoryAdapter
+- .context
 - ProductImage
-- CustomerSelfService
+- LabelView
 - Cart
 - User
 - org.junit.jupiter.api.Test
-- .run
+- CatalogImageStorageProperties
 - CartEntity
-- .csrf
+- org.springframework.web.bind.annotation.GetMapping
 - api-client/src/index.ts
-- CustomerRequestValidationTest
+- CatalogRequestValidationTest.java
+- stock-model.ts
+- org.springframework.boot.context.properties.EnableConfigurationProperties
+- CartItem
+- ProductApplicationService
+- CustomerSelfService
+- CartExceptionHandler.java
+- CartApplicationService.java
+- CartApplicationServiceTest
 - org.springframework.transaction.annotation.Transactional
-- EventEnvelope
-- AuthSessionView
-- .save
-- CurrentActor
-- CartApplicationException
-- BrazilianState
-- .items
-- UserRepositoryAdapter
 - index.tsx
 - ReliableCatalogEventPublisher.java
 - CustomerRepository
 - .toDomain
 - UUID
 - front/package.json
-- LoginPage.tsx
+- AdminLayout.tsx
 - Product
-- Stock
-- CorrelationContext
-- UserNotFoundException
-- org.springframework.web.bind.annotation.ExceptionHandler
+- CustomerSelfServiceTest
+- CurrentActor
+- CatalogCorrelationScope
+- IdentityAuthenticationProvider
 - Category
-- CatalogImageStorageProperties
+- Users
 - ProductVariant
-- StockReservationApplicationService.java
-- org.springframework.security.access.prepost.PreAuthorize
+- CatalogConflictException
+- AdminProductController
 - org.springframework.http.ResponseEntity
-- CustomerSelfServiceTest.java
-- tools.jackson.databind.ObjectMapper
+- CustomerEndpointSecurityTest.java
+- EventEnvelope
 - AuditAction
 - CategoryApplicationService
-- IdentityApplicationException
+- IdentityExceptionHandler.java
 - StockMovement
-- StockMovementType
-- StockReservation
+- PageRequest
+- StockReservationRepositoryAdapter
 - .toDomain
 - jakarta.persistence.Entity
 - IdentityPrincipal
-- CatalogImageStorageException
-- org.springframework.stereotype.Component
-- dashboard-model.ts
-- IdentityExceptionHandler.java
-- org.springframework.web.bind.annotation.RestController
-- .quoteVariants
-- What You Must Do When Invoked
-- org.springframework.context.annotation.Bean
-- ProductImageUploadService
-- CustomerRegistrationRequestedHandler.java
-- jakarta.servlet.http.HttpServletRequest
-- ProductView
-- CartEndpointSecurityTest.java
-- storefront/package.json
-- .create
-- CartApplicationService
-- UserRepository
-- CartConcurrentUpdateException
-- BusinessMessagePublisher
-- .generate
+- Stock
 - IdentitySecurityErrorWriter
+- dashboard-model.ts
+- CatalogQueryApi
+- CategoryView
+- StockReservation
+- What You Must Do When Invoked
+- notification-repository.ts
+- org.springframework.web.bind.annotation.RestController
+- CustomerDomainException
+- org.springframework.web.bind.annotation.ExceptionHandler
+- CartDatabaseMigrationTest
+- CatalogEndpointSecurityTest.java
+- storefront/package.json
+- CategoryRepository
+- CustomerRequestValidationTest
+- Actor
+- CatalogSummaryView
+- CartController
+- CatalogImageStorageConfiguration.java
+- SpringSessionCurrentCustomer
+- IdentityDatabaseMigrationTest
 - compilerOptions
-- MessageHandlerInvoker.java
+- MessageHandler
 - Address
 - CatalogModuleApiTest.java
-- .create
+- CategoryRepositoryAdapter
 - Customer
-- S3
-- .response
+- CartConcurrentUpdateException
+- jakarta.servlet.http.HttpServletRequest
 - IdentityDomainException
 - Storefront — Checkout Transparente assíncrono
 - config/package.json
 - CustomerAdminService
 - auth/package.json
-- Security Architecture
+- Identity Module
 - SPACE FIT Frontend Foundation
 - CustomerNotFoundException
 - CatalogDatabaseMigrationTest
 - api-client/package.json
-- CustomerRegistrationStatus
-- AdminLabelController
-- Order Aggregate
+- CategoryFormModal.tsx
+- org.springframework.stereotype.Component
+- Owner Operations Screens
 - MessagingProperties
 - SPACE FIT — Semantic Design System for Stitch
 - mvnw
 - StockEntity
-- CustomerEndpointSecurityTest
-- Role
+- IdentitySecurityProperties
+- CustomerRegistrationStatus
 - contracts/package.json
 - design-tokens/package.json
 - ui/package.json
 - graphify reference: extra exports and benchmark
-- CatalogEndpointSecurityTest
-- CorrelationIdFilter.java
+- CustomerRegistrationOutcomeHandler
+- CartCatalogIntegrationTest
 - IdentityEvent
 - SpacefitApplication
 - LabelEntity
@@ -140,25 +141,25 @@
 - Frontend Admin — Implementation Tasks
 - Google Stitch MCP — configuração para o SPACE FIT
 - Q: dite as tasks de carts
-- CartIdGenerator
-- Space Fit Backend Architecture
+- CartApplicationService
+- PublicProductResponse
 - com.spacefit:spacefit
-- CatalogRequestValidationTest.java
+- CustomerPublicApiContractTest
 - Space Fit Visual Identity Board
-- Messaging Architecture
+- Space Fit Backend Architecture
 - SPACE FIT Frontend Design System
 - V202609021600__catalog_create_product_catalog.sql
 - Space Fit Logo on Navy Background
 - V202609021610__catalog_create_inventory_and_labels.sql
 - Space Fit Transparent Logo Asset
 - Module Ownership
-- OutboxDispatcher
-- CategoryTest
-- Google Stitch Storefront Guide
+- CurrentCustomer
+- CustomerDatabaseMigrationTest
+- SPACE FIT — Lotes de compartilhamento/exportação do Stitch
 - V202609021410__identity_create_security_tables.sql
 - V202609021440__identity_create_audit_log.sql
-- ProductCreatedPayload
-- notification-repository.ts
+- .csrf
+- CategoriesPage
 - ImageView
 - CatalogEventSupport
 - Stock Reservation
@@ -166,7 +167,7 @@
 - Q: acha melhor ja começar o front ou terminar o back todo ?
 - Q: cria o prompt para criação das pastas e configuração sem telas, com conexões do backend e tipos para futura integração Google Stitch
 - Q: consegue me dizer que tipo de arquitetura estamos trabalhando, pq sei que n é um mvc
-- CategoryInput
+- CategoryApplicationService.java
 - storefront/src/main.tsx
 - api-client/tsconfig.json
 - auth/tsconfig.json
@@ -184,51 +185,43 @@
 - V202609021530__messaging_create_reliability_tables.sql
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
-- Identity Module
+- IdentityEventPolicyTest
 - AGENTS.md
 - extraction-spec.md
 - README.md
 - identity.app_user
 - design-tokens/src/index.ts
-- Reporting Module
-- ProductApplicationService
-- .tree
+- Status
+- org.springframework.context.annotation.Bean
+- AuthorizationDomainTest
+- CategoryTreeView
 - SPACE FIT Admin — reconciliação Stitch/API
 - Q: fassa o prompt para que crie as telas do admin do modelo que eu tenho do design no stitch projeto 3324361861713833242
-- CustomerEndpointSecurityTest.java
 - org.springframework.data.jpa.repository.Query
-- StockMovementRepositoryAdapter
 - CustomerEvent
 - Q: Diagnosticar print do login administrativo mostrando Não foi possível conectar ao servidor
 - init-s3.sh
 - Mercado Pago — Checkout Transparente assíncrono
-- Aws
-- CustomerPersistenceAdaptersTest
+- org.testcontainers.junit.jupiter.Testcontainers
 - V202609021630__cart_create_tables.sql
-- CategoryFormModal.tsx
 - Q: Implement cart-events
 - Q: para o pagamento qual vc acha mais vantajoso ?
 - Q: problema é a burcracia do mercado pago
-- SPACE FIT — Lotes de compartilhamento/exportação do Stitch
 - .mvc
-- ProductSortField
+- EventEnvelopeTest
 - catalog.category
-- CategoriesPage
-- CustomerRegistrationOutcomeHandler
+- org.springframework.stereotype.Service
 - CatalogApiPolicyTest
 - CustomerQueryAndAdminServiceTest.java
-- Payment Module
 - Q: implement cart-security
-- Endpoints mapeados
 - Q: Então pode implementalas por favor
 - Q: quais modulos devo implementar em seguida ?
 - Q: qual deles tem de fato a integração com o mercado pago ?
 - vitest.config.ts
 - ProductFormPage
-- Owner Operations Screens
 - UpdateProductCommand
-- StockSnapshotProjection
-- MoveCategoryRequest
+- org.springframework.security.access.prepost.PreAuthorize
+- LabelsPage
 - auth/src/index.ts
 - catalog.product_tag
 - catalog.stock
@@ -244,19 +237,19 @@
 7. `DomainValidationException` - 74 edges
 8. `Address` - 72 edges
 9. `Customer` - 68 edges
-10. `ProductApplicationService` - 61 edges
+10. `ProductApplicationService` - 63 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `CounterSale Aggregate` --semantically_similar_to--> `Order Item Snapshot`  [INFERRED] [semantically similar]
   docs/sales/TECHNICAL.md → docs/order/TECHNICAL.md
+- `CategoryFormModalProps` --references--> `AdminCategoryResponse`  [EXTRACTED]
+  code/front/apps/admin/src/features/categories/CategoryFormModal.tsx → code/front/packages/contracts/src/admin/index.ts
 - `Schema Per Module` --conceptually_related_to--> `Module Ownership`  [INFERRED]
   docs/architecture/DATABASE.md → docs/architecture/MODULES.md
 - `Local Transport Profile` --conceptually_related_to--> `Messaging Architecture`  [INFERRED]
   docs/architecture/DOCKER.md → docs/architecture/MESSAGING.md
 - `Product Browsing Experience` --semantically_similar_to--> `Boutique Fitness Positioning`  [INFERRED] [semantically similar]
   docs/frontend/design-system.md → docs/brand/space-fit-brand.md
-- `Owner-area Accessibility and States` --semantically_similar_to--> `Accessible E-commerce UI Kit`  [INFERRED] [semantically similar]
-  docs/stitch/GOOGLE-STITCH-OWNER-PROMPTS.md → docs/stitch/GOOGLE-STITCH-GUIDE.md
 
 ## Import Cycles
 - None detected.
@@ -278,315 +271,315 @@
 - **Expresses Brand Positioning** — docs_frontend_desing_system_brand_essence, docs_frontend_desing_system_brand_pillars, docs_frontend_desing_system_tone_of_voice, docs_frontend_desing_system_photographic_style, docs_frontend_desing_system_brand_muses [INFERRED 0.95]
 - **Forms Visual System** — docs_frontend_desing_system_logo_system, docs_frontend_desing_system_color_palette, docs_frontend_desing_system_typography, docs_frontend_desing_system_graphic_elements, docs_frontend_desing_system_ui_components [INFERRED 0.95]
 
-## Communities (243 total, 46 thin omitted)
+## Communities (233 total, 50 thin omitted)
 
-### Community 0 - "org.springframework.web.bind.annotation.GetMapping"
-Cohesion: 0.10
-Nodes (5): AdminStockResponse, UpdateMinimumStockRequest, CatalogResourceNotFoundException, TestController, org.springframework.web.bind.annotation.GetMapping
+### Community 0 - "org.springframework.context.annotation.Configuration"
+Cohesion: 0.18
+Nodes (13): CartPermissions, IdentitySecurityConfiguration, TestConfiguration, TestConfiguration, TestConfiguration, TestConfiguration, org.springframework.context.annotation.Configuration, org.springframework.context.annotation.Import (+5 more)
 
 ### Community 1 - "admin/package.json"
 Cohesion: 0.07
 Nodes (27): dependencies, react, react-dom, react-router-dom, @space-fit/api-client, @space-fit/auth, @space-fit/config, @space-fit/contracts (+19 more)
 
-### Community 2 - "CartConflictException"
-Cohesion: 0.28
-Nodes (3): CartAlreadyConvertedException, CartNotActiveException, CartConflictException
-
-### Community 3 - "ReliableCatalogEventPublisherTest.java"
-Cohesion: 0.11
-Nodes (8): CatalogQueryService, ReservationCommand, SalesItemView, StockItemInput, MoneyValues, TextValues, StockReservationApplicationServiceTest, CatalogPersistenceMapperTest
+### Community 3 - "BusinessMessagePublisher"
+Cohesion: 0.17
+Nodes (8): CustomerRegistrationApi, CustomerRegistrationCommand, CustomerRegistrationRequestedHandler, Override, BusinessMessagePublisher, CustomerRegisteredPayload, CustomerRegistrationFailedPayload, RegistrationMessageTypes
 
 ### Community 4 - "RoleCode"
-Cohesion: 0.08
-Nodes (17): Override, PasswordInput, RegisterCustomerCommand, RoleCode, CUSTOMER, EMPLOYEE, MANAGER, OWNER (+9 more)
+Cohesion: 0.07
+Nodes (24): IdentityQueryService, OwnerBootstrapResult, PageRequest, RegisterCustomerCommand, UserSearchCriteria, UserRepository, Override, Permission (+16 more)
 
 ### Community 5 - "com.fasterxml.jackson.annotation.JsonAnySetter"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (10): AddCartItemRequest, UpdateCartItemRequest, UpdateCustomerProfileRequest, ReplaceUserRolesRequest, UpdateUserStatusRequest, Override, LoginRequest, Override (+2 more)
 
 ### Community 6 - ".toDomain"
 Cohesion: 0.05
-Nodes (8): CatalogPersistenceMapper, CategoryEntity, ProductEntity, Override, ProductImageEntity, Override, ProductVariantEntity, StockMovementEntity
+Nodes (9): CatalogPersistenceMapper, CategoryEntity, ProductEntity, Override, ProductImageEntity, Override, ProductVariantEntity, StockMovementEntity (+1 more)
 
-### Community 7 - ".context"
-Cohesion: 0.16
-Nodes (7): OwnerBootstrapCommand, Audits, AuditAndRoleApplicationServiceTest, BootstrapFirstOwnerTest, Context, Context, UserManagementServiceTest
+### Community 7 - "SpringDataProductRepository"
+Cohesion: 0.08
+Nodes (6): Override, ProductRepositoryAdapter, CategoryProductCountProjection, Override, SpringDataCategoryRepository, SpringDataProductRepository
 
 ### Community 8 - "PermissionCode"
 Cohesion: 0.05
-Nodes (44): PermissionResponse, RoleResponse, RoleView, UserAdminView, PermissionCode, ADDRESS_MANAGE_OWN, AUDIT_READ, CART_MANAGE_OWN (+36 more)
+Nodes (43): PermissionResponse, RoleResponse, RoleView, PermissionCode, ADDRESS_MANAGE_OWN, AUDIT_READ, CART_MANAGE_OWN, CATALOG_READ (+35 more)
 
 ### Community 9 - "Label"
-Cohesion: 0.11
-Nodes (4): LabelView, Label, LabelCode, LabelTest
+Cohesion: 0.09
+Nodes (5): Label, LabelCode, MoneyValues, TextValues, LabelTest
 
-### Community 10 - "CategoryRepositoryAdapter"
-Cohesion: 0.12
-Nodes (5): CatalogConstraintTranslator, CategoryRepositoryAdapter, Override, SpringDataCategoryRepository, CatalogPersistenceAdaptersTest
-
-### Community 12 - "CustomerSelfService"
+### Community 10 - ".context"
 Cohesion: 0.14
-Nodes (4): CustomerSelfService, AddressView, CustomerAddressControllerTest, CustomerProfileControllerTest
+Nodes (6): Audits, Messages, AuditAndRoleApplicationServiceTest, RegisterCustomerAccountTest, Context, UserManagementServiceTest
 
-### Community 13 - "Cart"
-Cohesion: 0.07
-Nodes (14): Override, CartRepository, CartSnapshot, CartSnapshotItem, Cart, CartItem, CartQuantity, CartStatus (+6 more)
+### Community 12 - "LabelView"
+Cohesion: 0.16
+Nodes (3): AdminLabelResponse, LabelStatusRequest, LabelView
 
 ### Community 14 - "User"
-Cohesion: 0.08
-Nodes (6): User, Override, Users, IdentityPublicApiTest, UserTest, IdentityTechnicalContextTest
+Cohesion: 0.07
+Nodes (7): Override, Role, PasswordHash, User, IdentityPublicApiTest, UserTest, IdentityTechnicalContextTest
 
 ### Community 15 - "org.junit.jupiter.api.Test"
-Cohesion: 0.04
-Nodes (15): ArchitectureVerificationTest, CartEventPolicyTest, CartDatabaseMigrationTest, CustomerResponsePrivacyTest, CustomerPublicApiContractTest, OrderLikeCheckout, CustomerEventContractTest, CustomerDatabaseMigrationTest (+7 more)
+Cohesion: 0.06
+Nodes (11): ArchitectureVerificationTest, CartQuantityTest, CartEventPolicyTest, CustomerResponsePrivacyTest, CustomerValueObjectsTest, CustomerInfrastructureConfigurationTest, AuditLogTest, NormalizedEmailTest (+3 more)
 
-### Community 16 - ".run"
-Cohesion: 0.18
-Nodes (5): Override, BootstrapOwner, Override, FirstOwnerBootstrapRunnerTest, org.springframework.boot.ApplicationArguments
+### Community 16 - "CatalogImageStorageProperties"
+Cohesion: 0.05
+Nodes (14): CatalogImageStorageConfiguration, CatalogImageStorageProperties, S3, Override, IdentityInfrastructureConfiguration, BootstrapOwner, IdentityInfrastructureProperties, Override (+6 more)
 
 ### Community 17 - "CartEntity"
-Cohesion: 0.11
-Nodes (6): CartEntity, CartItemEntity, Override, CartPersistenceMapper, CartRepositoryAdapter, Override
+Cohesion: 0.15
+Nodes (4): CartEntity, CartItemEntity, Override, CartPersistenceMapper
+
+### Community 18 - "org.springframework.web.bind.annotation.GetMapping"
+Cohesion: 0.10
+Nodes (5): CustomerAdminResponse, PageResponse, CustomerProfileResponse, TestController, org.springframework.web.bind.annotation.GetMapping
 
 ### Community 19 - "api-client/src/index.ts"
+Cohesion: 0.06
+Nodes (35): AuthClient, CsrfTokenManager, isApiErrorResponse(), NetworkError, RequestAbortedError, RequestTimeoutError, HttpClient, HttpClientOptions (+27 more)
+
+### Community 20 - "CatalogRequestValidationTest.java"
+Cohesion: 0.31
+Nodes (3): StockAdjustmentRequest, CatalogRequestValidationTest, jakarta.validation.Validator
+
+### Community 21 - "stock-model.ts"
+Cohesion: 0.09
+Nodes (22): LabelSelection, Barcode(), categoryHierarchyIds(), CategoryNode, ean13Bars(), filterInventory(), InventoryFilters, InventoryItem (+14 more)
+
+### Community 22 - "org.springframework.boot.context.properties.EnableConfigurationProperties"
+Cohesion: 0.43
+Nodes (4): MessagingConfiguration, jakarta.annotation.PostConstruct, org.springframework.boot.context.properties.EnableConfigurationProperties, org.springframework.scheduling.annotation.EnableScheduling
+
+### Community 23 - "CartItem"
+Cohesion: 0.12
+Nodes (5): CartItem, CartQuantity, InvalidCartQuantityException, DomainValidationException, CartPersistenceMapperTest
+
+### Community 24 - "ProductApplicationService"
+Cohesion: 0.08
+Nodes (7): UpdateVariantRequest, CreateProductCommand, ProductView, VariantInput, VariantView, ProductApplicationService, ProductApplicationServiceTest
+
+### Community 25 - "CustomerSelfService"
 Cohesion: 0.07
-Nodes (31): AuthClient, CatalogClient, CsrfTokenManager, isApiErrorResponse(), NetworkError, RequestAbortedError, RequestTimeoutError, HttpClient (+23 more)
+Nodes (13): AddressRequestMapper, AddressResponse, CustomerAddressController, CustomerSelfService, AddAddressCommand, AddressInput, AddressView, CustomerProfileView (+5 more)
 
-### Community 21 - "org.springframework.transaction.annotation.Transactional"
-Cohesion: 0.12
-Nodes (7): Override, PageResult, ProductRepositoryAdapter, CategoryProductCountProjection, Override, SpringDataProductRepository, org.springframework.transaction.annotation.Transactional
+### Community 26 - "CartExceptionHandler.java"
+Cohesion: 0.08
+Nodes (19): ApiErrorResponse, CartExceptionHandler, ApiErrorResponse, FieldErrorResponse, FieldErrorResponse, ActiveCartNotFoundException, CartApplicationException, CartNotFoundException (+11 more)
 
-### Community 22 - "EventEnvelope"
-Cohesion: 0.09
-Nodes (11): EventEnvelope, Override, Override, MessageHandler, ObjectMapper, EventEnvelopeTest, JsonNode, MessageHandlerInvokerTest (+3 more)
-
-### Community 23 - "AuthSessionView"
-Cohesion: 0.09
-Nodes (10): AuthController, AuthSessionResponse, AuthenticationService, AuthSessionView, LoginCommand, AuthenticationPort, SessionPort, AuthControllerTest (+2 more)
-
-### Community 25 - "CurrentActor"
-Cohesion: 0.12
-Nodes (9): CustomerActorAuthorization, AddressRepository, Override, SpringSecurityCurrentActor, CurrentActor, CurrentActorView, CustomerSelfServiceTest, SuppressWarnings (+1 more)
-
-### Community 26 - "CartApplicationException"
+### Community 27 - "CartApplicationService.java"
 Cohesion: 0.10
-Nodes (7): ActiveCartNotFoundException, CartApplicationException, CartNotFoundException, CatalogQuoteMismatchException, CatalogQuoteUnavailableException, UnauthenticatedCartException, VariantUnavailableForCartException
+Nodes (8): CartCheckoutApi, CartSnapshot, CartSnapshotItem, CartAlreadyConvertedException, CartItemNotFoundException, CartNotActiveException, CartConflictException, CartDomainException
 
-### Community 27 - "BrazilianState"
-Cohesion: 0.05
-Nodes (37): BrazilianState, AC, AL, AM, AP, BA, CE, DF (+29 more)
-
-### Community 28 - ".items"
-Cohesion: 0.23
-Nodes (3): CartApplicationServiceTest, Fixtures, SuppressWarnings
-
-### Community 29 - "UserRepositoryAdapter"
-Cohesion: 0.21
-Nodes (5): Override, PostgresLabelSequence, Override, UserRepositoryAdapter, jakarta.persistence.EntityManager
+### Community 29 - "org.springframework.transaction.annotation.Transactional"
+Cohesion: 0.10
+Nodes (13): Override, IdentityUserStatus, AuditLogRepositoryAdapter, Override, PageResult, Override, RoleRepositoryAdapter, SpringDataRoleRepository (+5 more)
 
 ### Community 30 - "index.tsx"
-Cohesion: 0.09
-Nodes (56): api, AuthContext, AuthContextValue, useAuth(), RequirePermission(), RequireSession(), EmptyState(), LoadingState() (+48 more)
+Cohesion: 0.08
+Nodes (62): api, AuthContext, AuthContextValue, useAuth(), RequirePermission(), RequireSession(), EmptyState(), LoadingState() (+54 more)
 
 ### Community 31 - "ReliableCatalogEventPublisher.java"
-Cohesion: 0.08
-Nodes (16): CatalogEventIdGenerator, FunctionalInterface, CatalogEvent, ProductActivatedEvent, ProductActivatedPayload, ProductDeactivatedEvent, ProductDeactivatedPayload, StockReleasedEvent (+8 more)
+Cohesion: 0.07
+Nodes (15): CatalogEvent, ProductActivatedEvent, ProductActivatedPayload, ProductCreatedEvent, ProductCreatedPayload, ProductDeactivatedEvent, ProductDeactivatedPayload, StockChangedEvent (+7 more)
 
 ### Community 32 - "CustomerRepository"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (14): CustomerRegistrationService, Override, CustomerEventIdGenerator, FunctionalInterface, CustomerEventPublisher, FunctionalInterface, CustomerIdGenerator, FunctionalInterface (+6 more)
 
 ### Community 33 - ".toDomain"
-Cohesion: 0.06
-Nodes (10): AuditLogEntity, IdentityPersistenceMapper, Override, PermissionEntity, Override, RoleEntity, Override, RoleRepositoryAdapter (+2 more)
+Cohesion: 0.08
+Nodes (7): AuditLogEntity, IdentityPersistenceMapper, Override, PermissionEntity, Override, RoleEntity, UserEntity
 
 ### Community 34 - "UUID"
 Cohesion: 0.05
-Nodes (65): CategoryFormModalProps, CriticalStockItem, AdminClient, CustomerClient, AddImageRequest, AdminCatalogSummaryResponse, AdminCategoryResponse, AdminCategoryTreeResponse (+57 more)
+Nodes (60): CriticalStockItem, AdminClient, CatalogClient, AddImageRequest, AdminCatalogSummaryResponse, AdminCategoryResponse, AdminCategoryTreeResponse, AdminImageResponse (+52 more)
 
 ### Community 35 - "front/package.json"
 Cohesion: 0.06
 Nodes (34): devDependencies, eslint, @eslint/js, prettier, @types/node, @types/react, @types/react-dom, typescript (+26 more)
 
-### Community 36 - "LoginPage.tsx"
-Cohesion: 0.07
-Nodes (19): AdminLayout(), navigation, NavigationItem, notificationKey, NotificationPopover(), SPACE_FIT_LOGO_URL, AppErrorBoundary, Props (+11 more)
+### Community 36 - "AdminLayout.tsx"
+Cohesion: 0.06
+Nodes (23): AdminLayout(), navigation, NavigationItem, HelpPopover(), notificationKey, NotificationPopover(), PAGE_HELP, PageHelpContent (+15 more)
 
-### Community 38 - "Stock"
+### Community 37 - "Product"
 Cohesion: 0.09
-Nodes (5): StockView, DomainValidationException, Stock, StockReference, StockTest
+Nodes (5): Product, Override, ReliableCatalogEventPublisher, CatalogQueryAndLabelServiceTest, ReliableCatalogEventPublisherTest
 
-### Community 39 - "CorrelationContext"
-Cohesion: 0.17
-Nodes (6): CatalogTechnicalContext, Override, CorrelationIdResolver, AuditCommand, CorrelationContext, CatalogTechnicalContextTest
+### Community 38 - "CustomerSelfServiceTest"
+Cohesion: 0.30
+Nodes (3): CustomerSelfServiceTest, SuppressWarnings, org.mockito.ArgumentCaptor
 
-### Community 40 - "UserNotFoundException"
-Cohesion: 0.27
-Nodes (4): UserNotFoundException, AdminUserControllerTest, HandlerMethodArgumentResolver, org.springframework.web.method.support.HandlerMethodArgumentResolver
+### Community 39 - "CurrentActor"
+Cohesion: 0.15
+Nodes (8): CatalogTechnicalContext, Override, Override, SpringSecurityCurrentActor, AuditApi, AuditCommand, CurrentActor, CatalogTechnicalContextTest
 
-### Community 41 - "org.springframework.web.bind.annotation.ExceptionHandler"
-Cohesion: 0.24
-Nodes (6): ApiErrorResponse, CartExceptionHandler, ApiErrorResponse, FieldErrorResponse, FieldErrorResponse, org.springframework.web.bind.annotation.ExceptionHandler
+### Community 40 - "CatalogCorrelationScope"
+Cohesion: 0.16
+Nodes (8): CatalogCorrelationScope, CatalogEventIdGenerator, FunctionalInterface, Override, ThreadLocalCatalogCorrelationScope, SpringCustomerEventPublisher, Fixtures, org.springframework.context.ApplicationEventPublisher
 
-### Community 43 - "CatalogImageStorageProperties"
-Cohesion: 0.21
-Nodes (4): CatalogImageStorageConfiguration, CatalogImageStorageProperties, CatalogImageStoragePropertiesTest, org.springframework.util.unit.DataSize
+### Community 41 - "IdentityAuthenticationProvider"
+Cohesion: 0.10
+Nodes (14): Override, AuthenticationManagerAdapter, Override, IdentityAuthenticationProvider, Override, PasswordEncoderConfiguration, Override, PasswordHashingAdapter (+6 more)
 
-### Community 45 - "StockReservationApplicationService.java"
-Cohesion: 0.08
-Nodes (14): DuplicateCatalogValueException, CategoryProductCount, CatalogConflictException, CatalogDomainException, CategoryHierarchyException, DuplicateCategoryNameException, ProductVariantConflictException, InsufficientStockException (+6 more)
-
-### Community 46 - "org.springframework.security.access.prepost.PreAuthorize"
+### Community 43 - "Users"
 Cohesion: 0.07
-Nodes (24): AddImageRequest, AdminCategoryController, AdminCategoryResponse, AdminImageController, AdminImageResponse, AdminProductController, AdminProductResponse, AdminStockController (+16 more)
+Nodes (13): AuthController, AuthSessionResponse, AuthenticationService, AuthSessionView, LoginCommand, AuthenticationPort, SessionPort, AuthControllerTest (+5 more)
+
+### Community 44 - "ProductVariant"
+Cohesion: 0.09
+Nodes (5): LabelPrintDataResponse, LabelPrintData, Prices, ProductVariant, ProductTest
+
+### Community 45 - "CatalogConflictException"
+Cohesion: 0.09
+Nodes (12): DuplicateCatalogValueException, CatalogConflictException, CatalogDomainException, DuplicateCategoryNameException, ProductVariantConflictException, InsufficientStockException, ReservationConflictException, For /graphify explain (+4 more)
+
+### Community 46 - "AdminProductController"
+Cohesion: 0.10
+Nodes (9): AdminProductController, AdminProductResponse, AdminVariantResponse, CreateProductRequest, CreateVariantRequest, DuplicateProductRequest, ProductFeaturedRequest, ProductStatusRequest (+1 more)
 
 ### Community 47 - "org.springframework.http.ResponseEntity"
 Cohesion: 0.25
 Nodes (6): ApiErrorResponse, CustomerExceptionHandler, ApiErrorResponse, FieldErrorResponse, FieldErrorResponse, org.springframework.http.ResponseEntity
 
-### Community 48 - "CustomerSelfServiceTest.java"
-Cohesion: 0.08
-Nodes (16): CustomerCorrelationId, AddressRequestMapper, AddressResponse, CustomerAddressController, CustomerProfileController, CustomerProfileResponse, CustomerPermissions, AddAddressCommand (+8 more)
+### Community 48 - "CustomerEndpointSecurityTest.java"
+Cohesion: 0.26
+Nodes (4): CreateAddressRequest, UpdateAddressRequest, org.springframework.beans.factory.annotation.Autowired, org.springframework.web.context.WebApplicationContext
 
-### Community 49 - "tools.jackson.databind.ObjectMapper"
-Cohesion: 0.14
-Nodes (10): OutboxStateService, OutboundMessageEntity, OutboundMessageRepository, OutboundMessageStatus, FAILED, PENDING, PUBLISHED, TransactionalBusinessMessagePublisher (+2 more)
+### Community 49 - "EventEnvelope"
+Cohesion: 0.07
+Nodes (16): EventEnvelope, OutboxDispatcher, OutboxStateService, OutboundMessageEntity, OutboundMessageRepository, OutboundMessageStatus, FAILED, PENDING (+8 more)
 
 ### Community 50 - "AuditAction"
-Cohesion: 0.05
-Nodes (34): AuditLogResponse, ActorAuthorization, PageResult, AuditLogView, AuditSearchCriteria, PageRequest, PageResult, UserSearchCriteria (+26 more)
+Cohesion: 0.11
+Nodes (16): AuditLogResponse, AuditLogView, AuditAction, COUNTER_SALE_COMPLETED, ORDER_CANCELLED, ORDER_MANUALLY_COMPLETED, ORDER_PICKUP_COMPLETED, OWNER_BOOTSTRAPPED (+8 more)
 
-### Community 51 - "CategoryApplicationService"
-Cohesion: 0.19
-Nodes (3): PublicCategoryResponse, CategoryApplicationService, CategoryView
-
-### Community 52 - "IdentityApplicationException"
-Cohesion: 0.07
-Nodes (9): ApplicationAccessDeniedException, BootstrapConfigurationException, CustomerRegistrationNotFoundException, EmailAlreadyRegisteredException, IdentityApplicationException, InvalidCredentialsException, InvalidRoleSelectionException, RoleNotFoundException (+1 more)
-
-### Community 54 - "StockMovementType"
-Cohesion: 0.06
-Nodes (25): AdminCatalogSummaryResponse, AdminMovementResponse, StockMovementRequest, PageResponse, PageResult, CatalogSummaryView, MovementSearchCriteria, MovementView (+17 more)
-
-### Community 55 - "StockReservation"
+### Community 52 - "IdentityExceptionHandler.java"
 Cohesion: 0.08
-Nodes (11): ReservationView, StockReservationRepository, StockReservation, StockReservationItem, StockReservationStatus, CONSUMED, RELEASED, RESERVED (+3 more)
+Nodes (15): ApplicationAccessDeniedException, BootstrapConfigurationException, CustomerRegistrationNotFoundException, EmailAlreadyRegisteredException, IdentityApplicationException, InvalidCredentialsException, InvalidRoleSelectionException, RoleNotFoundException (+7 more)
+
+### Community 53 - "StockMovement"
+Cohesion: 0.07
+Nodes (18): AdminMovementResponse, StockMovementRequest, MovementView, DomainValidationException, StockMovement, StockMovementType, ADJUSTMENT, COUNTER_SALE (+10 more)
+
+### Community 54 - "PageRequest"
+Cohesion: 0.10
+Nodes (16): PageResponse, PageResult, MovementSearchCriteria, PageRequest, PageResult, ProductSearchCriteria, ProductSortField, CREATED_AT (+8 more)
+
+### Community 55 - "StockReservationRepositoryAdapter"
+Cohesion: 0.22
+Nodes (5): Override, PostgresLabelSequence, Override, StockReservationRepositoryAdapter, jakarta.persistence.EntityManager
 
 ### Community 56 - ".toDomain"
-Cohesion: 0.08
-Nodes (7): AddressEntity, AddressRepositoryAdapter, Override, CustomerEntity, CustomerPersistenceMapper, SpringDataAddressRepository, org.springframework.data.jpa.repository.Modifying
+Cohesion: 0.09
+Nodes (6): AddressEntity, AddressRepositoryAdapter, Override, CustomerEntity, SpringDataAddressRepository, org.springframework.data.jpa.repository.Modifying
 
 ### Community 57 - "jakarta.persistence.Entity"
-Cohesion: 0.10
-Nodes (6): StockReservationEntity, StockReservationItemEntity, jakarta.persistence.Entity, jakarta.persistence.Table, org.hibernate.annotations.BatchSize, org.hibernate.annotations.Immutable
+Cohesion: 0.11
+Nodes (5): StockReservationEntity, StockReservationItemEntity, jakarta.persistence.Entity, jakarta.persistence.Table, org.hibernate.annotations.BatchSize
 
 ### Community 58 - "IdentityPrincipal"
 Cohesion: 0.10
-Nodes (12): IdentityPrincipal, Override, Override, Override, SpringSessionAdapter, AuthenticationInfrastructureTest, SpringSessionAdapterTest, org.springframework.security.core.GrantedAuthority (+4 more)
+Nodes (11): IdentityPrincipal, Override, Override, Override, SpringSessionAdapter, AuthenticationInfrastructureTest, SpringSessionAdapterTest, org.springframework.security.core.GrantedAuthority (+3 more)
 
-### Community 59 - "CatalogImageStorageException"
-Cohesion: 0.25
-Nodes (3): CatalogApplicationException, CatalogImageStorageException, Override
+### Community 59 - "Stock"
+Cohesion: 0.08
+Nodes (6): StockView, DomainValidationException, Stock, StockReference, InventoryApplicationServiceTest, StockTest
 
-### Community 60 - "org.springframework.stereotype.Component"
-Cohesion: 0.11
-Nodes (16): Override, ThreadLocalCatalogCorrelationScope, AuthenticationManagerAdapter, Override, IdentityAuthenticationProvider, Override, Override, PasswordHashingAdapter (+8 more)
+### Community 60 - "IdentitySecurityErrorWriter"
+Cohesion: 0.19
+Nodes (9): IdentityAccessDeniedHandler, Override, IdentityAuthenticationEntryPoint, Override, IdentitySecurityErrorWriter, jakarta.servlet.http.HttpServletResponse, org.springframework.security.core.AuthenticationException, org.springframework.security.web.access.AccessDeniedHandler (+1 more)
 
 ### Community 61 - "dashboard-model.ts"
 Cohesion: 0.13
-Nodes (19): MOCK_DASHBOARD_ORDERS, MOCK_DASHBOARD_SUMMARY, DashboardOrder, DashboardOrderFilters, DashboardOrderItem, DashboardSummary, DashboardSummaryFilters, MonthlyGoal (+11 more)
+Nodes (18): MOCK_DASHBOARD_ORDERS, MOCK_DASHBOARD_SUMMARY, DashboardOrder, DashboardOrderFilters, DashboardOrderItem, DashboardSummary, DashboardSummaryFilters, MonthlyGoal (+10 more)
 
-### Community 62 - "IdentityExceptionHandler.java"
-Cohesion: 0.32
-Nodes (12): jakarta.validation.ConstraintViolationException, org.slf4j.Logger, org.springframework.dao.DataIntegrityViolationException, org.springframework.dao.OptimisticLockingFailureException, org.springframework.http.converter.HttpMessageNotReadableException, org.springframework.http.HttpStatus, org.springframework.security.access.AccessDeniedException, org.springframework.web.bind.annotation.RestControllerAdvice (+4 more)
+### Community 62 - "CatalogQueryApi"
+Cohesion: 0.17
+Nodes (7): CartIdGenerator, FunctionalInterface, CartRepository, CartInfrastructureConfiguration, CatalogQueryApi, Fixtures, CartInfrastructureConfigurationTest
 
-### Community 63 - "org.springframework.web.bind.annotation.RestController"
-Cohesion: 0.13
-Nodes (13): CatalogImageContentController, PublicCatalogController, AdminCustomerController, AdminAuditController, AdminRoleController, AdminUserController, UserAdminResponse, AuthenticatedActorFactory (+5 more)
-
-### Community 64 - ".quoteVariants"
-Cohesion: 0.19
-Nodes (3): CatalogQueryAndLabelServiceTest, Fixtures, ReliableCatalogEventPublisherTest
+### Community 64 - "StockReservation"
+Cohesion: 0.07
+Nodes (13): ReservationCommand, ReservationView, StockItemInput, StockReservationApplicationService, StockReservation, StockReservationItem, StockReservationStatus, CONSUMED (+5 more)
 
 ### Community 65 - "What You Must Do When Invoked"
 Cohesion: 0.08
 Nodes (24): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+16 more)
 
-### Community 66 - "org.springframework.context.annotation.Bean"
-Cohesion: 0.05
-Nodes (30): CustomerInfrastructureConfiguration, IdentityInfrastructureConfiguration, IdentityInfrastructureProperties, Login, IdentitySecurityConfiguration, IdentitySecurityProperties, PasswordEncoderConfiguration, AwsMessagingConfiguration (+22 more)
+### Community 66 - "notification-repository.ts"
+Cohesion: 0.26
+Nodes (5): MOCK_ADMIN_NOTIFICATIONS, AdminNotification, AdminNotificationTone, notificationRepository, notifications
 
-### Community 67 - "ProductImageUploadService"
-Cohesion: 0.20
-Nodes (6): CatalogImageStorage, Override, StoredImageContent, ProductImageUploadService, S3CatalogImageStorage, software.amazon.awssdk.services.s3.S3Client
+### Community 67 - "org.springframework.web.bind.annotation.RestController"
+Cohesion: 0.13
+Nodes (18): AddImageRequest, AdminImageController, AdminLabelController, CatalogImageContentController, PublicCatalogController, AdminCustomerController, CustomerProfileController, CustomerPermissions (+10 more)
 
-### Community 68 - "CustomerRegistrationRequestedHandler.java"
-Cohesion: 0.20
-Nodes (6): CustomerRegistrationApi, CustomerRegistrationRequestedHandler, Override, CustomerRegisteredPayload, CustomerRegistrationFailedPayload, RegistrationMessageTypes
+### Community 68 - "CustomerDomainException"
+Cohesion: 0.24
+Nodes (3): AddressOwnershipException, InactiveCustomerException, CustomerDomainException
 
-### Community 69 - "jakarta.servlet.http.HttpServletRequest"
-Cohesion: 0.25
-Nodes (6): ApiErrorResponse, FieldErrorResponse, IdentityExceptionHandler, ApiErrorResponse, FieldErrorResponse, jakarta.servlet.http.HttpServletRequest
+### Community 69 - "org.springframework.web.bind.annotation.ExceptionHandler"
+Cohesion: 0.24
+Nodes (6): ApiErrorResponse, FieldErrorResponse, IdentityExceptionHandler, ApiErrorResponse, FieldErrorResponse, org.springframework.web.bind.annotation.ExceptionHandler
 
-### Community 70 - "ProductView"
-Cohesion: 0.17
-Nodes (4): PublicProductResponse, PublicVariantResponse, ProductView, VariantView
-
-### Community 71 - "CartEndpointSecurityTest.java"
-Cohesion: 0.18
-Nodes (7): CartEndpointSecurityTest.TestConfiguration, CartPermissions, CartEndpointSecurityTest, org.springframework.beans.factory.annotation.Autowired, org.springframework.test.context.web.WebAppConfiguration, org.springframework.test.web.servlet.MockMvc, org.springframework.web.context.WebApplicationContext
+### Community 71 - "CatalogEndpointSecurityTest.java"
+Cohesion: 0.13
+Nodes (11): CartEndpointSecurityTest.TestConfiguration, CatalogEndpointSecurityTest.TestConfiguration, CartEndpointSecurityTest, CatalogEndpointSecurityTest, CustomerEndpointSecurityTest, CustomerEndpointSecurityTest.TestConfiguration, java.lang.reflect.Method, org.springframework.test.context.junit.jupiter.SpringJUnitConfig (+3 more)
 
 ### Community 72 - "storefront/package.json"
 Cohesion: 0.09
 Nodes (21): dependencies, react, react-dom, @space-fit/api-client, @space-fit/auth, @space-fit/config, @space-fit/contracts, react (+13 more)
 
-### Community 74 - "CartApplicationService"
+### Community 75 - "Actor"
 Cohesion: 0.06
-Nodes (14): CartController, CartItemResponse, CartResponse, CartApplicationService, CartViewMapper, CartItemView, CartView, CartCheckoutApi (+6 more)
+Nodes (20): AdminUserController, UserAdminResponse, AuthenticatedActorFactory, PageResponse, ActorAuthorization, PageResult, AuditSearchCriteria, AuthenticatedIdentity (+12 more)
 
-### Community 75 - "UserRepository"
-Cohesion: 0.07
-Nodes (21): AuditApplicationService, BootstrapFirstOwner, IdentityAuditApiAdapter, Override, IdentityQueryService, Override, OwnerBootstrapResult, PasswordHashingPort (+13 more)
+### Community 78 - "CatalogImageStorageConfiguration.java"
+Cohesion: 0.17
+Nodes (6): CatalogApplicationException, CatalogImageStorageException, CatalogResourceNotFoundException, Override, S3CatalogImageStorage, software.amazon.awssdk.services.s3.S3Client
 
-### Community 76 - "CartConcurrentUpdateException"
-Cohesion: 0.14
-Nodes (4): CartConcurrentUpdateException, CartConstraintTranslator, CartQuantityTest, CartPersistenceAdaptersTest
-
-### Community 78 - "BusinessMessagePublisher"
-Cohesion: 0.09
-Nodes (22): BooleanSupplier, BusinessMessagePublisher, AuditApi, CartCatalogIntegrationTest, Seed, CartModuleIntegrationTest, CustomerIdentityTransactionalIntegrationTest, CustomerModuleIntegrationTest (+14 more)
-
-### Community 79 - ".generate"
-Cohesion: 0.12
-Nodes (6): CreateProductRequest, CreateVariantRequest, UpdateVariantRequest, CreateProductCommand, VariantInput, InventoryApplicationServiceTest
-
-### Community 80 - "IdentitySecurityErrorWriter"
-Cohesion: 0.19
-Nodes (9): IdentityAccessDeniedHandler, Override, IdentityAuthenticationEntryPoint, Override, IdentitySecurityErrorWriter, jakarta.servlet.http.HttpServletResponse, org.springframework.security.core.AuthenticationException, org.springframework.security.web.access.AccessDeniedHandler (+1 more)
+### Community 79 - "SpringSessionCurrentCustomer"
+Cohesion: 0.43
+Nodes (3): Override, SpringSessionCurrentCustomer, SpringSessionCurrentCustomerTest
 
 ### Community 81 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowImportingTsExtensions, exactOptionalPropertyTypes, isolatedModules, lib, module, moduleResolution, noEmit (+10 more)
 
-### Community 82 - "MessageHandlerInvoker.java"
-Cohesion: 0.22
-Nodes (6): MessageHandlerInvoker, ProcessedMessageEntity, Override, ProcessedMessageId, ProcessedMessageRepository, jakarta.persistence.Embeddable
+### Community 82 - "MessageHandler"
+Cohesion: 0.13
+Nodes (8): MessageHandlerInvoker, ProcessedMessageEntity, Override, ProcessedMessageId, ProcessedMessageRepository, MessageHandler, MessageHandlerInvokerTest, jakarta.persistence.Embeddable
+
+### Community 83 - "Address"
+Cohesion: 0.05
+Nodes (36): Address, BrazilianState, AC, AL, AM, AP, BA, CE (+28 more)
 
 ### Community 84 - "CatalogModuleApiTest.java"
-Cohesion: 0.06
-Nodes (21): CatalogModuleApi, Override, QuoteView, CatalogCorrelationScope, CatalogInventoryApi, CatalogInventoryMovement, CatalogItemNotFoundException, CatalogItemRequest (+13 more)
+Cohesion: 0.05
+Nodes (21): CatalogModuleApi, Override, QuoteView, SalesItemView, CatalogInventoryApi, CatalogInventoryMovement, CatalogItemNotFoundException, CatalogItemRequest (+13 more)
+
+### Community 85 - "CategoryRepositoryAdapter"
+Cohesion: 0.16
+Nodes (4): CatalogConstraintTranslator, CategoryRepositoryAdapter, Override, CatalogPersistenceAdaptersTest
 
 ### Community 86 - "Customer"
 Cohesion: 0.11
-Nodes (5): CustomerQueryService, Override, Customer, CustomerQueryAndAdminServiceTest, CustomerTest
+Nodes (5): Customer, Override, PhoneNumber, CustomerAddressTest, CustomerTest
 
-### Community 88 - ".response"
-Cohesion: 0.17
-Nodes (7): ApiErrorResponse, CatalogExceptionHandler, ApiErrorResponse, FieldErrorResponse, FieldErrorResponse, InvalidImageUploadException, org.springframework.web.multipart.MaxUploadSizeExceededException
+### Community 87 - "CartConcurrentUpdateException"
+Cohesion: 0.14
+Nodes (4): CartConcurrentUpdateException, CartConstraintTranslator, CartRepositoryAdapter, Override
+
+### Community 88 - "jakarta.servlet.http.HttpServletRequest"
+Cohesion: 0.20
+Nodes (8): ApiErrorResponse, CatalogExceptionHandler, ApiErrorResponse, FieldErrorResponse, FieldErrorResponse, InvalidImageUploadException, jakarta.servlet.http.HttpServletRequest, org.springframework.web.multipart.MaxUploadSizeExceededException
 
 ### Community 89 - "IdentityDomainException"
-Cohesion: 0.14
-Nodes (6): InvalidAuditMetadataException, InactiveRoleException, IdentityDomainException, LastOwnerException, UserInactiveException, UserLockedException
+Cohesion: 0.16
+Nodes (5): InvalidAuditMetadataException, InactiveRoleException, IdentityDomainException, UserInactiveException, UserLockedException
 
 ### Community 90 - "Storefront — Checkout Transparente assíncrono"
 Cohesion: 0.12
@@ -597,20 +590,20 @@ Cohesion: 0.13
 Nodes (14): dependencies, vite, @vitejs/plugin-react, exports, ./vite, vite, @vitejs/plugin-react, name (+6 more)
 
 ### Community 92 - "CustomerAdminService"
-Cohesion: 0.07
-Nodes (13): CustomerAdminResponse, PageResponse, CustomerAdminService, PageResult, CustomerAlreadyExistsException, CustomerAdminView, CustomerSearchCriteria, PageRequest (+5 more)
+Cohesion: 0.08
+Nodes (12): CustomerActorAuthorization, CustomerAdminService, PageResult, CustomerAlreadyExistsException, CustomerAdminView, CustomerSearchCriteria, PageRequest, PageResult (+4 more)
 
 ### Community 93 - "auth/package.json"
 Cohesion: 0.14
 Nodes (13): dependencies, @space-fit/api-client, @space-fit/contracts, exports, @space-fit/api-client, @space-fit/contracts, name, private (+5 more)
 
-### Community 94 - "Security Architecture"
-Cohesion: 0.25
-Nodes (8): Ownership and IDOR Protection, Role and Permission Authorization, Security Architecture, Server-Side Session Authentication, Customer Implementation Plan, Customer Domain, CustomerQueryApi, CustomerRegistrationApi
+### Community 94 - "Identity Module"
+Cohesion: 0.13
+Nodes (16): Ownership and IDOR Protection, Role and Permission Authorization, Security Architecture, Server-Side Session Authentication, Customer Implementation Plan, Customer Domain, CustomerQueryApi, CustomerRegistrationApi (+8 more)
 
 ### Community 95 - "SPACE FIT Frontend Foundation"
-Cohesion: 0.20
-Nodes (8): Aplicações, Comandos, Configuração, Contratos numéricos e temporais, Google Stitch, HTTP, sessão e CSRF, Pacotes, SPACE FIT Frontend Foundation
+Cohesion: 0.15
+Nodes (13): Administração, Aplicações, Autenticação, Autoatendimento do cliente, Catálogo público, Comandos, Configuração, Contratos numéricos e temporais (+5 more)
 
 ### Community 96 - "CustomerNotFoundException"
 Cohesion: 0.17
@@ -620,21 +613,21 @@ Nodes (4): CustomerAccessDeniedException, CustomerApplicationException, Customer
 Cohesion: 0.15
 Nodes (12): dependencies, @space-fit/contracts, exports, @space-fit/contracts, name, private, scripts, build (+4 more)
 
-### Community 99 - "CustomerRegistrationStatus"
-Cohesion: 0.22
-Nodes (7): CustomerRegistrationResponse, CustomerRegistrationView, CustomerRegistrationStatus, ACTIVE, FAILED, NOT_APPLICABLE, PENDING
+### Community 99 - "CategoryFormModal.tsx"
+Cohesion: 0.32
+Nodes (6): CategoryFormModal(), CategoryFormModalProps, CategoryFormValues, categoryRequestError(), emptyValues, serverFieldError()
 
-### Community 100 - "AdminLabelController"
-Cohesion: 0.17
-Nodes (5): AdminLabelController, AdminLabelResponse, LabelPrintDataResponse, LabelStatusRequest, LabelPrintData
+### Community 100 - "org.springframework.stereotype.Component"
+Cohesion: 0.15
+Nodes (11): CustomerCorrelationId, CorrelationIdResolver, CorrelationIdFilter, Override, HttpCorrelationContext, Override, CorrelationContext, jakarta.servlet.FilterChain (+3 more)
 
-### Community 101 - "Order Aggregate"
-Cohesion: 0.19
-Nodes (13): Notification Implementation Tasks, Notification Consumer Idempotency, Notification Module, PreparedNotification, Prepared WhatsApp Share Link, Order Implementation Tasks, Order Aggregate, Order Item Snapshot (+5 more)
+### Community 101 - "Owner Operations Screens"
+Cohesion: 0.08
+Nodes (32): Notification Implementation Tasks, Notification Consumer Idempotency, Notification Module, PreparedNotification, Prepared WhatsApp Share Link, Order Implementation Tasks, Transactional Checkout Orchestration, Order Aggregate (+24 more)
 
 ### Community 102 - "MessagingProperties"
-Cohesion: 0.13
-Nodes (12): AwsSqsMessagePoller, AwsSnsMessageTransport, Override, MessagingProperties, Transport, AWS, LOCAL, MessagingPropertiesTest (+4 more)
+Cohesion: 0.07
+Nodes (20): AwsMessagingConfiguration, AwsSqsMessagePoller, InboundMessageProcessor, AwsSnsMessageTransport, Override, Override, LocalMessageTransport, Aws (+12 more)
 
 ### Community 103 - "SPACE FIT — Semantic Design System for Stitch"
 Cohesion: 0.18
@@ -645,16 +638,12 @@ Cohesion: 0.38
 Nodes (8): mvnw script, clean(), die(), exec_maven(), hash_string(), set_java_home(), trim(), verbose()
 
 ### Community 105 - "StockEntity"
-Cohesion: 0.14
-Nodes (3): StockEntity, Override, StockRepositoryAdapter
+Cohesion: 0.10
+Nodes (5): SpringDataStockRepository, StockSnapshotProjection, StockEntity, Override, StockRepositoryAdapter
 
-### Community 106 - "CustomerEndpointSecurityTest"
-Cohesion: 0.29
-Nodes (3): CustomerEndpointSecurityTest, CustomerEndpointSecurityTest.TestConfiguration, java.lang.reflect.Method
-
-### Community 107 - "Role"
-Cohesion: 0.08
-Nodes (8): Override, Permission, Override, Role, DomainValidationException, IdentityQueryApi, IdentityUserStatus, Roles
+### Community 107 - "CustomerRegistrationStatus"
+Cohesion: 0.22
+Nodes (7): CustomerRegistrationResponse, CustomerRegistrationView, CustomerRegistrationStatus, ACTIVE, FAILED, NOT_APPLICABLE, PENDING
 
 ### Community 108 - "contracts/package.json"
 Cohesion: 0.22
@@ -672,16 +661,8 @@ Nodes (11): dependencies, react, exports, react, name, private, scripts, build (
 Cohesion: 0.22
 Nodes (8): graphify reference: extra exports and benchmark, Step 6b - Wiki (only if --wiki flag), Step 7 - Neo4j export (only if --neo4j or --neo4j-push flag), Step 7a - FalkorDB export (only if --falkordb or --falkordb-push flag), Step 7b - SVG export (only if --svg flag), Step 7c - GraphML export (only if --graphml flag), Step 7d - MCP server (only if --mcp flag), Step 8 - Token reduction benchmark (only if total_words > 5000)
 
-### Community 112 - "CatalogEndpointSecurityTest"
-Cohesion: 0.29
-Nodes (4): CatalogEndpointSecurityTest.TestConfiguration, CatalogEndpointSecurityTest, org.springframework.test.context.junit.jupiter.SpringJUnitConfig, org.springframework.test.web.servlet.request.RequestPostProcessor
-
-### Community 113 - "CorrelationIdFilter.java"
-Cohesion: 0.21
-Nodes (7): CorrelationIdFilter, Override, HttpCorrelationContext, Override, jakarta.servlet.FilterChain, org.springframework.core.annotation.Order, org.springframework.web.filter.OncePerRequestFilter
-
 ### Community 116 - "LabelEntity"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (4): LabelEntity, Override, LabelRepositoryAdapter, SpringDataLabelRepository
 
 ### Community 117 - "Postman — Identity e Customer"
@@ -720,28 +701,20 @@ Nodes (6): Ativar no Codex Desktop no Windows, Diagnóstico, Estado atual, Googl
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: dite as tasks de carts, Source Nodes
 
-### Community 126 - "CartIdGenerator"
-Cohesion: 0.31
-Nodes (4): CartIdGenerator, FunctionalInterface, CartInfrastructureConfiguration, CartInfrastructureConfigurationTest
-
-### Community 127 - "Space Fit Backend Architecture"
-Cohesion: 0.20
-Nodes (10): Modular Monolith, Spring Modulith Module Boundaries, Space Fit Backend Architecture, Cross-Module UUID References, Database Architecture, Flyway Source of Truth, Schema Per Module, Local Container Topology (+2 more)
-
-### Community 129 - "CatalogRequestValidationTest.java"
-Cohesion: 0.31
-Nodes (3): StockAdjustmentRequest, CatalogRequestValidationTest, jakarta.validation.Validator
+### Community 126 - "CartApplicationService"
+Cohesion: 0.13
+Nodes (7): CartItemResponse, CartApplicationService, Override, CartViewMapper, CartItemView, CartView, CatalogQuote
 
 ### Community 130 - "Space Fit Visual Identity Board"
 Cohesion: 0.13
 Nodes (22): Black #171717, Brand Applications Across Packaging and Mobile, Moda que move. Confiança que transforma., Space Fit Brand Muses, Brand Pillars: Elegant, Confident, Fitness, Modern, Close, Champagne #D8B98A, Space Fit Color Palette, Cormorant Garamond Display Typeface (+14 more)
 
-### Community 131 - "Messaging Architecture"
-Cohesion: 0.20
-Nodes (11): Domain Event Catalog, Event Envelope, Order Lifecycle Events, Payment Lifecycle Events, At-Least-Once Consumption, Messaging Architecture, SNS SQS Fan-Out, Transactional Outbox (+3 more)
+### Community 131 - "Space Fit Backend Architecture"
+Cohesion: 0.14
+Nodes (17): Modular Monolith, Spring Modulith Module Boundaries, Space Fit Backend Architecture, Local Container Topology, Local Transport Profile, Multi-Stage Non-Root Image, Domain Event Catalog, Event Envelope (+9 more)
 
 ### Community 132 - "SPACE FIT Frontend Design System"
-Cohesion: 0.16
+Cohesion: 0.14
 Nodes (17): Boutique Fitness Positioning, SPACE FIT Brand Identity, Musas Space Fit, Space Navy, Cart Implementation Plan, CartCheckoutApi, Cart Domain, Unreserved Cart Items (+9 more)
 
 ### Community 133 - "V202609021600__catalog_create_product_catalog.sql"
@@ -761,16 +734,16 @@ Cohesion: 0.33
 Nodes (10): Champagne Sparkle Motifs, Navy Dumbbell Fitness Symbol, Feminine Fitness Fashion Positioning, Flexible Brand Application, Space Fit Navy Serif Wordmark, Space Fit Brand, Strength Paired with Elegance, Moda Fitness Feminina (+2 more)
 
 ### Community 137 - "Module Ownership"
-Cohesion: 0.80
-Nodes (5): Cart Module, Catalog Module, Customer Module, Module Ownership, Order Module
-
-### Community 138 - "OutboxDispatcher"
-Cohesion: 0.23
-Nodes (3): OutboxDispatcher, MessageTransport, org.springframework.scheduling.annotation.Scheduled
-
-### Community 140 - "Google Stitch Storefront Guide"
 Cohesion: 0.33
-Nodes (8): Accessible E-commerce UI Kit, Stitch Export and Reconciliation Workflow, Responsive Storefront Experience, SPACE FIT Visual Identity, Google Stitch Storefront Guide, Owner-area Accessibility and States, Owner Operational App Shell, Google Stitch Owner-area Prompts
+Nodes (9): Cross-Module UUID References, Database Architecture, Flyway Source of Truth, Schema Per Module, Cart Module, Catalog Module, Customer Module, Module Ownership (+1 more)
+
+### Community 138 - "CurrentCustomer"
+Cohesion: 0.19
+Nodes (3): CurrentCustomer, CartControllerTest, Fixtures
+
+### Community 140 - "SPACE FIT — Lotes de compartilhamento/exportação do Stitch"
+Cohesion: 0.16
+Nodes (15): Accessible E-commerce UI Kit, Stitch Export and Reconciliation Workflow, Responsive Storefront Experience, SPACE FIT Visual Identity, Google Stitch Storefront Guide, Owner-area Accessibility and States, Owner Operational App Shell, Google Stitch Owner-area Prompts (+7 more)
 
 ### Community 141 - "V202609021410__identity_create_security_tables.sql"
 Cohesion: 0.60
@@ -780,17 +753,13 @@ Nodes (5): identity.app_user, identity.permission, identity.role, identity.role_
 Cohesion: 0.33
 Nodes (4): identity.audit_log, identity.app_user, tr_identity_audit_log_append_only, identity.reject_audit_log_mutation
 
-### Community 143 - "ProductCreatedPayload"
-Cohesion: 0.17
-Nodes (5): ProductCreatedEvent, ProductCreatedPayload, StockChangedEvent, StockChangedPayload, CatalogEventContractTest
-
-### Community 144 - "notification-repository.ts"
-Cohesion: 0.26
-Nodes (5): MOCK_ADMIN_NOTIFICATIONS, AdminNotification, AdminNotificationTone, notificationRepository, notifications
+### Community 144 - "CategoriesPage"
+Cohesion: 0.29
+Nodes (5): CategoriesPage(), moveByKeyboard(), reorderedSiblings(), errorMessage(), flattenTree()
 
 ### Community 145 - "ImageView"
-Cohesion: 0.19
-Nodes (6): PublicImageResponse, ImageUploadCommand, Override, ImageView, StoredImage, ProductImageUploadServiceTest
+Cohesion: 0.13
+Nodes (10): PublicImageResponse, ImageUploadCommand, Override, ImageView, CatalogImageStorage, Override, StoredImage, StoredImageContent (+2 more)
 
 ### Community 147 - "Stock Reservation"
 Cohesion: 0.40
@@ -812,9 +781,9 @@ Nodes (4): Answer, Outcome, Q: cria o prompt para criação das pastas e configu
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: consegue me dizer que tipo de arquitetura estamos trabalhando, pq sei que n é um mvc, Source Nodes
 
-### Community 153 - "CategoryInput"
-Cohesion: 0.32
-Nodes (3): CreateCategoryRequest, UpdateCategoryRequest, CategoryInput
+### Community 153 - "CategoryApplicationService.java"
+Cohesion: 0.17
+Nodes (5): CreateCategoryRequest, UpdateCategoryRequest, CategoryInput, CategoryProductCount, CategoryHierarchyException
 
 ### Community 155 - "api-client/tsconfig.json"
 Cohesion: 0.50
@@ -852,24 +821,20 @@ Nodes (3): For git commit hook, For native CLAUDE.md integration, graphify refer
 Cohesion: 0.50
 Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
 
-### Community 171 - "Identity Module"
-Cohesion: 0.29
-Nodes (8): Identity Definition of Done, Identity Implementation Tasks, Append-only Audit Log, Eventual Customer Registration Workflow, Identity Module, Role and Permission Model, Server-side Session Security, User Aggregate
-
 ### Community 172 - "AGENTS.md"
 Cohesion: 0.50
 Nodes (3): AWS Guidance, graphify, Secret Safety
 
-### Community 192 - "Reporting Module"
-Cohesion: 0.25
-Nodes (8): Reporting Implementation Tasks, Revenue, Cost, Estimated Profit and Average Ticket, Projection Freshness and Rebuild, Idempotent Reporting Projections, Reporting Module, SalesFact Projection, Sales Implementation Tasks, Sales Module
+### Community 192 - "Status"
+Cohesion: 0.50
+Nodes (4): Status, ALREADY_EXISTS, CREATED, DISABLED
 
-### Community 194 - "ProductApplicationService"
-Cohesion: 0.15
-Nodes (16): InventoryApplicationService, LabelApplicationService, CatalogEventPublisher, CatalogIdGenerator, CatalogSecurityContext, CategoryRepository, LabelRepository, LabelSequence (+8 more)
+### Community 194 - "org.springframework.context.annotation.Bean"
+Cohesion: 0.11
+Nodes (19): CatalogQueryService, InventoryApplicationService, LabelApplicationService, CatalogEventPublisher, CatalogIdGenerator, CatalogSecurityContext, LabelRepository, LabelSequence (+11 more)
 
-### Community 196 - ".tree"
-Cohesion: 0.27
+### Community 196 - "CategoryTreeView"
+Cohesion: 0.32
 Nodes (3): AdminCategoryTreeResponse, PublicCategoryTreeResponse, CategoryTreeView
 
 ### Community 197 - "SPACE FIT Admin — reconciliação Stitch/API"
@@ -881,16 +846,12 @@ Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: fassa o prompt para que crie as telas do admin do modelo que eu tenho do design no stitch projeto 3324361861713833242, Source Nodes
 
 ### Community 200 - "org.springframework.data.jpa.repository.Query"
-Cohesion: 0.13
-Nodes (11): SpringDataCartRepository, SpringDataStockRepository, SpringDataStockReservationRepository, SpringDataCustomerRepository, SpringDataAuditLogRepository, SpringDataUserRepository, org.springframework.data.jpa.repository.EntityGraph, org.springframework.data.jpa.repository.JpaRepository (+3 more)
-
-### Community 201 - "StockMovementRepositoryAdapter"
-Cohesion: 0.39
-Nodes (3): SpringDataStockMovementRepository, Override, StockMovementRepositoryAdapter
+Cohesion: 0.12
+Nodes (13): CartStatus, ACTIVE, CONVERTED, SpringDataCartRepository, SpringDataStockReservationRepository, SpringDataCustomerRepository, SpringDataAuditLogRepository, SpringDataUserRepository (+5 more)
 
 ### Community 202 - "CustomerEvent"
-Cohesion: 0.08
-Nodes (9): CustomerCreatedEvent, CustomerCreatedPayload, CustomerEvent, Override, Override, SpringSessionCurrentCustomer, SpringCustomerEventPublisherTest, SpringSessionCurrentCustomerTest (+1 more)
+Cohesion: 0.09
+Nodes (6): CustomerCreatedEvent, CustomerCreatedPayload, CustomerEvent, Override, CustomerEventContractTest, SpringCustomerEventPublisherTest
 
 ### Community 203 - "Q: Diagnosticar print do login administrativo mostrando Não foi possível conectar ao servidor"
 Cohesion: 0.40
@@ -900,9 +861,9 @@ Nodes (4): Answer, Outcome, Q: Diagnosticar print do login administrativo mostra
 Cohesion: 0.18
 Nodes (10): 1. Criar a aplicação de teste, 2. Preparar infraestrutura e URL HTTPS, 3. Fluxo assíncrono, 4. Configurar o webhook, 5. Variáveis locais e AWS, 6. Cartão, 7. Pix, 8. Checklist antes de produção (+2 more)
 
-### Community 210 - "CategoryFormModal.tsx"
-Cohesion: 0.38
-Nodes (5): CategoryFormModal(), CategoryFormValues, categoryRequestError(), emptyValues, serverFieldError()
+### Community 206 - "org.testcontainers.junit.jupiter.Testcontainers"
+Cohesion: 0.16
+Nodes (13): CartModuleIntegrationTest, CustomerModuleIntegrationTest, IdentityModuleIntegrationTest, SpacefitApplicationTests, org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest, org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase, org.springframework.boot.test.context.SpringBootTest, org.springframework.jdbc.core.JdbcTemplate (+5 more)
 
 ### Community 211 - "Q: Implement cart-events"
 Cohesion: 0.40
@@ -916,33 +877,17 @@ Nodes (4): Answer, Outcome, Q: para o pagamento qual vc acha mais vantajoso ?, S
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: problema é a burcracia do mercado pago, Source Nodes
 
-### Community 215 - "SPACE FIT — Lotes de compartilhamento/exportação do Stitch"
-Cohesion: 0.29
-Nodes (7): Protocolo de cada lote, SF-EC-01 — E-commerce principal — 16 telas, SF-EC-02 — Cliente e estados — até 16 telas, SF-GT-01 — Gestão principal — 16 telas, SF-GT-02 — Gestão comercial e acesso — 16 telas, SPACE FIT — Lotes de compartilhamento/exportação do Stitch, Uso pelo MCP
-
-### Community 217 - "ProductSortField"
-Cohesion: 0.29
-Nodes (5): ProductSortField, CREATED_AT, NAME, PRICE, UPDATED_AT
-
-### Community 219 - "CategoriesPage"
-Cohesion: 0.29
-Nodes (5): CategoriesPage(), moveByKeyboard(), reorderedSiblings(), errorMessage(), flattenTree()
+### Community 220 - "org.springframework.stereotype.Service"
+Cohesion: 0.05
+Nodes (25): BooleanSupplier, AuditApplicationService, BootstrapFirstOwner, IdentityAuditApiAdapter, Override, OwnerBootstrapCommand, Override, PasswordInput (+17 more)
 
 ### Community 222 - "CustomerQueryAndAdminServiceTest.java"
-Cohesion: 0.11
-Nodes (8): AddressSnapshot, CustomerCheckoutView, CustomerQueryApi, CustomerSummary, AddressNotFoundException, AddressOwnershipException, InactiveCustomerException, CustomerDomainException
-
-### Community 224 - "Payment Module"
-Cohesion: 0.33
-Nodes (6): Transactional Checkout Orchestration, Payment Implementation Tasks, FakePaymentProvider, Payment Module, PaymentProvider Port, Atomic Counter Sale Transaction
+Cohesion: 0.09
+Nodes (9): AddressSnapshot, CustomerQueryService, Override, AddressRepository, CustomerCheckoutView, CustomerQueryApi, CustomerSummary, CurrentActorView (+1 more)
 
 ### Community 225 - "Q: implement cart-security"
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: implement cart-security, Source Nodes
-
-### Community 226 - "Endpoints mapeados"
-Cohesion: 0.40
-Nodes (5): Administração, Autenticação, Autoatendimento do cliente, Catálogo público, Endpoints mapeados
 
 ### Community 227 - "Q: Então pode implementalas por favor"
 Cohesion: 0.40
@@ -960,18 +905,22 @@ Nodes (4): Answer, Outcome, Q: qual deles tem de fato a integração com o merca
 Cohesion: 0.12
 Nodes (14): defaultFilters, calculateMarkupPercentage(), calculateProfit(), calculateSalePrice(), decimal(), ProductAssets(), ProductFormPage(), regeneratePrice() (+6 more)
 
-### Community 232 - "Owner Operations Screens"
-Cohesion: 0.40
-Nodes (5): Order State Machine, Payment Aggregate, Payment Result Events, MVP UI Constraints, Owner Operations Screens
+### Community 236 - "org.springframework.security.access.prepost.PreAuthorize"
+Cohesion: 0.08
+Nodes (13): AdminCategoryController, AdminCategoryResponse, AdminImageResponse, AdminStockController, AdminStockResponse, CategoryStatusRequest, MoveCategoryRequest, ReorderCategoriesRequest (+5 more)
+
+### Community 240 - "LabelsPage"
+Cohesion: 0.53
+Nodes (5): LabelsPage(), resolveLabel(), setQuantity(), toggleLabel(), updateSelection()
 
 ### Community 242 - "auth/src/index.ts"
 Cohesion: 0.21
 Nodes (9): App(), AppProviders(), AuthProvider(), AppRouter(), container, hasAnyRole(), hasEveryPermission(), hasPermission() (+1 more)
 
 ## Knowledge Gaps
-- **523 isolated node(s):** `init-s3.sh script`, `com.spacefit:spacefit`, `ACTIVE`, `CONVERTED`, `CREATED_AT` (+518 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1004 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **46 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **530 isolated node(s):** `init-s3.sh script`, `com.spacefit:spacefit`, `ACTIVE`, `CONVERTED`, `CREATED_AT` (+525 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1020 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **50 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Work-memory lessons
 
@@ -990,17 +939,17 @@ Nodes (9): App(), AppProviders(), AuthProvider(), AppRouter(), container, hasAny
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `PermissionCode` connect `PermissionCode` to `.toDomain`, `RoleCode`, `UserRepository`, `Role`, `User`, `org.junit.jupiter.api.Test`, `AuditAction`, `IdentityApplicationException`, `AuthSessionView`, `jakarta.persistence.Entity`, `IdentityPrincipal`, `org.springframework.web.bind.annotation.RestController`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
-- **Why does `User` connect `User` to `.toDomain`, `CustomerRegistrationStatus`, `RoleCode`, `CustomerRegistrationRequestedHandler.java`, `.context`, `PermissionCode`, `UserRepository`, `Role`, `AuditAction`, `AuthSessionView`, `jakarta.persistence.Entity`, `IdentityPrincipal`, `UserRepositoryAdapter`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
-- **Why does `Category` connect `Category` to `ProductApplicationService`, `ReliableCatalogEventPublisherTest.java`, `.tree`, `.Product`, `Product`, `Stock`, `.toDomain`, `.create`, `CategoryRepositoryAdapter`, `.delete`, `CategoryTest`, `.from`, `StockReservationApplicationService.java`, `CategoryApplicationService`, `.create`, `.save`, `jakarta.persistence.Entity`?**
+- **Why does `PermissionCode` connect `PermissionCode` to `.toDomain`, `AuthorizationDomainTest`, `RoleCode`, `Users`, `Actor`, `User`, `IdentityExceptionHandler.java`, `jakarta.persistence.Entity`, `IdentityPrincipal`, `org.springframework.stereotype.Service`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Why does `User` connect `User` to `.toDomain`, `BusinessMessagePublisher`, `RoleCode`, `.context`, `CustomerRegistrationStatus`, `Users`, `Actor`, `jakarta.persistence.Entity`, `IdentityPrincipal`, `org.springframework.transaction.annotation.Transactional`?**
   _High betweenness centrality (0.022) - this node is a cross-community bridge._
+- **Why does `Category` connect `Category` to `org.springframework.context.annotation.Bean`, `Product`, `.toDomain`, `CategoryRepository`, `Label`, `ProductVariant`, `CategoryApplicationService`, `CategoryRepositoryAdapter`, `ProductApplicationService`, `CategoryApplicationService.java`, `Stock`, `jakarta.persistence.Entity`, `CategoryView`?**
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **What connects `init-s3.sh script`, `com.spacefit:spacefit`, `ACTIVE` to the rest of the system?**
-  _523 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `org.springframework.web.bind.annotation.GetMapping` be split into smaller, more focused modules?**
-  _Cohesion score 0.09971509971509972 - nodes in this community are weakly interconnected._
+  _530 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `admin/package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.07142857142857142 - nodes in this community are weakly interconnected._
-- **Should `ReliableCatalogEventPublisherTest.java` be split into smaller, more focused modules?**
-  _Cohesion score 0.10796221322537113 - nodes in this community are weakly interconnected._
+- **Should `RoleCode` be split into smaller, more focused modules?**
+  _Cohesion score 0.0681635926222935 - nodes in this community are weakly interconnected._
+- **Should `com.fasterxml.jackson.annotation.JsonAnySetter` be split into smaller, more focused modules?**
+  _Cohesion score 0.09401709401709402 - nodes in this community are weakly interconnected._
