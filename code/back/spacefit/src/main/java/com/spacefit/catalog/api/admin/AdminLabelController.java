@@ -2,6 +2,7 @@ package com.spacefit.catalog.api.admin;
 
 import com.spacefit.catalog.application.LabelApplicationService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -13,7 +14,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
 import java.util.UUID;
 
 @Validated
@@ -69,5 +72,12 @@ public class AdminLabelController {
 	@PreAuthorize("hasAuthority('CATALOG_READ')")
 	public LabelPrintDataResponse printData(@PathVariable UUID labelId) {
 		return LabelPrintDataResponse.from(labels.printData(labelId));
+	}
+
+	@GetMapping("/labels/print-data")
+	@PreAuthorize("hasAuthority('CATALOG_READ')")
+	public List<LabelPrintDataResponse> printData(
+			@RequestParam @Size(min = 1, max = 100) List<UUID> labelId) {
+		return labels.printData(labelId).stream().map(LabelPrintDataResponse::from).toList();
 	}
 }

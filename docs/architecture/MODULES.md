@@ -47,6 +47,8 @@ Manter categorias, produtos, variantes, referências de imagem, etiquetas e esta
 - `CatalogQueryApi`: produto/variante, preço oficial, status e busca em lote.
 - `CatalogInventoryApi`: disponibilidade, reserva por referência, confirmação e liberação idempotentes.
 - `CatalogSalesApi`: busca por nome/SKU/label/barcode e consumo de estoque de balcão.
+- `CatalogStorefrontApi`: projeções comerciais públicas e `getNewArrivals(limit, referenceTime)` com
+  fallback 7/30/90/latest para o storefront e o futuro módulo Storefront Content.
 
 Retornos são records públicos sem entities. Comandos de estoque exigem `referenceType`, `referenceId`, quantidade, actor/correlation.
 

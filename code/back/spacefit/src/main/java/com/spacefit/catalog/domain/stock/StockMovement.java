@@ -65,14 +65,13 @@ public final class StockMovement {
 			case ENTRY -> {
 				requireDelta(quantity, 0);
 				rejectReference();
-				rejectReason();
 			}
 			case RETURN -> {
 				requireDelta(quantity, 0);
 				requireReference();
 				requireReason();
 			}
-			case DAMAGE -> {
+			case MANUAL_EXIT, DAMAGE -> {
 				requireDelta(-quantity, 0);
 				rejectReference();
 				requireReason();

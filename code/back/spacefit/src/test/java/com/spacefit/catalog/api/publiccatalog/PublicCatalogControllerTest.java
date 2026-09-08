@@ -1,5 +1,11 @@
 package com.spacefit.catalog.api.publiccatalog;
 
+import com.spacefit.catalog.CatalogStorefrontApi;
+import com.spacefit.catalog.NewArrivalsSelectionWindow;
+import com.spacefit.catalog.NewArrivalsView;
+import com.spacefit.catalog.StorefrontImageView;
+import com.spacefit.catalog.StorefrontProductView;
+import com.spacefit.catalog.StorefrontVariantView;
 import com.spacefit.catalog.api.common.CatalogExceptionHandler;
 import com.spacefit.catalog.application.CategoryApplicationService;
 import com.spacefit.catalog.application.ProductApplicationService;
@@ -20,6 +26,8 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -39,7 +47,7 @@ class PublicCatalogControllerTest {
 		ProductApplicationService products = mock(ProductApplicationService.class);
 		CategoryApplicationService categories = mock(CategoryApplicationService.class);
 		when(products.search(any(), any())).thenReturn(new PageResult<>(List.of(product(true)), 0, 20, 1));
-		MockMvc mvc = mvc(categories, products);
+		MockMvc mvc = mvc(categories, products, mock(CatalogStorefrontApi.class));
 
 		mvc.perform(get("/api/v1/products"))
 				.andExpect(status().isOk())
@@ -60,7 +68,7 @@ class PublicCatalogControllerTest {
 		when(products.get(PRODUCT_ID)).thenReturn(product(false));
 		when(categories.get(CATEGORY_ID)).thenReturn(
 				new CategoryView(CATEGORY_ID, "Hidden", null, null, false, false, NOW, NOW));
-		MockMvc mvc = mvc(categories, products);
+		MockMvc mvc = mvc(categories, products, mock(CatalogStorefrontApi.class));
 
 		mvc.perform(get("/api/v1/products/{id}", PRODUCT_ID))
 				.andExpect(status().isNotFound())
@@ -71,7 +79,8 @@ class PublicCatalogControllerTest {
 
 	@Test
 	void rejectsInvalidPublicPaginationWithStandardError() throws Exception {
-		MockMvc mvc = mvc(mock(CategoryApplicationService.class), mock(ProductApplicationService.class));
+		MockMvc mvc = mvc(mock(CategoryApplicationService.class), mock(ProductApplicationService.class),
+				mock(CatalogStorefrontApi.class));
 
 		mvc.perform(get("/api/v1/products?page=-1&size=101"))
 				.andExpect(status().isBadRequest())
@@ -79,9 +88,68 @@ class PublicCatalogControllerTest {
 				.andExpect(jsonPath("$.correlationId").isNotEmpty());
 	}
 
-	private static MockMvc mvc(CategoryApplicationService categories, ProductApplicationService products) {
-		return MockMvcBuilders.standaloneSetup(new PublicCatalogController(categories, products))
+	@Test
+	void newArrivalsUsesDefaultLimitFixedClockAndServerControlledPresentation() throws Exception {
+		CatalogStorefrontApi storefront = mock(CatalogStorefrontApi.class);
+		when(storefront.getNewArrivals(anyInt(), any())).thenReturn(newArrivals());
+		MockMvc mvc = mvc(mock(CategoryApplicationService.class), mock(ProductApplicationService.class), storefront);
+
+		mvc.perform(get("/api/v1/products/new-arrivals?title=Other&selectionWindow=LATEST"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.title").value("Lançamentos da Semana"))
+				.andExpect(jsonPath("$.selectionWindow").value("LAST_7_DAYS"))
+				.andExpect(jsonPath("$.products.length()").value(1))
+				.andExpect(jsonPath("$.products[0].variants.length()").value(1))
+				.andExpect(jsonPath("$.products[0].variants[0].price").value(80.00))
+				.andExpect(jsonPath("$.products[0].cost").doesNotExist())
+				.andExpect(jsonPath("$.products[0].active").doesNotExist())
+				.andExpect(jsonPath("$.products[0].createdAt").doesNotExist())
+				.andExpect(jsonPath("$.products[0].variants[0].reservedQuantity").doesNotExist());
+		verify(storefront).getNewArrivals(8, NOW);
+	}
+
+	@Test
+	void newArrivalsAcceptsBoundaryLimitsAndRejectsValuesOutsideThem() throws Exception {
+		CatalogStorefrontApi storefront = mock(CatalogStorefrontApi.class);
+		when(storefront.getNewArrivals(anyInt(), any())).thenReturn(newArrivals());
+		MockMvc mvc = mvc(mock(CategoryApplicationService.class), mock(ProductApplicationService.class), storefront);
+
+		mvc.perform(get("/api/v1/products/new-arrivals?limit=1")).andExpect(status().isOk());
+		mvc.perform(get("/api/v1/products/new-arrivals?limit=24")).andExpect(status().isOk());
+		mvc.perform(get("/api/v1/products/new-arrivals?limit=0")).andExpect(status().isBadRequest());
+		mvc.perform(get("/api/v1/products/new-arrivals?limit=-1")).andExpect(status().isBadRequest());
+		mvc.perform(get("/api/v1/products/new-arrivals?limit=25")).andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void newArrivalsReturnsOkWithAnEmptyProductList() throws Exception {
+		CatalogStorefrontApi storefront = mock(CatalogStorefrontApi.class);
+		when(storefront.getNewArrivals(8, NOW)).thenReturn(new NewArrivalsView(
+				NewArrivalsSelectionWindow.LATEST.title(), NewArrivalsSelectionWindow.LATEST, List.of()));
+		MockMvc mvc = mvc(mock(CategoryApplicationService.class), mock(ProductApplicationService.class), storefront);
+
+		mvc.perform(get("/api/v1/products/new-arrivals"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.selectionWindow").value("LATEST"))
+				.andExpect(jsonPath("$.products").isEmpty());
+	}
+
+	private static MockMvc mvc(CategoryApplicationService categories, ProductApplicationService products,
+			CatalogStorefrontApi storefront) {
+		return MockMvcBuilders.standaloneSetup(new PublicCatalogController(categories, products, storefront,
+				Clock.fixed(NOW, ZoneOffset.UTC)))
 				.setControllerAdvice(new CatalogExceptionHandler(Clock.fixed(NOW, ZoneOffset.UTC))).build();
+	}
+
+	private static NewArrivalsView newArrivals() {
+		StorefrontVariantView variant = new StorefrontVariantView(ACTIVE_VARIANT_ID, "SHIRT-BLK-M",
+				"Black", "M", "789001", new BigDecimal("80.00"));
+		StorefrontProductView product = new StorefrontProductView(PRODUCT_ID, CATEGORY_ID, "Shirt", "Dry fit",
+				"SpaceFit", new BigDecimal("100.00"), new BigDecimal("80.00"), true, List.of("fitness"),
+				List.of(variant), List.of(new StorefrontImageView(UUID.randomUUID(),
+						"https://cdn.example/shirt.jpg", 0, true)));
+		return new NewArrivalsView("Lançamentos da Semana", NewArrivalsSelectionWindow.LAST_7_DAYS,
+				List.of(product));
 	}
 
 	private static ProductView product(boolean active) {

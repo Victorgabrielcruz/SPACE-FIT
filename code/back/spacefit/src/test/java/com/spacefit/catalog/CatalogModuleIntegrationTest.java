@@ -1,6 +1,10 @@
 package com.spacefit.catalog;
 
+import com.spacefit.catalog.application.InventoryQueryService;
 import com.spacefit.catalog.application.ProductApplicationService;
+import com.spacefit.catalog.application.model.InventorySearchCriteria;
+import com.spacefit.catalog.application.model.InventorySort;
+import com.spacefit.catalog.application.model.InventoryStatus;
 import com.spacefit.catalog.application.model.PageRequest;
 import com.spacefit.catalog.application.model.ProductSearchCriteria;
 import com.spacefit.catalog.domain.stock.InsufficientStockException;
@@ -66,6 +70,7 @@ class CatalogModuleIntegrationTest {
 	@Autowired CatalogInventoryApi inventory;
 	@Autowired CatalogSalesApi sales;
 	@Autowired ProductApplicationService products;
+	@Autowired InventoryQueryService inventoryQueries;
 	@Autowired JdbcTemplate jdbc;
 	@Autowired PlatformTransactionManager transactionManager;
 
@@ -168,6 +173,31 @@ class CatalogModuleIntegrationTest {
 	}
 
 	@Test
+	@WithMockUser(authorities = "STOCK_READ")
+	void inventorySearchUsesServerPaginationAndIncludesDescendantCategories() {
+		String marker = UUID.randomUUID().toString();
+		UUID root = category("Estoque raiz " + marker);
+		UUID child = category("Estoque filha " + marker, root);
+		UUID grandchild = category("Estoque neta " + marker, child);
+		UUID sibling = category("Estoque irma " + marker);
+		inventoryProduct(root, "Raiz " + marker, 8, 2);
+		UUID lowVariant = inventoryProduct(child, "Filha " + marker, 2, 3);
+		inventoryProduct(grandchild, "Neta " + marker, 0, 1);
+		inventoryProduct(sibling, "Irma " + marker, 9, 1);
+
+		var all = inventoryQueries.search(new InventorySearchCriteria(marker, root,
+				InventoryStatus.ALL, InventorySort.QUANTITY_ASC), new PageRequest(0, 2));
+		var low = inventoryQueries.search(new InventorySearchCriteria(marker, root,
+				InventoryStatus.LOW, InventorySort.NAME_ASC), new PageRequest(0, 20));
+
+		assertEquals(3, all.totalElements());
+		assertEquals(2, all.content().size());
+		assertEquals(0, all.content().getFirst().availableQuantity());
+		assertEquals(List.of(lowVariant), low.content().stream().map(item -> item.variantId()).toList());
+		assertEquals(lowVariant, inventoryQueries.get(lowVariant).variantId());
+	}
+
+	@Test
 	void concurrentCategoryMovesCannotCommitACycle() throws Exception {
 		UUID first = category("Primeira " + UUID.randomUUID());
 		UUID second = category("Segunda " + UUID.randomUUID());
@@ -253,6 +283,16 @@ class CatalogModuleIntegrationTest {
 				+ "values (?,?,?,'PRETO','M',30.00,true,0)", variantId, productId,
 				"SKU-" + variantId.toString().toUpperCase(java.util.Locale.ROOT));
 		return productId;
+	}
+
+	private UUID inventoryProduct(UUID categoryId, String name, long quantity, long minimumStock) {
+		UUID productId = product(categoryId, name);
+		UUID variantId = jdbc.queryForObject(
+				"select id from catalog.product_variant where product_id = ?", UUID.class, productId);
+		jdbc.update("insert into catalog.stock (id,product_variant_id,quantity,reserved_quantity,minimum_stock,"
+				+ "updated_at,version) values (?,?,?,0,?,current_timestamp,0)",
+				UUID.randomUUID(), variantId, quantity, minimumStock);
+		return variantId;
 	}
 
 	private long quantity(UUID variantId) {

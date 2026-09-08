@@ -88,6 +88,8 @@ class IdentitySecurityConfigurationTest {
 	void allowsPublicCatalogReadsWithoutAuthentication() throws Exception {
 		mvc.perform(get("/api/v1/products"))
 				.andExpect(status().isOk());
+		mvc.perform(get("/api/v1/products/new-arrivals"))
+				.andExpect(status().isOk());
 	}
 
 	@Test
@@ -210,6 +212,11 @@ class IdentitySecurityConfigurationTest {
 
 		@GetMapping("/api/v1/products")
 		String publicProducts() {
+			return "ok";
+		}
+
+		@GetMapping("/api/v1/products/new-arrivals")
+		String publicNewArrivals() {
 			return "ok";
 		}
 

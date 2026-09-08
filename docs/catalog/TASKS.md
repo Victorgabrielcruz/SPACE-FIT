@@ -115,7 +115,18 @@
 - [x] Integrar Reporting apenas por evento/low-stock query pública.
 - [x] Testar transações cross-module checkout/POS.
 
-## 11. Definition of Done
+## 11. Lançamentos públicos
+
+- [x] Expor `CatalogStorefrontApi.getNewArrivals(limit, referenceTime)` com records imutáveis.
+- [x] Implementar fallback 7 dias → 30 dias → 90 dias → latest somente quando a janela estiver vazia.
+- [x] Ordenar por `createdAt DESC` e `id ASC` e limitar no PostgreSQL.
+- [x] Filtrar Product, Category e ancestrais, Variant e estoque vendável por `quantity - reservedQuantity > 0`.
+- [x] Reutilizar a projeção REST pública sem custo, estoque, entities ou estado administrativo.
+- [x] Implementar `GET /api/v1/products/new-arrivals` com limite padrão 8 e faixa 1..24.
+- [x] Criar índice parcial de produtos ativos por data de criação.
+- [x] Testar fallback, limites, filtros, desempate, privacidade, SQL PostgreSQL, N+1 e fronteira Modulith.
+
+## 12. Definition of Done
 
 - [x] Catálogo público e admin respeitam status/permissions.
 - [x] SKU/labels/images/hierarchy cumprem invariantes.

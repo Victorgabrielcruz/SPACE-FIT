@@ -37,13 +37,15 @@ export function StockDetailPage() {
     enabled: can('STOCK_MOVEMENT_READ'),
   });
   const movementTypes: StockMovementType[] = [
-    ...(can('STOCK_ENTRY') ? (['ENTRY', 'RETURN'] as StockMovementType[]) : []),
-    ...(can('STOCK_EXIT') ? (['DAMAGE'] as StockMovementType[]) : []),
+    ...(can('STOCK_ENTRY') ? (['ENTRY'] as StockMovementType[]) : []),
+    ...(can('STOCK_EXIT') ? (['MANUAL_EXIT', 'DAMAGE'] as StockMovementType[]) : []),
   ];
   const effectiveType = movementTypes.includes(type) ? type : (movementTypes[0] ?? type);
   const move = useMutation({
     mutationFn: () =>
       api.admin.recordStockMovement({
+        requestId: globalThis.crypto.randomUUID(),
+        expectedUpdatedAt: stock.data!.updatedAt,
         productVariantId: variantId,
         type: effectiveType,
         quantity: Number(quantity),
@@ -60,6 +62,8 @@ export function StockDetailPage() {
   const adjust = useMutation({
     mutationFn: () =>
       api.admin.adjustStock({
+        requestId: globalThis.crypto.randomUUID(),
+        expectedUpdatedAt: stock.data!.updatedAt,
         productVariantId: variantId,
         targetQuantity: Number(targetQuantity),
         reason,
@@ -73,7 +77,10 @@ export function StockDetailPage() {
   });
   const minimum = useMutation({
     mutationFn: () =>
-      api.admin.updateMinimumStock(variantId, { minimumStock: Number(minimumStock) }),
+      api.admin.updateMinimumStock(variantId, {
+        minimumStock: Number(minimumStock),
+        expectedUpdatedAt: stock.data!.updatedAt,
+      }),
     onSuccess: () => {
       setMinimumStock('');
       void qc.invalidateQueries({ queryKey: ['stock', variantId] });

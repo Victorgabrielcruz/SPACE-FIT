@@ -4,6 +4,8 @@ import type {
   AdminCategoryTreeResponse,
   AdminCatalogSummaryResponse,
   AdminImageResponse,
+  AdminInventoryItemResponse,
+  AdminInventorySummaryResponse,
   AdminLabelResponse,
   AdminMovementResponse,
   AdminProductResponse,
@@ -22,6 +24,7 @@ import type {
   LabelPrintDataResponse,
   LabelStatusRequest,
   MovementSearchQuery,
+  InventorySearchQuery,
   MoveCategoryRequest,
   ReorderCategoriesRequest,
   PageResponse,
@@ -391,6 +394,21 @@ export class AdminClient {
     });
   }
 
+  listInventory(
+    query: InventorySearchQuery = {},
+    signal?: AbortSignal,
+  ): Promise<PageResponse<AdminInventoryItemResponse>> {
+    return this.http.request(`${ADMIN}/stock`, { query, signal });
+  }
+
+  getInventoryItem(variantId: UUID, signal?: AbortSignal): Promise<AdminInventoryItemResponse> {
+    return this.http.request(`${ADMIN}/stock/items/${encodeURIComponent(variantId)}`, { signal });
+  }
+
+  getInventorySummary(signal?: AbortSignal): Promise<AdminInventorySummaryResponse> {
+    return this.http.request(`${ADMIN}/stock/summary`, { signal });
+  }
+
   listStocks(variantIds: readonly UUID[], signal?: AbortSignal): Promise<AdminStockResponse[]> {
     return this.http.request(`${ADMIN}/stock/variants`, {
       query: { variantId: variantIds },
@@ -473,6 +491,16 @@ export class AdminClient {
 
   getLabelPrintData(labelId: UUID, signal?: AbortSignal): Promise<LabelPrintDataResponse> {
     return this.http.request(`${ADMIN}/labels/${encodeURIComponent(labelId)}/print-data`, {
+      signal,
+    });
+  }
+
+  getLabelsPrintData(
+    labelIds: readonly UUID[],
+    signal?: AbortSignal,
+  ): Promise<LabelPrintDataResponse[]> {
+    return this.http.request(`${ADMIN}/labels/print-data`, {
+      query: { labelId: labelIds },
       signal,
     });
   }

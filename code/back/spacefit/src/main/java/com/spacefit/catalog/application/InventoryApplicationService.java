@@ -11,6 +11,7 @@ import com.spacefit.catalog.application.port.CatalogSecurityContext;
 import com.spacefit.catalog.application.port.StockMovementRepository;
 import com.spacefit.catalog.application.port.StockRepository;
 import com.spacefit.catalog.domain.DomainValidationException;
+import com.spacefit.catalog.domain.CatalogConflictException;
 import com.spacefit.catalog.domain.stock.Stock;
 import com.spacefit.catalog.domain.stock.StockMovement;
 import com.spacefit.catalog.domain.stock.StockMovementType;
@@ -47,14 +48,35 @@ public class InventoryApplicationService {
 	@PreAuthorize(CatalogPermissions.HAS_ADMIN_MOVEMENT_PERMISSION)
 	public MovementView record(UUID variantId, StockMovementType type, long amount,
 			String referenceType, UUID referenceId, String reason) {
+		return record(ids.generate(), null, variantId, type, amount, referenceType, referenceId, reason);
+	}
+
+	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_ADMIN_MOVEMENT_PERMISSION)
+	public MovementView record(UUID requestId, java.time.Instant expectedUpdatedAt, UUID variantId,
+			StockMovementType type, long amount, String referenceType, UUID referenceId, String reason) {
+		Objects.requireNonNull(requestId, "Movement request id is required");
+		Objects.requireNonNull(type, "Movement type is required");
+		StockReference reference = optionalReference(referenceType, referenceId);
+		var previous = movements.findById(requestId);
+		if (previous.isPresent()) {
+			return MovementView.from(requireSameRequest(previous.get(), variantId, type, amount,
+					reference, reason));
+		}
 		UUID actorId = security.requireActorId();
 		Stock stock = stockForUpdate(variantId);
-		StockReference reference = optionalReference(referenceType, referenceId);
-		StockMovement movement = switch (Objects.requireNonNull(type, "Movement type is required")) {
-			case ENTRY -> stock.entry(ids.generate(), amount, actorId, clock.instant());
-			case RETURN -> stock.returnStock(ids.generate(), amount, requireReference(reference),
+		previous = movements.findById(requestId);
+		if (previous.isPresent()) {
+			return MovementView.from(requireSameRequest(previous.get(), variantId, type, amount,
+					reference, reason));
+		}
+		requireCurrent(stock, expectedUpdatedAt);
+		StockMovement movement = switch (type) {
+			case ENTRY -> stock.entry(requestId, amount, reason, actorId, clock.instant());
+			case RETURN -> stock.returnStock(requestId, amount, requireReference(reference),
 					reason, actorId, clock.instant());
-			case DAMAGE -> stock.recordDamage(ids.generate(), amount, reason, actorId, clock.instant());
+			case MANUAL_EXIT -> stock.manualExit(requestId, amount, reason, actorId, clock.instant());
+			case DAMAGE -> stock.recordDamage(requestId, amount, reason, actorId, clock.instant());
 			default -> throw new DomainValidationException(
 					"Movement type must be executed by its dedicated business operation");
 		};
@@ -67,10 +89,29 @@ public class InventoryApplicationService {
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_STOCK_ADJUST)
 	public MovementView adjust(UUID variantId, long targetQuantity, String reason) {
+		return adjust(ids.generate(), null, variantId, targetQuantity, reason);
+	}
+
+	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_STOCK_ADJUST)
+	public MovementView adjust(UUID requestId, java.time.Instant expectedUpdatedAt, UUID variantId,
+			long targetQuantity, String reason) {
+		Objects.requireNonNull(requestId, "Adjustment request id is required");
+		var previous = movements.findById(requestId);
+		if (previous.isPresent()) {
+			return MovementView.from(requireSameAdjustment(previous.get(), variantId,
+					targetQuantity, reason));
+		}
 		UUID actorId = security.requireActorId();
 		Stock stock = stockForUpdate(variantId);
+		previous = movements.findById(requestId);
+		if (previous.isPresent()) {
+			return MovementView.from(requireSameAdjustment(previous.get(), variantId,
+					targetQuantity, reason));
+		}
+		requireCurrent(stock, expectedUpdatedAt);
 		long previousQuantity = stock.quantity();
-		StockMovement movement = stock.adjust(ids.generate(), targetQuantity, reason, actorId, clock.instant());
+		StockMovement movement = stock.adjust(requestId, targetQuantity, reason, actorId, clock.instant());
 		Stock savedStock = stocks.save(stock);
 		StockMovement savedMovement = movements.save(movement);
 		events.stockChanged(savedStock, savedMovement);
@@ -85,9 +126,24 @@ public class InventoryApplicationService {
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_STOCK_ADJUST)
 	public StockView updateMinimum(UUID variantId, long minimumStock) {
+		return updateMinimum(variantId, minimumStock, null);
+	}
+
+	@Transactional
+	@PreAuthorize(CatalogPermissions.HAS_STOCK_ADJUST)
+	public StockView updateMinimum(UUID variantId, long minimumStock, java.time.Instant expectedUpdatedAt) {
 		Stock stock = stockForUpdate(variantId);
+		requireCurrent(stock, expectedUpdatedAt);
+		long previousMinimum = stock.minimumStock();
 		stock.updateMinimumStock(minimumStock, clock.instant());
-		return StockView.from(stocks.save(stock));
+		Stock saved = stocks.save(stock);
+		if (previousMinimum != saved.minimumStock()) {
+			security.audit("STOCK_MINIMUM_CHANGED", "STOCK", saved.id(), java.util.Map.of(
+					"previousMinimum", Long.toString(previousMinimum),
+					"newMinimum", Long.toString(saved.minimumStock()),
+					"productVariantId", saved.productVariantId().toString()));
+		}
+		return StockView.from(saved);
 	}
 
 	@Transactional(readOnly = true)
@@ -150,5 +206,41 @@ public class InventoryApplicationService {
 			throw new DomainValidationException("Movement reference is required");
 		}
 		return reference;
+	}
+
+	private static void requireCurrent(Stock stock, java.time.Instant expectedUpdatedAt) {
+		if (expectedUpdatedAt != null && !stock.updatedAt().equals(expectedUpdatedAt)) {
+			throw new CatalogConflictException("Stock changed since it was loaded; reload and review the operation");
+		}
+	}
+
+	private static StockMovement requireSameRequest(StockMovement movement, UUID variantId,
+			StockMovementType type, long amount, StockReference reference, String reason) {
+		if (!movement.productVariantId().equals(variantId) || movement.type() != type
+				|| movement.quantity() != amount
+				|| !Objects.equals(movement.referenceType(), reference == null ? null : reference.type())
+				|| !Objects.equals(movement.referenceId(), reference == null ? null : reference.id())
+				|| !Objects.equals(movement.reason(), normalizeReason(reason))) {
+			throw new CatalogConflictException("Idempotency key was already used by another operation");
+		}
+		return movement;
+	}
+
+	private static StockMovement requireSameAdjustment(StockMovement movement, UUID variantId,
+			long targetQuantity, String reason) {
+		if (movement.type() != StockMovementType.ADJUSTMENT
+				|| !movement.productVariantId().equals(variantId)
+				|| movement.newQuantity() != targetQuantity
+				|| !Objects.equals(movement.reason(), normalizeReason(reason))) {
+			throw new CatalogConflictException("Idempotency key was already used by another operation");
+		}
+		return movement;
+	}
+
+	private static String normalizeReason(String reason) {
+		if (reason == null || reason.isBlank()) {
+			return null;
+		}
+		return reason.strip();
 	}
 }

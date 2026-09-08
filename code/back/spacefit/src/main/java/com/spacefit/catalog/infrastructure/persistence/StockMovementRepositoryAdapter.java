@@ -14,11 +14,18 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 class StockMovementRepositoryAdapter implements StockMovementRepository {
 	private final SpringDataStockMovementRepository movements;
 	StockMovementRepositoryAdapter(SpringDataStockMovementRepository movements) { this.movements = movements; }
+
+	@Override @Transactional(readOnly = true)
+	public Optional<StockMovement> findById(UUID id) {
+		return movements.findById(id).map(CatalogPersistenceMapper::toDomain);
+	}
 
 	@Override @Transactional
 	public StockMovement save(StockMovement movement) { return CatalogPersistenceMapper.toDomain(movements.saveAndFlush(new StockMovementEntity(movement))); }

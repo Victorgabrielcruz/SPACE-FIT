@@ -20,6 +20,7 @@ export type StockMovementType =
   | 'ONLINE_SALE'
   | 'COUNTER_SALE'
   | 'RETURN'
+  | 'MANUAL_EXIT'
   | 'DAMAGE'
   | 'ADJUSTMENT'
   | 'RESERVATION'
@@ -263,6 +264,52 @@ export interface AdminStockResponse {
   updatedAt: InstantString;
 }
 
+export type InventoryStatus = 'ALL' | 'AVAILABLE' | 'LOW' | 'OUT' | 'INACTIVE';
+export type InventorySort = 'NAME_ASC' | 'QUANTITY_ASC' | 'QUANTITY_DESC' | 'UPDATED_DESC';
+
+export interface InventorySearchQuery {
+  query?: string;
+  categoryId?: UUID;
+  status?: InventoryStatus;
+  sort?: InventorySort;
+  page?: number;
+  size?: number;
+}
+
+export interface AdminInventoryItemResponse {
+  stockId: UUID;
+  productId: UUID;
+  productName: string;
+  categoryId: UUID;
+  categoryName: string;
+  productActive: boolean;
+  productPrice: Decimal;
+  promotionalPrice: Decimal | null;
+  variantId: UUID;
+  sku: string;
+  color: string;
+  size: string;
+  barcode: string | null;
+  variantActive: boolean;
+  variantPrice: Decimal | null;
+  imageUrl: string | null;
+  quantity: number;
+  reservedQuantity: number;
+  availableQuantity: number;
+  minimumStock: number;
+  lowStock: boolean;
+  updatedAt: InstantString;
+  lastMovementAt: InstantString | null;
+}
+
+export interface AdminInventorySummaryResponse {
+  physicalQuantity: number;
+  reservedQuantity: number;
+  totalVariants: number;
+  lowStockVariants: number;
+  outOfStockVariants: number;
+}
+
 export interface AdminMovementResponse {
   id: UUID;
   productVariantId: UUID;
@@ -291,6 +338,8 @@ export interface MovementSearchQuery {
 }
 
 export interface StockMovementRequest {
+  requestId: UUID;
+  expectedUpdatedAt: InstantString;
   productVariantId: UUID;
   type: StockMovementType;
   quantity: number;
@@ -300,6 +349,8 @@ export interface StockMovementRequest {
 }
 
 export interface StockAdjustmentRequest {
+  requestId: UUID;
+  expectedUpdatedAt: InstantString;
   productVariantId: UUID;
   targetQuantity: number;
   reason: string;
@@ -307,6 +358,7 @@ export interface StockAdjustmentRequest {
 
 export interface UpdateMinimumStockRequest {
   minimumStock: number;
+  expectedUpdatedAt: InstantString;
 }
 
 export interface AdminLabelResponse {
@@ -328,8 +380,12 @@ export interface LabelPrintDataResponse {
   barcode: string;
   productId: UUID;
   productName: string;
+  categoryId: UUID;
+  categoryName: string;
   productVariantId: UUID;
   sku: string;
   color: string;
   size: string;
+  variantBarcode: string | null;
+  effectivePrice: Decimal;
 }

@@ -113,7 +113,7 @@ V202609010920__identity_create_security_tables.sql
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
 | `catalog.category` | id, name, description, parent_id, active, created_at, updated_at | PK; self-FK RESTRICT; check self-parent; unique sibling name case-insensitive; idx parent/active |
-| `catalog.product` | id, category_id, name, description, brand, price, promotional_price, active, featured, version, created_at, updated_at | FK category; checks money; idx category/status/name; optimistic version |
+| `catalog.product` | id, category_id, name, description, brand, price, promotional_price, active, featured, version, created_at, updated_at | FK category; checks money; idx category/status/name; índice parcial `(created_at DESC, id ASC) WHERE active`; optimistic version |
 | `catalog.product_variant` | id, product_id, sku, color, size, barcode, cost, price, active, version | FK product; unique sku; unique barcode quando não nulo; checks money; idx product/status |
 | `catalog.product_image` | id, product_id, url, position, is_primary | FK product; unique product/position; partial unique primary; checks |
 | `catalog.stock` | id, product_variant_id, quantity, reserved_quantity, minimum_stock, updated_at | unique FK variant; checks `>=0` e reserved<=quantity |
@@ -270,6 +270,10 @@ Criar índice quando atende query/caminho conhecido:
 - `(product_variant_id, created_at)` para movimentos;
 - unique normalizado para email/SKU/code;
 - índices parciais de principal/ativo quando úteis.
+
+A consulta pública de lançamentos usa `ix_catalog_product_active_created_at`, criado pela migration
+`V202609081300__catalog_add_new_arrivals_index.sql`, para sustentar o filtro de Product ativo, o corte temporal,
+a ordenação `created_at DESC, id ASC` e o limite aplicado no banco.
 
 Evitar:
 

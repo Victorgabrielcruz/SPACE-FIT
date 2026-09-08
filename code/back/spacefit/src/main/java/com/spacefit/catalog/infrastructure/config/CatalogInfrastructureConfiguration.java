@@ -3,6 +3,7 @@ package com.spacefit.catalog.infrastructure.config;
 import com.spacefit.catalog.application.CatalogQueryService;
 import com.spacefit.catalog.application.CategoryApplicationService;
 import com.spacefit.catalog.application.InventoryApplicationService;
+import com.spacefit.catalog.application.InventoryQueryService;
 import com.spacefit.catalog.application.LabelApplicationService;
 import com.spacefit.catalog.application.ProductApplicationService;
 import com.spacefit.catalog.application.StockReservationApplicationService;
@@ -12,6 +13,7 @@ import com.spacefit.catalog.application.port.CatalogEventIdGenerator;
 import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.CategoryRepository;
 import com.spacefit.catalog.application.port.LabelRepository;
+import com.spacefit.catalog.application.port.InventoryQueryRepository;
 import com.spacefit.catalog.application.port.LabelSequence;
 import com.spacefit.catalog.application.port.ProductRepository;
 import com.spacefit.catalog.application.port.StockMovementRepository;
@@ -54,6 +56,11 @@ public class CatalogInfrastructureConfiguration {
 			CategoryRepository categories, StockRepository stocks, CatalogIdGenerator ids,
 			CatalogEventPublisher events, CatalogSecurityContext security, Clock clock) {
 		return new ProductApplicationService(products, categories, stocks, ids, events, security, clock);
+	}
+
+	@Bean
+	InventoryQueryService inventoryQueryService(InventoryQueryRepository inventory) {
+		return new InventoryQueryService(inventory);
 	}
 
 	@Bean

@@ -1,52 +1,102 @@
-import type { AdminCategoryResponse, AdminProductResponse, AdminStockResponse } from '@space-fit/contracts';
+import type {
+  AdminCategoryResponse,
+  AdminInventoryItemResponse,
+  AdminInventorySummaryResponse,
+  InventorySearchQuery,
+  PageResponse,
+} from '@space-fit/contracts';
 import { api } from '../../app/providers/api';
 import type { InventoryItem } from './stock-model';
 
 const PRODUCT_PAGE_SIZE = 100;
-const STOCK_BATCH_SIZE = 500;
-
 export interface InventorySnapshot {
   items: InventoryItem[];
   categories: AdminCategoryResponse[];
 }
 
-async function allProducts(signal?: AbortSignal): Promise<AdminProductResponse[]> {
-  const first = await api.admin.listProducts({ page: 0, size: PRODUCT_PAGE_SIZE, sortBy: 'NAME' }, signal);
-  const products = [...first.content];
+function toItem(value: AdminInventoryItemResponse): InventoryItem {
+  return {
+    id: value.variantId,
+    product: {
+      id: value.productId,
+      categoryId: value.categoryId,
+      name: value.productName,
+      description: null,
+      brand: null,
+      price: value.productPrice,
+      promotionalPrice: value.promotionalPrice,
+      tags: [],
+      active: value.productActive,
+      featured: false,
+      createdAt: value.updatedAt,
+      updatedAt: value.updatedAt,
+      version: 0,
+      variants: [],
+      images: [],
+    },
+    variant: {
+      id: value.variantId,
+      productId: value.productId,
+      sku: value.sku,
+      color: value.color,
+      size: value.size,
+      barcode: value.barcode,
+      cost: 0,
+      price: value.variantPrice,
+      active: value.variantActive,
+      version: 0,
+    },
+    stock: {
+      id: value.stockId,
+      productVariantId: value.variantId,
+      quantity: value.quantity,
+      reservedQuantity: value.reservedQuantity,
+      availableQuantity: value.availableQuantity,
+      minimumStock: value.minimumStock,
+      lowStock: value.lowStock,
+      updatedAt: value.updatedAt,
+    },
+    imageUrl: value.imageUrl,
+    lastMovementAt: value.lastMovementAt,
+  };
+}
+
+async function allInventory(signal?: AbortSignal): Promise<InventoryItem[]> {
+  const first = await api.admin.listInventory({ page: 0, size: PRODUCT_PAGE_SIZE }, signal);
+  const items = first.content.map(toItem);
   for (let page = 1; page < first.totalPages; page += 1) {
-    const response = await api.admin.listProducts(
-      { page, size: PRODUCT_PAGE_SIZE, sortBy: 'NAME' },
-      signal,
-    );
-    products.push(...response.content);
+    const response = await api.admin.listInventory({ page, size: PRODUCT_PAGE_SIZE }, signal);
+    items.push(...response.content.map(toItem));
   }
-  return products;
+  return items;
 }
 
 export const inventoryRepository = {
   async getSnapshot(signal?: AbortSignal): Promise<InventorySnapshot> {
-    const [products, categories] = await Promise.all([
-      allProducts(signal),
+    const [items, categories] = await Promise.all([
+      allInventory(signal),
       api.admin.listCategories(signal),
     ]);
-    const variants = products.flatMap((product) =>
-      product.variants.map((variant) => ({ product, variant })),
-    );
-    const stocks: AdminStockResponse[] = [];
-    for (let start = 0; start < variants.length; start += STOCK_BATCH_SIZE) {
-      const ids = variants.slice(start, start + STOCK_BATCH_SIZE).map(({ variant }) => variant.id);
-      if (ids.length) stocks.push(...(await api.admin.listStocks(ids, signal)));
-    }
-    const byVariant = new Map(stocks.map((stock) => [stock.productVariantId, stock]));
-    return {
-      categories,
-      items: variants.map(({ product, variant }) => ({
-        id: variant.id,
-        product,
-        variant,
-        stock: byVariant.get(variant.id) ?? null,
-        imageUrl: product.images.find((image) => image.primary)?.url ?? product.images[0]?.url ?? null,
-      })),
-    };
+    return { categories, items };
+  },
+
+  async getPage(
+    query: InventorySearchQuery,
+    signal?: AbortSignal,
+  ): Promise<{
+    page: PageResponse<InventoryItem>;
+    summary: AdminInventorySummaryResponse;
+    categories: AdminCategoryResponse[];
+  }> {
+    const [page, summary, categories] = await Promise.all([
+      api.admin.listInventory(query, signal),
+      api.admin.getInventorySummary(signal),
+      api.admin.listCategories(signal),
+    ]);
+    return { page: { ...page, content: page.content.map(toItem) }, summary, categories };
+  },
+
+  async getItem(variantId: string, signal?: AbortSignal): Promise<InventoryItem> {
+    return toItem(await api.admin.getInventoryItem(variantId, signal));
   },
 };

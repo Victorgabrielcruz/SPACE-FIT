@@ -5,6 +5,7 @@ public enum StockMovementType {
 	ONLINE_SALE,
 	COUNTER_SALE,
 	RETURN,
+	MANUAL_EXIT,
 	DAMAGE,
 	ADJUSTMENT,
 	RESERVATION,

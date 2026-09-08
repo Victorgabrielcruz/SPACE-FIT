@@ -1,5 +1,6 @@
 package com.spacefit.catalog.api.publiccatalog;
 
+import com.spacefit.catalog.StorefrontVariantView;
 import com.spacefit.catalog.application.model.VariantView;
 
 import java.math.BigDecimal;
@@ -11,5 +12,10 @@ public record PublicVariantResponse(UUID id, String sku, String color, String si
 	static PublicVariantResponse from(VariantView view, BigDecimal productPrice) {
 		return new PublicVariantResponse(view.id(), view.sku(), view.color(), view.size(),
 				view.barcode(), view.price() == null ? productPrice : view.price());
+	}
+
+	static PublicVariantResponse from(StorefrontVariantView view) {
+		return new PublicVariantResponse(view.id(), view.sku(), view.color(), view.size(),
+				view.barcode(), view.price());
 	}
 }

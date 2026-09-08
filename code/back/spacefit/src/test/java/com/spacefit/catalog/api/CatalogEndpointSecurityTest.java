@@ -4,6 +4,7 @@ import com.spacefit.catalog.api.admin.AdminProductController;
 import com.spacefit.catalog.api.admin.AdminStockController;
 import com.spacefit.catalog.application.CatalogQueryService;
 import com.spacefit.catalog.application.InventoryApplicationService;
+import com.spacefit.catalog.application.InventoryQueryService;
 import com.spacefit.catalog.application.ProductApplicationService;
 import com.spacefit.catalog.application.model.MovementView;
 import com.spacefit.catalog.domain.stock.StockMovementType;
@@ -77,11 +78,13 @@ class CatalogEndpointSecurityTest {
 	@Test
 	void customerCannotCreateStockMovementsOrAdjustments() throws Exception {
 		String movement = """
-				{"productVariantId":"4b57e4a8-d8be-4dc4-bbf6-e4ebd5a79a43",
+				{"requestId":"9a5f02fd-2938-4ee7-8929-d28133fa18a1","expectedUpdatedAt":"2026-09-08T10:00:00Z",
+				 "productVariantId":"4b57e4a8-d8be-4dc4-bbf6-e4ebd5a79a43",
 				 "type":"ENTRY","quantity":10}
 				""";
 		String adjustment = """
-				{"productVariantId":"4b57e4a8-d8be-4dc4-bbf6-e4ebd5a79a43",
+				{"requestId":"9a5f02fd-2938-4ee7-8929-d28133fa18a2","expectedUpdatedAt":"2026-09-08T10:00:00Z",
+				 "productVariantId":"4b57e4a8-d8be-4dc4-bbf6-e4ebd5a79a43",
 				 "targetQuantity":10,"reason":"Contagem fisica"}
 				""";
 
@@ -97,11 +100,14 @@ class CatalogEndpointSecurityTest {
 	@Test
 	void ownerWithStockAdjustPermissionCanAdjustStock() throws Exception {
 		UUID movementId = UUID.randomUUID();
-		when(inventory.adjust(VARIANT_ID, 10, "Contagem fisica")).thenReturn(new MovementView(
+		UUID requestId = UUID.fromString("9a5f02fd-2938-4ee7-8929-d28133fa18a2");
+		java.time.Instant expected = java.time.Instant.parse("2026-09-08T10:00:00Z");
+		when(inventory.adjust(requestId, expected, VARIANT_ID, 10, "Contagem fisica")).thenReturn(new MovementView(
 				movementId, VARIANT_ID, StockMovementType.ADJUSTMENT, 10, 0, 10, 0, 0,
 				null, null, "Contagem fisica", UUID.randomUUID(), java.time.Instant.now()));
 		String adjustment = """
-				{"productVariantId":"4b57e4a8-d8be-4dc4-bbf6-e4ebd5a79a43",
+				{"requestId":"9a5f02fd-2938-4ee7-8929-d28133fa18a2","expectedUpdatedAt":"2026-09-08T10:00:00Z",
+				 "productVariantId":"4b57e4a8-d8be-4dc4-bbf6-e4ebd5a79a43",
 				 "targetQuantity":10,"reason":"Contagem fisica"}
 				""";
 
@@ -109,7 +115,7 @@ class CatalogEndpointSecurityTest {
 				.with(user("owner").authorities(new SimpleGrantedAuthority("STOCK_ADJUST")))
 				.contentType(MediaType.APPLICATION_JSON).content(adjustment))
 				.andExpect(status().isCreated());
-		verify(inventory).adjust(VARIANT_ID, 10, "Contagem fisica");
+		verify(inventory).adjust(requestId, expected, VARIANT_ID, 10, "Contagem fisica");
 	}
 
 	private static RequestPostProcessor customer() {
@@ -133,6 +139,7 @@ class CatalogEndpointSecurityTest {
 
 		@Bean ProductApplicationService productApplicationService() { return PRODUCTS; }
 		@Bean InventoryApplicationService inventoryApplicationService() { return INVENTORY; }
+		@Bean InventoryQueryService inventoryQueryService() { return mock(InventoryQueryService.class); }
 		@Bean CatalogQueryService catalogQueryService() { return mock(CatalogQueryService.class); }
 	}
 }

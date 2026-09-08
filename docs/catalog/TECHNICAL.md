@@ -32,6 +32,7 @@ O módulo `catalog` é a fonte de verdade para catálogo comercial, identificaç
 ```text
 com.spacefit.catalog
 ├── CatalogQueryApi
+├── CatalogStorefrontApi
 ├── CatalogInventoryApi
 ├── CatalogSalesApi
 ├── events
@@ -310,7 +311,9 @@ Add/Update/Reorder/SetPrimary/Remove Image; Generate/Get/Find/Activate/Deactivat
 
 ### Inventory
 
-AddStock, ReturnStock, RecordDamage, AdjustStock, UpdateMinimumStock, GetStock, ListLowStock, ListMovements; Reserve/Consume/Release por referência; ConsumeCounterSale.
+AddStock, ReturnStock, ManualExit, RecordDamage, AdjustStock, UpdateMinimumStock, GetStock,
+SearchInventory, GetInventorySummary, ListMovements; Reserve/Consume/Release por referência;
+ConsumeCounterSale. A busca administrativa aplica pesquisa, status, ordenação, paginação e árvore de categorias no servidor.
 
 ## 15. APIs públicas internas
 
@@ -319,6 +322,15 @@ AddStock, ReturnStock, RecordDamage, AdjustStock, UpdateMinimumStock, GetStock, 
 - `quoteVariants(Collection<CatalogItemRequest>)`: batch para Cart/Order com preço efetivo e disponibilidade, sem custo;
 - `getProduct/findVariant`: projeções imutáveis sem entities ou estado de persistência;
 - `lowStock`: projeção pública de leitura usada por Reporting, sem acesso a repository.
+
+### `CatalogStorefrontApi`
+
+- `getNewArrivals(int limit, Instant referenceTime)`: seleciona produtos publicáveis e vendáveis por janela
+  móvel de 7, 30 ou 90 dias, com fallback final para os mais recentes;
+- retorna `NewArrivalsView`, `NewArrivalsSelectionWindow` e projeções imutáveis de produto, variante e imagem;
+- o contrato não expõe entities, repositories, custo, estoque físico, reservado ou disponibilidade numérica;
+- a janela só é ampliada quando a consulta corrente está vazia, nunca para completar o limite;
+- ordenação determinística: `createdAt DESC`, `id ASC`.
 
 ### `CatalogInventoryApi`
 
@@ -348,7 +360,12 @@ eventos/outbox produzidos dentro da transação do catálogo.
 | `GET /api/v1/categories/tree` | árvore ativa |
 | `GET /api/v1/categories/{categoryId}` | detalhe ativo |
 | `GET /api/v1/products` | produtos ativos paginados/filtros |
+| `GET /api/v1/products/new-arrivals?limit=8` | lançamentos vendáveis com fallback 7/30/90/latest |
 | `GET /api/v1/products/{productId}` | produto ativo, variants/images |
+
+O limite de lançamentos é opcional, padrão 8, mínimo 1 e máximo 24. Valor inválido retorna `400`;
+catálogo vazio retorna `200` com `products: []`. O controller obtém o instante atual do `Clock` UTC injetado,
+sem permitir que o cliente controle `referenceTime`, título ou janela selecionada.
 
 ### Admin Category/Product/Variant
 
@@ -383,12 +400,18 @@ Todos mutáveis exigem IMAGE_MANAGE.
 
 | Método/URL | Permission | Objetivo |
 |---|---|---|
+| `GET /api/v1/admin/stock` | STOCK_READ | visão consolidada, filtros e paginação server-side |
+| `GET /api/v1/admin/stock/summary` | STOCK_READ | indicadores globais |
+| `GET /api/v1/admin/stock/items/{variantId}` | STOCK_READ | detalhe consolidado da variante |
 | `GET /api/v1/admin/stock/variants/{variantId}` | STOCK_READ | estado |
 | `GET /api/v1/admin/stock/low` | STOCK_READ | baixo estoque |
 | `GET /api/v1/admin/stock/movements` | STOCK_MOVEMENT_READ | histórico filtrável |
-| `POST /api/v1/admin/stock/movements` | STOCK_ENTRY/STOCK_EXIT conforme tipo | ENTRY/RETURN/DAMAGE |
+| `POST /api/v1/admin/stock/movements` | STOCK_ENTRY/STOCK_EXIT conforme tipo | ENTRY/RETURN/MANUAL_EXIT/DAMAGE |
 | `POST /api/v1/admin/stock/adjustments` | STOCK_ADJUST | target + reason |
-| `PATCH /api/v1/admin/stock/variants/{variantId}/minimum` | STOCK_ADJUST | mínimo |
+| `PATCH /api/v1/admin/stock/variants/{variantId}/minimum` | STOCK_ADJUST | mínimo com verificação de concorrência |
+
+Movimentações administrativas recebem `requestId` idempotente e `expectedUpdatedAt`. Quantidades são sempre
+positivas; o tipo define o sinal. Conflito de versão ou reutilização divergente da chave retorna `409`.
 
 Reservar/consumir/liberar ONLINE e COUNTER_SALE não têm endpoint público genérico; são APIs internas.
 
@@ -401,6 +424,10 @@ Reservar/consumir/liberar ONLINE e COUNTER_SALE não têm endpoint público gen�
 - `GET /api/v1/admin/labels/by-barcode/{barcode}`;
 - `PATCH /api/v1/admin/labels/{id}/status`;
 - `GET /api/v1/admin/labels/{id}/print-data`.
+- `GET /api/v1/admin/labels/print-data?labelId=...` (lote de até 100).
+
+O barcode da etiqueta preserva o código interno `SF-*` e é renderizado em Code 128; o barcode cadastrado da variante
+é retornado separadamente e nunca é substituído ou recalculado.
 
 ## 17. DTOs
 
@@ -411,6 +438,11 @@ Responses públicos omitem cost, stock interno, inactive e audit. Admin response
 ## 18. Repositories/transações/concorrência
 
 Repositories internos por aggregate. Catalog query usa specifications/projections batch e evita N+1.
+
+A consulta de lançamentos usa CTE recursiva para validar toda a hierarquia de Category, `EXISTS` sobre Variant/Stock
+com `quantity - reserved_quantity > 0`, `LIMIT` e ordenação no PostgreSQL. A mesma instrução retorna a projeção
+pública com variantes ativas, imagens e tags, agrupada pelo adapter sem consultas adicionais. Cada fallback executa
+no máximo uma consulta e a próxima janela somente é tentada quando a anterior não retorna produto.
 
 - Product edit usa optimistic version;
 - category move bloqueia nós/cadeia ou advisory lock transacional e revalida;
@@ -453,6 +485,8 @@ Schema/tabelas completos em DATABASE.md. Pontos obrigatórios:
 - immutable movement indexes;
 - label sequence/uniques;
 - `ddl-auto=validate`.
+- índice parcial `ix_catalog_product_active_created_at` em `(created_at DESC, id ASC) WHERE active = TRUE`
+  sustenta a seleção limitada de lançamentos sem duplicar os índices de busca existentes.
 
 ## 23. Testes
 
@@ -469,6 +503,8 @@ Schema/tabelas completos em DATABASE.md. Pontos obrigatórios:
 - CUSTOMER admin 403, OWNER adjustment/audit;
 - public nunca retorna inactive/cost;
 - repository/controller/integration/Testcontainers/Modulith/registry.
+- lançamentos: limites exatos, fallback 7/30/90/latest, ordenação/desempate, filtros de publicação e
+  vendabilidade, estoque reservado, deduplicação, limite REST, contrato público e ausência de N+1.
 
 ## 24. Decisões/evoluções
 

@@ -2,6 +2,10 @@ package com.spacefit.catalog.api.admin;
 
 import com.spacefit.catalog.api.common.PageResponse;
 import com.spacefit.catalog.application.InventoryApplicationService;
+import com.spacefit.catalog.application.InventoryQueryService;
+import com.spacefit.catalog.application.model.InventorySearchCriteria;
+import com.spacefit.catalog.application.model.InventorySort;
+import com.spacefit.catalog.application.model.InventoryStatus;
 import com.spacefit.catalog.application.model.MovementSearchCriteria;
 import com.spacefit.catalog.application.model.PageRequest;
 import com.spacefit.catalog.domain.stock.StockMovementType;
@@ -33,8 +37,36 @@ import java.util.UUID;
 public class AdminStockController {
 
 	private final InventoryApplicationService inventory;
-	public AdminStockController(InventoryApplicationService inventory) {
+	private final InventoryQueryService queries;
+
+	public AdminStockController(InventoryApplicationService inventory, InventoryQueryService queries) {
 		this.inventory = inventory;
+		this.queries = queries;
+	}
+
+	@GetMapping
+	@PreAuthorize("hasAuthority('STOCK_READ')")
+	public PageResponse<AdminInventoryItemResponse> search(
+			@RequestParam(required = false) @Size(max = 200) String query,
+			@RequestParam(required = false) UUID categoryId,
+			@RequestParam(defaultValue = "ALL") InventoryStatus status,
+			@RequestParam(defaultValue = "NAME_ASC") InventorySort sort,
+			@RequestParam(defaultValue = "0") @Min(0) int page,
+			@RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+		return PageResponse.from(queries.search(new InventorySearchCriteria(query, categoryId, status, sort),
+				new PageRequest(page, size)), AdminInventoryItemResponse::from);
+	}
+
+	@GetMapping("/summary")
+	@PreAuthorize("hasAuthority('STOCK_READ')")
+	public AdminInventorySummaryResponse summary() {
+		return AdminInventorySummaryResponse.from(queries.summary());
+	}
+
+	@GetMapping("/items/{variantId}")
+	@PreAuthorize("hasAuthority('STOCK_READ')")
+	public AdminInventoryItemResponse item(@PathVariable UUID variantId) {
+		return AdminInventoryItemResponse.from(queries.get(variantId));
 	}
 
 	@GetMapping("/variants/{variantId}")
@@ -75,10 +107,12 @@ public class AdminStockController {
 	@ResponseStatus(HttpStatus.CREATED)
 	@PreAuthorize("((#request.type == T(com.spacefit.catalog.domain.stock.StockMovementType).ENTRY || "
 			+ "#request.type == T(com.spacefit.catalog.domain.stock.StockMovementType).RETURN) && "
-			+ "hasAuthority('STOCK_ENTRY')) || (#request.type == "
-			+ "T(com.spacefit.catalog.domain.stock.StockMovementType).DAMAGE && hasAuthority('STOCK_EXIT'))")
+			+ "hasAuthority('STOCK_ENTRY')) || ((#request.type == "
+			+ "T(com.spacefit.catalog.domain.stock.StockMovementType).DAMAGE || #request.type == "
+			+ "T(com.spacefit.catalog.domain.stock.StockMovementType).MANUAL_EXIT) && hasAuthority('STOCK_EXIT'))")
 	public AdminMovementResponse record(@Valid @RequestBody StockMovementRequest request) {
-		return AdminMovementResponse.from(inventory.record(request.productVariantId(), request.type(),
+		return AdminMovementResponse.from(inventory.record(request.requestId(), request.expectedUpdatedAt(),
+				request.productVariantId(), request.type(),
 				request.quantity(), request.referenceType(), request.referenceId(), request.reason()));
 	}
 
@@ -86,7 +120,8 @@ public class AdminStockController {
 	@ResponseStatus(HttpStatus.CREATED)
 	@PreAuthorize("hasAuthority('STOCK_ADJUST')")
 	public AdminMovementResponse adjust(@Valid @RequestBody StockAdjustmentRequest request) {
-		return AdminMovementResponse.from(inventory.adjust(request.productVariantId(), request.targetQuantity(),
+		return AdminMovementResponse.from(inventory.adjust(request.requestId(), request.expectedUpdatedAt(),
+				request.productVariantId(), request.targetQuantity(),
 				request.reason()));
 	}
 
@@ -94,7 +129,8 @@ public class AdminStockController {
 	@PreAuthorize("hasAuthority('STOCK_ADJUST')")
 	public AdminStockResponse minimum(@PathVariable UUID variantId,
 			@Valid @RequestBody UpdateMinimumStockRequest request) {
-		return AdminStockResponse.from(inventory.updateMinimum(variantId, request.minimumStock()));
+		return AdminStockResponse.from(inventory.updateMinimum(variantId, request.minimumStock(),
+				request.expectedUpdatedAt()));
 	}
 
 }

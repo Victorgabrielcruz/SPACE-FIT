@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.time.Instant;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -32,12 +33,12 @@ class CatalogRequestValidationTest {
 
 	@Test
 	void validatesInventoryRequestsWithoutAcceptingActorFromTheClient() {
-		assertFields(new StockMovementRequest(null, null, 0, "x".repeat(81), null, "x".repeat(501)),
-				"productVariantId", "type", "quantity", "referenceType", "reason");
-		assertFields(new StockAdjustmentRequest(null, -1, " "),
-				"productVariantId", "targetQuantity", "reason");
-		assertTrue(validator.validate(new StockMovementRequest(UUID.randomUUID(), StockMovementType.ENTRY,
-				10, null, null, null)).isEmpty());
+		assertFields(new StockMovementRequest(null, null, null, null, 0, "x".repeat(81), null, "x".repeat(501)),
+				"requestId", "expectedUpdatedAt", "productVariantId", "type", "quantity", "referenceType", "reason");
+		assertFields(new StockAdjustmentRequest(null, null, null, -1, " "),
+				"requestId", "expectedUpdatedAt", "productVariantId", "targetQuantity", "reason");
+		assertTrue(validator.validate(new StockMovementRequest(UUID.randomUUID(), Instant.now(), UUID.randomUUID(),
+				StockMovementType.ENTRY, 10, null, null, null)).isEmpty());
 	}
 
 	private void assertFields(Object request, String... expectedFields) {

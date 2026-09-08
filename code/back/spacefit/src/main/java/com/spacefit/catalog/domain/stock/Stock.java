@@ -36,8 +36,12 @@ public final class Stock {
 	}
 
 	public StockMovement entry(UUID movementId, long amount, UUID actorId, Instant now) {
+		return entry(movementId, amount, null, actorId, now);
+	}
+
+	public StockMovement entry(UUID movementId, long amount, String reason, UUID actorId, Instant now) {
 		return change(movementId, StockMovementType.ENTRY, amount,
-				add(quantity, amount), reservedQuantity, null, null, actorId, now);
+				add(quantity, amount), reservedQuantity, null, reason, actorId, now);
 	}
 
 	public StockMovement returnStock(UUID movementId, long amount, StockReference reference,
@@ -51,6 +55,13 @@ public final class Stock {
 			UUID actorId, Instant now) {
 		requireAvailable(amount);
 		return change(movementId, StockMovementType.DAMAGE, amount,
+				quantity - amount, reservedQuantity, null, reason, actorId, now);
+	}
+
+	public StockMovement manualExit(UUID movementId, long amount, String reason,
+			UUID actorId, Instant now) {
+		requireAvailable(amount);
+		return change(movementId, StockMovementType.MANUAL_EXIT, amount,
 				quantity - amount, reservedQuantity, null, reason, actorId, now);
 	}
 

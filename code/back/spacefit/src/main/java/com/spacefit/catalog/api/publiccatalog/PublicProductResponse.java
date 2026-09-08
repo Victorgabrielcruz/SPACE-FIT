@@ -1,5 +1,6 @@
 package com.spacefit.catalog.api.publiccatalog;
 
+import com.spacefit.catalog.StorefrontProductView;
 import com.spacefit.catalog.application.model.ProductView;
 
 import java.math.BigDecimal;
@@ -22,6 +23,13 @@ public record PublicProductResponse(UUID id, UUID categoryId, String name, Strin
 				view.price(), view.promotionalPrice(), view.featured(), view.tags(),
 				view.variants().stream().filter(variant -> variant.active())
 						.map(variant -> PublicVariantResponse.from(variant, effectiveProductPrice)).toList(),
+				view.images().stream().map(PublicImageResponse::from).toList());
+	}
+
+	static PublicProductResponse from(StorefrontProductView view) {
+		return new PublicProductResponse(view.id(), view.categoryId(), view.name(), view.description(), view.brand(),
+				view.price(), view.promotionalPrice(), view.featured(), view.tags(),
+				view.variants().stream().map(PublicVariantResponse::from).toList(),
 				view.images().stream().map(PublicImageResponse::from).toList());
 	}
 }

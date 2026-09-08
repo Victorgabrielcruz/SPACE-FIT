@@ -5,6 +5,7 @@ import com.spacefit.catalog.application.port.CatalogEventPublisher;
 import com.spacefit.catalog.application.port.StockMovementRepository;
 import com.spacefit.catalog.application.port.StockRepository;
 import com.spacefit.catalog.application.port.CatalogSecurityContext;
+import com.spacefit.catalog.domain.CatalogConflictException;
 import com.spacefit.catalog.domain.DomainValidationException;
 import com.spacefit.catalog.domain.stock.Stock;
 import com.spacefit.catalog.domain.stock.StockMovement;
@@ -23,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -59,11 +61,13 @@ class InventoryApplicationServiceTest {
 	@Test
 	void rejectsReservationAndSaleThroughAdministrativeMovementMethod() {
 		StockRepository stocks = mock(StockRepository.class);
+		CatalogIdGenerator ids = mock(CatalogIdGenerator.class);
 		Stock stock = Stock.create(UUID.randomUUID(), UUID.randomUUID(), NOW);
 		when(stocks.findByVariantIdForUpdate(stock.productVariantId())).thenReturn(Optional.of(stock));
+		when(ids.generate()).thenReturn(UUID.randomUUID());
 
 		assertThrows(DomainValidationException.class, () -> service(stocks,
-				mock(StockMovementRepository.class), mock(CatalogIdGenerator.class)).record(
+				mock(StockMovementRepository.class), ids).record(
 				stock.productVariantId(), StockMovementType.ONLINE_SALE, 1,
 				"ORDER", UUID.randomUUID(), null));
 	}
@@ -93,6 +97,40 @@ class InventoryApplicationServiceTest {
 		verify(security).audit("STOCK_ADJUSTED", "STOCK", stock.id(), Map.of(
 				"reason", "Contagem", "previousQuantity", "5", "newQuantity", "3",
 				"productVariantId", stock.productVariantId().toString()));
+	}
+
+	@Test
+	void returnsTheOriginalMovementForAnEquivalentIdempotentRetry() {
+		StockRepository stocks = mock(StockRepository.class);
+		StockMovementRepository movements = mock(StockMovementRepository.class);
+		UUID requestId = UUID.randomUUID();
+		UUID variantId = UUID.randomUUID();
+		UUID actorId = UUID.randomUUID();
+		Stock existingStock = Stock.create(UUID.randomUUID(), variantId, NOW);
+		StockMovement existing = existingStock.entry(requestId, 4, "Nota fiscal 12", actorId,
+				NOW.plusSeconds(1));
+		when(movements.findById(requestId)).thenReturn(Optional.of(existing));
+
+		var result = service(stocks, movements, mock(CatalogIdGenerator.class)).record(requestId,
+				NOW, variantId, StockMovementType.ENTRY, 4, null, null, " Nota fiscal 12 ");
+
+		assertEquals(requestId, result.id());
+		verify(stocks, never()).findByVariantIdForUpdate(any());
+		verify(movements, never()).save(any());
+	}
+
+	@Test
+	void rejectsAChangeBasedOnAnOutdatedStockSnapshot() {
+		StockRepository stocks = mock(StockRepository.class);
+		StockMovementRepository movements = mock(StockMovementRepository.class);
+		Stock stock = Stock.create(UUID.randomUUID(), UUID.randomUUID(), NOW);
+		when(stocks.findByVariantIdForUpdate(stock.productVariantId())).thenReturn(Optional.of(stock));
+
+		assertThrows(CatalogConflictException.class, () -> service(stocks, movements,
+				mock(CatalogIdGenerator.class)).record(UUID.randomUUID(), NOW.minusSeconds(1),
+				stock.productVariantId(), StockMovementType.ENTRY, 1, null, null, null));
+		verify(stocks, never()).save(any());
+		verify(movements, never()).save(any());
 	}
 
 	private static InventoryApplicationService service(StockRepository stocks,

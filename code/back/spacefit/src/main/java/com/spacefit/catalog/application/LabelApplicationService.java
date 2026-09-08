@@ -16,6 +16,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import java.time.Clock;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.List;
 
 public class LabelApplicationService {
 
@@ -97,7 +98,15 @@ public class LabelApplicationService {
 		Product product = productByVariant(label.productVariantId());
 		ProductVariant variant = product.variant(label.productVariantId());
 		return new LabelPrintData(label.id(), label.code().value(), label.barcode(), product.id(),
-				product.name(), variant.id(), variant.sku(), variant.color(), variant.size());
+				product.name(), product.categoryId(), product.category().name(), variant.id(), variant.sku(),
+				variant.color(), variant.size(), variant.barcode(), product.effectivePrice(variant.id()));
+	}
+
+	@Transactional(readOnly = true)
+	@PreAuthorize(CatalogPermissions.HAS_CATALOG_READ)
+	public List<LabelPrintData> printData(List<UUID> labelIds) {
+		Objects.requireNonNull(labelIds, "Label ids are required");
+		return labelIds.stream().distinct().map(this::printData).toList();
 	}
 
 	private Label label(UUID id) {

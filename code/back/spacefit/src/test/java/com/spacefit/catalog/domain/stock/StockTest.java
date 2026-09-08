@@ -65,6 +65,24 @@ class StockTest {
 	}
 
 	@Test
+	void manualExitUsesAvailableStockAndRequiresAReason() {
+		Stock stock = stocked(5);
+		stock.reserve(UUID.randomUUID(), 3, new StockReference("ORDER", UUID.randomUUID()),
+				ACTOR, NOW.plusSeconds(2));
+
+		assertThrows(InsufficientStockException.class, () -> stock.manualExit(UUID.randomUUID(), 3,
+				"Uso interno", ACTOR, NOW.plusSeconds(3)));
+		assertThrows(DomainValidationException.class, () -> stock.manualExit(UUID.randomUUID(), 1,
+				null, ACTOR, NOW.plusSeconds(3)));
+		StockMovement movement = stock.manualExit(UUID.randomUUID(), 2, "Uso interno", ACTOR,
+				NOW.plusSeconds(3));
+
+		assertEquals(StockMovementType.MANUAL_EXIT, movement.type());
+		assertEquals(3, stock.quantity());
+		assertEquals(3, stock.reservedQuantity());
+	}
+
+	@Test
 	void damageAndCounterSaleCreateTheExpectedSnapshots() {
 		Stock damaged = stocked(5);
 		StockMovement damage = damaged.recordDamage(UUID.randomUUID(), 2, "Avaria", ACTOR,
