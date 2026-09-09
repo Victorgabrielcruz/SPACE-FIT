@@ -89,8 +89,23 @@ Eventos externalizados são persistidos na outbox na mesma transação da mudan�
 | `ProductCreated` | Catalog | Reporting | EXTERNAL |
 | `ProductActivated` | Catalog | Reporting | EXTERNAL |
 | `ProductDeactivated` | Catalog | Reporting | EXTERNAL |
+| `storefront-content.home-changed` | Storefront Content | invalidação local da Home; CDN/analytics futuro | INTERNAL/RESERVED |
 
 Não é obrigatório haver listener para todo domain event interno; se um evento não tiver consumidor nem valor de auditoria/teste, sua implementação deve ser adiada. `StockReservationFailed` é explicitamente reservado porque uma transação revertida não pode depender da publicação do próprio evento para registrar falha.
+
+### 4.1 Storefront Content Home Changed v1
+
+| Item | Definição |
+|---|---|
+| Publisher | Storefront Content, após mutação editorial persistida |
+| Consumer MVP | listener interno que invalida o cache da Home |
+| Transporte MVP | INTERNAL, `AFTER_COMMIT`; não há outbox, SNS ou SQS |
+| Contrato reservado | `storefront-content.home-changed` v1 para CDN/analytics futuros |
+| Payload externo futuro | `storefrontId`, `aggregateType`, `aggregateId`, `aggregateVersion`, `changedAt`, `correlationId` |
+| Dados proibidos | texto editorial completo, `storageId`, binário de mídia e dados comerciais do Catalog |
+| Idempotência | cache invalidação é idempotente; consumidor externo futuro deduplica por `eventId` |
+
+O evento interno atual é propositalmente mínimo e não é externalizado. A fase `AFTER_COMMIT` garante que rollback não invalida uma projeção pública válida. Storefront Content não consome eventos de Catalog e não cria uma cópia local de produtos ou categorias.
 
 ## 5. Eventos de Customer
 

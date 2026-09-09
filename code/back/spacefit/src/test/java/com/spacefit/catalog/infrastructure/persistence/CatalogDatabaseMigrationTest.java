@@ -59,7 +59,7 @@ class CatalogDatabaseMigrationTest {
 				where table_schema = 'catalog'
 				""", String.class);
 
-		assertEquals(8, migrations);
+		assertEquals(10, migrations);
 		assertEquals(Set.of("category", "product", "product_variant", "product_image",
 				"product_tag", "stock", "stock_reservation", "stock_reservation_item", "stock_movement", "label"),
 				Set.copyOf(tables));
@@ -92,6 +92,17 @@ class CatalogDatabaseMigrationTest {
 		insertImage(productId, 0, true);
 		assertThrows(DataAccessException.class, () -> insertImage(productId, 0, false));
 		assertThrows(DataAccessException.class, () -> insertImage(productId, 1, true));
+	}
+
+	@Test
+	void marksTheFirstExistingVariantAsPrimary() {
+		UUID productId = insertProduct(insertCategory("Variantes", "variantes", null), "Produto", "10.00", null);
+		UUID first = insertVariant(productId, "VARIANTE-01", null, "5.00");
+		UUID second = insertVariant(productId, "VARIANTE-02", null, "5.00");
+
+		jdbc.update("update catalog.product_variant set is_primary = true where id = ?", first);
+		assertThrows(DataAccessException.class,
+				() -> jdbc.update("update catalog.product_variant set is_primary = true where id = ?", second));
 	}
 
 	@Test
@@ -147,6 +158,42 @@ class CatalogDatabaseMigrationTest {
 				() -> jdbc.update("delete from catalog.stock_movement where id = ?", movementId));
 		assertThrows(DataAccessException.class,
 				() -> jdbc.update("update catalog.stock_movement set quantity = 6 where id = ?", movementId));
+	}
+
+	@Test
+	void deletingAProductCascadesToAllVariantOperationalData() {
+		UUID categoryId = insertCategory("Cascata", "cascata", null);
+		UUID productId = insertProduct(categoryId, "Produto em cascata", "10.00", null);
+		UUID variantId = insertVariant(productId, "CASCATA-01", null, "5.00");
+		jdbc.update("""
+				insert into catalog.stock (id, product_variant_id, quantity, reserved_quantity, minimum_stock, updated_at, version)
+				values (?, ?, 1, 0, 0, current_timestamp, 0)
+				""", UUID.randomUUID(), variantId);
+		jdbc.update("""
+				insert into catalog.stock_movement
+				(id, product_variant_id, type, quantity, previous_quantity, new_quantity,
+				 previous_reserved_quantity, new_reserved_quantity, created_at)
+				values (?, ?, 'ENTRY', 1, 0, 1, 0, 0, current_timestamp)
+				""", UUID.randomUUID(), variantId);
+		UUID reservationId = UUID.randomUUID();
+		insertReservation(reservationId, UUID.randomUUID());
+		jdbc.update("""
+				insert into catalog.stock_reservation_item (id, reservation_id, product_variant_id, quantity)
+				values (?, ?, ?, 1)
+				""", UUID.randomUUID(), reservationId, variantId);
+		jdbc.update("""
+				insert into catalog.label (id, product_variant_id, code, barcode, active, created_at)
+				values (?, ?, 'SF-00000002', 'SF-00000002', true, current_timestamp)
+				""", UUID.randomUUID(), variantId);
+
+		jdbc.update("delete from catalog.product where id = ?", productId);
+
+		assertEquals(0, jdbc.queryForObject("select count(*) from catalog.product_variant where id = ?", Integer.class, variantId));
+		assertEquals(0, jdbc.queryForObject("select count(*) from catalog.stock where product_variant_id = ?", Integer.class, variantId));
+		assertEquals(0, jdbc.queryForObject("select count(*) from catalog.stock_movement where product_variant_id = ?", Integer.class, variantId));
+		assertEquals(0, jdbc.queryForObject("select count(*) from catalog.stock_reservation_item where product_variant_id = ?", Integer.class, variantId));
+		assertEquals(0, jdbc.queryForObject("select count(*) from catalog.stock_reservation where id = ?", Integer.class, reservationId));
+		assertEquals(0, jdbc.queryForObject("select count(*) from catalog.label where product_variant_id = ?", Integer.class, variantId));
 	}
 
 	@Test

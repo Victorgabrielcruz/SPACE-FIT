@@ -34,6 +34,7 @@ const navigation: NavigationItem[] = [
     permission: 'USER_MANAGE',
   },
   { to: '/audit', label: 'Auditoria', icon: 'history_toggle_off', permission: 'AUDIT_READ' },
+  { to: '/storefront-content', label: 'Conteúdo da Loja', icon: 'view_quilt', permission: 'STOREFRONT_CONTENT_READ' },
 ];
 
 export function AdminLayout() {
@@ -48,6 +49,7 @@ export function AdminLayout() {
     location.pathname.startsWith('/products') ||
     location.pathname.startsWith('/categories') ||
     stockContext;
+  const storefrontContext = location.pathname.startsWith('/storefront-content');
 
   useEffect(() => {
     if (!open) return;
@@ -92,7 +94,7 @@ export function AdminLayout() {
       >
         <div className="sf-brand">
           <img src={SPACE_FIT_LOGO_URL} alt="SPACE FIT" />
-          <small>{catalogContext ? 'BOUTIQUE BACKOFFICE' : 'BACKOFFICE LUXO'}</small>
+          <small>{catalogContext ? 'BOUTIQUE BACKOFFICE' : storefrontContext ? 'EDITORIAL COMMERCE' : 'BACKOFFICE LUXO'}</small>
         </div>
         <nav>
           {navigation

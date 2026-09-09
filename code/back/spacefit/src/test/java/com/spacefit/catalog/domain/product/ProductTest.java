@@ -116,7 +116,7 @@ class ProductTest {
 	void restoredActiveProductRequiresAnActiveVariant() {
 		UUID productId = UUID.randomUUID();
 		ProductVariant inactive = ProductVariant.restore(UUID.randomUUID(), productId, "SKU-1",
-				"Preto", "M", null, BigDecimal.ZERO, null, false, 1);
+				"Preto", "M", null, BigDecimal.ZERO, null, true, false, 1);
 
 		assertThrows(ProductVariantConflictException.class,
 				() -> Product.restore(productId, category(), "Produto", null, null,
@@ -134,7 +134,9 @@ class ProductTest {
 				List.of(first, second), NOW);
 
 		assertEquals(java.util.Set.of("fitness", "feminino"), product.tags());
+		assertTrue(first.primary());
 		assertEquals(first, product.removeVariant(first.id(), NOW.plusSeconds(1)));
+		assertTrue(second.primary());
 		assertThrows(ProductVariantConflictException.class,
 				() -> product.removeVariant(second.id(), NOW.plusSeconds(2)));
 	}

@@ -12,4 +12,6 @@ public interface FeaturedCategorySlotRepository {
 	List<FeaturedCategorySlot> findByHomePageIdForUpdate(UUID homePageId);
 
 	List<FeaturedCategorySlot> replace(UUID homePageId, List<FeaturedCategorySlot> slots);
+
+	int removeByCategoryId(UUID categoryId);
 }

@@ -41,7 +41,11 @@ export type PermissionCode =
   | 'PAYMENT_REFUND'
   | 'REPORT_READ'
   | 'USER_MANAGE'
-  | 'AUDIT_READ';
+  | 'AUDIT_READ'
+  | 'STOREFRONT_CONTENT_READ'
+  | 'STOREFRONT_CONTENT_MANAGE'
+  | 'STOREFRONT_CONTENT_PUBLISH'
+  | 'STOREFRONT_MEDIA_MANAGE';
 
 export type CustomerRegistrationStatus = 'NOT_APPLICABLE' | 'PENDING' | 'ACTIVE' | 'FAILED';
 

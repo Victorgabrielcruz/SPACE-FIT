@@ -177,13 +177,16 @@ class NewArrivalsIntegrationTest {
 				List.of(publicProduct, inactiveProduct), NOW);
 		List<StorefrontCategoryView> categories = storefront.getPublicCategoriesByIds(
 				List.of(publicCategory, inactiveCategory));
+		List<StorefrontCategoryView> allCategories = storefront.getPublicCategories();
 
 		assertEquals(List.of(publicProduct), products.stream().map(StorefrontProductView::id).toList());
 		assertEquals(List.of(publicCategory), categories.stream().map(StorefrontCategoryView::id).toList());
 		assertEquals("/categories/" + publicCategory, categories.getFirst().publicPath());
 		assertEquals("https://cdn.example/category.jpg", categories.getFirst().imageUrl());
 		assertEquals("Coleção fitness", categories.getFirst().imageAlt());
-		assertEquals(2, sessionFactory.getStatistics().getPrepareStatementCount());
+		assertTrue(allCategories.stream().anyMatch(category -> category.id().equals(publicCategory)));
+		assertTrue(allCategories.stream().noneMatch(category -> category.id().equals(inactiveCategory)));
+		assertEquals(3, sessionFactory.getStatistics().getPrepareStatementCount());
 	}
 
 	@Test

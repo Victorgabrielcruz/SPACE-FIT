@@ -166,6 +166,10 @@ public class ProductApplicationService {
 	@PreAuthorize(CatalogPermissions.HAS_VARIANT_MANAGE)
 	public void removeVariant(UUID variantId) {
 		Product product = productByVariantForUpdate(variantId);
+		boolean primary = product.variant(variantId).primary();
+		if (primary) {
+			products.clearPrimaryVariant(variantId);
+		}
 		product.removeVariant(variantId, clock.instant());
 		products.save(product);
 		security.audit("PRODUCT_VARIANT_DELETED", "PRODUCT_VARIANT", variantId,
@@ -176,7 +180,9 @@ public class ProductApplicationService {
 	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_DELETE)
 	public void delete(UUID productId) {
 		Product product = productForUpdate(productId);
+		UUID actorId = security.requireActorId();
 		products.delete(product);
+		events.productDeleted(product, actorId);
 		security.audit("PRODUCT_DELETED", "PRODUCT", productId,
 				java.util.Map.of("productName", product.name()));
 	}

@@ -34,4 +34,14 @@ class HeroBannerRepositoryAdapter implements HeroBannerRepository {
 			throw new ContentVersionConflictException();
 		}
 	}
+
+	@Override
+	public int removeProductLinks(UUID productId, UUID actorId, Instant now) {
+		return heroes.removeProductLinks(productId, actorId, now);
+	}
+
+	@Override
+	public int removeCategoryLinks(UUID categoryId, UUID actorId, Instant now) {
+		return heroes.removeCategoryLinks(categoryId, actorId, now);
+	}
 }

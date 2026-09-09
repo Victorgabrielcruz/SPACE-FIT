@@ -98,11 +98,24 @@ export function CategoriesPage() {
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['categories'] });
   const save = useMutation({
-    mutationFn: (values: CategoryFormValues) => {
-      const body = { name: values.name, description: values.description || null, parentId: values.parentId || null };
-      return editing ? api.admin.updateCategory(editing.id, body) : api.admin.createCategory(body);
+    mutationFn: async (values: CategoryFormValues) => {
+      const body = {
+        name: values.name,
+        description: values.description || null,
+        imageUrl: values.imageFile ? null : values.imageUrl || null,
+        imageAlt: values.imageFile ? null : values.imageAlt || null,
+        parentId: values.parentId || null,
+      };
+      const saved = editing ? await api.admin.updateCategory(editing.id, body) : await api.admin.createCategory(body);
+      return values.imageFile ? api.admin.uploadCategoryImage(saved.id, values.imageFile, values.imageAlt) : saved;
     },
-    onSuccess: () => {
+    onSuccess: (saved) => {
+      queryClient.setQueryData<AdminCategoryResponse[]>(['categories'], (current) => {
+        if (!current) return [saved];
+        return current.some((category) => category.id === saved.id)
+          ? current.map((category) => category.id === saved.id ? saved : category)
+          : [...current, saved];
+      });
       setFormOpen(false);
       setEditing(null);
       setInitialParentId('');
@@ -211,7 +224,7 @@ export function CategoriesPage() {
           const canReorder = !query && can('CATEGORY_UPDATE') && !reorder.isPending;
           return <tr key={category.id} draggable={canReorder} className={draggedId === category.id ? 'is-dragging' : ''} onDragStart={() => setDraggedId(category.id)} onDragEnd={() => setDraggedId(null)} onDragOver={(event) => { if (canReorder) event.preventDefault(); }} onDrop={() => { if (!draggedId) return; const payload = reorderedSiblings(draggedId, category.id); setDraggedId(null); if (payload) reorder.mutate(payload); }}>
             <td data-label="Ordem"><div className="sf-category-order"><span className="material-symbols-outlined" aria-hidden="true">{position?.depth ? 'subdirectory_arrow_right' : 'drag_indicator'}</span><strong>{position?.order ?? category.position + 1}</strong>{canReorder && <span className="sf-category-order-buttons"><button onClick={() => moveByKeyboard(category, -1)} disabled={siblingIndex <= 0} aria-label={`Mover ${category.name} para cima`} title="Mover para cima"><span className="material-symbols-outlined" aria-hidden="true">keyboard_arrow_up</span></button><button onClick={() => moveByKeyboard(category, 1)} disabled={siblingIndex < 0 || siblingIndex >= siblings.length - 1} aria-label={`Mover ${category.name} para baixo`} title="Mover para baixo"><span className="material-symbols-outlined" aria-hidden="true">keyboard_arrow_down</span></button></span>}</div></td>
-            <td data-label="Categoria"><div className="sf-category-name" style={{ paddingLeft: `${(position?.depth ?? 0) * 22}px` }}><span className="material-symbols-outlined" aria-hidden="true">{position?.depth ? 'label' : 'folder'}</span><span><strong>{category.name}</strong>{category.description && <small>{category.description}</small>}</span></div></td>
+            <td data-label="Categoria"><div className="sf-category-name" style={{ paddingLeft: `${(position?.depth ?? 0) * 22}px` }}>{category.imageUrl ? <img className="sf-category-thumb" src={category.imageUrl} alt="" /> : <span className="material-symbols-outlined" aria-hidden="true">{position?.depth ? 'label' : 'folder'}</span>}<span><strong>{category.name}</strong>{category.description && <small>{category.description}</small>}</span></div></td>
             <td data-label="Slug público"><code>{category.publicPath}</code></td>
             <td data-label="Categoria pai">{category.parentId ? <span className="sf-category-parent"><span className="material-symbols-outlined" aria-hidden="true">folder</span>{byId.get(category.parentId)?.name ?? 'Indisponível'}</span> : 'Raiz'}</td>
             <td data-label="Produtos"><Link className="sf-category-product-count" to={`/products?categoryId=${category.id}`} aria-label={`Ver ${category.productCount} produtos de ${category.name}`}>{category.productCount}</Link></td>
@@ -223,7 +236,7 @@ export function CategoriesPage() {
 
       <div className="sf-categories29-footer">Mostrando {rows.length} de {allCategories.length} categorias estruturais da SPACE FIT <span>Modo de visualização: <strong>Árvore completa</strong></span></div>
 
-      <CategoryFormModal open={formOpen} category={editing} initialParentId={initialParentId} categories={allCategories} saving={save.isPending} error={save.error} onClose={() => { if (!save.isPending) { setFormOpen(false); save.reset(); } }} onSubmit={(values) => save.mutate(values)} />
+      <CategoryFormModal open={formOpen} category={editing} initialParentId={initialParentId} categories={allCategories} saving={save.isPending} error={save.error} canUploadImage={can('CATEGORY_UPDATE')} onClose={() => { if (!save.isPending) { setFormOpen(false); save.reset(); } }} onSubmit={(values) => save.mutate(values)} />
       <Modal open={Boolean(pendingStatus)} title={pendingStatus?.active ? 'Desativar categoria' : 'Ativar categoria'} onClose={() => { if (!changeStatus.isPending) setPendingStatus(null); }} actions={<><Button variant="secondary" onClick={() => setPendingStatus(null)} disabled={changeStatus.isPending}>Cancelar</Button><Button variant={pendingStatus?.active ? 'danger' : 'primary'} busy={changeStatus.isPending} onClick={() => pendingStatus && changeStatus.mutate(pendingStatus)}>Confirmar</Button></>}><p>{pendingStatus?.active ? `“${pendingStatus.name}” deixará de aparecer nos canais de venda.` : `“${pendingStatus?.name}” voltará a aparecer quando toda a hierarquia estiver ativa.`}</p>{changeStatus.error && <div className="sf-alert" role="alert">{errorMessage(changeStatus.error, 'Não foi possível alterar o status.')}</div>}</Modal>
       <Modal open={Boolean(pendingDelete)} title="Excluir categoria" onClose={() => { if (!remove.isPending) setPendingDelete(null); }} actions={<><Button variant="secondary" onClick={() => setPendingDelete(null)} disabled={remove.isPending}>Cancelar</Button><Button variant="danger" busy={remove.isPending} onClick={() => pendingDelete && remove.mutate(pendingDelete)}>Excluir categoria</Button></>}><p>A categoria <strong>{pendingDelete?.name}</strong> não possui produtos nem subcategorias. A exclusão é permanente e só ocorrerá após a confirmação do servidor.</p>{remove.error && <div className="sf-alert" role="alert">{errorMessage(remove.error, 'Não foi possível excluir a categoria.')}</div>}</Modal>
       <Modal open={Boolean(blocked)} title={`Não é possível ${blocked?.operation === 'delete' ? 'excluir' : 'desativar'} esta categoria diretamente`} onClose={() => setBlocked(null)} actions={<><Button variant="secondary" onClick={() => setBlocked(null)}>Entendido / Fechar</Button>{blocked && blocked.category.productCount > 0 && <Link className="sf-button sf-button--primary" to={`/products?categoryId=${blocked.category.id}`} onClick={() => setBlocked(null)}>Ver produtos vinculados</Link>}</>}>

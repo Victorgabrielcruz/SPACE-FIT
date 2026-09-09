@@ -7,15 +7,10 @@ import com.spacefit.catalog.application.port.CatalogImageStorage.StoredImage;
 import com.spacefit.catalog.application.port.CatalogImageStorage.StoredImageContent;
 import org.springframework.security.access.prepost.PreAuthorize;
 
-import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
 public class ProductImageUploadService {
-
-	private static final Map<String, byte[]> SIGNATURES = Map.of(
-			"image/jpeg", new byte[] {(byte) 0xff, (byte) 0xd8, (byte) 0xff},
-			"image/png", new byte[] {(byte) 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a});
 
 	private final ProductApplicationService products;
 	private final CatalogImageStorage storage;
@@ -31,7 +26,7 @@ public class ProductImageUploadService {
 	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public ImageView upload(UUID productId, ImageUploadCommand command) {
 		Objects.requireNonNull(command, "Image upload command is required");
-		validate(command);
+		CatalogImageUploadValidator.validate(command.contentType(), command.content(), maximumSize);
 		StoredImage stored = storage.store(productId, command.contentType(), command.content());
 		try {
 			return products.addImage(productId, stored.url(), command.position());
@@ -49,25 +44,4 @@ public class ProductImageUploadService {
 		return storage.read(storageId);
 	}
 
-	private void validate(ImageUploadCommand command) {
-		byte[] content = command.content();
-		if (content == null || content.length == 0) {
-			throw new InvalidImageUploadException("Image file is required");
-		}
-		if (content.length > maximumSize) {
-			throw new InvalidImageUploadException("Image file exceeds the maximum allowed size");
-		}
-		byte[] signature = SIGNATURES.get(command.contentType());
-		if (signature == null || !startsWith(content, signature)) {
-			throw new InvalidImageUploadException("Only valid JPEG or PNG images are accepted");
-		}
-	}
-
-	private static boolean startsWith(byte[] content, byte[] signature) {
-		if (content.length < signature.length) return false;
-		for (int index = 0; index < signature.length; index++) {
-			if (content[index] != signature[index]) return false;
-		}
-		return true;
-	}
 }

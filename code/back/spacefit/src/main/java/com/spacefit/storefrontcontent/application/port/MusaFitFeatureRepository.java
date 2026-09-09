@@ -24,4 +24,8 @@ public interface MusaFitFeatureRepository {
 	MusaFitFeature save(MusaFitFeature feature);
 
 	List<MusaFitFeature> reorderInTwoPhases(List<MusaFitFeature> features);
+
+	int removeProductLinks(UUID productId, UUID actorId, Instant now);
+
+	int removeCategoryLinks(UUID categoryId, UUID actorId, Instant now);
 }

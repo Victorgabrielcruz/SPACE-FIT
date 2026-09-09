@@ -5,6 +5,8 @@ import com.spacefit.catalog.application.model.CategoryTreeView;
 import com.spacefit.catalog.application.model.CategoryView;
 import com.spacefit.catalog.application.model.CategoryProductCount;
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
+import com.spacefit.catalog.application.port.CatalogEventPublisher;
+import com.spacefit.catalog.application.port.CatalogSecurityContext;
 import com.spacefit.catalog.application.port.CategoryRepository;
 import com.spacefit.catalog.application.port.ProductRepository;
 import com.spacefit.catalog.domain.category.Category;
@@ -28,13 +30,17 @@ public class CategoryApplicationService {
 	private final CategoryRepository categories;
 	private final ProductRepository products;
 	private final CatalogIdGenerator ids;
+	private final CatalogEventPublisher events;
+	private final CatalogSecurityContext security;
 	private final Clock clock;
 
 	public CategoryApplicationService(CategoryRepository categories, ProductRepository products,
-			CatalogIdGenerator ids, Clock clock) {
+			CatalogIdGenerator ids, CatalogEventPublisher events, CatalogSecurityContext security, Clock clock) {
 		this.categories = categories;
 		this.products = products;
 		this.ids = ids;
+		this.events = events;
+		this.security = security;
 		this.clock = clock;
 	}
 
@@ -46,7 +52,9 @@ public class CategoryApplicationService {
 		Category created = Category.create(ids.generate(), input.name(), input.description(),
 				input.imageUrl(), input.imageAlt(), parent,
 				categories.findSiblings(input.parentId()), clock.instant());
-		return view(categories.save(created));
+		Category saved = categories.save(created);
+		events.categoriesChanged(saved.updatedAt());
+		return view(saved);
 	}
 
 	@Transactional
@@ -62,7 +70,9 @@ public class CategoryApplicationService {
 			category.update(input.name(), input.description(), input.imageUrl(), input.imageAlt(),
 					categories.findSiblings(category.parentId()), clock.instant());
 		}
-		return view(categories.save(category));
+		Category saved = categories.save(category);
+		events.categoriesChanged(saved.updatedAt());
+		return view(saved);
 	}
 
 	@Transactional
@@ -71,7 +81,9 @@ public class CategoryApplicationService {
 		Category category = categoryForUpdate(categoryId);
 		Category parent = parentId == null ? null : category(parentId);
 		category.moveTo(parent, categories.findSiblings(parentId), clock.instant());
-		return view(categories.save(category));
+		Category saved = categories.save(category);
+		events.categoriesChanged(saved.updatedAt());
+		return view(saved);
 	}
 
 	@Transactional
@@ -84,7 +96,9 @@ public class CategoryApplicationService {
 			category.deactivate(categories.existsActiveChild(categoryId),
 					products.existsActiveByCategoryId(categoryId), clock.instant());
 		}
-		return view(categories.save(category));
+		Category saved = categories.save(category);
+		events.categoriesChanged(saved.updatedAt());
+		return view(saved);
 	}
 
 	@Transactional
@@ -96,6 +110,7 @@ public class CategoryApplicationService {
 					"The category has associated products or subcategories and cannot be deleted");
 		}
 		categories.delete(category);
+		events.categoryDeleted(category.id(), security.requireActorId(), clock.instant());
 	}
 
 	@Transactional(readOnly = true)
@@ -131,6 +146,7 @@ public class CategoryApplicationService {
 			byId.get(orderedCategoryIds.get(index)).reorder(index, clock.instant());
 		}
 		List<Category> saved = categories.saveAll(orderedCategoryIds.stream().map(byId::get).toList());
+		events.categoriesChanged(clock.instant());
 		Map<UUID, CategoryProductCount> counts = counts(saved);
 		return saved.stream().sorted(categoryOrder())
 				.map(category -> CategoryView.from(category,

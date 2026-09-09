@@ -19,11 +19,12 @@ public final class ProductVariant {
 	private String barcode;
 	private BigDecimal cost;
 	private BigDecimal price;
+	private boolean primary;
 	private boolean active;
 	private long version;
 
 	private ProductVariant(UUID id, UUID productId, String sku, String color, String size,
-			String barcode, BigDecimal cost, BigDecimal price, boolean active, long version) {
+			String barcode, BigDecimal cost, BigDecimal price, boolean primary, boolean active, long version) {
 		this.id = Objects.requireNonNull(id, "Variant id is required");
 		this.productId = Objects.requireNonNull(productId, "Variant product id is required");
 		this.sku = normalizeSku(sku);
@@ -32,6 +33,7 @@ public final class ProductVariant {
 		this.barcode = normalizeBarcode(barcode);
 		this.cost = MoneyValues.nonNegative(cost, "Variant cost");
 		this.price = price == null ? null : MoneyValues.nonNegative(price, "Variant price");
+		this.primary = primary;
 		this.active = active;
 		if (version < 0) {
 			throw new DomainValidationException("Variant version cannot be negative");
@@ -41,12 +43,12 @@ public final class ProductVariant {
 
 	public static ProductVariant create(UUID id, UUID productId, String sku, String color,
 			String size, String barcode, BigDecimal cost, BigDecimal price) {
-		return new ProductVariant(id, productId, sku, color, size, barcode, cost, price, true, 0);
+		return new ProductVariant(id, productId, sku, color, size, barcode, cost, price, false, true, 0);
 	}
 
 	public static ProductVariant restore(UUID id, UUID productId, String sku, String color,
-			String size, String barcode, BigDecimal cost, BigDecimal price, boolean active, long version) {
-		return new ProductVariant(id, productId, sku, color, size, barcode, cost, price, active, version);
+			String size, String barcode, BigDecimal cost, BigDecimal price, boolean primary, boolean active, long version) {
+		return new ProductVariant(id, productId, sku, color, size, barcode, cost, price, primary, active, version);
 	}
 
 	public void update(String sku, String color, String size, String barcode,
@@ -72,6 +74,10 @@ public final class ProductVariant {
 	void deactivate() {
 		active = false;
 	}
+
+	void markPrimary() { primary = true; }
+
+	void clearPrimary() { primary = false; }
 
 	public static String normalizeSku(String value) {
 		String normalized = TextValues.required(value, 64, "Variant SKU")
@@ -101,6 +107,7 @@ public final class ProductVariant {
 	public String barcode() { return barcode; }
 	public BigDecimal cost() { return cost; }
 	public BigDecimal price() { return price; }
+	public boolean primary() { return primary; }
 	public boolean active() { return active; }
 	public long version() { return version; }
 }

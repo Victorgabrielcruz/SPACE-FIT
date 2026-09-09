@@ -62,6 +62,7 @@ public final class Product {
 		}
 		this.version = version;
 		this.variants = validateVariants(variants);
+		ensurePrimaryVariant();
 		if (active && this.variants.stream().noneMatch(ProductVariant::active)) {
 			throw new ProductVariantConflictException("Active product requires at least one active variant");
 		}
@@ -163,6 +164,7 @@ public final class Product {
 		requireVariantUniqueness(variant, variants);
 		requireMutationTime(now);
 		variants.add(variant);
+		ensurePrimaryVariant();
 		updatedAt = now;
 	}
 
@@ -173,6 +175,9 @@ public final class Product {
 		}
 		requireMutationTime(now);
 		variants.remove(removed);
+		if (removed.primary()) {
+			variants.getFirst().markPrimary();
+		}
 		updatedAt = now;
 		return removed;
 	}
@@ -300,6 +305,16 @@ public final class Product {
 			copy.add(variant);
 		}
 		return copy;
+	}
+
+	private void ensurePrimaryVariant() {
+		long primaryCount = variants.stream().filter(ProductVariant::primary).count();
+		if (primaryCount > 1) {
+			throw new ProductVariantConflictException("A product can have only one primary variant");
+		}
+		if (primaryCount == 0) {
+			variants.getFirst().markPrimary();
+		}
 	}
 
 	private ArrayList<ProductImage> validateImages(Collection<ProductImage> source) {

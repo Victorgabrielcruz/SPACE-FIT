@@ -104,6 +104,27 @@ class ProductApplicationServiceTest {
 	}
 
 	@Test
+	void clearsThePrimaryFlagBeforePromotingTheNextVariant() {
+		ProductRepository products = mock(ProductRepository.class);
+		UUID productId = UUID.randomUUID();
+		var first = com.spacefit.catalog.domain.product.ProductVariant.create(
+				UUID.randomUUID(), productId, "SKU-PRINCIPAL", "P", "M", null, BigDecimal.ONE, null);
+		var second = com.spacefit.catalog.domain.product.ProductVariant.create(
+				UUID.randomUUID(), productId, "SKU-SEGUNDA", "B", "G", null, BigDecimal.ONE, null);
+		Product product = Product.create(productId, category(), "Produto", null, null,
+				BigDecimal.TEN, null, List.of(first, second), NOW);
+		when(products.findByVariantIdForUpdate(first.id())).thenReturn(Optional.of(product));
+
+		service(products, mock(CategoryRepository.class), mock(StockRepository.class), mock(CatalogIdGenerator.class))
+				.removeVariant(first.id());
+
+		verify(products).clearPrimaryVariant(first.id());
+		verify(products).save(product);
+		assertEquals(second.id(), product.variants().getFirst().id());
+		org.junit.jupiter.api.Assertions.assertTrue(product.variants().getFirst().primary());
+	}
+
+	@Test
 	void repeatedProductStatusDoesNotPublishDuplicateEvent() {
 		ProductRepository products = mock(ProductRepository.class);
 		CategoryRepository categories = mock(CategoryRepository.class);

@@ -1,6 +1,10 @@
 package com.spacefit.catalog.api.admin;
 
 import com.spacefit.catalog.application.CategoryApplicationService;
+import com.spacefit.catalog.application.CategoryImageUploadService;
+import com.spacefit.catalog.application.model.CategoryImageUploadCommand;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -15,6 +19,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 import java.util.List;
 import java.util.UUID;
@@ -25,9 +33,12 @@ import java.util.UUID;
 public class AdminCategoryController {
 
 	private final CategoryApplicationService categories;
+	private final CategoryImageUploadService imageUploads;
 
-	public AdminCategoryController(CategoryApplicationService categories) {
+	public AdminCategoryController(CategoryApplicationService categories,
+			CategoryImageUploadService imageUploads) {
 		this.categories = categories;
+		this.imageUploads = imageUploads;
 	}
 
 	@GetMapping
@@ -67,6 +78,15 @@ public class AdminCategoryController {
 	public AdminCategoryResponse update(@PathVariable UUID categoryId,
 			@Valid @RequestBody UpdateCategoryRequest request) {
 		return AdminCategoryResponse.from(categories.update(categoryId, request.toInput()));
+	}
+
+	@PostMapping(path = "/{categoryId}/image/upload", consumes = "multipart/form-data")
+	@PreAuthorize("hasAuthority('CATEGORY_UPDATE')")
+	public AdminCategoryResponse uploadImage(@PathVariable UUID categoryId,
+			@RequestParam("file") MultipartFile file,
+			@RequestParam("imageAlt") @NotBlank @Size(max = 180) String imageAlt) throws IOException {
+		return AdminCategoryResponse.from(imageUploads.upload(categoryId,
+				new CategoryImageUploadCommand(file.getContentType(), file.getBytes(), imageAlt)));
 	}
 
 	@PatchMapping("/{categoryId}/move")

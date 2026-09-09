@@ -154,9 +154,9 @@ class PublicCatalogControllerTest {
 
 	private static ProductView product(boolean active) {
 		VariantView activeVariant = new VariantView(ACTIVE_VARIANT_ID, PRODUCT_ID, "SHIRT-BLK-M", "Black", "M",
-				"789001", new BigDecimal("35.00"), null, true, 0);
+				"789001", new BigDecimal("35.00"), null, true, true, 0);
 		VariantView inactiveVariant = new VariantView(INACTIVE_VARIANT_ID, PRODUCT_ID, "SHIRT-BLK-L", "Black", "L",
-				"789002", new BigDecimal("36.00"), new BigDecimal("85.00"), false, 0);
+				"789002", new BigDecimal("36.00"), new BigDecimal("85.00"), false, false, 0);
 		return new ProductView(PRODUCT_ID, CATEGORY_ID, "Shirt", "Dry fit", "SpaceFit",
 				new BigDecimal("100.00"), new BigDecimal("80.00"), active, true, NOW, NOW, 3,
 				List.of(activeVariant, inactiveVariant),

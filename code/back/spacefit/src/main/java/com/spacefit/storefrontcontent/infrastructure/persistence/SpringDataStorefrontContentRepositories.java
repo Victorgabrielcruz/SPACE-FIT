@@ -5,6 +5,7 @@ import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -26,6 +27,26 @@ interface SpringDataHomeSectionRepository extends JpaRepository<HomeSectionEntit
 }
 
 interface SpringDataHeroRepository extends JpaRepository<HeroBannerEntity, UUID> {
+	@Modifying
+	@Query("""
+			update HeroBannerEntity hero set hero.linkType = com.spacefit.storefrontcontent.domain.ContentLinkType.NONE,
+				hero.linkTargetId = null, hero.internalPath = null, hero.ctaLabel = null,
+				hero.updatedAt = :now, hero.updatedBy = :actorId
+			where hero.linkType = com.spacefit.storefrontcontent.domain.ContentLinkType.PRODUCT
+				and hero.linkTargetId = :productId
+			""")
+	int removeProductLinks(@Param("productId") UUID productId, @Param("actorId") UUID actorId,
+			@Param("now") Instant now);
+	@Modifying
+	@Query("""
+			update HeroBannerEntity hero set hero.linkType = com.spacefit.storefrontcontent.domain.ContentLinkType.NONE,
+				hero.linkTargetId = null, hero.internalPath = null, hero.ctaLabel = null,
+				hero.updatedAt = :now, hero.updatedBy = :actorId
+			where hero.linkType = com.spacefit.storefrontcontent.domain.ContentLinkType.CATEGORY
+				and hero.linkTargetId = :categoryId
+			""")
+	int removeCategoryLinks(@Param("categoryId") UUID categoryId, @Param("actorId") UUID actorId,
+			@Param("now") Instant now);
 	@Query("select hero from HeroBannerEntity hero where hero.id = :id")
 	Optional<HeroBannerEntity> findByIdForUpdate(@Param("id") UUID id);
 
@@ -47,6 +68,26 @@ interface SpringDataHeroRepository extends JpaRepository<HeroBannerEntity, UUID>
 }
 
 interface SpringDataMusaFitRepository extends JpaRepository<MusaFitFeatureEntity, UUID> {
+	@Modifying
+	@Query("""
+			update MusaFitFeatureEntity feature set feature.linkType = com.spacefit.storefrontcontent.domain.ContentLinkType.NONE,
+				feature.linkTargetId = null, feature.internalPath = null, feature.ctaLabel = null,
+				feature.updatedAt = :now, feature.updatedBy = :actorId
+			where feature.linkType = com.spacefit.storefrontcontent.domain.ContentLinkType.PRODUCT
+				and feature.linkTargetId = :productId
+			""")
+	int removeProductLinks(@Param("productId") UUID productId, @Param("actorId") UUID actorId,
+			@Param("now") Instant now);
+	@Modifying
+	@Query("""
+			update MusaFitFeatureEntity feature set feature.linkType = com.spacefit.storefrontcontent.domain.ContentLinkType.NONE,
+				feature.linkTargetId = null, feature.internalPath = null, feature.ctaLabel = null,
+				feature.updatedAt = :now, feature.updatedBy = :actorId
+			where feature.linkType = com.spacefit.storefrontcontent.domain.ContentLinkType.CATEGORY
+				and feature.linkTargetId = :categoryId
+			""")
+	int removeCategoryLinks(@Param("categoryId") UUID categoryId, @Param("actorId") UUID actorId,
+			@Param("now") Instant now);
 	@Query("select feature from MusaFitFeatureEntity feature where feature.id = :id")
 	Optional<MusaFitFeatureEntity> findByIdForUpdate(@Param("id") UUID id);
 
@@ -114,4 +155,8 @@ interface SpringDataFeaturedCategoryRepository extends JpaRepository<FeaturedCat
 	List<FeaturedCategorySlotEntity> findByHomePageIdForUpdate(@Param("homePageId") UUID homePageId);
 
 	void deleteByHomePageId(UUID homePageId);
+
+	@Modifying
+	@Query("delete from FeaturedCategorySlotEntity slot where slot.categoryId = :categoryId")
+	int deleteByCategoryId(@Param("categoryId") UUID categoryId);
 }

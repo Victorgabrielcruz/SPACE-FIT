@@ -1,7 +1,6 @@
 package com.spacefit.storefrontcontent.api;
 
 import com.spacefit.storefrontcontent.application.StorefrontHomeApplicationService;
-import com.spacefit.storefrontcontent.application.model.StorefrontHomeView;
 import com.spacefit.storefrontcontent.application.port.StorefrontHomeCache;
 import com.spacefit.storefrontcontent.infrastructure.config.StorefrontContentProperties;
 import org.springframework.http.CacheControl;
@@ -26,12 +25,13 @@ public class StorefrontHomeController {
 	}
 
 	@GetMapping("/home")
-	public ResponseEntity<StorefrontHomeView> home(
+	public ResponseEntity<StorefrontHomeResponse> home(
 			@RequestHeader(value = HttpHeaders.IF_NONE_MATCH, required = false) String ifNoneMatch) {
 		StorefrontHomeCache.Entry entry = homes.getPublicStorefrontHomeResource();
 		if (entry.matches(ifNoneMatch)) {
 			return ResponseEntity.status(304).eTag(entry.etag()).cacheControl(cacheControl).build();
 		}
-		return ResponseEntity.ok().eTag(entry.etag()).cacheControl(cacheControl).body(entry.home());
+		return ResponseEntity.ok().eTag(entry.etag()).cacheControl(cacheControl)
+				.body(StorefrontHomeResponse.from(entry.home()));
 	}
 }

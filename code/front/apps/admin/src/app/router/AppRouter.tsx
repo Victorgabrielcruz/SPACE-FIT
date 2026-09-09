@@ -10,6 +10,7 @@ import { LabelsPage } from '../../features/labels/LabelsPage';
 import { ProductFormPage } from '../../features/products/ProductFormPage';
 import { ProductsPage } from '../../features/products/ProductsPage';
 import { StockPage } from '../../features/stock/StockPage';
+import { StorefrontContentPage } from '../../features/storefront-content/StorefrontContentPage';
 import { UnavailablePage } from '../../features/unavailable/UnavailablePage';
 import { RolesPage } from '../../features/users/RolesPage';
 import { UserDetailPage } from '../../features/users/UserDetailPage';
@@ -50,6 +51,9 @@ export function AppRouter() {
             </Route>
             <Route element={<RequirePermission permission="AUDIT_READ" />}>
               <Route path="audit" element={<AuditPage />} />
+            </Route>
+            <Route element={<RequirePermission permission="STOREFRONT_CONTENT_READ" />}>
+              <Route path="storefront-content" element={<StorefrontContentPage />} />
             </Route>
             <Route element={<RequirePermission permission="ORDER_READ_ALL" />}>
               <Route

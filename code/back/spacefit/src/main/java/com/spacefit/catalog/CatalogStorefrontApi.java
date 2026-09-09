@@ -13,4 +13,6 @@ public interface CatalogStorefrontApi {
 	List<StorefrontProductView> getPublicProductsByIds(Collection<UUID> productIds, Instant referenceTime);
 
 	List<StorefrontCategoryView> getPublicCategoriesByIds(Collection<UUID> categoryIds);
+
+	List<StorefrontCategoryView> getPublicCategories();
 }

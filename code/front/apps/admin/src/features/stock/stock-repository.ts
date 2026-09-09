@@ -43,6 +43,7 @@ function toItem(value: AdminInventoryItemResponse): InventoryItem {
       barcode: value.barcode,
       cost: 0,
       price: value.variantPrice,
+      primary: false,
       active: value.variantActive,
       version: 0,
     },

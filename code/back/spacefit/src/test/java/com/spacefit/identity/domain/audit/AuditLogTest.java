@@ -45,6 +45,18 @@ class AuditLogTest {
 				() -> audit(AuditAction.ORDER_MANUALLY_COMPLETED, Map.of("reason", "x".repeat(513))));
 	}
 
+	@Test
+	void acceptsOnlyMinimalAllowlistedStorefrontMetadata() {
+		AuditLog auditLog = audit(AuditAction.STOREFRONT_MEDIA_UPLOADED,
+				Map.of("contentType", "image/png", "sizeBytes", "1024",
+						"width", "1200", "height", "800"));
+
+		assertEquals("image/png", auditLog.metadata().get("contentType"));
+		assertThrows(InvalidAuditMetadataException.class,
+				() -> audit(AuditAction.STOREFRONT_MEDIA_UPLOADED,
+						Map.of("storageId", "private/object-key")));
+	}
+
 	private AuditLog audit(AuditAction action, Map<String, String> metadata) {
 		return AuditLog.record(UUID.randomUUID(), UUID.randomUUID(), action, "USER",
 				UUID.randomUUID().toString(), Instant.parse("2026-09-02T12:00:00Z"),

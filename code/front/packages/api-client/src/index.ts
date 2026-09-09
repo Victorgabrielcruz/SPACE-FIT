@@ -4,6 +4,7 @@ import { CatalogClient } from './catalog/catalog-client';
 import { CsrfTokenManager } from './core/csrf';
 import { HttpClient, type HttpClientOptions } from './core/http-client';
 import { CustomerClient } from './customer/customer-client';
+import { StorefrontClient } from './storefront/storefront-client';
 
 export * from './admin/admin-client';
 export * from './auth/auth-client';
@@ -14,6 +15,7 @@ export * from './core/http-client';
 export * from './core/types';
 export * from './core/url';
 export * from './customer/customer-client';
+export * from './storefront/storefront-client';
 
 export interface SpaceFitApiClient {
   http: HttpClient;
@@ -21,6 +23,7 @@ export interface SpaceFitApiClient {
   catalog: CatalogClient;
   customer: CustomerClient;
   admin: AdminClient;
+  storefront: StorefrontClient;
 }
 
 export function createSpaceFitApiClient(options: HttpClientOptions = {}): SpaceFitApiClient {
@@ -34,5 +37,6 @@ export function createSpaceFitApiClient(options: HttpClientOptions = {}): SpaceF
     catalog: new CatalogClient(http),
     customer: new CustomerClient(http),
     admin: new AdminClient(http),
+    storefront: new StorefrontClient(http),
   };
 }

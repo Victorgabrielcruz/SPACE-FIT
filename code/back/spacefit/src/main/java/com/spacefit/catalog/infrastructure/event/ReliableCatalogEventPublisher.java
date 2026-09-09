@@ -8,12 +8,15 @@ import com.spacefit.catalog.domain.stock.Stock;
 import com.spacefit.catalog.domain.stock.StockMovement;
 import com.spacefit.catalog.domain.stock.StockReservation;
 import com.spacefit.catalog.event.CatalogEvent;
+import com.spacefit.catalog.event.CategoryDeletedEvent;
+import com.spacefit.catalog.event.CategoriesChangedEvent;
 import com.spacefit.catalog.event.ProductActivatedEvent;
 import com.spacefit.catalog.event.ProductActivatedPayload;
 import com.spacefit.catalog.event.ProductCreatedEvent;
 import com.spacefit.catalog.event.ProductCreatedPayload;
 import com.spacefit.catalog.event.ProductDeactivatedEvent;
 import com.spacefit.catalog.event.ProductDeactivatedPayload;
+import com.spacefit.catalog.event.ProductDeletedEvent;
 import com.spacefit.catalog.event.StockChangedEvent;
 import com.spacefit.catalog.event.StockChangedPayload;
 import com.spacefit.catalog.event.StockReleasedEvent;
@@ -57,6 +60,19 @@ class ReliableCatalogEventPublisher implements CatalogEventPublisher {
 	}
 
 	@Override
+	public void categoriesChanged(java.time.Instant changedAt) {
+		internal(new CategoriesChangedEvent(correlationId(),
+				Objects.requireNonNull(changedAt, "Category change timestamp is required")));
+	}
+
+	@Override
+	public void categoryDeleted(UUID categoryId, UUID actorId, java.time.Instant deletedAt) {
+		internal(new CategoryDeletedEvent(Objects.requireNonNull(categoryId, "Category id is required"),
+				Objects.requireNonNull(actorId, "Actor id is required"), correlationId(),
+				Objects.requireNonNull(deletedAt, "Deletion timestamp is required")));
+	}
+
+	@Override
 	public void productCreated(Product product) {
 		Objects.requireNonNull(product, "Product is required");
 		external(ProductCreatedEvent.create(eventIds.generate(), correlationId(),
@@ -77,6 +93,13 @@ class ReliableCatalogEventPublisher implements CatalogEventPublisher {
 		external(ProductDeactivatedEvent.create(eventIds.generate(), correlationId(),
 				new ProductDeactivatedPayload(product.id(), product.version(), product.updatedAt(),
 						actorId(), reason)));
+	}
+
+	@Override
+	public void productDeleted(Product product, UUID actorId) {
+		Objects.requireNonNull(product, "Product is required");
+		internal(new ProductDeletedEvent(product.id(), Objects.requireNonNull(actorId, "Actor id is required"),
+				correlationId(), product.updatedAt()));
 	}
 
 	@Override
@@ -117,7 +140,7 @@ class ReliableCatalogEventPublisher implements CatalogEventPublisher {
 				event.correlationId(), event.aggregateId(), event.payload());
 	}
 
-	private void internal(CatalogEvent event) {
+	private void internal(Object event) {
 		if (TransactionSynchronizationManager.isActualTransactionActive()
 				&& TransactionSynchronizationManager.isSynchronizationActive()) {
 			TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {

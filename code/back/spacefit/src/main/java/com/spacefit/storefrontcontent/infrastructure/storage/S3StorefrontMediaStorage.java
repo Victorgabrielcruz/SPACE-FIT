@@ -1,6 +1,7 @@
 package com.spacefit.storefrontcontent.infrastructure.storage;
 
 import com.spacefit.storefrontcontent.application.InvalidMediaContentException;
+import com.spacefit.storefrontcontent.application.MediaTooLargeException;
 import com.spacefit.storefrontcontent.application.StorefrontContentNotFoundException;
 import com.spacefit.storefrontcontent.application.StorefrontMediaStorageException;
 import com.spacefit.storefrontcontent.application.port.StorefrontMediaStorage;
@@ -102,7 +103,7 @@ public final class S3StorefrontMediaStorage implements StorefrontMediaStorage {
 
 	private ValidatedImage validate(String claimedContentType, byte[] content) {
 		if (content == null || content.length == 0) throw new InvalidMediaContentException("Media file is required");
-		if (content.length > maximumSize) throw new InvalidMediaContentException("Media file exceeds the maximum allowed size");
+		if (content.length > maximumSize) throw new MediaTooLargeException();
 		byte[] signature = SIGNATURES.get(claimedContentType == null ? null : claimedContentType.toLowerCase(java.util.Locale.ROOT));
 		if (signature == null || !startsWith(content, signature)) throw new InvalidMediaContentException("Only valid JPEG or PNG media is accepted");
 		try {

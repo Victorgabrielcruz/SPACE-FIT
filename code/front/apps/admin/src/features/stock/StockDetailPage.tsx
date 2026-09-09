@@ -38,7 +38,7 @@ export function StockDetailPage() {
   });
   const movementTypes: StockMovementType[] = [
     ...(can('STOCK_ENTRY') ? (['ENTRY'] as StockMovementType[]) : []),
-    ...(can('STOCK_EXIT') ? (['MANUAL_EXIT', 'DAMAGE'] as StockMovementType[]) : []),
+    ...(can('STOCK_EXIT') ? (['DAMAGE'] as StockMovementType[]) : []),
   ];
   const effectiveType = movementTypes.includes(type) ? type : (movementTypes[0] ?? type);
   const move = useMutation({

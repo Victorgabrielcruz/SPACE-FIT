@@ -34,6 +34,16 @@ class StorefrontValueObjectsTest {
 	}
 
 	@Test
+	void rejectsExecutableMarkupAndUnsafeUnicodeFromEditorialText() {
+		assertThrows(DomainValidationException.class,
+				() -> TextValues.required("<script>alert(1)</script>", 160, "Title"));
+		assertThrows(DomainValidationException.class,
+				() -> TextValues.required("javascript:alert(1)", 160, "Title"));
+		assertThrows(DomainValidationException.class,
+				() -> TextValues.required("safe\u202Eevil", 160, "Title"));
+	}
+
+	@Test
 	void contentLinkEnforcesShapeSafePathsAndAllowlist() {
 		UUID productId = UUID.randomUUID();
 		ContentLink product = ContentLink.product(productId, " Comprar ");
@@ -55,5 +65,7 @@ class StorefrontValueObjectsTest {
 				() -> ContentLink.internalPath("/admin/users", "Abrir"));
 		assertThrows(InvalidContentLinkException.class,
 				() -> ContentLink.internalPath("/products/<script>", "Abrir"));
+		assertThrows(InvalidContentLinkException.class,
+				() -> ContentLink.internalPath("/products/\u202Eitem", "Abrir"));
 	}
 }

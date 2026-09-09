@@ -10,6 +10,7 @@ import com.spacefit.storefrontcontent.application.port.StorefrontTechnicalContex
 import com.spacefit.storefrontcontent.domain.DomainValidationException;
 import com.spacefit.storefrontcontent.domain.media.StorefrontMedia;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.time.Clock;
 import java.util.Comparator;
@@ -38,6 +39,7 @@ public class StorefrontMediaApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(StorefrontContentPermissions.MEDIA_MANAGE)
 	public StorefrontMediaAdminView upload(StorefrontMediaUploadCommand command) {
 		Objects.requireNonNull(command, "Storefront media upload command is required");
 		if (command.content() == null || command.content().length == 0) {
@@ -50,7 +52,14 @@ public class StorefrontMediaApplicationService {
 			StorefrontMedia created = StorefrontMedia.create(mediaId, stored.storageId(),
 					command.originalFileName(), stored.contentType(), stored.sizeBytes(), stored.width(),
 					stored.height(), stored.sha256(), clock.instant(), technicalContext.requireActorId());
-			return StorefrontMediaAdminView.from(media.save(created));
+			StorefrontMedia saved = media.save(created);
+			technicalContext.audit("STOREFRONT_MEDIA_UPLOADED", "StorefrontMedia",
+					saved.id().toString(), java.util.Map.of(
+							"contentType", saved.contentType(),
+							"sizeBytes", Long.toString(saved.sizeBytes()),
+							"width", Integer.toString(saved.width()),
+							"height", Integer.toString(saved.height())));
+			return StorefrontMediaAdminView.from(saved);
 		} catch (RuntimeException exception) {
 			try {
 				storage.delete(stored.storageId());
@@ -62,6 +71,7 @@ public class StorefrontMediaApplicationService {
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize(StorefrontContentPermissions.READ)
 	public StorefrontMediaStorage.StoredMediaContent read(UUID mediaId) {
 		StorefrontMedia selectedMedia = media(mediaId);
 		StorefrontMediaStorage.StoredMediaContent content = storage.read(selectedMedia.storageId());
@@ -79,6 +89,7 @@ public class StorefrontMediaApplicationService {
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize(StorefrontContentPermissions.READ)
 	public List<StorefrontMediaAdminView> list() {
 		return media.findAll().stream()
 				.sorted(Comparator.comparing(StorefrontMedia::createdAt).reversed()
@@ -87,10 +98,13 @@ public class StorefrontMediaApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(StorefrontContentPermissions.MEDIA_MANAGE)
 	public void removeUnused(UUID mediaId) {
 		StorefrontMedia selected = media(mediaId);
 		selected.requireRemovable(media.isReferenced(mediaId));
 		media.delete(selected);
+		technicalContext.audit("STOREFRONT_MEDIA_REMOVED", "StorefrontMedia",
+				selected.id().toString(), java.util.Map.of());
 		afterCommit.execute(() -> storage.delete(selected.storageId()));
 	}
 

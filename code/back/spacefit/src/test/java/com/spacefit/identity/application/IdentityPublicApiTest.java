@@ -60,6 +60,9 @@ class IdentityPublicApiTest {
 
 		assertEquals(1, repository.all().size());
 		assertEquals(correlationId, repository.all().getFirst().correlationId());
+		api.record(new AuditCommand(UUID.randomUUID(), AuditAction.PRODUCT_DELETED.name(),
+				"PRODUCT", UUID.randomUUID().toString(), correlationId, Map.of("productName", "Camiseta")));
+		assertEquals(AuditAction.PRODUCT_DELETED, repository.all().getLast().action());
 		assertThrows(DomainValidationException.class, () -> api.record(new AuditCommand(null,
 				"ARBITRARY_ACTION", "USER", UUID.randomUUID().toString(), correlationId, Map.of())));
 	}

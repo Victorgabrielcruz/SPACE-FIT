@@ -32,7 +32,7 @@ export function StockMovementForm({
       ...(can('STOCK_ENTRY')
         ? MANUAL_MOVEMENT_TYPES.filter((type) => type === 'ENTRY' || type === 'RETURN')
         : []),
-      ...(can('STOCK_EXIT') ? (['MANUAL_EXIT', 'DAMAGE'] as const) : []),
+      ...(can('STOCK_EXIT') ? (['DAMAGE'] as const) : []),
       ...(can('STOCK_ADJUST') ? (['ADJUSTMENT'] as const) : []),
     ],
     [can],

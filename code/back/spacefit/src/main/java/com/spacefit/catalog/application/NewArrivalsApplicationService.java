@@ -64,6 +64,12 @@ public class NewArrivalsApplicationService implements CatalogStorefrontApi {
 		return products.findPublicCategoriesByIds(normalizeIds(categoryIds));
 	}
 
+	@Override
+	@Transactional(readOnly = true)
+	public List<StorefrontCategoryView> getPublicCategories() {
+		return products.findPublicCategories();
+	}
+
 	private static List<UUID> normalizeIds(Collection<UUID> ids) {
 		if (ids == null) {
 			throw new IllegalArgumentException("Catalog ids are required");

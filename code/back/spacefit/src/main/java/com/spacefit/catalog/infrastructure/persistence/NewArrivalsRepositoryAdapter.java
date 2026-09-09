@@ -45,9 +45,19 @@ class NewArrivalsRepositoryAdapter implements NewArrivalsRepository {
 	@Transactional(readOnly = true)
 	public List<StorefrontCategoryView> findPublicCategoriesByIds(Collection<UUID> categoryIds) {
 		if (categoryIds.isEmpty()) return List.of();
-		return products.findPublicCategoriesByIds(categoryIds).stream()
-				.map(row -> new StorefrontCategoryView(row.getCategoryId(), row.getCategoryName(),
-						row.getPublicPath(), row.getImageUrl(), row.getImageAlt())).toList();
+		return categories(products.findPublicCategoriesByIds(categoryIds));
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<StorefrontCategoryView> findPublicCategories() {
+		return categories(products.findPublicCategories());
+	}
+
+	private static List<StorefrontCategoryView> categories(List<StorefrontCategoryRowProjection> rows) {
+		return rows.stream().map(row -> new StorefrontCategoryView(row.getCategoryId(), row.getCategoryName(),
+				row.getPublicPath(), row.getImageUrl(), row.getImageAlt(), row.getParentId(),
+				row.getCategoryPosition())).toList();
 	}
 
 	private static List<StorefrontProductView> products(List<NewArrivalRowProjection> rows) {

@@ -2,6 +2,8 @@ package com.spacefit.catalog.infrastructure.config;
 
 import com.spacefit.catalog.application.ProductApplicationService;
 import com.spacefit.catalog.application.ProductImageUploadService;
+import com.spacefit.catalog.application.CategoryApplicationService;
+import com.spacefit.catalog.application.CategoryImageUploadService;
 import com.spacefit.catalog.application.port.CatalogImageStorage;
 import com.spacefit.catalog.infrastructure.storage.CatalogImageStorageProperties;
 import com.spacefit.catalog.infrastructure.storage.S3CatalogImageStorage;
@@ -46,6 +48,12 @@ public class CatalogImageStorageConfiguration {
 	ProductImageUploadService productImageUploadService(ProductApplicationService products,
 			CatalogImageStorage storage, CatalogImageStorageProperties properties) {
 		return new ProductImageUploadService(products, storage, properties.getMaximumSize().toBytes());
+	}
+
+	@Bean
+	CategoryImageUploadService categoryImageUploadService(CategoryApplicationService categories,
+			CatalogImageStorage storage, CatalogImageStorageProperties properties) {
+		return new CategoryImageUploadService(categories, storage, properties.getMaximumSize().toBytes());
 	}
 
 	private static boolean blank(String value) {

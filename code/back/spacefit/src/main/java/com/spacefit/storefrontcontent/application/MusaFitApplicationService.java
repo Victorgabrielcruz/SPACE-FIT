@@ -5,10 +5,9 @@ import com.spacefit.storefrontcontent.application.command.MusaFitDraftCommand;
 import com.spacefit.storefrontcontent.application.command.PublicationCommand;
 import com.spacefit.storefrontcontent.application.command.ReorderMusaFitCommand;
 import com.spacefit.storefrontcontent.application.model.MusaFitAdminView;
-import com.spacefit.storefrontcontent.application.port.AfterCommitExecutor;
 import com.spacefit.storefrontcontent.application.port.MusaFitFeatureRepository;
 import com.spacefit.storefrontcontent.application.port.StorefrontContentIdGenerator;
-import com.spacefit.storefrontcontent.application.port.StorefrontHomeCache;
+import com.spacefit.storefrontcontent.application.port.StorefrontContentEventPublisher;
 import com.spacefit.storefrontcontent.application.port.StorefrontMediaRepository;
 import com.spacefit.storefrontcontent.application.port.StorefrontTechnicalContext;
 import com.spacefit.storefrontcontent.domain.ContentLink;
@@ -18,6 +17,7 @@ import com.spacefit.storefrontcontent.domain.DomainValidationException;
 import com.spacefit.storefrontcontent.domain.PublicationStatus;
 import com.spacefit.storefrontcontent.domain.musafit.MusaFitFeature;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -35,25 +35,24 @@ public class MusaFitApplicationService {
 	private final CatalogStorefrontApi catalog;
 	private final StorefrontContentIdGenerator ids;
 	private final StorefrontTechnicalContext technicalContext;
-	private final StorefrontHomeCache cache;
-	private final AfterCommitExecutor afterCommit;
+	private final StorefrontContentEventPublisher events;
 	private final Clock clock;
 
 	public MusaFitApplicationService(MusaFitFeatureRepository features, StorefrontMediaRepository media,
 			CatalogStorefrontApi catalog, StorefrontContentIdGenerator ids,
-			StorefrontTechnicalContext technicalContext, StorefrontHomeCache cache,
-			AfterCommitExecutor afterCommit, Clock clock) {
+			StorefrontTechnicalContext technicalContext, StorefrontContentEventPublisher events,
+			Clock clock) {
 		this.features = features;
 		this.media = media;
 		this.catalog = catalog;
 		this.ids = ids;
 		this.technicalContext = technicalContext;
-		this.cache = cache;
-		this.afterCommit = afterCommit;
+		this.events = events;
 		this.clock = clock;
 	}
 
 	@Transactional
+	@PreAuthorize(StorefrontContentPermissions.MANAGE)
 	public MusaFitAdminView createDraft(MusaFitDraftCommand command) {
 		Objects.requireNonNull(command, "Musa Fit draft command is required");
 		validateMedia(command.desktopMediaId(), command.mobileMediaId());
@@ -68,6 +67,7 @@ public class MusaFitApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(StorefrontContentPermissions.MANAGE)
 	public MusaFitAdminView updateDraft(UUID featureId, long expectedVersion, MusaFitDraftCommand command) {
 		Objects.requireNonNull(command, "Musa Fit draft command is required");
 		MusaFitFeature feature = featureForUpdate(featureId);
@@ -86,11 +86,13 @@ public class MusaFitApplicationService {
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize(StorefrontContentPermissions.READ)
 	public MusaFitAdminView get(UUID featureId) {
 		return MusaFitAdminView.from(feature(featureId));
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize(StorefrontContentPermissions.READ)
 	public List<MusaFitAdminView> list() {
 		return features.findAll().stream()
 				.sorted(Comparator.comparingInt(MusaFitFeature::position).thenComparing(MusaFitFeature::id))
@@ -98,6 +100,7 @@ public class MusaFitApplicationService {
 	}
 
 	@Transactional
+	@PreAuthorize(StorefrontContentPermissions.MANAGE)
 	public List<MusaFitAdminView> reorder(ReorderMusaFitCommand command) {
 		Objects.requireNonNull(command, "Musa Fit reorder command is required");
 		List<MusaFitFeature> locked = features.findAllForUpdate();
@@ -122,12 +125,15 @@ public class MusaFitApplicationService {
 					.reorder(index, actorId, now);
 		}
 		List<MusaFitFeature> saved = features.reorderInTwoPhases(locked);
-		invalidateAfterCommit();
+		technicalContext.audit("STOREFRONT_MUSA_FIT_REORDERED", "MusaFitCollection",
+				"active", java.util.Map.of("itemCount", Integer.toString(active.size())));
+		publishHomeContentChanged();
 		return saved.stream().sorted(Comparator.comparingInt(MusaFitFeature::position))
 				.map(MusaFitAdminView::from).toList();
 	}
 
 	@Transactional
+	@PreAuthorize(StorefrontContentPermissions.PUBLISH)
 	public MusaFitAdminView publish(UUID featureId, PublicationCommand command) {
 		Objects.requireNonNull(command, "Musa Fit publication command is required");
 		MusaFitFeature feature = featureForUpdate(featureId);
@@ -137,17 +143,22 @@ public class MusaFitApplicationService {
 		feature.publish(command.publishedFrom(), command.publishedUntil(),
 				technicalContext.requireActorId(), clock.instant());
 		MusaFitFeature saved = features.save(feature);
-		invalidateAfterCommit();
+		technicalContext.audit("STOREFRONT_MUSA_FIT_PUBLISHED", "MusaFitFeature",
+				saved.id().toString(), java.util.Map.of("status", saved.status().name()));
+		publishHomeContentChanged();
 		return MusaFitAdminView.from(saved);
 	}
 
 	@Transactional
+	@PreAuthorize(StorefrontContentPermissions.PUBLISH)
 	public MusaFitAdminView archive(UUID featureId, long expectedVersion) {
 		MusaFitFeature feature = featureForUpdate(featureId);
 		requireVersion(expectedVersion, feature.version());
 		feature.archive(technicalContext.requireActorId(), clock.instant());
 		MusaFitFeature saved = features.save(feature);
-		invalidateAfterCommit();
+		technicalContext.audit("STOREFRONT_MUSA_FIT_ARCHIVED", "MusaFitFeature",
+				saved.id().toString(), java.util.Map.of("status", saved.status().name()));
+		publishHomeContentChanged();
 		return MusaFitAdminView.from(saved);
 	}
 
@@ -192,8 +203,7 @@ public class MusaFitApplicationService {
 		if (expected != actual) throw new ContentVersionConflictException(expected, actual);
 	}
 
-	private void invalidateAfterCommit() {
-		UUID correlationId = technicalContext.correlationId();
-		afterCommit.execute(() -> cache.invalidate(correlationId));
+	private void publishHomeContentChanged() {
+		events.homeContentChanged(technicalContext.correlationId());
 	}
 }

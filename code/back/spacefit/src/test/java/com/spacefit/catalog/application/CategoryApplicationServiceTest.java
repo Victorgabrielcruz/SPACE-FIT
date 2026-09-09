@@ -3,6 +3,8 @@ package com.spacefit.catalog.application;
 import com.spacefit.catalog.application.model.CategoryInput;
 import com.spacefit.catalog.application.model.CategoryProductCount;
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
+import com.spacefit.catalog.application.port.CatalogEventPublisher;
+import com.spacefit.catalog.application.port.CatalogSecurityContext;
 import com.spacefit.catalog.application.port.CategoryRepository;
 import com.spacefit.catalog.application.port.ProductRepository;
 import com.spacefit.catalog.domain.category.Category;
@@ -22,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.never;
 
 class CategoryApplicationServiceTest {
 
@@ -120,9 +123,35 @@ class CategoryApplicationServiceTest {
 		verify(categories).saveAll(List.of(second, first));
 	}
 
+	@Test
+	void publishesCategoryDeletedAfterRemovingAnUnusedCategory() {
+		CategoryRepository categories = mock(CategoryRepository.class);
+		ProductRepository products = mock(ProductRepository.class);
+		CatalogEventPublisher events = mock(CatalogEventPublisher.class);
+		CatalogSecurityContext security = mock(CatalogSecurityContext.class);
+		Category category = Category.create(UUID.randomUUID(), "Encerrada", null, null, List.of(), NOW);
+		UUID actorId = UUID.randomUUID();
+		when(categories.findByIdForUpdate(category.id())).thenReturn(Optional.of(category));
+		when(categories.existsChild(category.id())).thenReturn(false);
+		when(products.existsByCategoryId(category.id())).thenReturn(false);
+		when(security.requireActorId()).thenReturn(actorId);
+
+		service(categories, products, mock(CatalogIdGenerator.class), events, security).delete(category.id());
+
+		verify(categories).delete(category);
+		verify(events).categoryDeleted(org.mockito.ArgumentMatchers.eq(category.id()),
+				org.mockito.ArgumentMatchers.eq(actorId), org.mockito.ArgumentMatchers.any());
+	}
+
 	private static CategoryApplicationService service(CategoryRepository categories,
 			ProductRepository products, CatalogIdGenerator ids) {
-		return new CategoryApplicationService(categories, products, ids,
+		return service(categories, products, ids, mock(CatalogEventPublisher.class), mock(CatalogSecurityContext.class));
+	}
+
+	private static CategoryApplicationService service(CategoryRepository categories,
+			ProductRepository products, CatalogIdGenerator ids, CatalogEventPublisher events,
+			CatalogSecurityContext security) {
+		return new CategoryApplicationService(categories, products, ids, events, security,
 				Clock.fixed(NOW.plusSeconds(1), ZoneOffset.UTC));
 	}
 

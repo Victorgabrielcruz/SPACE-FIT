@@ -117,6 +117,6 @@ class ProductEntity {
 	Instant createdAt() { return createdAt; }
 	Instant updatedAt() { return updatedAt; }
 	long version() { return version; }
-	java.util.List<ProductVariantEntity> variants() { return variants.stream().sorted(Comparator.comparing(ProductVariantEntity::id)).toList(); }
+	java.util.List<ProductVariantEntity> variants() { return variants.stream().sorted(Comparator.comparing(ProductVariantEntity::primary).reversed().thenComparing(ProductVariantEntity::id)).toList(); }
 	java.util.List<ProductImageEntity> images() { return images.stream().sorted(Comparator.comparingInt(ProductImageEntity::position)).toList(); }
 }

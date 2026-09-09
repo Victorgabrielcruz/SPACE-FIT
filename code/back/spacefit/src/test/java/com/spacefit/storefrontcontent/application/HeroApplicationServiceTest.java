@@ -4,10 +4,9 @@ import com.spacefit.catalog.CatalogStorefrontApi;
 import com.spacefit.catalog.StorefrontProductView;
 import com.spacefit.storefrontcontent.application.command.HeroDraftCommand;
 import com.spacefit.storefrontcontent.application.command.PublicationCommand;
-import com.spacefit.storefrontcontent.application.port.AfterCommitExecutor;
 import com.spacefit.storefrontcontent.application.port.HeroBannerRepository;
 import com.spacefit.storefrontcontent.application.port.StorefrontContentIdGenerator;
-import com.spacefit.storefrontcontent.application.port.StorefrontHomeCache;
+import com.spacefit.storefrontcontent.application.port.StorefrontContentEventPublisher;
 import com.spacefit.storefrontcontent.application.port.StorefrontMediaRepository;
 import com.spacefit.storefrontcontent.application.port.StorefrontTechnicalContext;
 import com.spacefit.storefrontcontent.domain.ContentLink;
@@ -53,7 +52,7 @@ class HeroApplicationServiceTest {
 	}
 
 	@Test
-	void publishingRevalidatesVersionMediaAndCatalogThenInvalidatesOnlyAfterCommit() {
+	void publishingRevalidatesVersionMediaAndCatalogThenPublishesInternalChangeEvent() {
 		Fixture fixture = new Fixture();
 		UUID productId = UUID.randomUUID();
 		HeroBanner hero = HeroBanner.create(fixture.heroId, "Hero", null, "Title", null,
@@ -68,9 +67,9 @@ class HeroApplicationServiceTest {
 		var result = fixture.service.publish(fixture.heroId, new PublicationCommand(0, null, null));
 
 		assertEquals(PublicationStatus.PUBLISHED, result.status());
-		verify(fixture.cache, never()).invalidate(any());
-		fixture.afterCommit.run();
-		verify(fixture.cache).invalidate(CORRELATION);
+		verify(fixture.context).audit("STOREFRONT_HERO_PUBLISHED", "HeroBanner",
+				fixture.heroId.toString(), java.util.Map.of("status", "PUBLISHED"));
+		verify(fixture.events).homeContentChanged(CORRELATION);
 	}
 
 	@Test
@@ -86,6 +85,23 @@ class HeroApplicationServiceTest {
 
 		verify(fixture.catalog, never()).getPublicProductsByIds(any(), any());
 		verify(fixture.heroes, never()).save(any());
+	}
+
+	@Test
+	void archivesWithAMinimalAuditRecord() {
+		Fixture fixture = new Fixture();
+		HeroBanner hero = HeroBanner.create(fixture.heroId, "Hero", null, "Title", null,
+				fixture.mediaId, null, "Alt", false, FocalPoint.centered(), ContentLink.none(),
+				1, ACTOR, NOW.minusSeconds(10));
+		hero.publish(null, null, ACTOR, NOW.minusSeconds(5));
+		when(fixture.heroes.findByIdForUpdate(fixture.heroId)).thenReturn(Optional.of(hero));
+		when(fixture.heroes.save(hero)).thenReturn(hero);
+
+		var result = fixture.service.archive(fixture.heroId, hero.version());
+
+		assertEquals(PublicationStatus.ARCHIVED, result.status());
+		verify(fixture.context).audit("STOREFRONT_HERO_ARCHIVED", "HeroBanner",
+				fixture.heroId.toString(), java.util.Map.of("status", "ARCHIVED"));
 	}
 
 	private static HeroDraftCommand command(ContentLink link, UUID mediaId) {
@@ -111,22 +127,16 @@ class HeroApplicationServiceTest {
 		private final CatalogStorefrontApi catalog = mock(CatalogStorefrontApi.class);
 		private final StorefrontContentIdGenerator ids = mock(StorefrontContentIdGenerator.class);
 		private final StorefrontTechnicalContext context = mock(StorefrontTechnicalContext.class);
-		private final StorefrontHomeCache cache = mock(StorefrontHomeCache.class);
-		private final CapturingAfterCommit afterCommit = new CapturingAfterCommit();
+		private final StorefrontContentEventPublisher events = mock(StorefrontContentEventPublisher.class);
 		private final HeroApplicationService service;
 
 		private Fixture() {
 			when(ids.generate()).thenReturn(heroId);
 			when(context.requireActorId()).thenReturn(ACTOR);
 			when(context.correlationId()).thenReturn(CORRELATION);
-			service = new HeroApplicationService(heroes, media, catalog, ids, context, cache,
-					afterCommit, Clock.fixed(NOW, ZoneOffset.UTC));
+			service = new HeroApplicationService(heroes, media, catalog, ids, context, events,
+					Clock.fixed(NOW, ZoneOffset.UTC));
 		}
 	}
 
-	private static final class CapturingAfterCommit implements AfterCommitExecutor {
-		private Runnable action;
-		@Override public void execute(Runnable action) { this.action = action; }
-		private void run() { action.run(); }
-	}
 }

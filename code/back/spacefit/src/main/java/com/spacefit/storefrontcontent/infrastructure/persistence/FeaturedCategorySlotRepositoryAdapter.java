@@ -32,4 +32,9 @@ class FeaturedCategorySlotRepositoryAdapter implements FeaturedCategorySlotRepos
 		return slots.saveAllAndFlush(replacement.stream().map(FeaturedCategorySlotEntity::new).toList())
 				.stream().map(StorefrontContentPersistenceMapper::featured).toList();
 	}
+
+	@Override
+	public int removeByCategoryId(UUID categoryId) {
+		return slots.deleteByCategoryId(categoryId);
+	}
 }

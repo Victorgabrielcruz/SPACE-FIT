@@ -57,7 +57,7 @@ class IdentityDatabaseMigrationTest {
 				where table_schema = 'identity'
 				""", String.class);
 
-		assertEquals(7, migrations);
+		assertEquals(10, migrations);
 		assertTrue(tables.containsAll(Set.of("app_user", "role", "permission", "user_role",
 				"role_permission", "audit_log", "spring_session", "spring_session_attributes")));
 	}
@@ -65,8 +65,8 @@ class IdentityDatabaseMigrationTest {
 	@Test
 	void seedsOnlyTheAuthorizationCatalogWithTheDocumentedMatrix() {
 		assertEquals(4, count("select count(*) from identity.role"));
-		assertEquals(39, count("select count(*) from identity.permission"));
-		assertEquals(39, count("""
+		assertEquals(43, count("select count(*) from identity.permission"));
+		assertEquals(43, count("""
 				select count(*) from identity.role_permission rp
 				join identity.role r on r.id = rp.role_id
 				where r.code = 'OWNER'
@@ -121,6 +121,33 @@ class IdentityDatabaseMigrationTest {
 
 		assertThrows(DataAccessException.class, () -> jdbc.update(
 				"update identity.audit_log set resource_type = 'CHANGED' where id = ?", auditId));
+	}
+
+	@Test
+	void acceptsStorefrontAuditActionsAtDatabaseLevel() {
+		jdbc.update("""
+				insert into identity.audit_log
+				(id, action, resource_type, resource_id, timestamp, correlation_id, metadata)
+				values (?, 'STOREFRONT_HERO_PUBLISHED', 'HeroBanner', ?, current_timestamp, ?,
+						'{"status":"PUBLISHED"}'::jsonb)
+				""", UUID.randomUUID(), UUID.randomUUID().toString(), UUID.randomUUID());
+
+		assertEquals(1, count("""
+				select count(*) from identity.audit_log
+				where action = 'STOREFRONT_HERO_PUBLISHED'
+				"""));
+	}
+
+	@Test
+	void acceptsProductDeletionAuditActionsAtDatabaseLevel() {
+		jdbc.update("""
+				insert into identity.audit_log
+				(id, action, resource_type, resource_id, timestamp, correlation_id, metadata)
+				values (?, 'PRODUCT_DELETED', 'PRODUCT', ?, current_timestamp, ?,
+						'{"productName":"Camiseta"}'::jsonb)
+				""", UUID.randomUUID(), UUID.randomUUID().toString(), UUID.randomUUID());
+
+		assertEquals(1, count("select count(*) from identity.audit_log where action = 'PRODUCT_DELETED'"));
 	}
 
 	@Test

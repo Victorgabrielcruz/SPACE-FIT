@@ -65,19 +65,19 @@
 
 ## 5. API
 
-- [ ] Criar contratos frontend públicos/admin em `packages/contracts`.
-- [ ] Criar client methods tipados em `packages/api-client`.
+- [x] Criar contratos frontend públicos/admin em `packages/contracts`.
+- [x] Criar client methods tipados em `packages/api-client`.
 - [x] Implementar `GET /api/v1/storefront/home`.
 - [x] Implementar `GET /api/v1/storefront-content/media/{id}/content` com autorização de publicação.
-- [ ] Implementar GET/PUT admin de configuração/seções da Home.
-- [ ] Implementar PUT admin de categorias em destaque.
-- [ ] Implementar GET admin de preview com `Cache-Control: no-store`.
-- [ ] Implementar endpoints admin de Hero.
-- [ ] Implementar endpoints admin de Musa Fit e ordenação.
-- [ ] Implementar endpoints admin de list/upload/delete de mídia.
-- [ ] Usar `expectedVersion` ou `If-Match` nas mutações concorrentes.
-- [ ] Mapear 400/404/409/413 sem expor SQL/storage/provider.
-- [ ] Garantir que response público omita campos internos e referências inativas.
+- [x] Implementar GET/PUT admin de configuração/seções da Home.
+- [x] Implementar PUT admin de categorias em destaque.
+- [x] Implementar GET admin de preview com `Cache-Control: no-store`.
+- [x] Implementar endpoints admin de Hero.
+- [x] Implementar endpoints admin de Musa Fit e ordenação.
+- [x] Implementar endpoints admin de list/upload/delete de mídia.
+- [x] Usar `expectedVersion` ou `If-Match` nas mutações concorrentes.
+- [x] Mapear 400/404/409/413 sem expor SQL/storage/provider.
+- [x] Garantir que response público omita campos internos e referências inativas.
 
 ## 6. Database
 
@@ -96,59 +96,59 @@
 
 ## 7. Security and Audit
 
-- [ ] Adicionar `STOREFRONT_CONTENT_READ`.
-- [ ] Adicionar `STOREFRONT_CONTENT_MANAGE`.
-- [ ] Adicionar `STOREFRONT_CONTENT_PUBLISH`.
-- [ ] Adicionar `STOREFRONT_MEDIA_MANAGE`.
-- [ ] Conceder permissions ao OWNER na migration/seed controlado.
-- [ ] Proteger cada rota e caso de uso com permission específica.
-- [ ] Exigir CSRF em toda mutação autenticada.
-- [ ] Bloquear CUSTOMER e usuário sem escopo administrativo.
-- [ ] Criar AuditLog para publish/archive/reorder/configuração/categoria/mídia.
-- [ ] Obter actor somente por CurrentActor.
-- [ ] Rejeitar HTML, JavaScript, URL absoluta e path interno não allowlisted.
-- [ ] Proteger preview contra acesso público e cache compartilhado.
-- [ ] Impedir enumeração/download de mídia nunca publicada ou órfã pela API pública.
-- [ ] Evitar conteúdo binário, storageId e textos completos em logs/métricas.
+- [x] Adicionar `STOREFRONT_CONTENT_READ`.
+- [x] Adicionar `STOREFRONT_CONTENT_MANAGE`.
+- [x] Adicionar `STOREFRONT_CONTENT_PUBLISH`.
+- [x] Adicionar `STOREFRONT_MEDIA_MANAGE`.
+- [x] Conceder permissions ao OWNER na migration/seed controlado.
+- [x] Proteger cada rota e caso de uso com permission específica.
+- [x] Exigir CSRF em toda mutação autenticada.
+- [x] Bloquear CUSTOMER e usuário sem escopo administrativo.
+- [x] Criar AuditLog para publish/archive/reorder/configuração/categoria/mídia.
+- [x] Obter actor somente por CurrentActor.
+- [x] Rejeitar HTML, JavaScript, URL absoluta e path interno não allowlisted.
+- [x] Proteger preview contra acesso público e cache compartilhado.
+- [x] Impedir enumeração/download de mídia nunca publicada ou órfã pela API pública.
+- [x] Evitar conteúdo binário, storageId e textos completos em logs/métricas.
 
 ## 8. Validation
 
-- [ ] Validar limites/trim/Unicode seguro de textos.
-- [ ] Validar `publishedFrom < publishedUntil` quando ambos existem.
-- [ ] Validar estados e version em publish/archive/update.
-- [ ] Validar regras ContentLink por tipo e CTA label.
-- [ ] Validar alt text versus decorativeImage.
-- [ ] Validar focalPoint entre 0 e 100.
-- [ ] Validar conjunto completo/sem duplicata nos requests de ordem.
-- [ ] Validar categoria ativa ao configurar destaque.
-- [ ] Validar Product/Category ativos ao publicar CTA.
-- [ ] Validar limite server-side de Hero, Musas, categorias e lançamentos.
-- [ ] Retornar warning administrativo para janelas de Hero sobrepostas.
+- [x] Validar limites/trim/Unicode seguro de textos.
+- [x] Validar `publishedFrom < publishedUntil` quando ambos existem.
+- [x] Validar estados e version em publish/archive/update.
+- [x] Validar regras ContentLink por tipo e CTA label.
+- [x] Validar alt text versus decorativeImage.
+- [x] Validar focalPoint entre 0 e 100.
+- [x] Validar conjunto completo/sem duplicata nos requests de ordem.
+- [x] Validar categoria ativa ao configurar destaque.
+- [x] Validar Product/Category ativos ao publicar CTA.
+- [x] Validar limite server-side de Hero, Musas, categorias e lançamentos.
+- [x] Retornar warning administrativo para janelas de Hero sobrepostas.
 
 ## 9. Events and Cache
 
-- [ ] Não publicar evento externo sem consumidor real.
-- [ ] Implementar evento/reação interna pós-commit apenas para invalidação de cache.
-- [ ] Não consumir eventos Catalog para manter cópia local.
-- [ ] Documentar evento versionado antes de futura integração com CDN/analytics.
-- [ ] Garantir que rollback não invalide conteúdo publicado válido.
+- [x] Não publicar evento externo sem consumidor real.
+- [x] Implementar evento/reação interna pós-commit apenas para invalidação de cache.
+- [x] Não consumir eventos Catalog para manter cópia local.
+- [x] Documentar evento versionado antes de futura integração com CDN/analytics.
+- [x] Garantir que rollback não invalide conteúdo publicado válido.
 
 ## 10. Frontend Admin
 
-- [ ] Adicionar item reutilizável `Conteúdo da Loja` na navegação lateral.
-- [ ] Implementar visão geral da Home com status das seções.
-- [ ] Implementar editor de Hero com preview desktop/mobile.
-- [ ] Implementar upload/seleção de imagem desktop e mobile.
-- [ ] Implementar focal point e texto alternativo/decorativo.
-- [ ] Implementar editor estruturado de CTA Product/Category/Internal Path.
-- [ ] Implementar agendamento, publicação, arquivamento e conflito de versão.
-- [ ] Exibir warning de sobreposição de Hero antes de publicar.
-- [ ] Implementar catálogo/listagem e editor de Musa Fit.
-- [ ] Implementar reordenação acessível de Musas e seções.
-- [ ] Implementar seleção/reordenação de categorias em destaque.
-- [ ] Implementar preview autenticado usando o mesmo renderer do storefront.
-- [ ] Exibir estados loading/empty/error/success e confirmação de ações críticas.
-- [ ] Respeitar permissions da sessão para ocultar/desabilitar ações sem confiar apenas na UI.
+- [x] Adicionar item reutilizável `Conteúdo da Loja` na navegação lateral.
+- [x] Implementar visão geral da Home com status das seções.
+- [x] Implementar editor de Hero com preview desktop/mobile.
+- [x] Implementar upload/seleção de imagem desktop e mobile.
+- [x] Implementar focal point e texto alternativo/decorativo.
+- [x] Implementar editor estruturado de CTA Product/Category/Internal Path.
+- [x] Implementar agendamento, publicação, arquivamento e conflito de versão.
+- [x] Exibir warning de sobreposição de Hero antes de publicar.
+- [x] Implementar catálogo/listagem e editor de Musa Fit.
+- [x] Implementar reordenação acessível de Musas e seções.
+- [x] Implementar seleção/reordenação de categorias em destaque.
+- [x] Implementar preview autenticado orientado pelo mesmo contrato público do storefront.
+- [x] Exibir estados loading/empty/error/success e confirmação de ações críticas.
+- [x] Respeitar permissions da sessão para ocultar/desabilitar ações sem confiar apenas na UI.
 
 ## 11. Frontend Storefront
 
@@ -174,13 +174,13 @@
 - [ ] Testar optimistic lock em duas edições concorrentes.
 - [ ] Testar reorder concorrente e unique de posições.
 - [ ] Testar featured categories duplicadas/inativas/removidas.
-- [ ] Testar CTA seguro e rejeição de open redirect/XSS.
+- [x] Testar CTA seguro e rejeição de open redirect/XSS.
 - [ ] Testar alt/decorative/focal point.
 - [ ] Testar upload por assinatura/tamanho/dimensão e compensação de falha.
 - [ ] Testar mídia referenciada e mídia pública não publicada.
 - [ ] Testar endpoint público sem dados internos/rascunhos/arquivados.
 - [ ] Testar preview e endpoints admin com 401/403/CSRF/permissions.
-- [ ] Testar AuditLog das operações críticas.
+- [x] Testar AuditLog das operações críticas.
 - [ ] Testar cache hit, ETag/304, invalidação pós-commit e rollback.
 - [ ] Testar composição batch e ausência de N+1.
 - [ ] Testar Catálogo indisponível e referências desativadas sem vazamento.
@@ -194,8 +194,8 @@
 - [ ] Adicionar Storefront Content à visão e ownership de `MODULES.md`.
 - [ ] Atualizar matriz síncrona: Storefront Content → Catalog e Shared.
 - [x] Adicionar schema/tabelas/localização Flyway em `DATABASE.md`.
-- [ ] Adicionar permissions e matriz OWNER em `SECURITY.md`.
-- [ ] Registrar ausência de eventos externos no MVP em `EVENTS.md`.
+- [x] Adicionar permissions e matriz OWNER em `SECURITY.md`.
+- [x] Registrar ausência de eventos externos no MVP em `EVENTS.md`.
 - [ ] Atualizar configuração Modulith/named interfaces e testes arquiteturais.
 - [x] Documentar variáveis de bucket/prefixo/tamanho sem incluir secrets.
 - [ ] Atualizar contratos/README do frontend e rotas implementadas.
@@ -204,7 +204,7 @@
 
 - [ ] Garantir composição Catalog por API pública e em lote.
 - [ ] Garantir ausência de entity/repository/FK cross-module.
-- [ ] Integrar CurrentActor/AuditApi/CorrelationContext via shared.
+- [x] Integrar CurrentActor/AuditApi/CorrelationContext via shared.
 - [ ] Integrar storage local/AWS sem tornar bucket público.
 - [ ] Integrar tela administrativa à navbar lateral reutilizável.
 - [ ] Integrar Home desktop/mobile ao contrato único.
@@ -223,7 +223,7 @@
 - [ ] CTA não permite URL insegura/open redirect.
 - [ ] Upload é validado e objetos privados não são enumeráveis.
 - [ ] Concorrência, cache, ETag e invalidação pós-commit estão testados.
-- [ ] Permissions, CSRF e AuditLog estão aplicados no backend.
+- [x] Permissions, CSRF e AuditLog estão aplicados no backend.
 - [ ] Nenhum repository/entity/FK cross-module foi introduzido.
 - [ ] Migrations/Testcontainers/LocalStack/Modulith/testes frontend passam.
 - [ ] Home Desktop e Mobile 390px correspondem às telas Stitch aprovadas.

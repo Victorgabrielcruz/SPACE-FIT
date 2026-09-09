@@ -58,4 +58,14 @@ class MusaFitFeatureRepositoryAdapter implements MusaFitFeatureRepository {
 			throw new ContentVersionConflictException();
 		}
 	}
+
+	@Override
+	public int removeProductLinks(UUID productId, UUID actorId, Instant now) {
+		return features.removeProductLinks(productId, actorId, now);
+	}
+
+	@Override
+	public int removeCategoryLinks(UUID categoryId, UUID actorId, Instant now) {
+		return features.removeCategoryLinks(categoryId, actorId, now);
+	}
 }

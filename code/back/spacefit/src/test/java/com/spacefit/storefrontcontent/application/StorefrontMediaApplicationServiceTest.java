@@ -53,6 +53,11 @@ class StorefrontMediaApplicationServiceTest {
 		fixture.service.removeUnused(fixture.mediaId);
 
 		assertEquals(fixture.mediaId, created.id());
+		verify(fixture.context).audit("STOREFRONT_MEDIA_UPLOADED", "StorefrontMedia",
+				fixture.mediaId.toString(), java.util.Map.of("contentType", "image/png",
+						"sizeBytes", "1", "width", "10", "height", "20"));
+		verify(fixture.context).audit("STOREFRONT_MEDIA_REMOVED", "StorefrontMedia",
+				fixture.mediaId.toString(), java.util.Map.of());
 		verify(fixture.repository).delete(media);
 		verify(fixture.storage, never()).delete("opaque-id");
 		fixture.afterCommit.run();

@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -94,6 +95,10 @@ interface SpringDataProductRepository extends JpaRepository<ProductEntity, UUID>
 
 	@Query("select count(v) > 0 from ProductVariantEntity v where v.barcode = :barcode and (:excludedId is null or v.id <> :excludedId)")
 	boolean existsBarcode(@Param("barcode") String barcode, @Param("excludedId") UUID excludedId);
+
+	@Modifying(flushAutomatically = true)
+	@Query("update ProductVariantEntity v set v.primary = false where v.id = :variantId")
+	int clearPrimaryVariant(@Param("variantId") UUID variantId);
 }
 
 interface CategoryProductCountProjection {

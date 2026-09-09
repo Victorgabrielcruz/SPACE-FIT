@@ -5,6 +5,8 @@ export type AuditAction =
   | 'STOCK_ADJUSTED'
   | 'PRODUCT_PRICE_CHANGED'
   | 'PRODUCT_DEACTIVATED'
+  | 'PRODUCT_DELETED'
+  | 'PRODUCT_VARIANT_DELETED'
   | 'ORDER_CANCELLED'
   | 'ORDER_PICKUP_COMPLETED'
   | 'ORDER_MANUALLY_COMPLETED'
@@ -13,7 +15,16 @@ export type AuditAction =
   | 'USER_STATUS_CHANGED'
   | 'OWNER_BOOTSTRAPPED'
   | 'COUNTER_SALE_COMPLETED'
-  | 'REPORT_SUMMARIES_REBUILT';
+  | 'REPORT_SUMMARIES_REBUILT'
+  | 'STOREFRONT_HOME_UPDATED'
+  | 'STOREFRONT_FEATURED_CATEGORIES_UPDATED'
+  | 'STOREFRONT_HERO_PUBLISHED'
+  | 'STOREFRONT_HERO_ARCHIVED'
+  | 'STOREFRONT_MUSA_FIT_PUBLISHED'
+  | 'STOREFRONT_MUSA_FIT_ARCHIVED'
+  | 'STOREFRONT_MUSA_FIT_REORDERED'
+  | 'STOREFRONT_MEDIA_UPLOADED'
+  | 'STOREFRONT_MEDIA_REMOVED';
 
 export type StockMovementType =
   | 'ENTRY'
@@ -109,6 +120,8 @@ export interface AdminCategoryResponse {
   id: UUID;
   name: string;
   description: string | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
   parentId: UUID | null;
   position: number;
   publicPath: string;
@@ -130,6 +143,8 @@ export interface AdminCategoryTreeResponse {
 export interface CreateCategoryRequest {
   name: string;
   description: string | null;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
   parentId: UUID | null;
 }
 
@@ -174,6 +189,7 @@ export interface AdminVariantResponse {
   barcode: string | null;
   cost: Decimal;
   price: Decimal | null;
+  primary: boolean;
   active: boolean;
   version: number;
 }

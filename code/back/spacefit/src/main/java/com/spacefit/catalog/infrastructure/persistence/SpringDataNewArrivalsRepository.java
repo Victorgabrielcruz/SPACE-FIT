@@ -26,6 +26,9 @@ interface SpringDataNewArrivalsRepository extends Repository<ProductEntity, UUID
 	@Query(value = NewArrivalsSql.CATEGORIES_BY_IDS_QUERY, nativeQuery = true)
 	List<StorefrontCategoryRowProjection> findPublicCategoriesByIds(
 			@Param("categoryIds") Collection<UUID> categoryIds);
+
+	@Query(value = NewArrivalsSql.CATEGORIES_QUERY, nativeQuery = true)
+	List<StorefrontCategoryRowProjection> findPublicCategories();
 }
 
 interface StorefrontCategoryRowProjection {
@@ -34,6 +37,8 @@ interface StorefrontCategoryRowProjection {
 	String getPublicPath();
 	String getImageUrl();
 	String getImageAlt();
+	UUID getParentId();
+	Integer getCategoryPosition();
 }
 
 interface NewArrivalRowProjection {
@@ -200,9 +205,39 @@ final class NewArrivalsSql {
 			       category.name as "categoryName",
 			       '/categories/' || category.id as "publicPath",
 			       category.image_url as "imageUrl",
-			       category.image_alt as "imageAlt"
+			       category.image_alt as "imageAlt",
+			       category.parent_id as "parentId",
+			       category.position as "categoryPosition"
 			from catalog.category category
 			join public_categories visible on visible.id = category.id
-			order by category.id asc
+			order by case when category.parent_id is null then 0 else 1 end,
+			         category.position asc, category.name asc, category.id asc
+			""";
+
+	static final String CATEGORIES_QUERY = """
+			with recursive category_ancestry as (
+				select c.id as origin_id, c.id, c.parent_id, c.active
+				from catalog.category c
+					union all
+				select child.origin_id, parent.id, parent.parent_id, parent.active
+				from category_ancestry child
+				join catalog.category parent on parent.id = child.parent_id
+			), public_categories as (
+				select origin_id as id
+				from category_ancestry
+				group by origin_id
+				having bool_and(active)
+			)
+			select category.id as "categoryId",
+			       category.name as "categoryName",
+			       '/categories/' || category.id as "publicPath",
+			       category.image_url as "imageUrl",
+			       category.image_alt as "imageAlt",
+			       category.parent_id as "parentId",
+			       category.position as "categoryPosition"
+			from catalog.category category
+			join public_categories visible on visible.id = category.id
+			order by case when category.parent_id is null then 0 else 1 end,
+			         category.position asc, category.name asc, category.id asc
 			""";
 }

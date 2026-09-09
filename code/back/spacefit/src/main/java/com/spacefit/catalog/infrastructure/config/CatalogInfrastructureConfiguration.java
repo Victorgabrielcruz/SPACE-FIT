@@ -47,8 +47,9 @@ public class CatalogInfrastructureConfiguration {
 
 	@Bean
 	CategoryApplicationService categoryApplicationService(CategoryRepository categories,
-			ProductRepository products, CatalogIdGenerator ids, Clock clock) {
-		return new CategoryApplicationService(categories, products, ids, clock);
+			ProductRepository products, CatalogIdGenerator ids, CatalogEventPublisher events,
+			CatalogSecurityContext security, Clock clock) {
+		return new CategoryApplicationService(categories, products, ids, events, security, clock);
 	}
 
 	@Bean

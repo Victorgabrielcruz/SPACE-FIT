@@ -6,13 +6,15 @@ import com.spacefit.catalog.NewArrivalsView;
 import com.spacefit.catalog.StorefrontCategoryView;
 import com.spacefit.catalog.StorefrontProductView;
 import com.spacefit.storefrontcontent.application.command.SetFeaturedCategoriesCommand;
+import com.spacefit.storefrontcontent.application.command.HomeSectionUpdate;
+import com.spacefit.storefrontcontent.application.command.UpdateHomeSectionsCommand;
 import com.spacefit.storefrontcontent.application.model.StorefrontHomeView;
-import com.spacefit.storefrontcontent.application.port.AfterCommitExecutor;
 import com.spacefit.storefrontcontent.application.port.FeaturedCategorySlotRepository;
 import com.spacefit.storefrontcontent.application.port.HeroBannerRepository;
 import com.spacefit.storefrontcontent.application.port.HomePageConfigurationRepository;
 import com.spacefit.storefrontcontent.application.port.MusaFitFeatureRepository;
 import com.spacefit.storefrontcontent.application.port.StorefrontContentIdGenerator;
+import com.spacefit.storefrontcontent.application.port.StorefrontContentEventPublisher;
 import com.spacefit.storefrontcontent.application.port.StorefrontHomeCache;
 import com.spacefit.storefrontcontent.application.port.StorefrontTechnicalContext;
 import com.spacefit.storefrontcontent.domain.ContentLink;
@@ -37,6 +39,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -69,7 +72,7 @@ class StorefrontHomeApplicationServiceTest {
 				FeaturedCategorySlot.create(UUID.randomUUID(), fixture.home.id(), inactiveCategoryId, 1, NOW)));
 		when(fixture.catalog.getPublicProductsByIds(any(), eq(NOW)))
 				.thenReturn(List.of(product(productId)));
-		when(fixture.catalog.getPublicCategoriesByIds(any()))
+		when(fixture.catalog.getPublicCategories())
 				.thenReturn(List.of(category(categoryId)));
 		when(fixture.catalog.getNewArrivals(8, NOW)).thenReturn(new NewArrivalsView(
 				"Lançamentos da Semana", NewArrivalsSelectionWindow.LAST_7_DAYS, List.of(product(productId))));
@@ -84,9 +87,7 @@ class StorefrontHomeApplicationServiceTest {
 		var musaPayload = (StorefrontHomeView.MusaFitPayload) result.sections().get(3).payload();
 		assertEquals("/categories/" + categoryId, musaPayload.features().getFirst().cta().href());
 
-		ArgumentCaptor<Collection<UUID>> categoriesBatch = ArgumentCaptor.forClass(Collection.class);
-		verify(fixture.catalog).getPublicCategoriesByIds(categoriesBatch.capture());
-		assertEquals(java.util.Set.of(categoryId, inactiveCategoryId), java.util.Set.copyOf(categoriesBatch.getValue()));
+		verify(fixture.catalog).getPublicCategories();
 	}
 
 	@Test
@@ -115,6 +116,26 @@ class StorefrontHomeApplicationServiceTest {
 	}
 
 	@Test
+	void includesEveryPublicCategoryWithParentsFirstWhenNoOrderWasConfigured() {
+		Fixture fixture = new Fixture();
+		UUID parentId = UUID.randomUUID();
+		UUID childId = UUID.randomUUID();
+		when(fixture.catalog.getPublicCategories()).thenReturn(List.of(
+				new StorefrontCategoryView(childId, "Filha", "/categories/" + childId,
+						null, null, parentId, 0),
+				new StorefrontCategoryView(parentId, "Pai", "/categories/" + parentId,
+						null, null, null, 1)));
+		when(fixture.catalog.getNewArrivals(8, NOW)).thenReturn(new NewArrivalsView(
+				"LanÃ§amentos", NewArrivalsSelectionWindow.LATEST, List.of()));
+
+		StorefrontHomeView result = fixture.service.getPublicStorefrontHome();
+
+		var payload = (StorefrontHomeView.FeaturedCategoriesPayload) result.sections().get(1).payload();
+		assertEquals(List.of(parentId, childId),
+				payload.categories().stream().map(StorefrontCategoryView::id).toList());
+	}
+
+	@Test
 	void replacesFeaturedCategoriesAtomicallyAndInvalidatesAfterCommit() {
 		Fixture fixture = new Fixture();
 		UUID firstCategory = UUID.randomUUID();
@@ -125,7 +146,7 @@ class StorefrontHomeApplicationServiceTest {
 		when(fixture.homes.findCurrentForUpdate()).thenReturn(Optional.of(fixture.home));
 		when(fixture.homes.save(fixture.home)).thenReturn(fixture.home);
 		when(fixture.slots.findByHomePageIdForUpdate(fixture.home.id())).thenReturn(List.of(existing));
-		when(fixture.catalog.getPublicCategoriesByIds(List.of(firstCategory, secondCategory)))
+		when(fixture.catalog.getPublicCategories())
 				.thenReturn(List.of(category(firstCategory), category(secondCategory)));
 		when(fixture.ids.generate()).thenReturn(UUID.randomUUID());
 		when(fixture.slots.replace(eq(fixture.home.id()), any())).thenAnswer(invocation -> invocation.getArgument(1));
@@ -134,9 +155,42 @@ class StorefrontHomeApplicationServiceTest {
 				new SetFeaturedCategoriesCommand(0, List.of(firstCategory, secondCategory)));
 
 		assertEquals(existingSlotId, result.featuredCategories().getFirst().slotId());
-		verify(fixture.cache, never()).invalidate(any());
-		fixture.afterCommit.run();
-		verify(fixture.cache).invalidate(CORRELATION);
+		verify(fixture.context).audit("STOREFRONT_FEATURED_CATEGORIES_UPDATED",
+				"HomePageConfiguration", fixture.home.id().toString(),
+				java.util.Map.of("categoryCount", "2"));
+		verify(fixture.events).homeContentChanged(CORRELATION);
+	}
+
+	@Test
+	void rejectsAnOrderThatDoesNotContainEveryPublicCategory() {
+		Fixture fixture = new Fixture();
+		when(fixture.homes.findCurrentForUpdate()).thenReturn(Optional.of(fixture.home));
+		UUID included = UUID.randomUUID();
+		UUID missing = UUID.randomUUID();
+		when(fixture.catalog.getPublicCategories())
+				.thenReturn(List.of(category(included), category(missing)));
+
+		assertThrows(com.spacefit.storefrontcontent.domain.DomainValidationException.class,
+				() -> fixture.service.setFeaturedCategories(
+						new SetFeaturedCategoriesCommand(0, List.of(included))));
+
+		verify(fixture.slots, never()).replace(any(), any());
+	}
+
+	@Test
+	void auditsStructuralHomeChangesWithoutEditorialText() {
+		Fixture fixture = new Fixture();
+		when(fixture.homes.findCurrentForUpdate()).thenReturn(Optional.of(fixture.home));
+		when(fixture.homes.save(fixture.home)).thenReturn(fixture.home);
+		List<HomeSectionUpdate> updates = fixture.home.sections().stream()
+				.map(section -> new HomeSectionUpdate(section.id(), section.title(), section.enabled()))
+				.toList();
+		List<UUID> order = fixture.home.sections().stream().map(HomeSection::id).toList();
+
+		fixture.service.updateHomeSections(new UpdateHomeSectionsCommand(0, updates, order));
+
+		verify(fixture.context).audit("STOREFRONT_HOME_UPDATED", "HomePageConfiguration",
+				fixture.home.id().toString(), java.util.Map.of("sectionCount", "4"));
 	}
 
 	private static HeroBanner hero(ContentLink link, int priority) {
@@ -169,7 +223,7 @@ class StorefrontHomeApplicationServiceTest {
 		private final StorefrontContentIdGenerator ids = mock(StorefrontContentIdGenerator.class);
 		private final StorefrontTechnicalContext context = mock(StorefrontTechnicalContext.class);
 		private final StorefrontHomeCache cache = mock(StorefrontHomeCache.class);
-		private final CapturingAfterCommit afterCommit = new CapturingAfterCommit();
+		private final StorefrontContentEventPublisher events = mock(StorefrontContentEventPublisher.class);
 		private final HomePageConfiguration home;
 		private final StorefrontHomeApplicationService service;
 
@@ -190,13 +244,8 @@ class StorefrontHomeApplicationServiceTest {
 			when(context.requireActorId()).thenReturn(ACTOR);
 			when(context.correlationId()).thenReturn(CORRELATION);
 			service = new StorefrontHomeApplicationService(homes, heroes, musaFit, slots, catalog,
-					ids, context, cache, afterCommit, Clock.fixed(NOW, ZoneOffset.UTC));
+					ids, context, cache, events, Clock.fixed(NOW, ZoneOffset.UTC));
 		}
 	}
 
-	private static final class CapturingAfterCommit implements AfterCommitExecutor {
-		private Runnable action;
-		@Override public void execute(Runnable action) { this.action = action; }
-		private void run() { action.run(); }
-	}
 }

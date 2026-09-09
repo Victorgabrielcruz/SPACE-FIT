@@ -15,4 +15,6 @@ public interface NewArrivalsRepository {
 	List<StorefrontProductView> findSellableProductsByIds(Collection<UUID> productIds, Instant referenceTime);
 
 	List<StorefrontCategoryView> findPublicCategoriesByIds(Collection<UUID> categoryIds);
+
+	List<StorefrontCategoryView> findPublicCategories();
 }

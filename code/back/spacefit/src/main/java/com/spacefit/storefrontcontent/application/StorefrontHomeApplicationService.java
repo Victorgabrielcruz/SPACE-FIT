@@ -10,12 +10,12 @@ import com.spacefit.storefrontcontent.application.command.SetFeaturedCategoriesC
 import com.spacefit.storefrontcontent.application.command.UpdateHomeSectionsCommand;
 import com.spacefit.storefrontcontent.application.model.HomeConfigurationAdminView;
 import com.spacefit.storefrontcontent.application.model.StorefrontHomeView;
-import com.spacefit.storefrontcontent.application.port.AfterCommitExecutor;
 import com.spacefit.storefrontcontent.application.port.FeaturedCategorySlotRepository;
 import com.spacefit.storefrontcontent.application.port.HeroBannerRepository;
 import com.spacefit.storefrontcontent.application.port.HomePageConfigurationRepository;
 import com.spacefit.storefrontcontent.application.port.MusaFitFeatureRepository;
 import com.spacefit.storefrontcontent.application.port.StorefrontContentIdGenerator;
+import com.spacefit.storefrontcontent.application.port.StorefrontContentEventPublisher;
 import com.spacefit.storefrontcontent.application.port.StorefrontContentObservability;
 import com.spacefit.storefrontcontent.application.port.StorefrontHomeCache;
 import com.spacefit.storefrontcontent.application.port.StorefrontTechnicalContext;
@@ -32,6 +32,7 @@ import com.spacefit.storefrontcontent.domain.home.HomeSection;
 import com.spacefit.storefrontcontent.domain.home.HomeSectionType;
 import com.spacefit.storefrontcontent.domain.musafit.MusaFitFeature;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -62,7 +63,7 @@ public class StorefrontHomeApplicationService {
 	private final StorefrontContentIdGenerator ids;
 	private final StorefrontTechnicalContext technicalContext;
 	private final StorefrontHomeCache cache;
-	private final AfterCommitExecutor afterCommit;
+	private final StorefrontContentEventPublisher events;
 	private final Clock clock;
 	private final StorefrontContentObservability observability;
 
@@ -70,7 +71,7 @@ public class StorefrontHomeApplicationService {
 			HeroBannerRepository heroes, MusaFitFeatureRepository musaFit,
 			FeaturedCategorySlotRepository featuredCategories, CatalogStorefrontApi catalog,
 			StorefrontContentIdGenerator ids, StorefrontTechnicalContext technicalContext,
-			StorefrontHomeCache cache, AfterCommitExecutor afterCommit, Clock clock) {
+			StorefrontHomeCache cache, StorefrontContentEventPublisher events, Clock clock) {
 		this.homes = homes;
 		this.heroes = heroes;
 		this.musaFit = musaFit;
@@ -79,7 +80,7 @@ public class StorefrontHomeApplicationService {
 		this.ids = ids;
 		this.technicalContext = technicalContext;
 		this.cache = cache;
-		this.afterCommit = afterCommit;
+		this.events = events;
 		this.clock = clock;
 		this.observability = StorefrontContentObservability.NO_OP;
 	}
@@ -88,7 +89,7 @@ public class StorefrontHomeApplicationService {
 			HeroBannerRepository heroes, MusaFitFeatureRepository musaFit,
 			FeaturedCategorySlotRepository featuredCategories, CatalogStorefrontApi catalog,
 			StorefrontContentIdGenerator ids, StorefrontTechnicalContext technicalContext,
-			StorefrontHomeCache cache, AfterCommitExecutor afterCommit, Clock clock,
+			StorefrontHomeCache cache, StorefrontContentEventPublisher events, Clock clock,
 			StorefrontContentObservability observability) {
 		this.homes = homes;
 		this.heroes = heroes;
@@ -98,7 +99,7 @@ public class StorefrontHomeApplicationService {
 		this.ids = ids;
 		this.technicalContext = technicalContext;
 		this.cache = cache;
-		this.afterCommit = afterCommit;
+		this.events = events;
 		this.clock = clock;
 		this.observability = Objects.requireNonNull(observability);
 	}
@@ -118,6 +119,7 @@ public class StorefrontHomeApplicationService {
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize(StorefrontContentPermissions.READ)
 	public StorefrontHomeView getStorefrontHomePreview(Instant referenceTime) {
 		return measuredCompose(Objects.requireNonNull(referenceTime, "Preview reference time is required"), true);
 	}
@@ -132,12 +134,14 @@ public class StorefrontHomeApplicationService {
 	}
 
 	@Transactional(readOnly = true)
+	@PreAuthorize(StorefrontContentPermissions.READ)
 	public HomeConfigurationAdminView getHomeConfiguration() {
 		HomePageConfiguration home = home();
 		return HomeConfigurationAdminView.from(home, featuredCategories.findByHomePageId(home.id()));
 	}
 
 	@Transactional
+	@PreAuthorize(StorefrontContentPermissions.MANAGE)
 	public HomeConfigurationAdminView updateHomeSections(UpdateHomeSectionsCommand command) {
 		Objects.requireNonNull(command, "Home sections command is required");
 		HomePageConfiguration home = homeForUpdate();
@@ -165,11 +169,14 @@ public class StorefrontHomeApplicationService {
 		}
 		home.reorderSections(command.orderedSectionIds(), actorId, now);
 		HomePageConfiguration saved = homes.save(home);
-		invalidateAfterCommit();
+		technicalContext.audit("STOREFRONT_HOME_UPDATED", "HomePageConfiguration",
+				saved.id().toString(), Map.of("sectionCount", Integer.toString(updates.size())));
+		publishHomeContentChanged();
 		return HomeConfigurationAdminView.from(saved, featuredCategories.findByHomePageId(saved.id()));
 	}
 
 	@Transactional
+	@PreAuthorize(StorefrontContentPermissions.MANAGE)
 	public HomeConfigurationAdminView setFeaturedCategories(SetFeaturedCategoriesCommand command) {
 		Objects.requireNonNull(command, "Featured categories command is required");
 		HomePageConfiguration home = homeForUpdate();
@@ -181,13 +188,11 @@ public class StorefrontHomeApplicationService {
 		if (new HashSet<>(categoryIds).size() != categoryIds.size()) {
 			throw new DuplicateFeaturedCategoryException();
 		}
-		Map<UUID, StorefrontCategoryView> activeCategories = catalog
-				.getPublicCategoriesByIds(categoryIds).stream()
-				.collect(java.util.stream.Collectors.toMap(StorefrontCategoryView::id, category -> category));
-		for (UUID categoryId : categoryIds) {
-			if (!activeCategories.containsKey(categoryId)) {
-				throw new InactiveCatalogReferenceException("category", categoryId);
-			}
+		Set<UUID> publicCategoryIds = catalog.getPublicCategories().stream()
+				.map(StorefrontCategoryView::id).collect(java.util.stream.Collectors.toSet());
+		if (categoryIds.size() != publicCategoryIds.size()
+				|| !publicCategoryIds.equals(new HashSet<>(categoryIds))) {
+			throw new DomainValidationException("Category order must contain every public category exactly once");
 		}
 		List<FeaturedCategorySlot> existing = featuredCategories.findByHomePageIdForUpdate(home.id());
 		Map<UUID, FeaturedCategorySlot> existingByCategory = existing.stream()
@@ -206,7 +211,10 @@ public class StorefrontHomeApplicationService {
 		List<FeaturedCategorySlot> savedSlots = featuredCategories.replace(home.id(), replacement);
 		home.markChanged(technicalContext.requireActorId(), now);
 		HomePageConfiguration savedHome = homes.save(home);
-		invalidateAfterCommit();
+		technicalContext.audit("STOREFRONT_FEATURED_CATEGORIES_UPDATED",
+				"HomePageConfiguration", savedHome.id().toString(),
+				Map.of("categoryCount", Integer.toString(categoryIds.size())));
+		publishHomeContentChanged();
 		return HomeConfigurationAdminView.from(savedHome, savedSlots);
 	}
 
@@ -259,13 +267,10 @@ public class StorefrontHomeApplicationService {
 				products.clear();
 			}
 		}
-		if (!categoryIds.isEmpty()) {
-			try {
-				catalog.getPublicCategoriesByIds(categoryIds)
-						.forEach(category -> categories.put(category.id(), category));
-			} catch (RuntimeException unavailable) {
-				categories.clear();
-			}
+		try {
+			catalog.getPublicCategories().forEach(category -> categories.put(category.id(), category));
+		} catch (RuntimeException unavailable) {
+			categories.clear();
 		}
 		if (includeNewArrivals) {
 			try {
@@ -284,8 +289,8 @@ public class StorefrontHomeApplicationService {
 			List<MusaFitFeature> features, List<FeaturedCategorySlot> slots, CatalogData catalogData) {
 		StorefrontHomeView.Payload payload = switch (section.type()) {
 			case HERO -> new StorefrontHomeView.HeroPayload(hero == null ? null : hero(hero, catalogData));
-			case FEATURED_CATEGORIES -> new StorefrontHomeView.FeaturedCategoriesPayload(slots.stream()
-					.map(slot -> catalogData.categories.get(slot.categoryId())).filter(Objects::nonNull).toList());
+			case FEATURED_CATEGORIES -> new StorefrontHomeView.FeaturedCategoriesPayload(
+					orderedCategories(slots, catalogData.categories));
 			case NEW_ARRIVALS -> new StorefrontHomeView.NewArrivalsPayload(catalogData.newArrivals);
 			case MUSA_FIT -> new StorefrontHomeView.MusaFitPayload(features.stream()
 					.map(feature -> musa(feature, catalogData)).toList());
@@ -293,6 +298,20 @@ public class StorefrontHomeApplicationService {
 		String title = section.type() == HomeSectionType.NEW_ARRIVALS
 				? catalogData.newArrivals.title() : section.title();
 		return new StorefrontHomeView.Section(section.type(), title, section.position(), payload);
+	}
+
+	private static List<StorefrontCategoryView> orderedCategories(List<FeaturedCategorySlot> slots,
+			Map<UUID, StorefrontCategoryView> categories) {
+		Map<UUID, Integer> configuredPositions = slots.stream()
+				.collect(java.util.stream.Collectors.toMap(FeaturedCategorySlot::categoryId,
+						FeaturedCategorySlot::position));
+		return categories.values().stream().sorted(
+				Comparator.comparingInt((StorefrontCategoryView category) ->
+						configuredPositions.getOrDefault(category.id(), Integer.MAX_VALUE))
+						.thenComparingInt(category -> category.parentId() == null ? 0 : 1)
+						.thenComparingInt(StorefrontCategoryView::position)
+						.thenComparing(StorefrontCategoryView::name)
+						.thenComparing(StorefrontCategoryView::id)).toList();
 	}
 
 	private static StorefrontHomeView.Hero hero(HeroBanner hero, CatalogData data) {
@@ -353,9 +372,8 @@ public class StorefrontHomeApplicationService {
 		if (expected != actual) throw new ContentVersionConflictException(expected, actual);
 	}
 
-	private void invalidateAfterCommit() {
-		UUID correlationId = technicalContext.correlationId();
-		afterCommit.execute(() -> cache.invalidate(correlationId));
+	private void publishHomeContentChanged() {
+		events.homeContentChanged(technicalContext.correlationId());
 	}
 
 	private record CatalogData(Map<UUID, StorefrontProductView> products,

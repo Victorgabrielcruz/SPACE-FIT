@@ -4,6 +4,8 @@ export interface PublicCategoryResponse {
   id: UUID;
   name: string;
   description: string | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
   parentId: UUID | null;
 }
 

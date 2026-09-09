@@ -17,6 +17,11 @@ class LocalMessageTransport implements MessageTransport {
 
 	@Override
 	public void send(EventEnvelope envelope) {
-		processor.process(envelope);
+		// External events (for example StockChanged) may have no local consumer yet.
+		// They are still persisted in the outbox and must not be retried forever by
+		// the in-process transport. Direct inbound processing remains strict.
+		if (processor.supports(envelope)) {
+			processor.process(envelope);
+		}
 	}
 }

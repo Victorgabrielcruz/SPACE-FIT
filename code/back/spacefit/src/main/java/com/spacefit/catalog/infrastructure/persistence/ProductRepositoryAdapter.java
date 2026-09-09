@@ -74,6 +74,11 @@ class ProductRepositoryAdapter implements ProductRepository {
 	}
 
 	@Override @Transactional
+	public void clearPrimaryVariant(UUID variantId) {
+		products.clearPrimaryVariant(variantId);
+	}
+
+	@Override @Transactional
 	public void delete(Product product) {
 		try {
 			products.deleteById(product.id());

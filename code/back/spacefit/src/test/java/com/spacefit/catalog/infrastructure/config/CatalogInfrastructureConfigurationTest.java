@@ -48,7 +48,8 @@ class CatalogInfrastructureConfigurationTest {
 		assertNotEquals(ids.generate(), ids.generate());
 		assertNotEquals(configuration.catalogEventIdGenerator().generate(),
 				configuration.catalogEventIdGenerator().generate());
-		assertInstanceOf(CategoryApplicationService.class, configuration.categoryApplicationService(categories, products, ids, clock));
+		assertInstanceOf(CategoryApplicationService.class,
+				configuration.categoryApplicationService(categories, products, ids, events, security, clock));
 		assertInstanceOf(ProductApplicationService.class, configuration.productApplicationService(products, categories, stocks, ids, events, security, clock));
 		assertInstanceOf(InventoryApplicationService.class, configuration.inventoryApplicationService(stocks, movements, ids, events, security, clock));
 		assertInstanceOf(InventoryQueryService.class, configuration.inventoryQueryService(inventory));

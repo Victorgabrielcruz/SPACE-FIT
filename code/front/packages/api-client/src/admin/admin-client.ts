@@ -25,6 +25,20 @@ import type {
   LabelStatusRequest,
   MovementSearchQuery,
   InventorySearchQuery,
+  CreateHeroRequest,
+  CreateMusaFitRequest,
+  ExpectedVersionRequest,
+  HeroAdminResponse,
+  HomeConfigurationAdminResponse,
+  MusaFitAdminResponse,
+  PublicationRequest,
+  ReorderMusaFitRequest,
+  SetFeaturedCategoriesRequest,
+  StorefrontHomeResponse,
+  StorefrontMediaAdminResponse,
+  UpdateHeroRequest,
+  UpdateHomeSectionsRequest,
+  UpdateMusaFitRequest,
   MoveCategoryRequest,
   ReorderCategoriesRequest,
   PageResponse,
@@ -139,6 +153,23 @@ export class AdminClient {
       method: 'PUT',
       body,
       signal,
+    });
+  }
+
+  uploadCategoryImage(
+    categoryId: UUID,
+    file: File,
+    imageAlt: string,
+    signal?: AbortSignal,
+  ): Promise<AdminCategoryResponse> {
+    const formData = new FormData();
+    formData.append('file', file, file.name);
+    formData.append('imageAlt', imageAlt);
+    return this.http.request(`${ADMIN}/categories/${encodeURIComponent(categoryId)}/image/upload`, {
+      method: 'POST',
+      formData,
+      signal,
+      timeoutMs: 30_000,
     });
   }
 
@@ -501,6 +532,192 @@ export class AdminClient {
   ): Promise<LabelPrintDataResponse[]> {
     return this.http.request(`${ADMIN}/labels/print-data`, {
       query: { labelId: labelIds },
+      signal,
+    });
+  }
+
+  getStorefrontHomeConfiguration(signal?: AbortSignal): Promise<HomeConfigurationAdminResponse> {
+    return this.http.request(`${ADMIN}/storefront-content/home`, { signal });
+  }
+
+  updateStorefrontHomeSections(
+    body: UpdateHomeSectionsRequest,
+    signal?: AbortSignal,
+  ): Promise<HomeConfigurationAdminResponse> {
+    return this.http.request(`${ADMIN}/storefront-content/home/sections`, {
+      method: 'PUT',
+      body,
+      signal,
+    });
+  }
+
+  setStorefrontFeaturedCategories(
+    body: SetFeaturedCategoriesRequest,
+    signal?: AbortSignal,
+  ): Promise<HomeConfigurationAdminResponse> {
+    return this.http.request(`${ADMIN}/storefront-content/home/featured-categories`, {
+      method: 'PUT',
+      body,
+      signal,
+    });
+  }
+
+  previewStorefrontHome(at?: string, signal?: AbortSignal): Promise<StorefrontHomeResponse> {
+    return this.http.request(`${ADMIN}/storefront-content/home/preview`, {
+      query: { at },
+      signal,
+    });
+  }
+
+  listHeroes(signal?: AbortSignal): Promise<HeroAdminResponse[]> {
+    return this.http.request(`${ADMIN}/storefront-content/heroes`, { signal });
+  }
+
+  getHero(heroId: UUID, signal?: AbortSignal): Promise<HeroAdminResponse> {
+    return this.http.request(`${ADMIN}/storefront-content/heroes/${encodeURIComponent(heroId)}`, {
+      signal,
+    });
+  }
+
+  createHero(body: CreateHeroRequest, signal?: AbortSignal): Promise<HeroAdminResponse> {
+    return this.http.request(`${ADMIN}/storefront-content/heroes`, {
+      method: 'POST',
+      body,
+      signal,
+    });
+  }
+
+  updateHero(
+    heroId: UUID,
+    body: UpdateHeroRequest,
+    signal?: AbortSignal,
+  ): Promise<HeroAdminResponse> {
+    return this.http.request(`${ADMIN}/storefront-content/heroes/${encodeURIComponent(heroId)}`, {
+      method: 'PUT',
+      body,
+      signal,
+    });
+  }
+
+  publishHero(
+    heroId: UUID,
+    body: PublicationRequest,
+    signal?: AbortSignal,
+  ): Promise<HeroAdminResponse> {
+    return this.http.request(
+      `${ADMIN}/storefront-content/heroes/${encodeURIComponent(heroId)}/publish`,
+      {
+        method: 'PATCH',
+        body,
+        signal,
+      },
+    );
+  }
+
+  archiveHero(
+    heroId: UUID,
+    body: ExpectedVersionRequest,
+    signal?: AbortSignal,
+  ): Promise<HeroAdminResponse> {
+    return this.http.request(
+      `${ADMIN}/storefront-content/heroes/${encodeURIComponent(heroId)}/archive`,
+      {
+        method: 'PATCH',
+        body,
+        signal,
+      },
+    );
+  }
+
+  listMusaFit(signal?: AbortSignal): Promise<MusaFitAdminResponse[]> {
+    return this.http.request(`${ADMIN}/storefront-content/musas`, { signal });
+  }
+
+  getMusaFit(featureId: UUID, signal?: AbortSignal): Promise<MusaFitAdminResponse> {
+    return this.http.request(`${ADMIN}/storefront-content/musas/${encodeURIComponent(featureId)}`, {
+      signal,
+    });
+  }
+
+  createMusaFit(body: CreateMusaFitRequest, signal?: AbortSignal): Promise<MusaFitAdminResponse> {
+    return this.http.request(`${ADMIN}/storefront-content/musas`, { method: 'POST', body, signal });
+  }
+
+  updateMusaFit(
+    featureId: UUID,
+    body: UpdateMusaFitRequest,
+    signal?: AbortSignal,
+  ): Promise<MusaFitAdminResponse> {
+    return this.http.request(`${ADMIN}/storefront-content/musas/${encodeURIComponent(featureId)}`, {
+      method: 'PUT',
+      body,
+      signal,
+    });
+  }
+
+  reorderMusaFit(
+    body: ReorderMusaFitRequest,
+    signal?: AbortSignal,
+  ): Promise<MusaFitAdminResponse[]> {
+    return this.http.request(`${ADMIN}/storefront-content/musas/order`, {
+      method: 'PUT',
+      body,
+      signal,
+    });
+  }
+
+  publishMusaFit(
+    featureId: UUID,
+    body: PublicationRequest,
+    signal?: AbortSignal,
+  ): Promise<MusaFitAdminResponse> {
+    return this.http.request(
+      `${ADMIN}/storefront-content/musas/${encodeURIComponent(featureId)}/publish`,
+      {
+        method: 'PATCH',
+        body,
+        signal,
+      },
+    );
+  }
+
+  archiveMusaFit(
+    featureId: UUID,
+    body: ExpectedVersionRequest,
+    signal?: AbortSignal,
+  ): Promise<MusaFitAdminResponse> {
+    return this.http.request(
+      `${ADMIN}/storefront-content/musas/${encodeURIComponent(featureId)}/archive`,
+      {
+        method: 'PATCH',
+        body,
+        signal,
+      },
+    );
+  }
+
+  listStorefrontMedia(signal?: AbortSignal): Promise<StorefrontMediaAdminResponse[]> {
+    return this.http.request(`${ADMIN}/storefront-content/media`, { signal });
+  }
+
+  storefrontMediaContentUrl(mediaId: UUID): string {
+    return `${this.http.baseUrl}${ADMIN}/storefront-content/media/${encodeURIComponent(mediaId)}/content`;
+  }
+
+  uploadStorefrontMedia(file: File, signal?: AbortSignal): Promise<StorefrontMediaAdminResponse> {
+    const formData = new FormData();
+    formData.append('file', file, file.name);
+    return this.http.request(`${ADMIN}/storefront-content/media/upload`, {
+      method: 'POST',
+      formData,
+      signal,
+      timeoutMs: 30_000,
+    });
+  }
+
+  deleteStorefrontMedia(mediaId: UUID, signal?: AbortSignal): Promise<void> {
+    return this.http.request(`${ADMIN}/storefront-content/media/${encodeURIComponent(mediaId)}`, {
+      method: 'DELETE',
       signal,
     });
   }

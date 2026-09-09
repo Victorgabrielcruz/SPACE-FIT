@@ -40,6 +40,8 @@ public interface ProductRepository {
 
 	Product save(Product product);
 
+	void clearPrimaryVariant(UUID variantId);
+
 	void delete(Product product);
 
 	CatalogSummaryView summary(Instant createdFrom);

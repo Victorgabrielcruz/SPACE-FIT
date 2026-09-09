@@ -194,6 +194,8 @@ Regras:
 
 Regras:
 
+- a seleção administrativa aceita no máximo 12 categorias; o limite é aplicado no servidor;
+
 - `categoryId` não se repete na Home;
 - inclusão valida que a categoria existe e está ativa;
 - na leitura pública, categorias removidas/inativas são omitidas;
@@ -471,6 +473,7 @@ O endpoint da Home é `permitAll`, não aceita data arbitrária de preview e nun
 | Método/URL | Permission |
 |---|---|
 | `GET /api/v1/admin/storefront-content/media` | STOREFRONT_CONTENT_READ |
+| `GET /api/v1/admin/storefront-content/media/{id}/content` | STOREFRONT_CONTENT_READ |
 | `POST /api/v1/admin/storefront-content/media/upload` | STOREFRONT_MEDIA_MANAGE |
 | `DELETE /api/v1/admin/storefront-content/media/{id}` | STOREFRONT_MEDIA_MANAGE |
 

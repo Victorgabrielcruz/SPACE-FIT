@@ -35,7 +35,7 @@ class StorefrontCachingControllerTest {
 		var unchanged = controller.home("\"home-hash\"");
 
 		assertEquals(HttpStatus.OK, fresh.getStatusCode());
-		assertEquals(home, fresh.getBody());
+		assertEquals(StorefrontHomeResponse.from(home), fresh.getBody());
 		assertEquals("\"home-hash\"", fresh.getHeaders().getETag());
 		assertEquals(HttpStatus.NOT_MODIFIED, unchanged.getStatusCode());
 		assertNull(unchanged.getBody());

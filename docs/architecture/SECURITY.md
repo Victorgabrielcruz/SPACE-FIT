@@ -191,6 +191,11 @@ Cadastro público sempre atribui CUSTOMER. Somente OWNER com `USER_MANAGE` pode 
 - `ORDER_UPDATE_STATUS`, `ORDER_CANCEL_OWN`, `ORDER_CANCEL`;
 - `ORDER_PICKUP_VALIDATE`, `ORDER_MANUAL_COMPLETE`.
 
+### Storefront Content
+
+- `STOREFRONT_CONTENT_READ`, `STOREFRONT_CONTENT_MANAGE`;
+- `STOREFRONT_CONTENT_PUBLISH`, `STOREFRONT_MEDIA_MANAGE`.
+
 ### Sales/Payment/Reporting/Admin
 
 - `SALE_CREATE`, `SALE_READ`, `SALE_UPDATE`, `SALE_DELETE`;
@@ -222,6 +227,10 @@ Legenda: `✓` concedida; `—` não concedida; `F` proposta futura, sem efeito 
 | STOCK_EXIT | — | F | F | ✓ |
 | STOCK_ADJUST | — | — | F | ✓ |
 | STOCK_MOVEMENT_READ | — | F | F | ✓ |
+| STOREFRONT_CONTENT_READ | — | F | F | ✓ |
+| STOREFRONT_CONTENT_MANAGE | — | — | F | ✓ |
+| STOREFRONT_CONTENT_PUBLISH | — | — | F | ✓ |
+| STOREFRONT_MEDIA_MANAGE | — | — | F | ✓ |
 | CUSTOMER_READ_OWN | ✓ | — | — | ✓ |
 | CUSTOMER_UPDATE_OWN | ✓ | — | — | ✓ |
 | ADDRESS_MANAGE_OWN | ✓ | — | — | ✓ |
@@ -406,7 +415,15 @@ Ações mínimas:
 - `ORDER_MANUALLY_COMPLETED`;
 - `USER_ROLE_CHANGED`;
 - `USER_PERMISSION_CHANGED`;
-- `OWNER_BOOTSTRAPPED`.
+- `OWNER_BOOTSTRAPPED`;
+- `STOREFRONT_HOME_UPDATED` e `STOREFRONT_FEATURED_CATEGORIES_UPDATED`;
+- `STOREFRONT_HERO_PUBLISHED` e `STOREFRONT_HERO_ARCHIVED`;
+- `STOREFRONT_MUSA_FIT_PUBLISHED`, `STOREFRONT_MUSA_FIT_ARCHIVED` e `STOREFRONT_MUSA_FIT_REORDERED`;
+- `STOREFRONT_MEDIA_UPLOADED` e `STOREFRONT_MEDIA_REMOVED`.
+
+As ações do Storefront Content registram somente IDs, estado e contagens ou metadados técnicos
+allowlistados da imagem. Texto editorial, nome interno, nome original do arquivo, conteúdo binário,
+hash e `storageId` não entram no AuditLog.
 
 Não armazenar em AuditLog senha, PickupCode, session ID, token, chave, corpo completo de request ou dados de pagamento. A única persistência permitida para token Mercado Pago é a instrução efêmera cifrada, associada à PaymentAttempt, com expiração e remoção após consumo; ela nunca entra em evento, SQS, log, response ou analytics.
 

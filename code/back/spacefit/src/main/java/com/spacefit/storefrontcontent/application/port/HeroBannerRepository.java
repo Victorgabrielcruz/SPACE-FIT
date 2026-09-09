@@ -20,4 +20,8 @@ public interface HeroBannerRepository {
 	List<HeroBanner> findPreviewCandidates();
 
 	HeroBanner save(HeroBanner hero);
+
+	int removeProductLinks(UUID productId, UUID actorId, Instant now);
+
+	int removeCategoryLinks(UUID categoryId, UUID actorId, Instant now);
 }

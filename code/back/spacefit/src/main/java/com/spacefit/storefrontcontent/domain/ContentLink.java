@@ -80,8 +80,14 @@ public final class ContentLink {
 		if (value == null || value.isBlank()) {
 			return null;
 		}
-		String normalized = value.strip();
-		if (normalized.length() > 512 || !normalized.startsWith("/") || normalized.startsWith("//")
+		String normalized;
+		try {
+			normalized = TextValues.required(value, 512, "Internal path");
+		}
+		catch (DomainValidationException exception) {
+			throw new InvalidContentLinkException("Internal path is unsafe");
+		}
+		if (!normalized.startsWith("/") || normalized.startsWith("//")
 				|| normalized.contains("\\") || normalized.contains(":") || normalized.contains("..")
 				|| normalized.contains("<") || normalized.contains(">") || normalized.contains("\"")
 				|| normalized.contains("'") || normalized.chars().anyMatch(Character::isISOControl)) {
