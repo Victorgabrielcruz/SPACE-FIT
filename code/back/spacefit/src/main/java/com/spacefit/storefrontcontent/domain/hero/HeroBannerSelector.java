@@ -29,4 +29,14 @@ public final class HeroBannerSelector {
 	public static Optional<HeroBanner> select(Collection<HeroBanner> heroes, Clock clock) {
 		return select(heroes, Objects.requireNonNull(clock, "Hero selection clock is required").instant());
 	}
+
+	public static Optional<HeroBanner> selectPreview(Collection<HeroBanner> heroes) {
+		Objects.requireNonNull(heroes, "Heroes are required");
+		return heroes.stream().filter(Objects::nonNull)
+				.filter(hero -> hero.status() != com.spacefit.storefrontcontent.domain.PublicationStatus.ARCHIVED)
+				.sorted(Comparator.comparingInt(HeroBanner::priority).reversed()
+						.thenComparing(HeroBanner::updatedAt, Comparator.reverseOrder())
+						.thenComparing(HeroBanner::id))
+				.findFirst();
+	}
 }

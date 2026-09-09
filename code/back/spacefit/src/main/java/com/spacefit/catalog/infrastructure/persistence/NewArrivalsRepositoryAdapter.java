@@ -1,6 +1,7 @@
 package com.spacefit.catalog.infrastructure.persistence;
 
 import com.spacefit.catalog.StorefrontImageView;
+import com.spacefit.catalog.StorefrontCategoryView;
 import com.spacefit.catalog.StorefrontProductView;
 import com.spacefit.catalog.StorefrontVariantView;
 import com.spacefit.catalog.application.port.NewArrivalsRepository;
@@ -9,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,8 +30,29 @@ class NewArrivalsRepositoryAdapter implements NewArrivalsRepository {
 	@Transactional(readOnly = true)
 	public List<StorefrontProductView> findSellableProducts(Instant createdFrom,
 			Instant referenceTime, int limit) {
+		return products(products.findSellableProducts(createdFrom, referenceTime, limit));
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<StorefrontProductView> findSellableProductsByIds(Collection<UUID> productIds,
+			Instant referenceTime) {
+		if (productIds.isEmpty()) return List.of();
+		return products(products.findSellableProductsByIds(productIds, referenceTime));
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<StorefrontCategoryView> findPublicCategoriesByIds(Collection<UUID> categoryIds) {
+		if (categoryIds.isEmpty()) return List.of();
+		return products.findPublicCategoriesByIds(categoryIds).stream()
+				.map(row -> new StorefrontCategoryView(row.getCategoryId(), row.getCategoryName(),
+						row.getPublicPath(), row.getImageUrl())).toList();
+	}
+
+	private static List<StorefrontProductView> products(List<NewArrivalRowProjection> rows) {
 		Map<UUID, ProductProjectionBuilder> grouped = new LinkedHashMap<>();
-		for (NewArrivalRowProjection row : products.findSellableProducts(createdFrom, referenceTime, limit)) {
+		for (NewArrivalRowProjection row : rows) {
 			grouped.computeIfAbsent(row.getProductId(), ignored -> new ProductProjectionBuilder(row)).add(row);
 		}
 		return grouped.values().stream().map(ProductProjectionBuilder::build).toList();

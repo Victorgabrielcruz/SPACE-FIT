@@ -18,25 +18,25 @@
 
 ## 2. Application
 
-- [ ] Implementar `GetPublicStorefrontHome` como composição batch.
-- [ ] Implementar `GetStorefrontHomePreview` com instante controlado e warnings.
-- [ ] Implementar leitura/alteração da configuração da Home.
-- [ ] Implementar reordenação atômica e normalização de HomeSection.
-- [ ] Implementar seleção/reordenação atômica de categorias em destaque.
-- [ ] Implementar create/update/list/get/publish/archive de Hero.
-- [ ] Implementar create/update/list/get/reorder/publish/archive de Musa Fit.
-- [ ] Revalidar mídia, CTA, versão e janela no momento da publicação.
-- [ ] Validar Product/Category em lote através de `CatalogStorefrontApi`.
-- [ ] Omitir referências desativadas na leitura pública sem copiar dados comerciais.
-- [ ] Implementar upload, leitura e remoção segura de mídia não utilizada.
-- [ ] Implementar compensação para objeto enviado quando a persistência falhar.
-- [ ] Invalidar cache da Home somente depois do commit.
-- [ ] Propagar actorId e correlationId sem recebê-los do request.
+- [x] Implementar `GetPublicStorefrontHome` como composição batch.
+- [x] Implementar `GetStorefrontHomePreview` com instante controlado e warnings.
+- [x] Implementar leitura/alteração da configuração da Home.
+- [x] Implementar reordenação atômica e normalização de HomeSection.
+- [x] Implementar seleção/reordenação atômica de categorias em destaque.
+- [x] Implementar create/update/list/get/publish/archive de Hero.
+- [x] Implementar create/update/list/get/reorder/publish/archive de Musa Fit.
+- [x] Revalidar mídia, CTA, versão e janela no momento da publicação.
+- [x] Validar Product/Category em lote através de `CatalogStorefrontApi`.
+- [x] Omitir referências desativadas na leitura pública sem copiar dados comerciais.
+- [x] Implementar upload, leitura e remoção segura de mídia não utilizada.
+- [x] Implementar compensação para objeto enviado quando a persistência falhar.
+- [x] Invalidar cache da Home somente depois do commit.
+- [x] Propagar actorId e correlationId sem recebê-los do request.
 
 ## 3. Catalog Integration
 
 - [x] Criar named interface/contrato público `CatalogStorefrontApi` no módulo Catalog.
-- [ ] Implementar `getPublicProductsByIds` em lote, sem cost/estoque interno/entity.
+- [x] Implementar `getPublicProductsByIds` em lote, sem cost/estoque interno/entity.
 - [ ] Implementar `getPublicCategoriesByIds` em lote com nome, publicPath e imagem pública.
 - [x] Implementar `getNewArrivals(limit, referenceTime)` no Catálogo.
 - [x] Aplicar fallback 7 dias → 30 dias → 90 dias → mais recentes somente quando a faixa estiver vazia.
@@ -44,8 +44,8 @@
 - [x] Filtrar Product/Category/Variant inativos e produto sem variante vendável.
 - [x] Ordenar lançamentos por createdAt DESC e id ASC.
 - [ ] Adicionar imagem e alt text ao aggregate/DTO público de Category no Catálogo.
-- [ ] Garantir que Storefront Content não acesse repository, entity ou schema Catalog.
-- [ ] Testar contrato público e dependência Modulith permitida.
+- [x] Garantir que Storefront Content não acesse repository, entity ou schema Catalog.
+- [x] Testar contrato público e dependência Modulith permitida.
 
 ## 4. Infrastructure
 

@@ -103,6 +103,11 @@ public final class HomePageConfiguration {
 				.orElseThrow(() -> new DomainValidationException("Home section was not found"));
 	}
 
+	public void markChanged(UUID actorId, Instant now) {
+		requireMutation(actorId, now);
+		touch(actorId, now);
+	}
+
 	private ArrayList<HomeSection> validateSections(Collection<HomeSection> source) {
 		if (source == null) {
 			throw new DomainValidationException("Home sections are required");

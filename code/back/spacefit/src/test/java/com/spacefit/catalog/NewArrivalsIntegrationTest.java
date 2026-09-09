@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Testcontainers(disabledWithoutDocker = true)
@@ -158,6 +159,29 @@ class NewArrivalsIntegrationTest {
 		assertEquals(2, result.products().getFirst().images().size());
 		assertEquals(List.of("fitness", "summer"), result.products().getFirst().tags());
 		assertEquals(1, sessionFactory.getStatistics().getPrepareStatementCount());
+	}
+
+	@Test
+	void resolvesRequestedPublicProductsAndCategoriesInBatchWhileFilteringInactiveReferences() {
+		UUID publicCategory = category(true, null);
+		UUID inactiveCategory = category(false, null);
+		UUID publicProduct = id(70);
+		UUID inactiveProduct = id(71);
+		product(publicProduct, publicCategory, NOW.minus(1, ChronoUnit.DAYS), true, true, 2, 0);
+		product(inactiveProduct, publicCategory, NOW.minus(1, ChronoUnit.DAYS), false, true, 2, 0);
+		SessionFactory sessionFactory = entityManagerFactory.unwrap(SessionFactory.class);
+		sessionFactory.getStatistics().clear();
+
+		List<StorefrontProductView> products = storefront.getPublicProductsByIds(
+				List.of(publicProduct, inactiveProduct), NOW);
+		List<StorefrontCategoryView> categories = storefront.getPublicCategoriesByIds(
+				List.of(publicCategory, inactiveCategory));
+
+		assertEquals(List.of(publicProduct), products.stream().map(StorefrontProductView::id).toList());
+		assertEquals(List.of(publicCategory), categories.stream().map(StorefrontCategoryView::id).toList());
+		assertEquals("/categories/" + publicCategory, categories.getFirst().publicPath());
+		assertNull(categories.getFirst().imageUrl());
+		assertEquals(2, sessionFactory.getStatistics().getPrepareStatementCount());
 	}
 
 	@Test

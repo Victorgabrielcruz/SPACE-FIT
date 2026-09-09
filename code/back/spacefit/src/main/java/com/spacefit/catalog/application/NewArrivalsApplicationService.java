@@ -3,6 +3,7 @@ package com.spacefit.catalog.application;
 import com.spacefit.catalog.CatalogStorefrontApi;
 import com.spacefit.catalog.NewArrivalsSelectionWindow;
 import com.spacefit.catalog.NewArrivalsView;
+import com.spacefit.catalog.StorefrontCategoryView;
 import com.spacefit.catalog.StorefrontProductView;
 import com.spacefit.catalog.application.port.NewArrivalsRepository;
 import org.springframework.stereotype.Service;
@@ -10,8 +11,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 @Service
 public class NewArrivalsApplicationService implements CatalogStorefrontApi {
@@ -44,6 +48,30 @@ public class NewArrivalsApplicationService implements CatalogStorefrontApi {
 
 		return result(NewArrivalsSelectionWindow.LATEST,
 				products.findSellableProducts(null, now, limit));
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<StorefrontProductView> getPublicProductsByIds(Collection<UUID> productIds,
+			Instant referenceTime) {
+		return products.findSellableProductsByIds(normalizeIds(productIds),
+				Objects.requireNonNull(referenceTime, "Product reference time is required"));
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<StorefrontCategoryView> getPublicCategoriesByIds(Collection<UUID> categoryIds) {
+		return products.findPublicCategoriesByIds(normalizeIds(categoryIds));
+	}
+
+	private static List<UUID> normalizeIds(Collection<UUID> ids) {
+		if (ids == null) {
+			throw new IllegalArgumentException("Catalog ids are required");
+		}
+		if (ids.stream().anyMatch(Objects::isNull)) {
+			throw new IllegalArgumentException("Catalog ids cannot contain null");
+		}
+		return List.copyOf(new LinkedHashSet<>(ids));
 	}
 
 	private static NewArrivalsView result(NewArrivalsSelectionWindow window,
