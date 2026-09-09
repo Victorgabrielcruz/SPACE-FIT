@@ -16,6 +16,7 @@ import com.spacefit.storefrontcontent.application.port.HeroBannerRepository;
 import com.spacefit.storefrontcontent.application.port.HomePageConfigurationRepository;
 import com.spacefit.storefrontcontent.application.port.MusaFitFeatureRepository;
 import com.spacefit.storefrontcontent.application.port.StorefrontContentIdGenerator;
+import com.spacefit.storefrontcontent.application.port.StorefrontContentObservability;
 import com.spacefit.storefrontcontent.application.port.StorefrontHomeCache;
 import com.spacefit.storefrontcontent.application.port.StorefrontTechnicalContext;
 import com.spacefit.storefrontcontent.domain.ContentLink;
@@ -34,6 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -62,6 +64,7 @@ public class StorefrontHomeApplicationService {
 	private final StorefrontHomeCache cache;
 	private final AfterCommitExecutor afterCommit;
 	private final Clock clock;
+	private final StorefrontContentObservability observability;
 
 	public StorefrontHomeApplicationService(HomePageConfigurationRepository homes,
 			HeroBannerRepository heroes, MusaFitFeatureRepository musaFit,
@@ -78,16 +81,54 @@ public class StorefrontHomeApplicationService {
 		this.cache = cache;
 		this.afterCommit = afterCommit;
 		this.clock = clock;
+		this.observability = StorefrontContentObservability.NO_OP;
+	}
+
+	public StorefrontHomeApplicationService(HomePageConfigurationRepository homes,
+			HeroBannerRepository heroes, MusaFitFeatureRepository musaFit,
+			FeaturedCategorySlotRepository featuredCategories, CatalogStorefrontApi catalog,
+			StorefrontContentIdGenerator ids, StorefrontTechnicalContext technicalContext,
+			StorefrontHomeCache cache, AfterCommitExecutor afterCommit, Clock clock,
+			StorefrontContentObservability observability) {
+		this.homes = homes;
+		this.heroes = heroes;
+		this.musaFit = musaFit;
+		this.featuredCategories = featuredCategories;
+		this.catalog = catalog;
+		this.ids = ids;
+		this.technicalContext = technicalContext;
+		this.cache = cache;
+		this.afterCommit = afterCommit;
+		this.clock = clock;
+		this.observability = Objects.requireNonNull(observability);
 	}
 
 	@Transactional(readOnly = true)
 	public StorefrontHomeView getPublicStorefrontHome() {
-		return compose(clock.instant(), false);
+		return getPublicStorefrontHomeResource().home();
+	}
+
+	@Transactional(readOnly = true)
+	public StorefrontHomeCache.Entry getPublicStorefrontHomeResource() {
+		java.util.Optional<StorefrontHomeCache.Entry> cached = cache.get();
+		if (cached != null && cached.isPresent()) return cached.get();
+		StorefrontHomeView home = measuredCompose(clock.instant(), false);
+		StorefrontHomeCache.Entry stored = cache.put(home);
+		return stored == null ? new StorefrontHomeCache.Entry(null, home) : stored;
 	}
 
 	@Transactional(readOnly = true)
 	public StorefrontHomeView getStorefrontHomePreview(Instant referenceTime) {
-		return compose(Objects.requireNonNull(referenceTime, "Preview reference time is required"), true);
+		return measuredCompose(Objects.requireNonNull(referenceTime, "Preview reference time is required"), true);
+	}
+
+	private StorefrontHomeView measuredCompose(Instant referenceTime, boolean preview) {
+		long started = System.nanoTime();
+		try {
+			return compose(referenceTime, preview);
+		} finally {
+			observability.composition(Duration.ofNanos(System.nanoTime() - started), preview);
+		}
 	}
 
 	@Transactional(readOnly = true)
@@ -172,15 +213,13 @@ public class StorefrontHomeApplicationService {
 	private StorefrontHomeView compose(Instant referenceTime, boolean preview) {
 		HomePageConfiguration home = home();
 		List<HomeSection> enabledSections = home.sections().stream().filter(HomeSection::enabled).toList();
-		List<HeroBanner> allHeroes = heroes.findAll();
+		List<HeroBanner> allHeroes = preview ? heroes.findPreviewCandidates()
+				: heroes.findEffectiveAt(referenceTime);
 		HeroBanner selectedHero = (preview ? HeroBannerSelector.selectPreview(allHeroes)
 				: HeroBannerSelector.select(allHeroes, referenceTime)).orElse(null);
-		List<MusaFitFeature> allMusaFit = musaFit.findAll();
 		List<MusaFitFeature> selectedMusaFit = preview
-				? allMusaFit.stream().filter(feature -> feature.status() != PublicationStatus.ARCHIVED)
-						.sorted(Comparator.comparingInt(MusaFitFeature::position).thenComparing(MusaFitFeature::id))
-						.limit(DEFAULT_MUSA_FIT_LIMIT).toList()
-				: MusaFitFeature.publicOrder(allMusaFit, referenceTime, DEFAULT_MUSA_FIT_LIMIT);
+				? musaFit.findPreviewCandidates(DEFAULT_MUSA_FIT_LIMIT)
+				: musaFit.findEffectiveAt(referenceTime, DEFAULT_MUSA_FIT_LIMIT);
 		List<FeaturedCategorySlot> slots = featuredCategories.findByHomePageId(home.id()).stream()
 				.sorted(Comparator.comparingInt(FeaturedCategorySlot::position)
 						.thenComparing(FeaturedCategorySlot::id)).toList();
@@ -237,6 +276,7 @@ public class StorefrontHomeApplicationService {
 		}
 		productIds.stream().filter(id -> !products.containsKey(id)).forEach(missing::add);
 		categoryIds.stream().filter(id -> !categories.containsKey(id)).forEach(missing::add);
+		missing.forEach(ignored -> observability.invalidCatalogReference());
 		return new CatalogData(products, categories, newArrivals, missing);
 	}
 

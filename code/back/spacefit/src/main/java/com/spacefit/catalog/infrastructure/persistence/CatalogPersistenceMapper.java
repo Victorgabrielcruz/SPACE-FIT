@@ -14,7 +14,7 @@ import com.spacefit.catalog.domain.stock.StockReservationItem;
 
 final class CatalogPersistenceMapper {
 	private CatalogPersistenceMapper() {}
-	static Category toDomain(CategoryEntity entity) { return Category.restore(entity.id(), entity.name(), entity.description(), entity.parent() == null ? null : toDomain(entity.parent()), entity.position(), entity.active(), entity.createdAt(), entity.updatedAt()); }
+	static Category toDomain(CategoryEntity entity) { return Category.restore(entity.id(), entity.name(), entity.description(), entity.imageUrl(), entity.imageAlt(), entity.parent() == null ? null : toDomain(entity.parent()), entity.position(), entity.active(), entity.createdAt(), entity.updatedAt()); }
 	static Product toDomain(ProductEntity entity) { return Product.restore(entity.id(), toDomain(entity.category()), entity.name(), entity.description(), entity.brand(), entity.price(), entity.promotionalPrice(), entity.tags(), entity.active(), entity.featured(), entity.createdAt(), entity.updatedAt(), entity.version(), entity.variants().stream().map(CatalogPersistenceMapper::toDomain).toList(), entity.images().stream().map(CatalogPersistenceMapper::toDomain).toList()); }
 	static ProductVariant toDomain(ProductVariantEntity entity) { return ProductVariant.restore(entity.id(), entity.productId(), entity.sku(), entity.color(), entity.size(), entity.barcode(), entity.cost(), entity.price(), entity.active(), entity.version()); }
 	static ProductImage toDomain(ProductImageEntity entity) { return ProductImage.restore(entity.id(), entity.productId(), entity.url(), entity.position(), entity.primary()); }

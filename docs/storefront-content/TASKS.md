@@ -37,38 +37,38 @@
 
 - [x] Criar named interface/contrato público `CatalogStorefrontApi` no módulo Catalog.
 - [x] Implementar `getPublicProductsByIds` em lote, sem cost/estoque interno/entity.
-- [ ] Implementar `getPublicCategoriesByIds` em lote com nome, publicPath e imagem pública.
+- [x] Implementar `getPublicCategoriesByIds` em lote com nome, publicPath e imagem pública.
 - [x] Implementar `getNewArrivals(limit, referenceTime)` no Catálogo.
 - [x] Aplicar fallback 7 dias → 30 dias → 90 dias → mais recentes somente quando a faixa estiver vazia.
 - [x] Retornar `selectionWindow` e título calculado pelo backend.
 - [x] Filtrar Product/Category/Variant inativos e produto sem variante vendável.
 - [x] Ordenar lançamentos por createdAt DESC e id ASC.
-- [ ] Adicionar imagem e alt text ao aggregate/DTO público de Category no Catálogo.
+- [x] Adicionar imagem e alt text ao aggregate/DTO público de Category no Catálogo.
 - [x] Garantir que Storefront Content não acesse repository, entity ou schema Catalog.
 - [x] Testar contrato público e dependência Modulith permitida.
 
 ## 4. Infrastructure
 
-- [ ] Criar repositories JPA internos por aggregate.
-- [ ] Criar adapters/mappers sem expor entities.
-- [ ] Implementar queries de publicação e preview sem N+1.
-- [ ] Implementar optimistic lock em Home, Hero e Musa Fit.
-- [ ] Implementar reorder em duas fases sob lock do conjunto.
-- [ ] Criar porta `StorefrontMediaStorage`.
-- [ ] Implementar adapter S3 com prefixo exclusivo e bucket privado.
-- [ ] Implementar configuração LocalStack/API S3 compatível para desenvolvimento.
-- [ ] Validar assinatura JPEG/PNG, limite, dimensões e metadata.
-- [ ] Gerar storageId/object key no servidor.
-- [ ] Implementar ETag/cache da Home, 304 e invalidação pós-commit.
-- [ ] Implementar ETag imutável/cache longo para mídia.
-- [ ] Adicionar métricas de composição, cache, referência inválida e falha de storage.
+- [x] Criar repositories JPA internos por aggregate.
+- [x] Criar adapters/mappers sem expor entities.
+- [x] Implementar queries de publicação e preview sem N+1.
+- [x] Implementar optimistic lock em Home, Hero e Musa Fit.
+- [x] Implementar reorder em duas fases sob lock do conjunto.
+- [x] Criar porta `StorefrontMediaStorage`.
+- [x] Implementar adapter S3 com prefixo exclusivo e bucket privado.
+- [x] Implementar configuração LocalStack/API S3 compatível para desenvolvimento.
+- [x] Validar assinatura JPEG/PNG, limite, dimensões e metadata.
+- [x] Gerar storageId/object key no servidor.
+- [x] Implementar ETag/cache da Home, 304 e invalidação pós-commit.
+- [x] Implementar ETag imutável/cache longo para mídia.
+- [x] Adicionar métricas de composição, cache, referência inválida e falha de storage.
 
 ## 5. API
 
 - [ ] Criar contratos frontend públicos/admin em `packages/contracts`.
 - [ ] Criar client methods tipados em `packages/api-client`.
-- [ ] Implementar `GET /api/v1/storefront/home`.
-- [ ] Implementar `GET /api/v1/storefront-content/media/{id}/content` com autorização de publicação.
+- [x] Implementar `GET /api/v1/storefront/home`.
+- [x] Implementar `GET /api/v1/storefront-content/media/{id}/content` com autorização de publicação.
 - [ ] Implementar GET/PUT admin de configuração/seções da Home.
 - [ ] Implementar PUT admin de categorias em destaque.
 - [ ] Implementar GET admin de preview com `Cache-Control: no-store`.
@@ -81,18 +81,18 @@
 
 ## 6. Database
 
-- [ ] Criar schema `storefront_content`.
-- [ ] Adicionar localização Flyway do módulo com versão global única.
-- [ ] Criar `home_page_configuration` com version/audit/singleton lógico.
-- [ ] Criar `home_section` com FKs/uniques/checks de tipo e posição.
-- [ ] Criar `storefront_media` com unique storageId e checks de metadata.
-- [ ] Criar `hero_banner` com FKs internas, link, publicação, focal point e version.
-- [ ] Criar `musa_fit_feature` com FKs internas, link, ordem, publicação e version.
-- [ ] Criar `featured_category_slot` com unique home/category e home/position.
-- [ ] Não criar FK cross-schema para Product ou Category.
-- [ ] Criar índices de conteúdo efetivamente publicado e listagem admin.
-- [ ] Inserir somente configuração estrutural inicial, sem conteúdo comercial demo.
-- [ ] Validar migration limpa, upgrade e `ddl-auto=validate` no PostgreSQL.
+- [x] Criar schema `storefront_content`.
+- [x] Adicionar localização Flyway do módulo com versão global única.
+- [x] Criar `home_page_configuration` com version/audit/singleton lógico.
+- [x] Criar `home_section` com FKs/uniques/checks de tipo e posição.
+- [x] Criar `storefront_media` com unique storageId e checks de metadata.
+- [x] Criar `hero_banner` com FKs internas, link, publicação, focal point e version.
+- [x] Criar `musa_fit_feature` com FKs internas, link, ordem, publicação e version.
+- [x] Criar `featured_category_slot` com unique home/category e home/position.
+- [x] Não criar FK cross-schema para Product ou Category.
+- [x] Criar índices de conteúdo efetivamente publicado e listagem admin.
+- [x] Inserir somente configuração estrutural inicial, sem conteúdo comercial demo.
+- [x] Validar migration limpa, upgrade e `ddl-auto=validate` no PostgreSQL.
 
 ## 7. Security and Audit
 
@@ -193,11 +193,11 @@
 
 - [ ] Adicionar Storefront Content à visão e ownership de `MODULES.md`.
 - [ ] Atualizar matriz síncrona: Storefront Content → Catalog e Shared.
-- [ ] Adicionar schema/tabelas/localização Flyway em `DATABASE.md`.
+- [x] Adicionar schema/tabelas/localização Flyway em `DATABASE.md`.
 - [ ] Adicionar permissions e matriz OWNER em `SECURITY.md`.
 - [ ] Registrar ausência de eventos externos no MVP em `EVENTS.md`.
 - [ ] Atualizar configuração Modulith/named interfaces e testes arquiteturais.
-- [ ] Documentar variáveis de bucket/prefixo/tamanho sem incluir secrets.
+- [x] Documentar variáveis de bucket/prefixo/tamanho sem incluir secrets.
 - [ ] Atualizar contratos/README do frontend e rotas implementadas.
 
 ## 14. Integration

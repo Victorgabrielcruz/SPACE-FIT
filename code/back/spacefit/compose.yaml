@@ -18,6 +18,7 @@ services:
     environment:
       SERVICES: s3
       SPACEFIT_CATALOG_IMAGES_S3_BUCKET: spacefit-local-images
+      SPACEFIT_STOREFRONT_MEDIA_S3_BUCKET: spacefit-local-storefront-media
     ports:
       - '${SPACEFIT_LOCALSTACK_PORT:-4566}:4566'
     volumes:

@@ -61,8 +61,9 @@ class StorefrontHomeApplicationServiceTest {
 		hero.publish(null, null, ACTOR, NOW);
 		MusaFitFeature musa = musa(ContentLink.category(categoryId, "Ver coleção"));
 		musa.publish(null, null, ACTOR, NOW);
-		when(fixture.heroes.findAll()).thenReturn(List.of(hero));
-		when(fixture.musaFit.findAll()).thenReturn(List.of(musa));
+		when(fixture.heroes.findEffectiveAt(NOW)).thenReturn(List.of(hero));
+		when(fixture.musaFit.findEffectiveAt(NOW,
+				StorefrontHomeApplicationService.DEFAULT_MUSA_FIT_LIMIT)).thenReturn(List.of(musa));
 		when(fixture.slots.findByHomePageId(fixture.home.id())).thenReturn(List.of(
 				FeaturedCategorySlot.create(UUID.randomUUID(), fixture.home.id(), categoryId, 0, NOW),
 				FeaturedCategorySlot.create(UUID.randomUUID(), fixture.home.id(), inactiveCategoryId, 1, NOW)));
@@ -92,11 +93,13 @@ class StorefrontHomeApplicationServiceTest {
 	void degradesOnlyUnavailableCatalogProjectionAndWarnsInPreview() {
 		Fixture fixture = new Fixture();
 		UUID productId = UUID.randomUUID();
-        HeroBanner first = hero(ContentLink.product(productId, "Comprar"), 3);
+		HeroBanner first = hero(ContentLink.product(productId, "Comprar"), 3);
 		HeroBanner second = hero(ContentLink.none(), 2);
 		first.publish(null, null, ACTOR, NOW);
 		second.publish(null, null, ACTOR, NOW);
-		when(fixture.heroes.findAll()).thenReturn(List.of(first, second));
+		when(fixture.heroes.findPreviewCandidates()).thenReturn(List.of(first, second));
+		when(fixture.musaFit.findPreviewCandidates(
+				StorefrontHomeApplicationService.DEFAULT_MUSA_FIT_LIMIT)).thenReturn(List.of());
 		when(fixture.catalog.getPublicProductsByIds(any(), eq(NOW)))
 				.thenThrow(new IllegalStateException("catalog unavailable"));
 		when(fixture.catalog.getNewArrivals(8, NOW)).thenReturn(new NewArrivalsView(

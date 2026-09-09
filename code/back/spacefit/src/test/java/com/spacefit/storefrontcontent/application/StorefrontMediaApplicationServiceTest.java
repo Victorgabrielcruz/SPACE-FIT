@@ -16,6 +16,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -56,6 +57,25 @@ class StorefrontMediaApplicationServiceTest {
 		verify(fixture.storage, never()).delete("opaque-id");
 		fixture.afterCommit.run();
 		verify(fixture.storage).delete("opaque-id");
+	}
+
+	@Test
+	void servesOnlyEffectivelyPublishedMediaAndUsesPersistedHashForItsImmutableEtag() {
+		Fixture fixture = new Fixture();
+		StorefrontMedia media = StorefrontMedia.create(fixture.mediaId, "opaque-id", "hero.png",
+				"image/png", 1, 10, 20, "a".repeat(64), NOW, ACTOR);
+		when(fixture.repository.isPubliclyReferenced(fixture.mediaId, NOW)).thenReturn(true);
+		when(fixture.repository.findById(fixture.mediaId)).thenReturn(Optional.of(media));
+		when(fixture.storage.read("opaque-id")).thenReturn(
+				new StorefrontMediaStorage.StoredMediaContent("image/png", new byte[] {1}, null));
+
+		StorefrontMediaStorage.StoredMediaContent content = fixture.service.readPublic(fixture.mediaId);
+
+		assertArrayEquals(new byte[] {1}, content.content());
+		assertEquals("\"" + "a".repeat(64) + "\"", content.etag());
+		when(fixture.repository.isPubliclyReferenced(fixture.mediaId, NOW)).thenReturn(false);
+		assertThrows(StorefrontContentNotFoundException.class,
+				() -> fixture.service.readPublic(fixture.mediaId));
 	}
 
 	private static final class Fixture {

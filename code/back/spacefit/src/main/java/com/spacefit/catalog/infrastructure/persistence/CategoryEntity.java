@@ -22,6 +22,8 @@ class CategoryEntity {
 	@Column(nullable = false, length = 120) private String name;
 	@Column(name = "normalized_name", nullable = false, length = 120) private String normalizedName;
 	@Column(length = 500) private String description;
+	@Column(name = "image_url", length = 2048) private String imageUrl;
+	@Column(name = "image_alt", length = 180) private String imageAlt;
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "parent_id") private CategoryEntity parent;
 	@Column(nullable = false) private int position;
@@ -40,6 +42,8 @@ class CategoryEntity {
 		name = category.name();
 		normalizedName = category.normalizedName();
 		description = category.description();
+		imageUrl = category.imageUrl();
+		imageAlt = category.imageAlt();
 		this.parent = parent;
 		position = category.position();
 		active = category.active();
@@ -50,6 +54,8 @@ class CategoryEntity {
 	UUID id() { return id; }
 	String name() { return name; }
 	String description() { return description; }
+	String imageUrl() { return imageUrl; }
+	String imageAlt() { return imageAlt; }
 	CategoryEntity parent() { return parent; }
 	UUID parentId() { return parent == null ? null : parent.id; }
 	int position() { return position; }

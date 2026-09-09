@@ -63,7 +63,19 @@ public class StorefrontMediaApplicationService {
 
 	@Transactional(readOnly = true)
 	public StorefrontMediaStorage.StoredMediaContent read(UUID mediaId) {
-		return storage.read(media(mediaId).storageId());
+		StorefrontMedia selectedMedia = media(mediaId);
+		StorefrontMediaStorage.StoredMediaContent content = storage.read(selectedMedia.storageId());
+		return new StorefrontMediaStorage.StoredMediaContent(
+				content.contentType(), content.content(),
+				selectedMedia.sha256() == null ? content.sha256() : selectedMedia.sha256());
+	}
+
+	@Transactional(readOnly = true)
+	public StorefrontMediaStorage.StoredMediaContent readPublic(UUID mediaId) {
+		if (!media.isPubliclyReferenced(mediaId, clock.instant())) {
+			throw new StorefrontContentNotFoundException("Published storefront media", mediaId);
+		}
+		return read(mediaId);
 	}
 
 	@Transactional(readOnly = true)

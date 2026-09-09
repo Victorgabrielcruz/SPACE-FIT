@@ -17,17 +17,21 @@ public final class Category {
 	private String name;
 	private String normalizedName;
 	private String description;
+	private String imageUrl;
+	private String imageAlt;
 	private Category parent;
 	private int position;
 	private boolean active;
 	private final Instant createdAt;
 	private Instant updatedAt;
 
-	private Category(UUID id, String name, String description, Category parent, int position, boolean active,
+	private Category(UUID id, String name, String description, String imageUrl, String imageAlt,
+			Category parent, int position, boolean active,
 			Instant createdAt, Instant updatedAt) {
 		this.id = Objects.requireNonNull(id, "Category id is required");
 		setName(name);
 		this.description = TextValues.optional(description, 500, "Category description");
+		setImage(imageUrl, imageAlt);
 		this.parent = parent;
 		this.position = requirePosition(position);
 		this.active = active;
@@ -41,17 +45,30 @@ public final class Category {
 
 	public static Category create(UUID id, String name, String description, Category parent,
 			Collection<Category> siblings, Instant now) {
+		return create(id, name, description, null, null, parent, siblings, now);
+	}
+
+	public static Category create(UUID id, String name, String description, String imageUrl,
+			String imageAlt, Category parent, Collection<Category> siblings, Instant now) {
 		requireActiveParent(parent);
 		int position = siblings == null ? 0 : siblings.stream().filter(Objects::nonNull)
 				.mapToInt(Category::position).max().orElse(-1) + 1;
-		Category category = new Category(id, name, description, parent, position, true, now, now);
+		Category category = new Category(id, name, description, imageUrl, imageAlt,
+				parent, position, true, now, now);
 		category.requireUniqueAmong(siblings, parent);
 		return category;
 	}
 
 	public static Category restore(UUID id, String name, String description, Category parent,
 			int position, boolean active, Instant createdAt, Instant updatedAt) {
-		return new Category(id, name, description, parent, position, active, createdAt, updatedAt);
+		return restore(id, name, description, null, null, parent, position, active, createdAt, updatedAt);
+	}
+
+	public static Category restore(UUID id, String name, String description, String imageUrl,
+			String imageAlt, Category parent, int position, boolean active,
+			Instant createdAt, Instant updatedAt) {
+		return new Category(id, name, description, imageUrl, imageAlt, parent, position,
+				active, createdAt, updatedAt);
 	}
 
 	public static Category restore(UUID id, String name, String description, Category parent,
@@ -60,6 +77,11 @@ public final class Category {
 	}
 
 	public void update(String name, String description, Collection<Category> siblings, Instant now) {
+		update(name, description, imageUrl, imageAlt, siblings, now);
+	}
+
+	public void update(String name, String description, String imageUrl, String imageAlt,
+			Collection<Category> siblings, Instant now) {
 		String candidateName = normalizeDisplayName(name);
 		String candidateKey = normalizeKey(candidateName);
 		requireUniqueAmong(siblings, parent, candidateKey);
@@ -67,6 +89,7 @@ public final class Category {
 		this.name = candidateName;
 		this.normalizedName = candidateKey;
 		this.description = TextValues.optional(description, 500, "Category description");
+		setImage(imageUrl, imageAlt);
 		this.updatedAt = now;
 	}
 
@@ -88,9 +111,16 @@ public final class Category {
 
 	public void updateAndMove(String name, String description, Category newParent,
 			Collection<Category> destinationSiblings, Instant now) {
+		updateAndMove(name, description, imageUrl, imageAlt, newParent, destinationSiblings, now);
+	}
+
+	public void updateAndMove(String name, String description, String imageUrl, String imageAlt,
+			Category newParent, Collection<Category> destinationSiblings, Instant now) {
 		String candidateName = normalizeDisplayName(name);
 		String candidateKey = normalizeKey(candidateName);
 		String candidateDescription = TextValues.optional(description, 500, "Category description");
+		String candidateImageUrl = TextValues.optional(imageUrl, 2048, "Category image URL");
+		String candidateImageAlt = validateImageAlt(candidateImageUrl, imageAlt);
 		ensureAcyclic(newParent);
 		if (active) {
 			requireActiveParent(newParent);
@@ -100,6 +130,8 @@ public final class Category {
 		this.name = candidateName;
 		this.normalizedName = candidateKey;
 		this.description = candidateDescription;
+		this.imageUrl = candidateImageUrl;
+		this.imageAlt = candidateImageAlt;
 		this.parent = newParent;
 		this.position = destinationSiblings.stream().filter(Objects::nonNull)
 				.mapToInt(Category::position).max().orElse(-1) + 1;
@@ -200,6 +232,23 @@ public final class Category {
 		this.normalizedName = normalizeKey(name);
 	}
 
+	private void setImage(String imageUrl, String imageAlt) {
+		String candidateUrl = TextValues.optional(imageUrl, 2048, "Category image URL");
+		this.imageUrl = candidateUrl;
+		this.imageAlt = validateImageAlt(candidateUrl, imageAlt);
+	}
+
+	private static String validateImageAlt(String imageUrl, String imageAlt) {
+		String normalizedAlt = TextValues.optional(imageAlt, 180, "Category image alt text");
+		if (imageUrl == null && normalizedAlt != null) {
+			throw new DomainValidationException("Category image alt text requires an image");
+		}
+		if (imageUrl != null && normalizedAlt == null) {
+			throw new DomainValidationException("Category image requires alt text");
+		}
+		return normalizedAlt;
+	}
+
 	private static String normalizeDisplayName(String value) {
 		return TextValues.required(value, 120, "Category name");
 	}
@@ -219,6 +268,8 @@ public final class Category {
 	public String name() { return name; }
 	public String normalizedName() { return normalizedName; }
 	public String description() { return description; }
+	public String imageUrl() { return imageUrl; }
+	public String imageAlt() { return imageAlt; }
 	public Category parent() { return parent; }
 	public UUID parentId() { return parent == null ? null : parent.id; }
 	public int position() { return position; }

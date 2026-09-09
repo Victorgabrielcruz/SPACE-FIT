@@ -7,13 +7,14 @@ import java.text.Normalizer;
 import java.util.Locale;
 import java.util.UUID;
 
-public record CategoryView(UUID id, String name, String description, UUID parentId,
+public record CategoryView(UUID id, String name, String description, String imageUrl, String imageAlt, UUID parentId,
 		int position, String publicPath, long productCount, long activeProductCount,
 		boolean active, boolean publiclyVisible, Instant createdAt, Instant updatedAt) {
 
 	public CategoryView(UUID id, String name, String description, UUID parentId,
 			boolean active, boolean publiclyVisible, Instant createdAt, Instant updatedAt) {
-		this(id, name, description, parentId, 0, null, 0, 0, active, publiclyVisible, createdAt, updatedAt);
+		this(id, name, description, null, null, parentId, 0, null, 0, 0,
+				active, publiclyVisible, createdAt, updatedAt);
 	}
 
 	public static CategoryView from(Category category) {
@@ -21,7 +22,8 @@ public record CategoryView(UUID id, String name, String description, UUID parent
 	}
 
 	public static CategoryView from(Category category, CategoryProductCount products) {
-		return new CategoryView(category.id(), category.name(), category.description(), category.parentId(),
+		return new CategoryView(category.id(), category.name(), category.description(),
+				category.imageUrl(), category.imageAlt(), category.parentId(),
 				category.position(), publicPath(category), products.total(), products.active(), category.active(),
 				category.publiclyVisible(), category.createdAt(), category.updatedAt());
 	}

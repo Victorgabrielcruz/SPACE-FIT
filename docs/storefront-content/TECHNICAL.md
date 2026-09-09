@@ -228,6 +228,20 @@ Regras de storage:
 - leitura pública é mediada por endpoint controlado ou CDN configurada, nunca por bucket público;
 - `imageAlt` pertence ao local de uso, não ao arquivo, pois a mesma mídia pode ter significados diferentes.
 
+Configuração de runtime (sem valores secretos em documentação):
+
+| Variável | Default local | Uso |
+|---|---|---|
+| `SPACEFIT_STOREFRONT_MEDIA_S3_REGION` | `us-east-1` | região do bucket/API compatível |
+| `SPACEFIT_STOREFRONT_MEDIA_S3_BUCKET` | `spacefit-local-storefront-media` | bucket privado exclusivo |
+| `SPACEFIT_STOREFRONT_MEDIA_S3_ENDPOINT` | `http://localhost:4566` | endpoint LocalStack; vazio no profile AWS |
+| `SPACEFIT_STOREFRONT_MEDIA_MAXIMUM_SIZE` | `8MB` | limite server-side do objeto |
+| `SPACEFIT_STOREFRONT_MEDIA_MAXIMUM_WIDTH` | `4096` | largura máxima decodificada |
+| `SPACEFIT_STOREFRONT_MEDIA_MAXIMUM_HEIGHT` | `4096` | altura máxima decodificada |
+| `SPACEFIT_STOREFRONT_HOME_CACHE_TTL` | `60s` | TTL da projeção pública da Home |
+
+O adapter usa sempre o prefixo interno `storefront-content/`, gera a object key no servidor e usa a cadeia padrão de credenciais da AWS no profile `aws`. Access key e secret key existem apenas como valores locais do LocalStack e não devem ser configurados no profile AWS.
+
 ## 9. ContentLink
 
 `ContentLinkType`:

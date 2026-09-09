@@ -27,7 +27,6 @@ import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Testcontainers(disabledWithoutDocker = true)
@@ -165,6 +164,8 @@ class NewArrivalsIntegrationTest {
 	void resolvesRequestedPublicProductsAndCategoriesInBatchWhileFilteringInactiveReferences() {
 		UUID publicCategory = category(true, null);
 		UUID inactiveCategory = category(false, null);
+		jdbc.update("update catalog.category set image_url = ?, image_alt = ? where id = ?",
+				"https://cdn.example/category.jpg", "Coleção fitness", publicCategory);
 		UUID publicProduct = id(70);
 		UUID inactiveProduct = id(71);
 		product(publicProduct, publicCategory, NOW.minus(1, ChronoUnit.DAYS), true, true, 2, 0);
@@ -180,7 +181,8 @@ class NewArrivalsIntegrationTest {
 		assertEquals(List.of(publicProduct), products.stream().map(StorefrontProductView::id).toList());
 		assertEquals(List.of(publicCategory), categories.stream().map(StorefrontCategoryView::id).toList());
 		assertEquals("/categories/" + publicCategory, categories.getFirst().publicPath());
-		assertNull(categories.getFirst().imageUrl());
+		assertEquals("https://cdn.example/category.jpg", categories.getFirst().imageUrl());
+		assertEquals("Coleção fitness", categories.getFirst().imageAlt());
 		assertEquals(2, sessionFactory.getStatistics().getPrepareStatementCount());
 	}
 

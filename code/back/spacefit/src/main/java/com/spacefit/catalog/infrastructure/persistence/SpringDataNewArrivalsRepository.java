@@ -33,6 +33,7 @@ interface StorefrontCategoryRowProjection {
 	String getCategoryName();
 	String getPublicPath();
 	String getImageUrl();
+	String getImageAlt();
 }
 
 interface NewArrivalRowProjection {
@@ -198,7 +199,8 @@ final class NewArrivalsSql {
 			select category.id as "categoryId",
 			       category.name as "categoryName",
 			       '/categories/' || category.id as "publicPath",
-			       cast(null as varchar) as "imageUrl"
+			       category.image_url as "imageUrl",
+			       category.image_alt as "imageAlt"
 			from catalog.category category
 			join public_categories visible on visible.id = category.id
 			order by category.id asc

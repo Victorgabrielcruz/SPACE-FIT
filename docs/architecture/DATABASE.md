@@ -19,6 +19,7 @@
 | Schema | Módulo proprietário |
 |---|---|
 | `catalog` | Catalog |
+| `storefront_content` | Storefront Content |
 | `identity` | Identity |
 | `customer` | Customer |
 | `cart` | Cart |
@@ -70,6 +71,7 @@ O application service valida a referência pela API pública antes de persistir.
 ```text
 src/main/resources/db/migration/foundation
 src/main/resources/db/migration/catalog
+src/main/resources/db/migration/storefront-content
 src/main/resources/db/migration/identity
 src/main/resources/db/migration/customer
 src/main/resources/db/migration/cart
@@ -112,7 +114,7 @@ V202609010920__identity_create_security_tables.sql
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
-| `catalog.category` | id, name, description, parent_id, active, created_at, updated_at | PK; self-FK RESTRICT; check self-parent; unique sibling name case-insensitive; idx parent/active |
+| `catalog.category` | id, name, description, image_url, image_alt, parent_id, active, created_at, updated_at | PK; self-FK RESTRICT; check self-parent/image metadata; unique sibling name case-insensitive; idx parent/active |
 | `catalog.product` | id, category_id, name, description, brand, price, promotional_price, active, featured, version, created_at, updated_at | FK category; checks money; idx category/status/name; índice parcial `(created_at DESC, id ASC) WHERE active`; optimistic version |
 | `catalog.product_variant` | id, product_id, sku, color, size, barcode, cost, price, active, version | FK product; unique sku; unique barcode quando não nulo; checks money; idx product/status |
 | `catalog.product_image` | id, product_id, url, position, is_primary | FK product; unique product/position; partial unique primary; checks |
@@ -124,7 +126,20 @@ V202609010920__identity_create_security_tables.sql
 
 Detalhes estão em `docs/catalog/TECHNICAL.md`.
 
-### 6.2 Identity
+### 6.2 Storefront Content
+
+| Tabela | Colunas principais | Constraints/índices essenciais |
+|---|---|---|
+| `storefront_content.home_page_configuration` | id, logical_key, version, created_at/by, updated_at/by | singleton lógico por unique; optimistic version |
+| `storefront_content.home_section` | id, home_page_id, type, title, enabled, position | FK interna; unique home/type e home/position; checks de tipo/posição |
+| `storefront_content.storefront_media` | id, storage_id, original_file_name, content_type, size_bytes, width, height, sha256, created_at/by | storageId opaco e unique; checks de tipo, tamanho, dimensão e hash |
+| `storefront_content.hero_banner` | conteúdo editorial, media IDs, link, janela/status, priority, focal point, version, audit | FKs somente para mídia interna; checks de publicação/link/focal point; índices público/admin |
+| `storefront_content.musa_fit_feature` | conteúdo editorial, media IDs, link, janela/status, position, focal point, version, audit | FKs somente para mídia interna; checks e unique parcial de posição não arquivada; índices público/admin |
+| `storefront_content.featured_category_slot` | id, home_page_id, category_id, position, created_at/by | FK interna apenas para Home; categoryId externo sem FK cross-schema; unique home/category e home/position |
+
+A configuração estrutural singleton e suas quatro seções são o único seed. Não há conteúdo comercial demonstrativo.
+
+### 6.3 Identity
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
@@ -139,7 +154,7 @@ Detalhes estão em `docs/catalog/TECHNICAL.md`.
 
 `audit_log.user_id` pode referenciar app_user com política RESTRICT/SET NULL conforme retenção; usuário normalmente é desativado, não apagado.
 
-### 6.3 Customer
+### 6.4 Customer
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
@@ -148,7 +163,7 @@ Detalhes estão em `docs/catalog/TECHNICAL.md`.
 
 Endereço usa colunas explícitas para validação/consulta. Pedido faz snapshot; alteração posterior não muda histórico.
 
-### 6.4 Cart
+### 6.5 Cart
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
@@ -157,7 +172,7 @@ Endereço usa colunas explícitas para validação/consulta. Pedido faz snapshot
 
 `customer_id`, `product_variant_id` e `converted_order_id` são IDs externos sem FKs cross-module.
 
-### 6.5 Order
+### 6.6 Order
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
@@ -169,7 +184,7 @@ Endereço usa colunas explícitas para validação/consulta. Pedido faz snapshot
 
 `order_number` é público. `payment_status` é snapshot operacional sincronizado por evento; Payment continua fonte do pagamento.
 
-### 6.6 Payment
+### 6.7 Payment
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
@@ -179,14 +194,14 @@ Endereço usa colunas explícitas para validação/consulta. Pedido faz snapshot
 
 Referência genérica suporta `ORDER` e `COUNTER_SALE` sem FK ou dependência de módulo. Uma Payment por referência pode possuir múltiplas PaymentAttempt. Token efêmero nunca entra em coluna plaintext, Outbox ou histórico permanente.
 
-### 6.7 Sales
+### 6.8 Sales
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
 | `sales.counter_sale` | id, sale_number, actor_user_id, payment_id, status, subtotal, discount, total, cost_total_snapshot, payment_method, completed_at, created_at, updated_at, deleted_at, deletion_reason, version | unique number/payment; checks; idx date/status/actor; exclusão lógica |
 | `sales.counter_sale_item` | id, sale_id, product_variant_id, product_name, variant_description, sku, quantity, unit_price, total_price, unit_cost_snapshot | FK sale; checks; idx sale/variant |
 
-### 6.8 Reporting
+### 6.9 Reporting
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
@@ -199,7 +214,7 @@ Referência genérica suporta `ORDER` e `COUNTER_SALE` sem FK ou dependência de
 
 Projeções podem ser descartadas/reconstruídas por procedimento controlado. Não são fonte oficial de Order/Sale.
 
-### 6.9 Notification
+### 6.10 Notification
 
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
@@ -209,7 +224,7 @@ Projeções podem ser descartadas/reconstruídas por procedimento controlado. N�
 
 `content` preparado não inclui PickupCode. Telefone e e-mail operacional da loja são configuração, não tabelas obrigatórias. O registro de entrega permite idempotência/retry sem transformar Notification em fonte oficial da compra.
 
-### 6.10 Shared/Modulith
+### 6.11 Shared/Modulith
 
 | Tabela | Responsabilidade |
 |---|---|

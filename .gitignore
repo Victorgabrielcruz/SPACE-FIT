@@ -51,6 +51,8 @@ htmlcov/
 .idea/
 .vscode/
 .DS_Store
+.codex/
+.pnpm-store/
 Thumbs.db
 
 # Graphify: keep the root graph/report/manifest, ignore reproducible local state

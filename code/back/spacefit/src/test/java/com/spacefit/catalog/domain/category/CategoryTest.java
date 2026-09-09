@@ -14,6 +14,19 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CategoryTest {
 
+	@Test
+	void requiresAccessibleAltTextWhenCategoryHasAPublicImage() {
+		assertThrows(DomainValidationException.class, () -> Category.create(UUID.randomUUID(),
+				"Camisetas", null, "https://cdn.example/category.jpg", null,
+				null, List.of(), NOW));
+
+		Category category = Category.create(UUID.randomUUID(), "Camisetas", null,
+				"https://cdn.example/category.jpg", "Camisetas fitness", null, List.of(), NOW);
+
+		assertEquals("https://cdn.example/category.jpg", category.imageUrl());
+		assertEquals("Camisetas fitness", category.imageAlt());
+	}
+
 	private static final Instant NOW = Instant.parse("2026-09-03T00:00:00Z");
 
 	@Test

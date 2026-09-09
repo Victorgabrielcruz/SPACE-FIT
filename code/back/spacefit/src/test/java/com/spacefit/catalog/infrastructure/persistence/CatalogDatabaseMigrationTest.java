@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Testcontainers(disabledWithoutDocker = true)
 @DataJpaTest(properties = {
-		"spring.flyway.locations=classpath:db/migration/identity,classpath:db/migration/customer,classpath:db/migration/catalog,classpath:db/migration/cart,classpath:db/migration/messaging",
+		"spring.flyway.locations=classpath:db/migration/identity,classpath:db/migration/customer,classpath:db/migration/catalog,classpath:db/migration/cart,classpath:db/migration/messaging,classpath:db/migration/storefront-content",
 		"spring.flyway.clean-disabled=true",
 		"spring.jpa.hibernate.ddl-auto=validate"
 })
@@ -59,7 +59,7 @@ class CatalogDatabaseMigrationTest {
 				where table_schema = 'catalog'
 				""", String.class);
 
-		assertEquals(7, migrations);
+		assertEquals(8, migrations);
 		assertEquals(Set.of("category", "product", "product_variant", "product_image",
 				"product_tag", "stock", "stock_reservation", "stock_reservation_item", "stock_movement", "label"),
 				Set.copyOf(tables));

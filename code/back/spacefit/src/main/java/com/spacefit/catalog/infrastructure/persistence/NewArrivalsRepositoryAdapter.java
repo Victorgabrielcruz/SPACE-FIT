@@ -47,7 +47,7 @@ class NewArrivalsRepositoryAdapter implements NewArrivalsRepository {
 		if (categoryIds.isEmpty()) return List.of();
 		return products.findPublicCategoriesByIds(categoryIds).stream()
 				.map(row -> new StorefrontCategoryView(row.getCategoryId(), row.getCategoryName(),
-						row.getPublicPath(), row.getImageUrl())).toList();
+						row.getPublicPath(), row.getImageUrl(), row.getImageAlt())).toList();
 	}
 
 	private static List<StorefrontProductView> products(List<NewArrivalRowProjection> rows) {

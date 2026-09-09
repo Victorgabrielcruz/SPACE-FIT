@@ -5,6 +5,7 @@ import com.spacefit.storefrontcontent.domain.media.StorefrontMedia;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.time.Instant;
 
 public interface StorefrontMediaRepository {
 
@@ -15,6 +16,8 @@ public interface StorefrontMediaRepository {
 	StorefrontMedia save(StorefrontMedia media);
 
 	boolean isReferenced(UUID mediaId);
+
+	boolean isPubliclyReferenced(UUID mediaId, Instant referenceTime);
 
 	void delete(StorefrontMedia media);
 }

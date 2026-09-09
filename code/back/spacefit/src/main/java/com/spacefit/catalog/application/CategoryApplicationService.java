@@ -43,7 +43,8 @@ public class CategoryApplicationService {
 	public CategoryView create(CategoryInput input) {
 		Objects.requireNonNull(input, "Category input is required");
 		Category parent = input.parentId() == null ? null : category(input.parentId());
-		Category created = Category.create(ids.generate(), input.name(), input.description(), parent,
+		Category created = Category.create(ids.generate(), input.name(), input.description(),
+				input.imageUrl(), input.imageAlt(), parent,
 				categories.findSiblings(input.parentId()), clock.instant());
 		return view(categories.save(created));
 	}
@@ -55,10 +56,10 @@ public class CategoryApplicationService {
 		Category category = categoryForUpdate(categoryId);
 		if (!Objects.equals(category.parentId(), input.parentId())) {
 			Category parent = input.parentId() == null ? null : category(input.parentId());
-			category.updateAndMove(input.name(), input.description(), parent,
+			category.updateAndMove(input.name(), input.description(), input.imageUrl(), input.imageAlt(), parent,
 					categories.findSiblings(input.parentId()), clock.instant());
 		} else {
-			category.update(input.name(), input.description(),
+			category.update(input.name(), input.description(), input.imageUrl(), input.imageAlt(),
 					categories.findSiblings(category.parentId()), clock.instant());
 		}
 		return view(categories.save(category));

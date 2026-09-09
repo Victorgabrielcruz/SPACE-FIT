@@ -5,6 +5,7 @@ import com.spacefit.storefrontcontent.domain.musafit.MusaFitFeature;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.time.Instant;
 
 public interface MusaFitFeatureRepository {
 
@@ -13,6 +14,10 @@ public interface MusaFitFeatureRepository {
 	Optional<MusaFitFeature> findByIdForUpdate(UUID id);
 
 	List<MusaFitFeature> findAll();
+
+	List<MusaFitFeature> findEffectiveAt(Instant referenceTime, int limit);
+
+	List<MusaFitFeature> findPreviewCandidates(int limit);
 
 	List<MusaFitFeature> findAllForUpdate();
 

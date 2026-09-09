@@ -1,0 +1,37 @@
+package com.spacefit.storefrontcontent.infrastructure.persistence;
+
+import com.spacefit.storefrontcontent.application.ContentVersionConflictException;
+import com.spacefit.storefrontcontent.application.port.HeroBannerRepository;
+import com.spacefit.storefrontcontent.domain.PublicationStatus;
+import com.spacefit.storefrontcontent.domain.hero.HeroBanner;
+import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.stereotype.Repository;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+@Repository
+class HeroBannerRepositoryAdapter implements HeroBannerRepository {
+
+	private final SpringDataHeroRepository heroes;
+	HeroBannerRepositoryAdapter(SpringDataHeroRepository heroes) { this.heroes = heroes; }
+
+	@Override public Optional<HeroBanner> findById(UUID id) { return heroes.findById(id).map(StorefrontContentPersistenceMapper::hero); }
+	@Override public Optional<HeroBanner> findByIdForUpdate(UUID id) { return heroes.findByIdForUpdate(id).map(StorefrontContentPersistenceMapper::hero); }
+	@Override public List<HeroBanner> findAll() { return heroes.findAll().stream().map(StorefrontContentPersistenceMapper::hero).toList(); }
+	@Override public List<HeroBanner> findEffectiveAt(Instant at) { return heroes.findEffectiveAt(PublicationStatus.PUBLISHED, at).stream().map(StorefrontContentPersistenceMapper::hero).toList(); }
+	@Override public List<HeroBanner> findPreviewCandidates() { return heroes.findPreviewCandidates(PublicationStatus.ARCHIVED).stream().map(StorefrontContentPersistenceMapper::hero).toList(); }
+
+	@Override
+	public HeroBanner save(HeroBanner hero) {
+		try {
+			HeroBannerEntity entity = heroes.findById(hero.id()).orElseGet(() -> new HeroBannerEntity(hero));
+			entity.apply(hero);
+			return StorefrontContentPersistenceMapper.hero(heroes.saveAndFlush(entity));
+		} catch (OptimisticLockingFailureException conflict) {
+			throw new ContentVersionConflictException();
+		}
+	}
+}
