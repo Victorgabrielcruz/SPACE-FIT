@@ -1,0 +1,88 @@
+/* theme-overrides.css
+ * Tema editorial final aprovado para a boutique: redefine variaveis de cor/fonte e sobrescreve
+ * varias classes das secoes acima (inclui seus proprios breakpoints 900px e 760px).
+ * IMPORTANTE: este arquivo deve ser importado por ultimo para que as sobrescritas tenham efeito. */
+/* Editorial storefront composition, aligned with the approved boutique layout. */
+:root {
+  --navy: #13243a;
+  --champagne: #725b33;
+  --ink: #1b1c19;
+  --muted: #44474d;
+  --paper: #f5f3ee;
+  --white: #fff;
+  --line: #e4e2dd;
+  --display: 'EB Garamond', Georgia, serif;
+}
+.sf-page { background: #fbf9f4; }
+.sf-container { width: min(100% - 48px, 1280px); }
+.sf-announcement {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: 32px;
+  background: var(--navy); font-size: 11px; letter-spacing: .14em;
+}
+.sf-header {
+  position: fixed; inset: 32px 0 auto; z-index: 50; background: rgba(255,255,255,.95);
+  backdrop-filter: blur(12px); border-color: var(--line);
+}
+.sf-navigation { width: min(100% - 48px, 1280px); min-height: 80px; }
+.sf-nav-links { gap: 24px; }
+.sf-nav-links a { font-size: 11px; letter-spacing: .12em; }
+.sf-header .sf-logo { flex-direction: row; gap: 10px; font-size: 25px; line-height: normal; letter-spacing: .13em; }
+.sf-header .sf-logo::before, .sf-header .sf-logo::after { display: none; }
+.sf-header .sf-logo b { display: inline; }
+.sf-header-actions { gap: 8px; }
+.sf-header-search {
+  display: flex; width: 192px; align-items: center; gap: 8px; padding: 7px 10px;
+  background: #fbf9f4; border: 1px solid var(--line);
+}
+.sf-header-search .material-symbols-outlined { color: var(--muted); font-size: 18px; }
+.sf-header-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; font-size: 11px; }
+.sf-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sf-icon-button { position: relative; width: 36px; height: 36px; }
+.sf-bag-count { position: absolute; top: 2px; right: 0; display: grid; width: 15px; height: 15px; place-items: center; border-radius: 50%; color: white; background: var(--navy); font-size: 9px; }
+.sf-search { right: 24px; bottom: -79px; }
+.sf-home-main { padding-top: 112px; }
+.sf-hero { min-height: clamp(560px, 68vh, 760px); margin-top: 0; color: white; background: #9a9288; }
+.sf-hero--empty { color: var(--navy); background: linear-gradient(112deg, #e6dfd4 0%, #f7f5f0 55%, #d8b98a 140%); }
+.sf-hero-overlay { background: linear-gradient(90deg, rgba(10,26,43,.76) 0%, rgba(10,26,43,.35) 43%, transparent 70%); }
+.sf-hero--empty .sf-hero-overlay { display: none; }
+.sf-hero-content { max-width: 1408px; padding-top: 120px; padding-bottom: 44px; }
+.sf-kicker { color: var(--champagne); font-size: 11px; letter-spacing: .2em; }
+.sf-hero h1 { max-width: 630px; font: 600 clamp(64px,6vw,92px)/.9 var(--display); letter-spacing: -.035em; }
+.sf-hero-copy { max-width: 540px; margin: 28px 0 34px; color: inherit; font-size: 16px; font-weight: 300; line-height: 1.8; }
+.sf-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.sf-button { min-height: 52px; padding: 0 28px; font-size: 11px; letter-spacing: .14em; }
+.sf-hero-secondary-action { padding: 17px 12px; color: white; font-size: 11px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+.sf-hero-secondary-action span { color: var(--champagne); margin-left: 6px; }
+.sf-hero-values { margin: auto 0 0; gap: 54px; }
+.sf-hero-values div { padding-left: 14px; padding-right: 0; border-left: 1px solid rgba(255,255,255,.45); border-right: 0; }
+.sf-hero--empty .sf-hero-values div { border-color: rgba(19,36,58,.25); }
+.sf-hero-values dt { font: 600 24px/1 var(--display); }.sf-hero-values dd { color: inherit; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+.sf-section { padding-block: 72px; }.sf-categories { background: #f4f1eb; }.sf-arrivals { background: #fbf9f4; }
+.sf-section-heading { display: grid; grid-template-columns: 1fr minmax(230px, .42fr); max-width: none; margin-bottom: 32px; align-items: end; column-gap: 42px; }
+.sf-section-heading .sf-kicker, .sf-section-heading h2 { grid-column: 1; }.sf-section-heading > p:last-child { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: 14px; line-height: 1.55; }
+.sf-section-heading h2, .sf-newsletter h2 { font: 400 clamp(34px,3vw,40px)/1.1 var(--display); letter-spacing: 0; }
+.sf-categories .sf-container { width: min(100% - 48px, 1280px); }
+.sf-categories .sf-section-heading { margin-bottom: 40px; }
+.sf-category-grid { grid-auto-columns: calc((100% - 80px) / 5); gap: 20px; padding-bottom: 0; scrollbar-width: none; }
+.sf-category-grid::-webkit-scrollbar { display: none; }
+.sf-category { display: block; min-width: 0; padding: 12px; color: var(--ink); background: #fff; }
+.sf-category-media { width: 100%; margin: 0; aspect-ratio: 4 / 5; }
+.sf-category-media > span { top: 9px; left: 9px; padding: 4px 8px; color: #66707a; background: #fff; text-shadow: none; font-size: 9px; font-weight: 500; letter-spacing: .05em; }
+.sf-category-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.sf-category:hover img { transform: scale(1.035); }
+.sf-category-copy { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 12px; padding: 18px 0 16px; }
+.sf-category-copy strong { margin: 0; color: #111; font: 400 20px/1.1 var(--display); }
+.sf-category-copy small { grid-column: 1 / -1; color: #667381; font-size: 11px; line-height: 1.45; }
+.sf-category-copy > .material-symbols-outlined { color: #40484d; font-size: 18px; transition: transform .25s ease; }
+.sf-category:hover .sf-category-copy > .material-symbols-outlined { transform: translateX(4px); }
+.sf-filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }.sf-filter-chips span { padding: 9px 14px; color: var(--ink); background: #f0eee9; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }.sf-filter-chips .is-selected { color: white; background: var(--navy); }
+.sf-product-grid { gap: 28px 20px; }.sf-product-card { background: transparent; }.sf-product-media { background: #e4e2dd; }.sf-badge { top: 10px; left: 10px; padding: 5px 8px; color: var(--navy); background: rgba(255,255,255,.92); }.sf-favorite { width: 36px; height: 36px; top: 8px; right: 8px; border-radius: 0; }.sf-product-name { min-height: 0; margin-top: 12px; font-size: 12px; font-weight: 600; }.sf-price strong { font-size: 15px; }.sf-product-meta { font-size: 10px; }
+.sf-manifesto { padding: 86px 24px; background: var(--navy); }.sf-manifesto blockquote { max-width: 850px; margin: 18px auto 26px; font: 400 clamp(35px,4vw,54px)/1.12 var(--display); }.sf-manifesto p { color: var(--champagne); }
+.sf-favorites { padding-block: 72px; }.sf-favorites-grid { grid-template-columns: 1fr 1fr; gap: 20px; }.sf-favorite-feature--2 { padding-bottom: 0; }.sf-favorite-image, .sf-favorite-feature--2 .sf-favorite-image { aspect-ratio: 4/5; }.sf-favorite-feature h3 { font: 400 26px/1.1 var(--display); }
+.sf-musas { padding-block: 72px; background: #f5f3ee; }.sf-musa-lead { grid-template-columns: 1.1fr .9fr; min-height: 610px; }.sf-musa-lead > div { padding: 44px 36px; }.sf-musa-side { gap: 16px; }.sf-musa-side picture { aspect-ratio: 1; }.sf-musa-side h3 { font: 400 18px var(--display); }.sf-musa-side a { color: var(--champagne); }
+.sf-social { padding-block: 72px; background: #fff; }.sf-social .sf-section-heading { display: block; text-align: center; }.sf-social .sf-section-heading > p:last-child { margin: 8px auto 0; }.sf-social-grid { gap: 14px; }
+.sf-benefits { width: min(100% - 48px,1280px); padding-block: 48px; border: 0; gap: 20px; }.sf-benefits article { padding: 32px; background: #fff; text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,.06); }.sf-benefits article:nth-child(2) .material-symbols-outlined { color: #fff; background: var(--champagne); }.sf-benefits .material-symbols-outlined { display: grid; width: 48px; height: 48px; place-items: center; color: white; background: var(--navy); font-size: 23px; }.sf-benefits h3 { margin: 20px 0 10px; font: 500 18px var(--body); }.sf-benefits p { font-size: 13px; }
+.sf-newsletter { padding-block: 72px; background: #fff; }.sf-newsletter-inner { display: block; max-width: 680px; text-align: center; }.sf-newsletter-inner > div > p:last-child { max-width: 540px; margin: 12px auto 0; }.sf-newsletter form { max-width: 460px; margin: 30px auto 0; }.sf-newsletter form label { display: none; }.sf-newsletter form > div { background: #fbf9f4; border: 0; }.sf-newsletter input { padding: 15px; }.sf-newsletter button { padding: 0 22px; }.sf-newsletter small { text-align: left; }
+.sf-footer { padding-top: 70px; }.sf-footer-grid { grid-template-columns: 2.5fr repeat(3,1fr); padding-bottom: 52px; gap: 50px; }.sf-footer-brand > p { color: #e1c292; font-size: 23px; font-style: italic; }.sf-footer .sf-logo { align-items: flex-start; }.sf-footer .sf-logo::before, .sf-footer .sf-logo::after { display: none; }.sf-footer-bottom { font-size: 10px; }
+@media (max-width: 900px) { .sf-header-search { display: none; }.sf-section-heading { display: block; }.sf-section-heading > p:last-child { margin-top: 12px; }.sf-category-grid { grid-auto-columns: minmax(220px,calc((100% - 36px)/3)); padding-bottom: 8px; }.sf-product-grid { grid-template-columns: repeat(2,1fr); }.sf-social-grid { grid-template-columns: repeat(3,1fr); } }
+@media (max-width: 760px) { .sf-container, .sf-navigation, .sf-benefits { width: calc(100% - 32px); }.sf-header { inset: 30px 0 auto; }.sf-home-main { padding-top: 100px; }.sf-hero { min-height: 680px; margin-top: 0; }.sf-hero-content { padding-top: 260px; }.sf-header .sf-logo { font-size: 20px; }.sf-hero h1 { font-size: 56px; }.sf-hero-values { gap: 12px; }.sf-hero-values div { padding-right: 0; }.sf-categories .sf-container { width: calc(100% - 32px); }.sf-category-grid { width: calc(100vw - 16px); grid-auto-columns: minmax(236px, 74vw); }.sf-category { min-width: 0; }.sf-category-controls { display: none; }.sf-favorites-grid, .sf-musas-grid, .sf-musa-lead { grid-template-columns: 1fr; }.sf-social-grid { gap: 4px; }.sf-benefits { grid-template-columns: 1fr; }.sf-footer-grid { grid-template-columns: 1fr 1fr; } }

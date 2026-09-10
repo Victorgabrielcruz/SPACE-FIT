@@ -4,7 +4,16 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Internal event used to remove links to a product that no longer exists. */
+/**
+ * Evento interno publicado quando um produto é excluído do catálogo, permitindo
+ * que outros módulos removam referências ao produto que deixou de existir (ex:
+ * Storefront removendo vitrines ou favoritos apontando para o produto excluído).
+ *
+ * @param productId identificador do produto excluído
+ * @param actorId identificador do usuário que solicitou a exclusão
+ * @param correlationId identificador de correlação da operação que originou o evento
+ * @param deletedAt instante em que a exclusão foi confirmada
+ */
 public record ProductDeletedEvent(UUID productId, UUID actorId, UUID correlationId, Instant deletedAt) {
 	public ProductDeletedEvent {
 		Objects.requireNonNull(productId, "Product id is required");

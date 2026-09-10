@@ -5,6 +5,17 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Payload do evento {@link StockReleasedEvent}, carregando os dados da reserva liberada
+ * e os itens de estoque devolvidos à disponibilidade, sem expor entidades JPA.
+ *
+ * @param reservationId identificador da reserva de estoque liberada
+ * @param referenceType tipo da referência externa associada à reserva (ex: pedido)
+ * @param referenceId identificador da referência externa associada à reserva
+ * @param items lista de itens (variante e quantidade) liberados pela reserva, não pode ser vazia
+ * @param releasedAt instante em que a liberação foi confirmada
+ * @param reasonCode código do motivo da liberação, não pode ser em branco
+ */
 public record StockReleasedPayload(UUID reservationId, String referenceType, UUID referenceId,
 		List<StockReservationItemPayload> items, Instant releasedAt, String reasonCode) {
 	public StockReleasedPayload {

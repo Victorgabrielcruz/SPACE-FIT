@@ -3,6 +3,12 @@ package com.spacefit.catalog.infrastructure.storage;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.util.unit.DataSize;
 
+/**
+ * Propriedades de configuração do armazenamento de imagens do catálogo, vinculadas
+ * ao prefixo {@code spacefit.catalog.images}, incluindo a URL pública base, o
+ * tamanho máximo permitido por imagem e as configurações de acesso ao bucket S3
+ * (região, bucket, endpoint e credenciais).
+ */
 @ConfigurationProperties("spacefit.catalog.images")
 public class CatalogImageStorageProperties {
 
@@ -16,6 +22,13 @@ public class CatalogImageStorageProperties {
 	public void setMaximumSize(DataSize maximumSize) { this.maximumSize = maximumSize; }
 	public S3 getS3() { return s3; }
 
+	/**
+	 * Valida se as propriedades obrigatórias de armazenamento de imagens foram
+	 * configuradas corretamente (URL pública base, tamanho máximo positivo,
+	 * região e bucket S3, e credenciais completas quando informadas).
+	 *
+	 * @throws IllegalStateException se alguma propriedade obrigatória estiver ausente ou inválida
+	 */
 	public void validate() {
 		if (blank(publicBaseUrl) || maximumSize == null || maximumSize.toBytes() < 1) {
 			throw new IllegalStateException("Catalog image public-base-url and a positive maximum-size are required");
@@ -32,6 +45,10 @@ public class CatalogImageStorageProperties {
 		return value == null || value.isBlank();
 	}
 
+	/**
+	 * Configurações de acesso ao bucket S3 (ou serviço compatível com S3) usado para
+	 * armazenar as imagens do catálogo.
+	 */
 	public static class S3 {
 		private String region;
 		private String bucket;

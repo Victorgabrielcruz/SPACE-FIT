@@ -13,6 +13,11 @@ import org.hibernate.annotations.BatchSize;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * Mapeamento JPA da entidade de domínio {@link Category}, representando a persistência de uma
+ * categoria hierárquica de produtos (com auto-relacionamento para a categoria pai) na tabela
+ * {@code catalog.category}.
+ */
 @Entity
 @Table(name = "category", schema = "catalog")
 @BatchSize(size = 50)
@@ -20,10 +25,12 @@ class CategoryEntity {
 
 	@Id private UUID id;
 	@Column(nullable = false, length = 120) private String name;
+	/** Nome normalizado da categoria, usado para garantir unicidade entre categorias irmãs. */
 	@Column(name = "normalized_name", nullable = false, length = 120) private String normalizedName;
 	@Column(length = 500) private String description;
 	@Column(name = "image_url", length = 2048) private String imageUrl;
 	@Column(name = "image_alt", length = 180) private String imageAlt;
+	/** Categoria pai na hierarquia; {@code null} indica uma categoria raiz. */
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "parent_id") private CategoryEntity parent;
 	@Column(nullable = false) private int position;

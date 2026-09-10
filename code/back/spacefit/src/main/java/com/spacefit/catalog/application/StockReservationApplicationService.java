@@ -32,6 +32,20 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Serviço de aplicação responsável pelo ciclo de vida de reservas de estoque
+ * (reservar/consumir/liberar) e pelo consumo direto de estoque em vendas de balcão do módulo
+ * {@code catalog}. Coordena os ports {@link StockReservationRepository} (persistência das
+ * reservas), {@link StockRepository} (bloqueio pessimista e persistência de estoque),
+ * {@link StockMovementRepository} (persistência e idempotência dos movimentos),
+ * {@link CatalogIdGenerator} e {@link CatalogEventPublisher}. Para evitar deadlocks quando
+ * múltiplas variantes são bloqueadas simultaneamente, os estoques são sempre bloqueados em
+ * ordem determinística pelo UUID da variante (ordenação lexicográfica). Cada operação é
+ * executada em uma única transação, garantindo comportamento "tudo ou nada" (all-or-nothing)
+ * entre todos os itens envolvidos, e é idempotente por referência externa (ex.: tipo/id do
+ * pedido), de modo que reenvios da mesma operação retornam o resultado já persistido em vez de
+ * duplicá-lo.
+ */
 public class StockReservationApplicationService {
 
 	private final StockReservationRepository reservations;
@@ -52,6 +66,22 @@ public class StockReservationApplicationService {
 		this.clock = clock;
 	}
 
+	/**
+	 * Reserva estoque para os itens solicitados associados a uma referência externa (ex.:
+	 * pedido), de forma idempotente: se já existir uma reserva para a mesma referência, esta é
+	 * retornada após validar que os itens são compatíveis, em vez de reservar novamente.
+	 * Executado em uma única transação com bloqueio pessimista ordenado dos estoques
+	 * envolvidos, garantindo que a reserva de todas as variantes seja atômica ("tudo ou nada").
+	 *
+	 * @param command comando com a referência externa, os itens e o ator da reserva
+	 * @return a visão da reserva criada ou já existente
+	 * @throws com.spacefit.catalog.domain.stock.InsufficientStockException se algum item não
+	 *         tiver quantidade disponível suficiente
+	 * @throws CatalogResourceNotFoundException se alguma variante solicitada não possuir
+	 *         estoque
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se a coleção de itens for
+	 *         inválida
+	 */
 	@Transactional
 	public ReservationView reserve(ReservationCommand command) {
 		Objects.requireNonNull(command, "Reservation command is required");
@@ -79,6 +109,21 @@ public class StockReservationApplicationService {
 		return ReservationView.from(saved);
 	}
 
+	/**
+	 * Consome (efetiva) uma reserva de estoque existente para a referência externa informada,
+	 * convertendo a quantidade reservada em saída definitiva de estoque. Idempotente: se a
+	 * reserva já estiver consumida, apenas retorna seu estado atual. Executado em uma única
+	 * transação com bloqueio pessimista ordenado dos estoques envolvidos, garantindo
+	 * atomicidade "tudo ou nada" entre todos os itens da reserva.
+	 *
+	 * @param referenceType tipo da referência externa associada à reserva
+	 * @param referenceId identificador da referência externa associada à reserva
+	 * @param actorId identificador do ator responsável pela operação
+	 * @return a visão da reserva consumida
+	 * @throws CatalogResourceNotFoundException se a reserva não existir
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se o estoque não mais
+	 *         corresponder à quantidade reservada
+	 */
 	@Transactional
 	public ReservationView consume(String referenceType, UUID referenceId, UUID actorId) {
 		StockReference reference = new StockReference(referenceType, referenceId);
@@ -105,6 +150,21 @@ public class StockReservationApplicationService {
 		return ReservationView.from(saved);
 	}
 
+	/**
+	 * Libera uma reserva de estoque existente para a referência externa informada, devolvendo
+	 * a quantidade reservada ao estoque disponível. Idempotente: se a reserva já estiver
+	 * liberada, apenas retorna seu estado atual. Executado em uma única transação com bloqueio
+	 * pessimista ordenado dos estoques envolvidos, garantindo atomicidade "tudo ou nada" entre
+	 * todos os itens da reserva.
+	 *
+	 * @param referenceType tipo da referência externa associada à reserva
+	 * @param referenceId identificador da referência externa associada à reserva
+	 * @param actorId identificador do ator responsável pela operação
+	 * @return a visão da reserva liberada
+	 * @throws CatalogResourceNotFoundException se a reserva não existir
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se o estoque não mais
+	 *         corresponder à quantidade reservada
+	 */
 	@Transactional
 	public ReservationView release(String referenceType, UUID referenceId, UUID actorId) {
 		StockReference reference = new StockReference(referenceType, referenceId);
@@ -132,6 +192,24 @@ public class StockReservationApplicationService {
 		return ReservationView.from(saved);
 	}
 
+	/**
+	 * Consome estoque diretamente (sem reserva prévia) para uma venda de balcão (contra
+	 * recibo), de forma idempotente por identificador de venda: reenvios com o mesmo
+	 * {@code saleId} e os mesmos itens retornam os movimentos já registrados. Executado em uma
+	 * única transação com bloqueio pessimista ordenado dos estoques envolvidos, garantindo
+	 * atomicidade "tudo ou nada" entre todos os itens da venda.
+	 *
+	 * @param saleId identificador da venda de balcão
+	 * @param requestedItems itens (variante + quantidade) consumidos
+	 * @param actorId identificador do ator responsável pela operação
+	 * @return lista de visões dos movimentos de estoque gerados (ou já existentes)
+	 * @throws com.spacefit.catalog.domain.stock.InsufficientStockException se algum item não
+	 *         tiver quantidade disponível suficiente
+	 * @throws com.spacefit.catalog.domain.stock.ReservationConflictException se o
+	 *         {@code saleId} já tiver sido usado com um conjunto de itens diferente
+	 * @throws CatalogResourceNotFoundException se alguma variante solicitada não possuir
+	 *         estoque
+	 */
 	@Transactional
 	public List<MovementView> consumeCounterSale(UUID saleId,
 			Collection<StockItemInput> requestedItems, UUID actorId) {
@@ -161,12 +239,14 @@ public class StockReservationApplicationService {
 		return createdMovements.stream().map(MovementView::from).toList();
 	}
 
+	/** Publica o evento de mudança de estoque para cada movimento criado. */
 	private void publishStockChanges(Map<UUID, Stock> stocksByVariant,
 			Collection<StockMovement> createdMovements) {
 		createdMovements.forEach(movement ->
 				events.stockChanged(stocksByVariant.get(movement.productVariantId()), movement));
 	}
 
+	/** Valida que os movimentos de venda de balcão já existentes correspondem ao conjunto de itens solicitado. */
 	private static void requireSameCounterSaleItems(List<StockMovement> existing,
 			List<StockReservationItem> requested) {
 		Map<UUID, Long> existingItems = new LinkedHashMap<>();
@@ -185,11 +265,13 @@ public class StockReservationApplicationService {
 		}
 	}
 
+	/** Busca, com bloqueio pessimista para atualização, a reserva associada à referência informada. */
 	private StockReservation reservationForUpdate(StockReference reference) {
 		return reservations.findByReferenceForUpdate(reference)
 				.orElseThrow(() -> new CatalogResourceNotFoundException("Stock reservation", reference.id()));
 	}
 
+	/** Bloqueia (pessimista) os estoques das variantes envolvidas, em ordem determinística pelo UUID, evitando deadlocks. */
 	private Map<UUID, Stock> lockStocks(Collection<StockReservationItem> items) {
 		List<UUID> orderedIds = items.stream().map(StockReservationItem::productVariantId)
 				.distinct().sorted(Comparator.comparing(UUID::toString)).toList();
@@ -204,6 +286,7 @@ public class StockReservationApplicationService {
 		return byVariant;
 	}
 
+	/** Verifica que cada item possui quantidade disponível suficiente no estoque bloqueado. */
 	private static void requireAvailable(Map<UUID, Stock> stocks,
 			Collection<StockReservationItem> items) {
 		for (StockReservationItem item : items) {
@@ -213,6 +296,7 @@ public class StockReservationApplicationService {
 		}
 	}
 
+	/** Verifica que cada item ainda possui quantidade reservada suficiente no estoque bloqueado. */
 	private static void requireReserved(Map<UUID, Stock> stocks,
 			Collection<StockReservationItem> items) {
 		for (StockReservationItem item : items) {
@@ -222,10 +306,12 @@ public class StockReservationApplicationService {
 		}
 	}
 
+	/** Converte os itens de entrada para itens de reserva normalizados (agregados e validados). */
 	private static List<StockReservationItem> items(Collection<StockItemInput> source) {
 		return normalizeItems(source);
 	}
 
+	/** Converte, valida e agrega (por variante) a coleção de itens de estoque informada. */
 	private static List<StockReservationItem> normalizeItems(Collection<StockItemInput> source) {
 		if (source == null || source.isEmpty()) {
 			throw new DomainValidationException("Stock operation requires at least one item");

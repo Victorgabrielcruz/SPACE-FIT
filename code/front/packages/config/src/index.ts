@@ -1,2 +1,0 @@
-export const DEFAULT_API_BASE_URL = '/api/v1';
-export const DEFAULT_BACKEND_URL = 'http://localhost:8080';

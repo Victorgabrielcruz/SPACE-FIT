@@ -1,6 +1,12 @@
 package com.spacefit.catalog.application;
 
-/** Catalog permission names and reusable method-security expressions. */
+/**
+ * Classe utilitária que centraliza os nomes das permissões (authorities) de autorização do
+ * módulo {@code catalog} e as expressões reutilizáveis de método-segurança (Spring Security
+ * {@code @PreAuthorize}) usadas pelos controllers admin e pelos serviços de aplicação desta
+ * camada. Não implementa nenhum caso de uso; apenas evita duplicação e erros de digitação nas
+ * strings de autorização.
+ */
 public final class CatalogPermissions {
 
 	public static final String CATALOG_READ = "CATALOG_READ";
@@ -47,6 +53,7 @@ public final class CatalogPermissions {
 			+ "hasAuthority('STOCK_ENTRY')) || (#type == "
 			+ "T(com.spacefit.catalog.domain.stock.StockMovementType).DAMAGE && hasAuthority('STOCK_EXIT'))";
 
+	/** Construtor privado: classe utilitária de constantes, não deve ser instanciada. */
 	private CatalogPermissions() {
 	}
 }

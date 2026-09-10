@@ -10,6 +10,16 @@ import jakarta.persistence.Version;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * Entidade JPA package-private mapeada para a tabela {@code customer.customer},
+ * espelhando o agregado de domínio {@link Customer}.
+ *
+ * <p>Não mantém relacionamento JPA/FK com a tabela de User do Identity;
+ * {@code userId} é apenas um identificador externo único, preservando a
+ * separação entre módulos (regra 1). A conversão entre esta entidade e o
+ * domínio é feita por {@code CustomerPersistenceMapper}; esta classe nunca é
+ * exposta fora de {@code infrastructure.persistence}.</p>
+ */
 @Entity
 @Table(name = "customer", schema = "customer")
 class CustomerEntity {
@@ -39,15 +49,26 @@ class CustomerEntity {
 	@Column(name = "version", nullable = false)
 	private long version;
 
+	/** Construtor exigido pelo JPA; não deve ser usado diretamente pelo código da aplicação. */
 	protected CustomerEntity() {
 	}
 
+	/**
+	 * Cria uma nova entidade a partir de um {@link Customer} de domínio.
+	 *
+	 * @param customer cliente de domínio de origem
+	 */
 	CustomerEntity(Customer customer) {
 		this.id = customer.id();
 		this.version = customer.version();
 		apply(customer);
 	}
 
+	/**
+	 * Copia os campos mutáveis do domínio para esta entidade.
+	 *
+	 * @param customer cliente de domínio com os dados atualizados
+	 */
 	void apply(Customer customer) {
 		this.userId = customer.userId();
 		this.fullName = customer.fullName();
@@ -57,6 +78,7 @@ class CustomerEntity {
 		this.updatedAt = customer.updatedAt();
 	}
 
+	/** Acessores simples de leitura dos campos persistidos. */
 	UUID id() { return id; }
 	UUID userId() { return userId; }
 	String fullName() { return fullName; }

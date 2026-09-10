@@ -1,0 +1,38 @@
+/* social.css
+ * Grade de fotos do Instagram (Social.tsx): grid responsivo com overlay ao passar o mouse. */
+.sf-social .sf-section-heading {
+  margin-inline: auto;
+  text-align: center;
+}
+.sf-social-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.sf-social-grid a {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--paper);
+}
+.sf-social-grid img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.sf-social-grid span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  background: rgba(19, 36, 58, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.sf-social-grid a:hover img {
+  transform: scale(1.03);
+}
+.sf-social-grid a:hover span {
+  opacity: 1;
+}

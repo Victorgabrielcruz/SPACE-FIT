@@ -21,10 +21,16 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Mapeamento JPA da entidade de domínio {@link StockReservation}, representando a persistência
+ * de uma reserva de estoque vinculada a uma referência externa (por exemplo, um pedido) na
+ * tabela {@code catalog.stock_reservation}, junto com seus itens reservados.
+ */
 @Entity
 @Table(name = "stock_reservation", schema = "catalog")
 class StockReservationEntity {
 	@Id private UUID id;
+	/** Coluna que, junto com {@code reference_id}, forma a chave única de referência externa. */
 	@Column(name = "reference_type", nullable = false, length = 64) private String referenceType;
 	@Column(name = "reference_id", nullable = false) private UUID referenceId;
 	@Enumerated(EnumType.STRING) @Column(nullable = false, length = 16) private StockReservationStatus status;
@@ -54,6 +60,10 @@ class StockReservationEntity {
 	List<StockReservationItemEntity> items() { return items.stream().sorted(Comparator.comparing(item -> item.productVariantId().toString())).toList(); }
 }
 
+/**
+ * Mapeamento JPA de um item de uma reserva de estoque, representando a quantidade reservada de
+ * uma variante de produto específica na tabela {@code catalog.stock_reservation_item}.
+ */
 @Entity
 @Table(name = "stock_reservation_item", schema = "catalog")
 class StockReservationItemEntity {

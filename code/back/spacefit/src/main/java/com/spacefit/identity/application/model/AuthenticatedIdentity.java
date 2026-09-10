@@ -12,9 +12,19 @@ import java.util.UUID;
  */
 public interface AuthenticatedIdentity {
 
+	/**
+	 * @return o identificador único do usuário autenticado
+	 */
 	UUID userId();
 
+	/**
+	 * @return o conjunto de papéis (roles) atribuídos ao usuário autenticado
+	 */
 	Set<RoleCode> roles();
 
+	/**
+	 * @return o conjunto de permissões concedidas ao usuário autenticado
+	 *         (derivadas de seus papéis)
+	 */
 	Set<PermissionCode> permissions();
 }

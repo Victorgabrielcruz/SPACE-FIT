@@ -13,6 +13,12 @@ import org.hibernate.annotations.Immutable;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * Mapeamento JPA da entidade de domínio {@link StockMovement}, representando a persistência
+ * imutável (histórico auditável) de uma movimentação de estoque na tabela
+ * {@code catalog.stock_movement}. A anotação {@link Immutable} do Hibernate reforça que, uma vez
+ * criado, o registro nunca é atualizado.
+ */
 @Entity
 @Immutable
 @Table(name = "stock_movement", schema = "catalog")

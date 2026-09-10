@@ -2,6 +2,13 @@ package com.spacefit.catalog.application;
 
 import java.util.Map;
 
+/**
+ * Validador utilitário compartilhado pelos serviços de upload de imagem
+ * ({@link CategoryImageUploadService} e {@link ProductImageUploadService}). Não orquestra
+ * nenhum caso de uso por si só; apenas garante, antes de persistir no armazenamento externo,
+ * que o conteúdo enviado é um JPEG ou PNG válido dentro do tamanho máximo permitido, com base
+ * na assinatura binária (magic numbers) do arquivo.
+ */
 final class CatalogImageUploadValidator {
 
 	private static final Map<String, byte[]> SIGNATURES = Map.of(
@@ -10,6 +17,15 @@ final class CatalogImageUploadValidator {
 
 	private CatalogImageUploadValidator() {}
 
+	/**
+	 * Valida o conteúdo de uma imagem enviada para upload de categoria ou produto.
+	 *
+	 * @param contentType tipo de conteúdo declarado do arquivo (ex.: "image/jpeg", "image/png")
+	 * @param content bytes brutos do arquivo de imagem enviado
+	 * @param maximumSize tamanho máximo permitido, em bytes, para o arquivo
+	 * @throws InvalidImageUploadException se o conteúdo estiver ausente/vazio, exceder o
+	 *         tamanho máximo permitido, ou não corresponder a uma assinatura JPEG/PNG válida
+	 */
 	static void validate(String contentType, byte[] content, long maximumSize) {
 		if (content == null || content.length == 0) {
 			throw new InvalidImageUploadException("Image file is required");
@@ -23,6 +39,7 @@ final class CatalogImageUploadValidator {
 		}
 	}
 
+	/** Verifica se o conteúdo do arquivo começa com a assinatura binária esperada. */
 	private static boolean startsWith(byte[] content, byte[] signature) {
 		if (content.length < signature.length) return false;
 		for (int index = 0; index < signature.length; index++) {

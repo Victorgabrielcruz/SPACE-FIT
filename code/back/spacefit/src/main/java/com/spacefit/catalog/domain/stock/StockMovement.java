@@ -7,6 +7,14 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Registro imutável e append-only de uma movimentação de estoque para uma
+ * variante de produto. Armazena os snapshots de quantidade física e reservada
+ * antes e depois da operação, permitindo reconstruir o histórico completo do
+ * estoque e auditar cada alteração. A semântica de cada {@link StockMovementType}
+ * é validada na construção, garantindo que os deltas de quantidade e a presença
+ * de referência/motivo sejam consistentes com o tipo da movimentação.
+ */
 public final class StockMovement {
 
 	private final UUID id;
@@ -23,6 +31,27 @@ public final class StockMovement {
 	private final UUID createdBy;
 	private final Instant createdAt;
 
+	/**
+	 * Constrói e valida o registro de movimentação de estoque, verificando os
+	 * snapshots de quantidade e a semântica esperada para o tipo informado.
+	 *
+	 * @param id identificador da movimentação
+	 * @param productVariantId identificador da variante de produto afetada
+	 * @param type tipo de movimentação de estoque
+	 * @param quantity quantidade movimentada, deve ser positiva
+	 * @param previousQuantity quantidade física antes da operação
+	 * @param newQuantity quantidade física depois da operação
+	 * @param previousReservedQuantity quantidade reservada antes da operação
+	 * @param newReservedQuantity quantidade reservada depois da operação
+	 * @param referenceType tipo da referência externa associada, se houver
+	 * @param referenceId identificador da referência externa associada, se houver
+	 * @param reason motivo da movimentação, quando exigido pelo tipo
+	 * @param createdBy identificador do ator responsável pela movimentação
+	 * @param createdAt instante em que a movimentação ocorreu
+	 * @throws DomainValidationException se algum campo obrigatório estiver ausente,
+	 *         a quantidade não for positiva, os snapshots forem inconsistentes ou
+	 *         a combinação de referência/motivo não corresponder à semântica do tipo
+	 */
 	private StockMovement(UUID id, UUID productVariantId, StockMovementType type, long quantity,
 			long previousQuantity, long newQuantity, long previousReservedQuantity,
 			long newReservedQuantity, String referenceType, UUID referenceId, String reason,
@@ -51,6 +80,27 @@ public final class StockMovement {
 		validateSemantics();
 	}
 
+	/**
+	 * Cria e registra uma nova movimentação de estoque a partir dos snapshots
+	 * de quantidade antes e depois da operação.
+	 *
+	 * @param id identificador da movimentação
+	 * @param productVariantId identificador da variante de produto afetada
+	 * @param type tipo de movimentação de estoque
+	 * @param quantity quantidade movimentada, deve ser positiva
+	 * @param previousQuantity quantidade física antes da operação
+	 * @param newQuantity quantidade física depois da operação
+	 * @param previousReservedQuantity quantidade reservada antes da operação
+	 * @param newReservedQuantity quantidade reservada depois da operação
+	 * @param referenceType tipo da referência externa associada, se houver
+	 * @param referenceId identificador da referência externa associada, se houver
+	 * @param reason motivo da movimentação, quando exigido pelo tipo
+	 * @param createdBy identificador do ator responsável pela movimentação
+	 * @param createdAt instante em que a movimentação ocorreu
+	 * @return a movimentação de estoque criada
+	 * @throws DomainValidationException se os dados informados forem inconsistentes
+	 *         com a semântica esperada para o tipo de movimentação
+	 */
 	public static StockMovement record(UUID id, UUID productVariantId, StockMovementType type,
 			long quantity, long previousQuantity, long newQuantity, long previousReservedQuantity,
 			long newReservedQuantity, String referenceType, UUID referenceId, String reason,
@@ -60,6 +110,13 @@ public final class StockMovement {
 				createdBy, createdAt);
 	}
 
+	/**
+	 * Valida se os deltas de quantidade física/reservada e a presença de
+	 * referência/motivo correspondem à semântica de negócio esperada para o
+	 * {@link StockMovementType} desta movimentação.
+	 *
+	 * @throws DomainValidationException se a semântica esperada para o tipo não for respeitada
+	 */
 	private void validateSemantics() {
 		switch (type) {
 			case ENTRY -> {
@@ -107,6 +164,7 @@ public final class StockMovement {
 		}
 	}
 
+	/** Verifica se a variação de quantidade física e reservada corresponde à esperada para o tipo. */
 	private void requireDelta(long physicalDelta, long reservedDelta) {
 		if (newQuantity - previousQuantity != physicalDelta
 				|| newReservedQuantity - previousReservedQuantity != reservedDelta) {
@@ -114,55 +172,75 @@ public final class StockMovement {
 		}
 	}
 
+	/** Garante que a movimentação possui uma referência externa, quando exigida pelo tipo. */
 	private void requireReference() {
 		if (referenceType == null) {
 			throw new DomainValidationException(type + " movement requires a reference");
 		}
 	}
 
+	/** Garante que a movimentação possui um motivo informado, quando exigido pelo tipo. */
 	private void requireReason() {
 		if (reason == null) {
 			throw new DomainValidationException(type + " movement requires a reason");
 		}
 	}
 
+	/** Garante que a movimentação não possui referência externa, quando não aceita pelo tipo. */
 	private void rejectReference() {
 		if (referenceType != null) {
 			throw new DomainValidationException(type + " movement does not accept a reference");
 		}
 	}
 
+	/** Garante que a movimentação não possui motivo informado, quando não aceito pelo tipo. */
 	private void rejectReason() {
 		if (reason != null) {
 			throw new DomainValidationException(type + " movement does not accept a reason");
 		}
 	}
 
+	/** Cria a exceção padrão de semântica de movimentação inválida para o tipo atual. */
 	private DomainValidationException invalidSemantics() {
 		return new DomainValidationException("Movement snapshots do not match " + type + " semantics");
 	}
 
+	/** Valida que o par quantidade física/reservada representa um estado de estoque coerente. */
 	private static void validateStockState(long quantity, long reserved) {
 		if (quantity < 0 || reserved < 0 || reserved > quantity) {
 			throw new DomainValidationException("Movement contains an invalid stock snapshot");
 		}
 	}
 
+	/** Calcula a diferença absoluta entre dois valores. */
 	private static long absoluteDifference(long first, long second) {
 		return first >= second ? first - second : second - first;
 	}
 
+	/** Retorna o identificador da movimentação. */
 	public UUID id() { return id; }
+	/** Retorna o identificador da variante de produto afetada. */
 	public UUID productVariantId() { return productVariantId; }
+	/** Retorna o tipo desta movimentação de estoque. */
 	public StockMovementType type() { return type; }
+	/** Retorna a quantidade movimentada. */
 	public long quantity() { return quantity; }
+	/** Retorna a quantidade física antes da movimentação. */
 	public long previousQuantity() { return previousQuantity; }
+	/** Retorna a quantidade física depois da movimentação. */
 	public long newQuantity() { return newQuantity; }
+	/** Retorna a quantidade reservada antes da movimentação. */
 	public long previousReservedQuantity() { return previousReservedQuantity; }
+	/** Retorna a quantidade reservada depois da movimentação. */
 	public long newReservedQuantity() { return newReservedQuantity; }
+	/** Retorna o tipo da referência externa associada, ou {@code null} se não houver. */
 	public String referenceType() { return referenceType; }
+	/** Retorna o identificador da referência externa associada, ou {@code null} se não houver. */
 	public UUID referenceId() { return referenceId; }
+	/** Retorna o motivo informado para a movimentação, ou {@code null} se não exigido. */
 	public String reason() { return reason; }
+	/** Retorna o identificador do ator responsável pela movimentação. */
 	public UUID createdBy() { return createdBy; }
+	/** Retorna o instante em que a movimentação ocorreu. */
 	public Instant createdAt() { return createdAt; }
 }

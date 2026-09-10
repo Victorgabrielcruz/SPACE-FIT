@@ -4,6 +4,24 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Payload do evento {@link StockChangedEvent}, carregando os dados da movimentação de
+ * estoque e o novo estado consolidado da variante afetada, sem expor entidades JPA.
+ *
+ * @param stockMovementId identificador da movimentação de estoque que originou a mudança
+ * @param productVariantId identificador da variante de produto afetada
+ * @param movementType tipo da movimentação (ex: {@code "SALE"}, {@code "RESTOCK"}), em maiúsculas
+ * @param quantity quantidade movimentada, deve ser positiva
+ * @param previousQuantity quantidade em estoque antes da movimentação
+ * @param newQuantity quantidade em estoque após a movimentação
+ * @param previousReservedQuantity quantidade reservada antes da movimentação
+ * @param newReservedQuantity quantidade reservada após a movimentação
+ * @param availableQuantity quantidade disponível resultante ({@code newQuantity - newReservedQuantity})
+ * @param minimumStock nível mínimo de estoque configurado para a variante
+ * @param referenceType tipo da referência externa relacionada à movimentação, opcional
+ * @param referenceId identificador da referência externa relacionada à movimentação, opcional
+ * @param changedAt instante em que a movimentação foi confirmada
+ */
 public record StockChangedPayload(UUID stockMovementId, UUID productVariantId,
 		String movementType, long quantity, long previousQuantity, long newQuantity,
 		long previousReservedQuantity, long newReservedQuantity, long availableQuantity,

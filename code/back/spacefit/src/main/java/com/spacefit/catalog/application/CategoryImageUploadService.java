@@ -10,6 +10,12 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Serviço de aplicação responsável pelo upload da imagem de uma categoria. Coordena
+ * {@link CategoryApplicationService} (para atualizar a categoria com a nova URL da imagem) e
+ * o port {@link CatalogImageStorage} (armazenamento externo, ex.: S3), validando o conteúdo
+ * enviado através de {@link CatalogImageUploadValidator} antes de persistir a imagem.
+ */
 public class CategoryImageUploadService {
 
 	private final CategoryApplicationService categories;
@@ -23,6 +29,19 @@ public class CategoryImageUploadService {
 		this.maximumSize = maximumSize;
 	}
 
+	/**
+	 * Valida, armazena e associa uma nova imagem à categoria informada. Se a atualização da
+	 * categoria falhar após o armazenamento ter sido concluído, a imagem recém-armazenada é
+	 * removida para evitar arquivos órfãos no armazenamento externo.
+	 *
+	 * @param categoryId identificador da categoria
+	 * @param command comando contendo o conteúdo, tipo e texto alternativo da imagem
+	 * @return a visão da categoria atualizada com a nova imagem
+	 * @throws InvalidImageUploadException se o arquivo enviado não for um JPEG/PNG válido ou
+	 *         exceder o tamanho máximo permitido
+	 * @throws CatalogImageStorageException se o armazenamento externo falhar
+	 * @throws CatalogResourceNotFoundException se a categoria não existir
+	 */
 	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_UPDATE)
 	public CategoryView upload(UUID categoryId, CategoryImageUploadCommand command) {
 		Objects.requireNonNull(categoryId, "Category id is required");

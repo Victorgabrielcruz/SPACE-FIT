@@ -20,6 +20,11 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Adapter (Hexagonal Architecture) que implementa o port {@link InventoryQueryRepository} da
+ * camada de application usando consultas SQL nativas via {@link NamedParameterJdbcTemplate},
+ * combinando dados de estoque, variantes, produtos e categorias para a visão de inventário.
+ */
 @Repository
 class InventoryQueryRepositoryAdapter implements InventoryQueryRepository {
 	private static final String SELECT = """
@@ -46,6 +51,17 @@ class InventoryQueryRepositoryAdapter implements InventoryQueryRepository {
 		this.jdbc = jdbc;
 	}
 
+	/**
+	 * Implementa {@link InventoryQueryRepository#search(InventorySearchCriteria, PageRequest)},
+	 * aplicando filtros (categoria, incluindo sua árvore de subcategorias, termo de busca livre
+	 * e status de disponibilidade) e ordenação sobre a junção de estoque, variante, produto e
+	 * categoria, retornando uma página com o total de registros correspondentes aos filtros.
+	 *
+	 * @param criteria critérios de filtro e ordenação da busca; quando {@code null}, é
+	 *                 substituído por um critério padrão sem filtros e ordenado por nome
+	 * @param request  paginação solicitada (página e tamanho)
+	 * @return página de itens de inventário que atendem aos critérios informados
+	 */
 	@Override
 	@Transactional(readOnly = true)
 	public PageResult<InventoryItemView> search(InventorySearchCriteria criteria, PageRequest request) {
@@ -65,6 +81,13 @@ class InventoryQueryRepositoryAdapter implements InventoryQueryRepository {
 		return new PageResult<>(content, request.page(), request.size(), total);
 	}
 
+	/**
+	 * Implementa {@link InventoryQueryRepository#findByVariantId(UUID)}, retornando o item de
+	 * inventário correspondente à variante informada.
+	 *
+	 * @param variantId identificador da variante de produto
+	 * @return o item de inventário encontrado, ou vazio se a variante não possuir estoque
+	 */
 	@Override
 	@Transactional(readOnly = true)
 	public Optional<InventoryItemView> findByVariantId(UUID variantId) {
@@ -73,6 +96,13 @@ class InventoryQueryRepositoryAdapter implements InventoryQueryRepository {
 		return values.stream().findFirst();
 	}
 
+	/**
+	 * Implementa {@link InventoryQueryRepository#summary()}, agregando quantidades físicas e
+	 * reservadas, total de variantes com estoque, e contagens de itens com estoque baixo ou
+	 * esgotado (considerando apenas produtos e variantes ativos).
+	 *
+	 * @return resumo agregado do inventário
+	 */
 	@Override
 	@Transactional(readOnly = true)
 	public InventorySummaryView summary() {
@@ -93,6 +123,16 @@ class InventoryQueryRepositoryAdapter implements InventoryQueryRepository {
 				result.getLong("low_count"), result.getLong("out_count")));
 	}
 
+	/**
+	 * Monta a cláusula {@code FROM}/{@code WHERE} da consulta de inventário, incluindo, quando
+	 * necessário, uma CTE recursiva para expandir a árvore de subcategorias a partir da
+	 * categoria informada, o filtro de texto livre sobre nome, SKU, código de barras, cor e
+	 * tamanho, e o filtro de status de disponibilidade (disponível, baixo, esgotado, inativo).
+	 *
+	 * @param criteria   critérios de busca já resolvidos (nunca {@code null})
+	 * @param parameters parâmetros nomeados a serem preenchidos conforme os filtros aplicados
+	 * @return trecho SQL com a cláusula {@code FROM}/{@code WHERE} construída
+	 */
 	private String fromAndWhere(InventorySearchCriteria criteria, MapSqlParameterSource parameters) {
 		StringBuilder sql = new StringBuilder();
 		if (criteria.categoryId() != null) {
@@ -115,6 +155,12 @@ class InventoryQueryRepositoryAdapter implements InventoryQueryRepository {
 		return sql.toString();
 	}
 
+	/**
+	 * Resolve a cláusula {@code ORDER BY} correspondente à opção de ordenação solicitada.
+	 *
+	 * @param sort ordenação solicitada
+	 * @return trecho SQL de ordenação
+	 */
 	private static String orderBy(InventorySort sort) {
 		return switch (sort) {
 			case QUANTITY_ASC -> " order by available_quantity asc, product_name asc, variant_id";
@@ -124,6 +170,17 @@ class InventoryQueryRepositoryAdapter implements InventoryQueryRepository {
 		};
 	}
 
+	/**
+	 * Converte uma linha do {@link ResultSet} da consulta principal em um
+	 * {@link InventoryItemView}, calculando a quantidade disponível e o indicador de estoque
+	 * baixo.
+	 *
+	 * @param result conjunto de resultados posicionado na linha atual
+	 * @param row    índice da linha atual (não utilizado diretamente, exigido pela API do
+	 *               {@code RowMapper})
+	 * @return item de inventário mapeado a partir da linha atual
+	 * @throws SQLException se ocorrer erro ao ler alguma coluna do resultado
+	 */
 	private InventoryItemView map(ResultSet result, int row) throws SQLException {
 		long available = result.getLong("available_quantity");
 		long minimum = result.getLong("minimum_stock");

@@ -27,6 +27,11 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+/**
+ * Mapeamento JPA da entidade de domínio {@link Product}, representando a persistência de um
+ * produto e de suas associações (categoria, tags, variantes e imagens) na tabela
+ * {@code catalog.product}.
+ */
 @Entity
 @Table(name = "product", schema = "catalog")
 class ProductEntity {
@@ -47,6 +52,7 @@ class ProductEntity {
 	@Column(nullable = false) private boolean featured;
 	@Column(name = "created_at", nullable = false, updatable = false) private Instant createdAt;
 	@Column(name = "updated_at", nullable = false) private Instant updatedAt;
+	/** Controle de bloqueio otimista, usado para detectar modificações concorrentes. */
 	@Version @Column(nullable = false) private long version;
 
 	@OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -82,6 +88,12 @@ class ProductEntity {
 		syncImages(product.images());
 	}
 
+	/**
+	 * Sincroniza a coleção de variantes persistidas com a lista de variantes vinda do domínio,
+	 * removendo as que não existem mais, atualizando as existentes e adicionando as novas.
+	 *
+	 * @param source lista de variantes de domínio a refletir no estado persistido
+	 */
 	private void syncVariants(java.util.List<ProductVariant> source) {
 		var existing = variants.stream().collect(Collectors.toMap(ProductVariantEntity::id, Function.identity()));
 		var sourceIds = source.stream().map(ProductVariant::id).collect(Collectors.toCollection(HashSet::new));
@@ -93,6 +105,12 @@ class ProductEntity {
 		});
 	}
 
+	/**
+	 * Sincroniza a coleção de imagens persistidas com a lista de imagens vinda do domínio,
+	 * removendo as que não existem mais, atualizando as existentes e adicionando as novas.
+	 *
+	 * @param source lista de imagens de domínio a refletir no estado persistido
+	 */
 	private void syncImages(java.util.List<ProductImage> source) {
 		var existing = images.stream().collect(Collectors.toMap(ProductImageEntity::id, Function.identity()));
 		var sourceIds = source.stream().map(ProductImage::id).collect(Collectors.toCollection(HashSet::new));

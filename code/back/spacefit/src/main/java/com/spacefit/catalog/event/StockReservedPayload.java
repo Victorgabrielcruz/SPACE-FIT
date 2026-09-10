@@ -5,6 +5,16 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Payload do evento {@link StockReservedEvent}, carregando os dados da reserva criada
+ * e os itens de estoque reservados, sem expor entidades JPA.
+ *
+ * @param reservationId identificador da reserva de estoque criada
+ * @param referenceType tipo da referência externa associada à reserva (ex: pedido)
+ * @param referenceId identificador da referência externa associada à reserva
+ * @param items lista de itens (variante e quantidade) reservados, não pode ser vazia
+ * @param reservedAt instante em que a reserva foi confirmada
+ */
 public record StockReservedPayload(UUID reservationId, String referenceType, UUID referenceId,
 		List<StockReservationItemPayload> items, Instant reservedAt) {
 	public StockReservedPayload {
