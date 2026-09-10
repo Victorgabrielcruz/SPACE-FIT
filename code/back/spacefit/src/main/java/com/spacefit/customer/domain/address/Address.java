@@ -8,6 +8,24 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Entidade que representa um endereço de entrega brasileiro pertencente a um
+ * {@link com.spacefit.customer.domain.customer.Customer}.
+ *
+ * <p>Um Address sempre pertence a exatamente um Customer (regra 4:
+ * "Endereço pertence a um único Customer") e é acessível apenas pelo seu
+ * proprietário (regra 5). O campo {@code country} é fixado em {@code BR} no
+ * MVP e o {@code state} deve ser uma {@link BrazilianState} válida (regra 6).
+ * No máximo um endereço do mesmo Customer pode estar marcado como
+ * {@code primary} (regra 7); a promoção/despromoção do endereço principal é
+ * orquestrada pelo agregado {@code Customer}, nunca diretamente por quem
+ * consome esta classe fora do agregado.</p>
+ *
+ * <p>O método {@link #snapshot()} produz um
+ * {@link com.spacefit.customer.AddressSnapshot} imutável para uso no
+ * checkout do módulo Order; alterações posteriores a este Address não
+ * afetam snapshots já emitidos (regra 10).</p>
+ */
 public final class Address {
 
 	private static final int LABEL_MAX_LENGTH = 60;
@@ -57,6 +75,28 @@ public final class Address {
 		}
 	}
 
+	/**
+	 * Cria um novo endereço não principal para o Customer informado. A
+	 * promoção a principal (incluindo a promoção automática do primeiro
+	 * endereço, regra 8) é responsabilidade do agregado {@code Customer}.
+	 *
+	 * @param id identificador gerado para o novo endereço
+	 * @param customerId identificador do Customer proprietário
+	 * @param label rótulo opcional (por exemplo, "Casa")
+	 * @param recipientName nome do destinatário
+	 * @param postalCode CEP normalizado
+	 * @param street logradouro
+	 * @param number número do imóvel (aceita "S/N")
+	 * @param complement complemento opcional
+	 * @param neighborhood bairro
+	 * @param city cidade
+	 * @param state UF válida
+	 * @param country país, apenas {@code BR} suportado no MVP
+	 * @param now instante atual, usado como {@code createdAt}/{@code updatedAt}
+	 * @return o novo {@link Address}, não principal
+	 * @throws DomainValidationException se algum campo obrigatório for
+	 *     inválido ou o país não for {@code BR}
+	 */
 	public static Address create(UUID id, UUID customerId, String label, String recipientName,
 			PostalCode postalCode, String street, String number, String complement, String neighborhood,
 			String city, BrazilianState state, String country, Instant now) {
@@ -64,6 +104,29 @@ public final class Address {
 				neighborhood, city, state, country, false, now, now);
 	}
 
+	/**
+	 * Reconstrói um endereço existente a partir dos dados persistidos,
+	 * revalidando todas as invariantes de campo.
+	 *
+	 * @param id identificador do endereço
+	 * @param customerId identificador do Customer proprietário
+	 * @param label rótulo opcional
+	 * @param recipientName nome do destinatário
+	 * @param postalCode CEP normalizado
+	 * @param street logradouro
+	 * @param number número do imóvel
+	 * @param complement complemento opcional
+	 * @param neighborhood bairro
+	 * @param city cidade
+	 * @param state UF válida
+	 * @param country país persistido
+	 * @param primary indica se este é o endereço principal do Customer
+	 * @param createdAt instante de criação original
+	 * @param updatedAt instante da última atualização
+	 * @return o {@link Address} reidratado
+	 * @throws DomainValidationException se algum campo obrigatório for
+	 *     inválido ou o país não for {@code BR}
+	 */
 	public static Address restore(UUID id, UUID customerId, String label, String recipientName,
 			PostalCode postalCode, String street, String number, String complement, String neighborhood,
 			String city, BrazilianState state, String country, boolean primary, Instant createdAt,
@@ -72,6 +135,25 @@ public final class Address {
 				neighborhood, city, state, country, primary, createdAt, updatedAt);
 	}
 
+	/**
+	 * Atualiza os dados cadastrais do endereço, preservando seu status de
+	 * principal e seus timestamps de criação.
+	 *
+	 * @param label novo rótulo opcional
+	 * @param recipientName novo nome do destinatário
+	 * @param postalCode novo CEP normalizado
+	 * @param street novo logradouro
+	 * @param number novo número do imóvel
+	 * @param complement novo complemento opcional
+	 * @param neighborhood novo bairro
+	 * @param city nova cidade
+	 * @param state nova UF válida
+	 * @param country país informado, deve permanecer {@code BR}
+	 * @param now instante atual da mutação
+	 * @throws DomainValidationException se algum campo obrigatório for
+	 *     inválido, o país não for {@code BR}, ou {@code now} retroceder em
+	 *     relação a {@code updatedAt}
+	 */
 	public void update(String label, String recipientName, PostalCode postalCode, String street,
 			String number, String complement, String neighborhood, String city, BrazilianState state,
 			String country, Instant now) {
@@ -98,6 +180,15 @@ public final class Address {
 		this.updatedAt = now;
 	}
 
+	/**
+	 * Marca este endereço como principal do Customer (regra 7). Chamado
+	 * apenas pelo agregado {@code Customer}, que garante previamente que
+	 * nenhum outro endereço permaneça marcado como principal.
+	 *
+	 * @param now instante atual da mutação
+	 * @throws DomainValidationException se {@code now} retroceder em relação
+	 *     a {@code updatedAt}
+	 */
 	public void markPrimary(Instant now) {
 		if (!primary) {
 			requireMutationTime(now);
@@ -106,6 +197,13 @@ public final class Address {
 		}
 	}
 
+	/**
+	 * Remove a marcação de principal deste endereço.
+	 *
+	 * @param now instante atual da mutação
+	 * @throws DomainValidationException se {@code now} retroceder em relação
+	 *     a {@code updatedAt}
+	 */
 	public void clearPrimary(Instant now) {
 		if (primary) {
 			requireMutationTime(now);
@@ -114,11 +212,26 @@ public final class Address {
 		}
 	}
 
+	/**
+	 * Produz um snapshot imutável dos dados de entrega deste endereço, para
+	 * uso no checkout do módulo Order. O snapshot não é atualizado quando
+	 * este endereço é posteriormente modificado (regra 10).
+	 *
+	 * @return o {@link AddressSnapshot} correspondente ao estado atual
+	 */
 	public AddressSnapshot snapshot() {
 		return new AddressSnapshot(id, recipientName, postalCode.value(), street, number, complement,
 				neighborhood, city, state.name(), country);
 	}
 
+	/**
+	 * Garante que o instante informado é válido para uma mutação (não nulo e
+	 * não anterior ao {@code updatedAt} atual).
+	 *
+	 * @param now instante atual da mutação
+	 * @throws DomainValidationException se {@code now} retroceder em relação
+	 *     a {@code updatedAt}
+	 */
 	private void requireMutationTime(Instant now) {
 		Objects.requireNonNull(now, "Current timestamp is required");
 		if (now.isBefore(updatedAt)) {
@@ -126,6 +239,17 @@ public final class Address {
 		}
 	}
 
+	/**
+	 * Valida e normaliza um campo de texto obrigatório.
+	 *
+	 * @param value valor bruto informado
+	 * @param minLength tamanho mínimo aceito após o trim
+	 * @param maxLength tamanho máximo aceito após o trim
+	 * @param field nome do campo, usado nas mensagens de erro
+	 * @return o valor normalizado (trim)
+	 * @throws DomainValidationException se o valor for nulo, vazio ou fora
+	 *     do intervalo de tamanho permitido
+	 */
 	private static String requiredText(String value, int minLength, int maxLength, String field) {
 		if (value == null || value.isBlank()) {
 			throw new DomainValidationException(field + " is required");
@@ -138,6 +262,15 @@ public final class Address {
 		return normalized;
 	}
 
+	/**
+	 * Valida e normaliza um campo de texto opcional.
+	 *
+	 * @param value valor bruto informado, pode ser nulo ou vazio
+	 * @param maxLength tamanho máximo aceito após o trim
+	 * @param field nome do campo, usado nas mensagens de erro
+	 * @return o valor normalizado (trim), ou {@code null} se não informado
+	 * @throws DomainValidationException se o valor exceder o tamanho máximo
+	 */
 	private static String optionalText(String value, int maxLength, String field) {
 		if (value == null || value.isBlank()) {
 			return null;
@@ -149,6 +282,15 @@ public final class Address {
 		return normalized;
 	}
 
+	/**
+	 * Valida que o país informado é {@code BR}, único suportado no MVP
+	 * (regra 6).
+	 *
+	 * @param value país informado
+	 * @return sempre {@code "BR"} quando válido
+	 * @throws DomainValidationException se o valor não for {@code BR}
+	 *     (ignorando caixa e espaços)
+	 */
 	private static String normalizeCountry(String value) {
 		if (value == null || !"BR".equals(value.trim().toUpperCase(Locale.ROOT))) {
 			throw new DomainValidationException("Only country BR is supported");
@@ -156,6 +298,7 @@ public final class Address {
 		return "BR";
 	}
 
+	/** Acessores simples de leitura do estado da entidade (campos documentados na Javadoc da classe). */
 	public UUID id() { return id; }
 	public UUID customerId() { return customerId; }
 	public String label() { return label; }

@@ -13,6 +13,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
+/** Entidade JPA de um item pertencente à raiz persistente do carrinho. */
 @Entity
 @Table(name = "cart_item", schema = "cart")
 class CartItemEntity {
@@ -36,9 +37,14 @@ class CartItemEntity {
 	@Column(name = "updated_at", nullable = false)
 	private Instant updatedAt;
 
+	/** Construtor exigido pelo provedor JPA. */
 	protected CartItemEntity() {
 	}
 
+	/**
+	 * @param cart entidade pai
+	 * @param item item de domínio a persistir
+	 */
 	CartItemEntity(CartEntity cart, CartItem item) {
 		this.id = item.id();
 		this.cart = cart;
@@ -46,6 +52,7 @@ class CartItemEntity {
 		apply(item);
 	}
 
+	/** Atualiza quantidade e datas sem permitir troca de identidade, pai ou variante. */
 	void apply(CartItem item) {
 		if (!id.equals(item.id()) || !cart.id().equals(item.cartId())
 				|| !productVariantId.equals(item.productVariantId())) {
@@ -56,18 +63,26 @@ class CartItemEntity {
 		updatedAt = item.updatedAt();
 	}
 
+	/** @return identificador persistido */
 	UUID id() { return id; }
+	/** @return identificador do carrinho pai */
 	UUID cartId() { return cart.id(); }
+	/** @return variante persistida */
 	UUID productVariantId() { return productVariantId; }
+	/** @return quantidade persistida */
 	int quantity() { return quantity; }
+	/** @return instante de criação */
 	Instant createdAt() { return createdAt; }
+	/** @return instante da última alteração */
 	Instant updatedAt() { return updatedAt; }
 
+	/** Compara entidades pela identidade persistente. */
 	@Override
 	public boolean equals(Object other) {
 		return this == other || other instanceof CartItemEntity that && Objects.equals(id, that.id);
 	}
 
+	/** @return código derivado exclusivamente da identidade persistente */
 	@Override
 	public int hashCode() {
 		return Objects.hashCode(id);

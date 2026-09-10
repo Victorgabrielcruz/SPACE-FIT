@@ -21,6 +21,12 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * Caso de uso responsável pelo autoatendimento de registro de novos clientes
+ * (customers) na plataforma SPACE-FIT. Cria o usuário em estado pendente e
+ * publica uma mensagem assíncrona solicitando a criação do cadastro de
+ * cliente propriamente dito em outro módulo (bounded context de clientes).
+ */
 @Service
 public class RegisterCustomerAccount {
 
@@ -31,6 +37,17 @@ public class RegisterCustomerAccount {
 	private final UuidGenerator uuidGenerator;
 	private final Clock clock;
 
+	/**
+	 * Cria o caso de uso de registro de conta de cliente com suas dependências.
+	 *
+	 * @param users           porta de persistência de usuários
+	 * @param roles           porta de persistência de papéis (roles)
+	 * @param passwordHashing porta responsável por gerar o hash seguro da senha
+	 * @param messages        publicador de mensagens de negócio usado para
+	 *                        notificar outros módulos sobre o novo registro
+	 * @param uuidGenerator   gerador de identificadores únicos
+	 * @param clock           relógio utilizado para carimbar os instantes de criação
+	 */
 	public RegisterCustomerAccount(UserRepository users, RoleRepository roles, PasswordHashingPort passwordHashing,
 			BusinessMessagePublisher messages, UuidGenerator uuidGenerator, Clock clock) {
 		this.users = users;
@@ -41,6 +58,23 @@ public class RegisterCustomerAccount {
 		this.clock = clock;
 	}
 
+	/**
+	 * Registra uma nova conta de cliente (customer). Valida a unicidade do
+	 * e-mail, localiza o papel CUSTOMER ativo, cria o usuário em estado
+	 * pendente de aprovação/ativação e publica um evento assíncrono solicitando
+	 * a criação do cadastro completo do cliente em outro módulo.
+	 *
+	 * @param command comando contendo e-mail, senha, nome completo, telefone e
+	 *                id de correlação para o novo registro
+	 * @return a projeção do registro de cliente recém-criado, com o status
+	 *         atual do processo de registro
+	 * @throws EmailAlreadyRegisteredException se já existir um usuário
+	 *                                          cadastrado com o e-mail informado
+	 *                                          (HTTP 409 Conflict)
+	 * @throws RoleNotFoundException           se o papel CUSTOMER não estiver
+	 *                                          cadastrado no sistema (HTTP 500,
+	 *                                          erro de configuração/dados)
+	 */
 	@Transactional
 	public CustomerRegistrationView register(RegisterCustomerCommand command) {
 		NormalizedEmail email = NormalizedEmail.of(command.email());
@@ -67,6 +101,18 @@ public class RegisterCustomerAccount {
 		return new CustomerRegistrationView(user.id(), user.id(), null, user.customerRegistrationStatus());
 	}
 
+	/**
+	 * Consulta o status atual do processo de registro de um cliente,
+	 * identificado pelo id de usuário.
+	 *
+	 * @param userId identificador do usuário associado ao registro de cliente
+	 * @return a projeção do registro de cliente com o status atual
+	 * @throws CustomerRegistrationNotFoundException se não existir usuário com
+	 *                                                o id informado ou se o
+	 *                                                usuário encontrado não
+	 *                                                possuir o papel CUSTOMER
+	 *                                                (HTTP 404 Not Found)
+	 */
 	@Transactional(readOnly = true)
 	public CustomerRegistrationView status(UUID userId) {
 		User user = users.findById(userId).orElseThrow(CustomerRegistrationNotFoundException::new);

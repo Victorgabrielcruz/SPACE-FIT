@@ -5,6 +5,23 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * DTO de requisição para {@code PUT /api/v1/customers/me/addresses/{addressId}},
+ * usado para atualizar um endereço existente do cliente autenticado. Não
+ * aceita {@code customerId} nem {@code primary}; propriedades desconhecidas
+ * são rejeitadas via {@link #rejectUnknownField} para impedir mass assignment.
+ *
+ * @param label rótulo opcional do endereço (por exemplo, "Casa")
+ * @param recipientName nome do destinatário
+ * @param postalCode CEP em formato de 8 dígitos, com ou sem hífen
+ * @param street logradouro
+ * @param number número do imóvel
+ * @param complement complemento opcional
+ * @param neighborhood bairro
+ * @param city cidade
+ * @param state sigla da UF brasileira
+ * @param country país, deve ser {@code BR}
+ */
 public record UpdateAddressRequest(
 		@Size(max = 60) String label,
 		@NotBlank @Size(min = 2, max = 160) String recipientName,
@@ -19,6 +36,15 @@ public record UpdateAddressRequest(
 				message = "must be a valid Brazilian state code") String state,
 		@NotBlank @Pattern(regexp = "(?i)^BR$", message = "must be BR") String country) {
 
+	/**
+	 * Rejeita qualquer propriedade JSON não mapeada nos campos do record,
+	 * prevenindo mass assignment de campos não suportados (por exemplo,
+	 * {@code customerId} ou {@code primary}).
+	 *
+	 * @param field nome da propriedade JSON desconhecida recebida
+	 * @param value valor da propriedade desconhecida recebida
+	 * @throws IllegalArgumentException sempre, identificando o campo desconhecido
+	 */
 	@JsonAnySetter
 	public void rejectUnknownField(String field, Object value) {
 		throw new IllegalArgumentException("Unknown address field: " + field);

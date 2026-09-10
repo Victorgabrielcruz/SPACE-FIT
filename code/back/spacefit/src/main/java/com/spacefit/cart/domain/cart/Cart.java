@@ -12,6 +12,14 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
+/**
+ * Raiz do agregado de carrinho e guardião de todas as suas invariantes.
+ *
+ * <p>Somente carrinhos ativos podem ser alterados. Cada variante aparece no
+ * máximo uma vez e cada item pertence ao mesmo carrinho. Durante um checkout
+ * parcial, os itens escolhidos permanecem neste agregado convertido e os
+ * demais são copiados para um novo carrinho ativo.</p>
+ */
 public final class Cart {
 
 	private final UUID id;
@@ -23,6 +31,7 @@ public final class Cart {
 	private long version;
 	private final List<CartItem> items;
 
+	/** Constrói ou restaura o agregado, validando estado, datas, versão e itens. */
 	private Cart(UUID id, UUID customerId, CartStatus status, UUID convertedOrderId,
 			Instant createdAt, Instant updatedAt, long version, List<CartItem> items) {
 		this.id = Objects.requireNonNull(id, "Cart id is required");
@@ -42,15 +51,46 @@ public final class Cart {
 		this.items = validateItems(items);
 	}
 
+	/**
+	 * Abre um carrinho ativo e vazio para um cliente.
+	 *
+	 * @param id identificador do novo carrinho
+	 * @param customerId identificador de seu proprietário
+	 * @param now instante de criação
+	 * @return novo carrinho ativo
+	 */
 	public static Cart create(UUID id, UUID customerId, Instant now) {
 		return new Cart(id, customerId, CartStatus.ACTIVE, null, now, now, 0, List.of());
 	}
 
+	/**
+	 * Reconstitui um agregado persistido e reaplica todas as invariantes.
+	 *
+	 * @param id identificador do carrinho
+	 * @param customerId proprietário
+	 * @param status estado do ciclo de vida
+	 * @param convertedOrderId pedido gerado, obrigatório apenas quando convertido
+	 * @param createdAt instante de criação
+	 * @param updatedAt instante da última atualização
+	 * @param version versão usada no controle de concorrência
+	 * @param items itens persistidos
+	 * @return carrinho restaurado
+	 */
 	public static Cart restore(UUID id, UUID customerId, CartStatus status, UUID convertedOrderId,
 			Instant createdAt, Instant updatedAt, long version, List<CartItem> items) {
 		return new Cart(id, customerId, status, convertedOrderId, createdAt, updatedAt, version, items);
 	}
 
+	/**
+	 * Adiciona uma variante ou incrementa o item já existente para ela.
+	 *
+	 * @param itemId identificador a usar somente se um novo item for necessário
+	 * @param productVariantId variante a incluir
+	 * @param quantity quantidade a acrescentar
+	 * @param now instante da mutação
+	 * @return item criado ou incrementado
+	 * @throws CartNotActiveException se o carrinho já estiver convertido
+	 */
 	public CartItem addItem(UUID itemId, UUID productVariantId, CartQuantity quantity, Instant now) {
 		requireActive();
 		Objects.requireNonNull(itemId, "Cart item id is required");
@@ -73,6 +113,14 @@ public final class Cart {
 		return item;
 	}
 
+	/**
+	 * Altera a quantidade absoluta de um item existente.
+	 *
+	 * @param itemId item a alterar
+	 * @param quantity nova quantidade
+	 * @param now instante da mutação
+	 * @return item alterado
+	 */
 	public CartItem changeQuantity(UUID itemId, CartQuantity quantity, Instant now) {
 		requireActive();
 		CartItem item = item(itemId);
@@ -85,6 +133,13 @@ public final class Cart {
 		return item;
 	}
 
+	/**
+	 * Remove um item do carrinho ativo.
+	 *
+	 * @param itemId item a remover
+	 * @param now instante da mutação
+	 * @return item removido
+	 */
 	public CartItem removeItem(UUID itemId, Instant now) {
 		requireActive();
 		CartItem removed = item(itemId);
@@ -94,6 +149,11 @@ public final class Cart {
 		return removed;
 	}
 
+	/**
+	 * Remove todos os itens; não altera a versão quando o carrinho já está vazio.
+	 *
+	 * @param now instante da mutação
+	 */
 	public void clear(Instant now) {
 		requireActive();
 		if (!items.isEmpty()) {
@@ -103,6 +163,16 @@ public final class Cart {
 		}
 	}
 
+	/**
+	 * Marca o carrinho como convertido para um pedido.
+	 *
+	 * <p>A repetição com o mesmo pedido é idempotente. Outro pedido produz
+	 * conflito para impedir dupla conversão.</p>
+	 *
+	 * @param orderId identificador do pedido originado
+	 * @param now instante da conversão
+	 * @return {@code true} se converteu agora; {@code false} em repetição idempotente
+	 */
 	public boolean convert(UUID orderId, Instant now) {
 		Objects.requireNonNull(orderId, "Converted order id is required");
 		if (status == CartStatus.CONVERTED) {
@@ -118,6 +188,15 @@ public final class Cart {
 		return true;
 	}
 
+	/**
+	 * Valida e devolve os itens escolhidos para checkout em ordem determinística.
+	 *
+	 * @param selectedCartItemIds identificadores selecionados pelo cliente
+	 * @return cópia imutável dos itens selecionados, ordenada por identificador
+	 * @throws EmptyCartSelectionException se a seleção estiver vazia
+	 * @throws DuplicateCartSelectionItemException se houver identificadores repetidos
+	 * @throws CartSelectionItemNotFoundException se algum item não pertencer ao carrinho
+	 */
 	public List<CartItem> checkoutSelection(Collection<UUID> selectedCartItemIds) {
 		requireActive();
 		Set<UUID> selectedIds = validateSelectionIds(selectedCartItemIds);
@@ -129,6 +208,17 @@ public final class Cart {
 		return selected;
 	}
 
+	/**
+	 * Converte a seleção e, quando necessário, cria um carrinho sucessor com os itens restantes.
+	 *
+	 * @param selectedCartItemIds itens que formarão o pedido
+	 * @param orderId pedido que receberá a seleção
+	 * @param successorCartId identificador do sucessor, ou {@code null} na conversão integral
+	 * @param successorItemIds novos identificadores para os itens restantes
+	 * @param now instante comum à conversão e à criação do sucessor
+	 * @return sucessor ativo quando a conversão é parcial; vazio quando integral ou idempotente
+	 * @throws CartSelectionMismatchException se uma repetição usar seleção diferente
+	 */
 	public java.util.Optional<Cart> splitAndConvert(Collection<UUID> selectedCartItemIds,
 			UUID orderId, UUID successorCartId, Collection<UUID> successorItemIds, Instant now) {
 		Objects.requireNonNull(orderId, "Converted order id is required");
@@ -173,17 +263,26 @@ public final class Cart {
 		return java.util.Optional.ofNullable(successor);
 	}
 
+	/**
+	 * Localiza um item por seu identificador.
+	 *
+	 * @param itemId identificador procurado
+	 * @return item pertencente ao agregado
+	 * @throws CartItemNotFoundException se ele não existir
+	 */
 	public CartItem item(UUID itemId) {
 		Objects.requireNonNull(itemId, "Cart item id is required");
 		return items.stream().filter(item -> item.id().equals(itemId)).findFirst()
 				.orElseThrow(() -> new CartItemNotFoundException(itemId));
 	}
 
+	/** Localiza internamente o item de uma variante ou devolve {@code null}. */
 	private CartItem itemByVariant(UUID productVariantId) {
 		return items.stream().filter(item -> item.productVariantId().equals(productVariantId))
 				.findFirst().orElse(null);
 	}
 
+	/** Valida presença, nulidade e unicidade dos identificadores selecionados. */
 	private static Set<UUID> validateSelectionIds(Collection<UUID> source) {
 		if (source == null || source.isEmpty()) {
 			throw new EmptyCartSelectionException();
@@ -200,6 +299,7 @@ public final class Cart {
 		return selectedIds;
 	}
 
+	/** Garante que carrinho e itens sucessores recebam identificadores novos e suficientes. */
 	private void validateSuccessorIds(UUID successorCartId, List<UUID> newItemIds, int expectedSize) {
 		if (successorCartId.equals(id)) {
 			throw new DomainValidationException("Successor cart id must be new");
@@ -216,6 +316,7 @@ public final class Cart {
 		}
 	}
 
+	/** Valida pertencimento, unicidade e coerência temporal dos itens restaurados. */
 	private ArrayList<CartItem> validateItems(List<CartItem> source) {
 		if (source == null) {
 			throw new DomainValidationException("Cart items are required");
@@ -243,6 +344,7 @@ public final class Cart {
 		return copy;
 	}
 
+	/** Garante a coerência entre status e identificador do pedido convertido. */
 	private void validateConversionState() {
 		if (status == CartStatus.ACTIVE && convertedOrderId != null) {
 			throw new DomainValidationException("Active cart cannot reference a converted order");
@@ -252,16 +354,19 @@ public final class Cart {
 		}
 	}
 
+	/** Impede mutações depois que o carrinho foi convertido. */
 	private void requireActive() {
 		if (status != CartStatus.ACTIVE) {
 			throw new CartNotActiveException(id);
 		}
 	}
 
+	/** Atualiza o instante do agregado após uma mutação efetiva. */
 	private void touch(Instant now) {
 		updatedAt = now;
 	}
 
+	/** Impede que uma mutação faça o relógio do agregado retroceder. */
 	private void requireMutationTime(Instant now) {
 		Objects.requireNonNull(now, "Current timestamp is required");
 		if (now.isBefore(updatedAt)) {
@@ -269,12 +374,20 @@ public final class Cart {
 		}
 	}
 
+	/** @return identificador do carrinho */
 	public UUID id() { return id; }
+	/** @return identificador do cliente proprietário */
 	public UUID customerId() { return customerId; }
+	/** @return estado atual do carrinho */
 	public CartStatus status() { return status; }
+	/** @return pedido originado, ou {@code null} enquanto ativo */
 	public UUID convertedOrderId() { return convertedOrderId; }
+	/** @return instante de criação */
 	public Instant createdAt() { return createdAt; }
+	/** @return instante da última mutação */
 	public Instant updatedAt() { return updatedAt; }
+	/** @return versão persistente usada no controle otimista */
 	public long version() { return version; }
+	/** @return cópia imutável dos itens do agregado */
 	public List<CartItem> items() { return List.copyOf(items); }
 }

@@ -5,11 +5,18 @@ import com.spacefit.cart.application.CartConcurrentUpdateException;
 import java.util.Locale;
 import java.util.UUID;
 
+/** Traduz violações conhecidas de unicidade em conflitos concorrentes do Cart. */
 final class CartConstraintTranslator {
 
+	/** Impede instanciação de utilitário estático. */
 	private CartConstraintTranslator() {
 	}
 
+	/**
+	 * @param cartId carrinho envolvido
+	 * @param failure falha de persistência
+	 * @return conflito do Cart para restrições conhecidas, ou a falha original
+	 */
 	static RuntimeException translate(UUID cartId, RuntimeException failure) {
 		String messages = messages(failure);
 		if (contains(messages, "uk_cart_active_customer", "cart_active_customer",
@@ -20,6 +27,7 @@ final class CartConstraintTranslator {
 		return failure;
 	}
 
+	/** Concatena as mensagens da cadeia causal em formato comparável. */
 	private static String messages(Throwable failure) {
 		StringBuilder result = new StringBuilder();
 		for (Throwable current = failure; current != null; current = current.getCause()) {
@@ -30,6 +38,7 @@ final class CartConstraintTranslator {
 		return result.toString();
 	}
 
+	/** Verifica se o texto contém qualquer nome de restrição conhecido. */
 	private static boolean contains(String text, String... values) {
 		for (String value : values) {
 			if (text.contains(value)) {

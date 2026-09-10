@@ -25,6 +25,16 @@ import java.util.HashSet;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+/**
+ * Serviço de aplicação (caso de uso) responsável pelo CRUD, hierarquia (mover/reordenar) e
+ * status (ativar/desativar) de categorias do módulo {@code catalog}. Coordena os ports
+ * {@link CategoryRepository} (persistência de categorias), {@link ProductRepository} (para
+ * validar dependências antes de desativar/excluir), {@link CatalogIdGenerator} (geração de
+ * identificadores), {@link CatalogEventPublisher} (eventos de domínio) e
+ * {@link CatalogSecurityContext} (auditoria e ator autenticado). Cada operação de mutação é
+ * executada em uma única transação ({@code @Transactional}), garantindo atomicidade entre a
+ * persistência da categoria e a publicação dos eventos correspondentes.
+ */
 public class CategoryApplicationService {
 
 	private final CategoryRepository categories;
@@ -34,6 +44,14 @@ public class CategoryApplicationService {
 	private final CatalogSecurityContext security;
 	private final Clock clock;
 
+	/**
+	 * @param categories repositório de categorias
+	 * @param products repositório usado para validar dependências de produtos
+	 * @param ids gerador de identificadores do catálogo
+	 * @param events publicador de eventos do catálogo
+	 * @param security contexto de autorização e auditoria
+	 * @param clock relógio usado nas mutações
+	 */
 	public CategoryApplicationService(CategoryRepository categories, ProductRepository products,
 			CatalogIdGenerator ids, CatalogEventPublisher events, CatalogSecurityContext security, Clock clock) {
 		this.categories = categories;
@@ -44,6 +62,17 @@ public class CategoryApplicationService {
 		this.clock = clock;
 	}
 
+	/**
+	 * Cria uma nova categoria, opcionalmente associada a uma categoria pai, posicionando-a
+	 * entre os irmãos existentes. A criação e a publicação do evento de mudança ocorrem na
+	 * mesma transação.
+	 *
+	 * @param input dados da categoria a criar (nome, descrição, imagem e pai opcional)
+	 * @return a visão da categoria criada
+	 * @throws CatalogResourceNotFoundException se a categoria pai informada não existir
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se os dados informados
+	 *         forem inválidos
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_CREATE)
 	public CategoryView create(CategoryInput input) {
@@ -57,6 +86,18 @@ public class CategoryApplicationService {
 		return view(saved);
 	}
 
+	/**
+	 * Atualiza os dados de uma categoria existente, movendo-a para um novo pai quando
+	 * necessário. Executado em uma única transação, garantindo que a atualização e o
+	 * reposicionamento entre irmãos sejam atômicos.
+	 *
+	 * @param categoryId identificador da categoria a atualizar
+	 * @param input novos dados da categoria (nome, descrição, imagem e pai)
+	 * @return a visão da categoria atualizada
+	 * @throws CatalogResourceNotFoundException se a categoria ou o novo pai não existirem
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se os dados informados
+	 *         forem inválidos
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_UPDATE)
 	public CategoryView update(UUID categoryId, CategoryInput input) {
@@ -75,6 +116,15 @@ public class CategoryApplicationService {
 		return view(saved);
 	}
 
+	/**
+	 * Move uma categoria para um novo pai (ou para a raiz, se {@code parentId} for nulo),
+	 * reposicionando-a entre os novos irmãos. Executado em uma única transação.
+	 *
+	 * @param categoryId identificador da categoria a mover
+	 * @param parentId identificador do novo pai, ou {@code null} para mover para a raiz
+	 * @return a visão da categoria após o movimento
+	 * @throws CatalogResourceNotFoundException se a categoria ou o novo pai não existirem
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_UPDATE)
 	public CategoryView move(UUID categoryId, UUID parentId) {
@@ -86,6 +136,18 @@ public class CategoryApplicationService {
 		return view(saved);
 	}
 
+	/**
+	 * Ativa ou desativa uma categoria. Ao desativar, verifica que não há subcategorias ativas
+	 * nem produtos ativos vinculados. Executado em uma única transação, garantindo que a
+	 * verificação de dependências e a mudança de status sejam atômicas.
+	 *
+	 * @param categoryId identificador da categoria
+	 * @param active {@code true} para ativar, {@code false} para desativar
+	 * @return a visão da categoria após a mudança de status
+	 * @throws CatalogResourceNotFoundException se a categoria não existir
+	 * @throws com.spacefit.catalog.domain.CatalogConflictException se a categoria possuir
+	 *         subcategorias ou produtos ativos ao tentar desativá-la
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_STATUS_PERMISSION)
 	public CategoryView setActive(UUID categoryId, boolean active) {
@@ -101,6 +163,16 @@ public class CategoryApplicationService {
 		return view(saved);
 	}
 
+	/**
+	 * Exclui uma categoria, desde que não possua subcategorias nem produtos associados.
+	 * Executado em uma única transação, garantindo que a verificação de dependências e a
+	 * exclusão sejam atômicas.
+	 *
+	 * @param categoryId identificador da categoria a excluir
+	 * @throws CatalogResourceNotFoundException se a categoria não existir
+	 * @throws com.spacefit.catalog.domain.CatalogConflictException se a categoria possuir
+	 *         subcategorias ou produtos associados
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_DELETE)
 	public void delete(UUID categoryId) {
@@ -113,11 +185,25 @@ public class CategoryApplicationService {
 		events.categoryDeleted(category.id(), security.requireActorId(), clock.instant());
 	}
 
+	/**
+	 * Consulta uma categoria pelo identificador.
+	 *
+	 * @param categoryId identificador da categoria
+	 * @return a visão da categoria encontrada
+	 * @throws CatalogResourceNotFoundException se a categoria não existir
+	 */
 	@Transactional(readOnly = true)
 	public CategoryView get(UUID categoryId) {
 		return view(category(categoryId));
 	}
 
+	/**
+	 * Lista as categorias em ordem hierárquica, opcionalmente restringindo a categorias
+	 * publicamente visíveis.
+	 *
+	 * @param activeOnly {@code true} para retornar apenas categorias publicamente visíveis
+	 * @return lista de visões de categoria em ordem hierárquica, com contagem de produtos
+	 */
 	@Transactional(readOnly = true)
 	public List<CategoryView> list(boolean activeOnly) {
 		List<Category> selected = categories.findAll().stream()
@@ -130,6 +216,17 @@ public class CategoryApplicationService {
 				.toList();
 	}
 
+	/**
+	 * Reordena as categorias irmãs sob um mesmo pai (ou na raiz), aplicando a nova ordem
+	 * informada. Executado em uma única transação, garantindo que todas as posições sejam
+	 * atualizadas atomicamente.
+	 *
+	 * @param parentId identificador do pai comum das categorias, ou {@code null} para a raiz
+	 * @param orderedCategoryIds lista com todos os identificadores dos irmãos, na nova ordem
+	 * @return lista de visões de categoria na nova ordem aplicada
+	 * @throws com.spacefit.catalog.domain.CatalogConflictException se a lista não contiver
+	 *         exatamente todos os irmãos, sem duplicatas ou ausências
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_CATEGORY_UPDATE)
 	public List<CategoryView> reorder(UUID parentId, List<UUID> orderedCategoryIds) {
@@ -154,6 +251,13 @@ public class CategoryApplicationService {
 				.toList();
 	}
 
+	/**
+	 * Monta a árvore hierárquica completa de categorias, opcionalmente restringindo a
+	 * categorias publicamente visíveis.
+	 *
+	 * @param activeOnly {@code true} para incluir apenas categorias publicamente visíveis
+	 * @return lista de nós raiz da árvore de categorias, com seus filhos aninhados
+	 */
 	@Transactional(readOnly = true)
 	public List<CategoryTreeView> tree(boolean activeOnly) {
 		List<Category> selected = categories.findAll().stream()
@@ -167,6 +271,7 @@ public class CategoryApplicationService {
 				.map(category -> treeNode(category, children)).toList();
 	}
 
+	/** Constrói recursivamente um nó da árvore de categorias e seus filhos ordenados. */
 	private CategoryTreeView treeNode(Category category, Map<UUID, List<Category>> children) {
 		List<CategoryTreeView> childViews = new ArrayList<>(children.getOrDefault(category.id(), List.of())
 				.stream()
@@ -175,23 +280,27 @@ public class CategoryApplicationService {
 		return new CategoryTreeView(category.id(), category.name(), category.active(), childViews);
 	}
 
+	/** Busca a categoria pelo id, sem bloqueio pessimista, lançando exceção se não existir. */
 	private Category category(UUID id) {
 		Objects.requireNonNull(id, "Category id is required");
 		return categories.findById(id)
 				.orElseThrow(() -> new CatalogResourceNotFoundException("Category", id));
 	}
 
+	/** Busca a categoria pelo id com bloqueio pessimista para atualização, lançando exceção se não existir. */
 	private Category categoryForUpdate(UUID id) {
 		Objects.requireNonNull(id, "Category id is required");
 		return categories.findByIdForUpdate(id)
 				.orElseThrow(() -> new CatalogResourceNotFoundException("Category", id));
 	}
 
+	/** Converte uma categoria de domínio para sua visão, incluindo a contagem de produtos. */
 	private CategoryView view(Category category) {
 		return CategoryView.from(category, counts(List.of(category)).getOrDefault(category.id(),
 				CategoryProductCount.ZERO));
 	}
 
+	/** Obtém a contagem de produtos por categoria para as categorias informadas. */
 	private Map<UUID, CategoryProductCount> counts(List<Category> selected) {
 		if (selected.isEmpty()) return Map.of();
 		Map<UUID, CategoryProductCount> result = products.countByCategoryIds(
@@ -199,12 +308,14 @@ public class CategoryApplicationService {
 		return result == null ? Map.of() : result;
 	}
 
+	/** Comparador de ordenação padrão de categorias: posição, nome normalizado e id. */
 	private static Comparator<Category> categoryOrder() {
 		return Comparator.comparingInt(Category::position)
 				.thenComparing(Category::normalizedName)
 				.thenComparing(Category::id);
 	}
 
+	/** Ordena as categorias selecionadas em ordem hierárquica (pai antes dos filhos). */
 	private static List<Category> hierarchyOrder(List<Category> selected) {
 		Map<UUID, List<Category>> children = selected.stream()
 				.filter(category -> category.parentId() != null)
@@ -215,6 +326,7 @@ public class CategoryApplicationService {
 		return ordered;
 	}
 
+	/** Insere recursivamente a categoria e seus filhos ordenados na lista de saída. */
 	private static void appendHierarchy(Category category, Map<UUID, List<Category>> children,
 			List<Category> ordered) {
 		ordered.add(category);

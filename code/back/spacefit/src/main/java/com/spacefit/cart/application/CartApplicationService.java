@@ -29,8 +29,16 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Orquestra os casos de uso do carrinho e a integração síncrona com o Catalog.
+ *
+ * <p>As mutações carregam o agregado com bloqueio, validam a disponibilidade
+ * atual da variante e persistem a nova versão. Leituras enriquecem os itens com
+ * preço e apresentação atuais, pois o Cart não duplica esses dados.</p>
+ */
 public class CartApplicationService implements CartCheckoutApi {
 
+	/** Limite padrão de unidades de uma mesma variante. */
 	public static final int DEFAULT_MAXIMUM_ITEM_QUANTITY = 99;
 	private final CartRepository carts;
 	private final CartIdGenerator ids;
@@ -38,11 +46,28 @@ public class CartApplicationService implements CartCheckoutApi {
 	private final Clock clock;
 	private final int maximumItemQuantity;
 
+	/**
+	 * Cria o serviço usando o limite padrão de itens.
+	 *
+	 * @param carts porta de persistência
+	 * @param ids gerador de identificadores
+	 * @param catalog API de consulta do catálogo
+	 * @param clock relógio da aplicação
+	 */
 	public CartApplicationService(CartRepository carts, CartIdGenerator ids,
 			CatalogQueryApi catalog, Clock clock) {
 		this(carts, ids, catalog, clock, DEFAULT_MAXIMUM_ITEM_QUANTITY);
 	}
 
+	/**
+	 * Cria o serviço com limite de quantidade configurável.
+	 *
+	 * @param carts porta de persistência
+	 * @param ids gerador de identificadores
+	 * @param catalog API de consulta do catálogo
+	 * @param clock relógio da aplicação
+	 * @param maximumItemQuantity máximo de unidades por variante
+	 */
 	public CartApplicationService(CartRepository carts, CartIdGenerator ids,
 			CatalogQueryApi catalog, Clock clock, int maximumItemQuantity) {
 		this.carts = Objects.requireNonNull(carts, "Cart repository is required");
@@ -55,6 +80,12 @@ public class CartApplicationService implements CartCheckoutApi {
 		this.maximumItemQuantity = maximumItemQuantity;
 	}
 
+	/**
+	 * Consulta o carrinho ativo, criando-o de forma preguiçosa quando ainda não existe.
+	 *
+	 * @param customerId cliente autenticado
+	 * @return visão enriquecida com a cotação atual
+	 */
 	@Transactional
 	public CartView getCart(UUID customerId) {
 		UUID ownerId = requireId(customerId, "Cart customer id is required");
@@ -63,6 +94,14 @@ public class CartApplicationService implements CartCheckoutApi {
 		return CartViewMapper.toView(cart, quote(currentQuantities(cart), null));
 	}
 
+	/**
+	 * Adiciona unidades de uma variante após confirmar sua disponibilidade no Catalog.
+	 *
+	 * @param customerId cliente autenticado
+	 * @param productVariantId variante solicitada
+	 * @param quantity quantidade incremental
+	 * @return visão atualizada do carrinho
+	 */
 	@Transactional
 	public CartView addItem(UUID customerId, UUID productVariantId, int quantity) {
 		UUID ownerId = requireId(customerId, "Cart customer id is required");
@@ -84,6 +123,14 @@ public class CartApplicationService implements CartCheckoutApi {
 		return CartViewMapper.toView(carts.save(cart), quotes);
 	}
 
+	/**
+	 * Define a quantidade absoluta de um item após nova validação no Catalog.
+	 *
+	 * @param customerId cliente autenticado
+	 * @param itemId item pertencente ao carrinho ativo
+	 * @param quantity nova quantidade
+	 * @return visão atualizada do carrinho
+	 */
 	@Transactional
 	public CartView changeItemQuantity(UUID customerId, UUID itemId, int quantity) {
 		UUID ownerId = requireId(customerId, "Cart customer id is required");
@@ -98,6 +145,12 @@ public class CartApplicationService implements CartCheckoutApi {
 		return CartViewMapper.toView(carts.save(cart), quotes);
 	}
 
+	/**
+	 * Remove um item do carrinho ativo do cliente.
+	 *
+	 * @param customerId cliente autenticado
+	 * @param itemId item a remover
+	 */
 	@Transactional
 	public void removeItem(UUID customerId, UUID itemId) {
 		UUID ownerId = requireId(customerId, "Cart customer id is required");
@@ -107,6 +160,11 @@ public class CartApplicationService implements CartCheckoutApi {
 		carts.save(cart);
 	}
 
+	/**
+	 * Esvazia o carrinho ativo do cliente sem excluir o agregado.
+	 *
+	 * @param customerId cliente autenticado
+	 */
 	@Transactional
 	public void clear(UUID customerId) {
 		Cart cart = activeCartForUpdate(requireId(customerId, "Cart customer id is required"));
@@ -114,6 +172,7 @@ public class CartApplicationService implements CartCheckoutApi {
 		carts.save(cart);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	@Transactional(readOnly = true)
 	public CartSnapshot getCheckoutSnapshot(UUID customerId, Collection<UUID> selectedCartItemIds) {
@@ -123,6 +182,7 @@ public class CartApplicationService implements CartCheckoutApi {
 		return snapshot(cart, selectedCartItemIds);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	@Transactional
 	public void convertSelection(UUID customerId, UUID cartId, long expectedVersion, UUID orderId,
@@ -152,16 +212,25 @@ public class CartApplicationService implements CartCheckoutApi {
 		carts.saveConversion(cart, successor);
 	}
 
+	/** Carrega o carrinho ativo com bloqueio de escrita. */
 	private Cart activeCartForUpdate(UUID customerId) {
 		return carts.findActiveByCustomerIdForUpdate(customerId)
 				.orElseThrow(() -> new ActiveCartNotFoundException(customerId));
 	}
 
+	/** Carrega com bloqueio o carrinho ativo que contém o item e oculta outros proprietários. */
 	private Cart ownedItemCartForUpdate(UUID customerId, UUID itemId) {
 		return carts.findActiveByCustomerIdAndItemIdForUpdate(customerId, itemId)
 				.orElseThrow(() -> new CartItemNotFoundException(itemId));
 	}
 
+	/**
+	 * Solicita e valida uma cotação completa para todas as quantidades informadas.
+	 *
+	 * @param quantities quantidades por variante
+	 * @param requiredSellableVariant variante que obrigatoriamente deve estar vendável, se houver
+	 * @return cotações indexadas por variante
+	 */
 	private Map<UUID, CatalogQuote> quote(Map<UUID, Integer> quantities, UUID requiredSellableVariant) {
 		if (quantities.isEmpty()) {
 			return Map.of();
@@ -190,6 +259,7 @@ public class CartApplicationService implements CartCheckoutApi {
 		return byVariant;
 	}
 
+	/** Valida identidade, completude, quantidade e disponibilidade das cotações recebidas. */
 	private static Map<UUID, CatalogQuote> indexQuotes(Collection<CatalogQuote> quotes,
 			Map<UUID, Integer> quantities) {
 		Map<UUID, CatalogQuote> result = new LinkedHashMap<>();
@@ -220,6 +290,7 @@ public class CartApplicationService implements CartCheckoutApi {
 		return result;
 	}
 
+	/** Normaliza um preço monetário para duas casas sem arredondamento implícito. */
 	private static BigDecimal normalizedPrice(BigDecimal price) {
 		if (price == null || price.signum() < 0) {
 			throw new CatalogQuoteMismatchException("Catalog unit price must be non-negative");
@@ -231,12 +302,14 @@ public class CartApplicationService implements CartCheckoutApi {
 		}
 	}
 
+	/** Converte os itens do agregado em quantidades indexadas por variante. */
 	private static Map<UUID, Integer> currentQuantities(Cart cart) {
 		Map<UUID, Integer> quantities = new LinkedHashMap<>();
 		cart.items().forEach(item -> quantities.put(item.productVariantId(), item.quantity().value()));
 		return quantities;
 	}
 
+	/** Monta a fotografia versionada da seleção validada pelo agregado. */
 	private static CartSnapshot snapshot(Cart cart, Collection<UUID> selectedCartItemIds) {
 		return new CartSnapshot(cart.id(), cart.version(), cart.customerId(),
 				cart.checkoutSelection(selectedCartItemIds).stream()
@@ -245,6 +318,7 @@ public class CartApplicationService implements CartCheckoutApi {
 						.toList());
 	}
 
+	/** Exige um identificador e converte ausência em erro de validação de domínio. */
 	private static UUID requireId(UUID id, String message) {
 		if (id == null) {
 			throw new DomainValidationException(message);

@@ -100,6 +100,19 @@ class IdentitySecurityConfigurationTest {
 	}
 
 	@Test
+	void appliesHardenedSecurityHeaders() throws Exception {
+		mvc.perform(get("/api/v1/products"))
+				.andExpect(status().isOk())
+				.andExpect(header().string("X-Frame-Options", "DENY"))
+				.andExpect(header().string("X-Content-Type-Options", "nosniff"))
+				.andExpect(header().string("Referrer-Policy", "strict-origin-when-cross-origin"))
+				.andExpect(header().string("Permissions-Policy",
+						"camera=(), microphone=(), geolocation=(), payment=()"))
+				.andExpect(header().string("Content-Security-Policy",
+						"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"));
+	}
+
+	@Test
 	void enforcesCsrfEvenOnPublicLogin() throws Exception {
 		mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON))
 				.andExpect(status().isForbidden());

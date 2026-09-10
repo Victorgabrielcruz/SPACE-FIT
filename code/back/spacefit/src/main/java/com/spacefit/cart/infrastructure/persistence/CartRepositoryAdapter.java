@@ -13,12 +13,17 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
 import java.util.UUID;
 
+/** Adaptador JPA que implementa a porta de persistência e traduz conflitos técnicos. */
 @Repository
 class CartRepositoryAdapter implements CartRepository {
 
 	private final SpringDataCartRepository carts;
 	private final int maximumItemQuantity;
 
+	/**
+	 * @param carts repositório Spring Data
+	 * @param maximumItemQuantity limite usado ao restaurar quantidades
+	 */
 	CartRepositoryAdapter(SpringDataCartRepository carts,
 			@Value("${spacefit.cart.maximum-item-quantity:99}") int maximumItemQuantity) {
 		this.carts = carts;
@@ -28,18 +33,21 @@ class CartRepositoryAdapter implements CartRepository {
 		this.maximumItemQuantity = maximumItemQuantity;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	@Transactional(readOnly = true)
 	public Optional<Cart> findActiveByCustomerId(UUID customerId) {
 		return carts.findByCustomerIdAndStatus(customerId, CartStatus.ACTIVE).map(this::toDomain);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	@Transactional
 	public Optional<Cart> findActiveByCustomerIdForUpdate(UUID customerId) {
 		return carts.findByCustomerIdAndStatusForUpdate(customerId, CartStatus.ACTIVE).map(this::toDomain);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	@Transactional
 	public Optional<Cart> findActiveByCustomerIdAndItemIdForUpdate(UUID customerId, UUID itemId) {
@@ -47,12 +55,14 @@ class CartRepositoryAdapter implements CartRepository {
 				.map(this::toDomain);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	@Transactional
 	public Optional<Cart> findByIdAndCustomerIdForUpdate(UUID cartId, UUID customerId) {
 		return carts.findByIdAndCustomerIdForUpdate(cartId, customerId).map(this::toDomain);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	@Transactional
 	public Cart save(Cart cart) {
@@ -73,6 +83,7 @@ class CartRepositoryAdapter implements CartRepository {
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	@Transactional
 	public void saveConversion(Cart convertedCart, Cart successorCart) {
@@ -95,6 +106,7 @@ class CartRepositoryAdapter implements CartRepository {
 		}
 	}
 
+	/** Reconstitui o agregado usando o limite de quantidade configurado. */
 	private Cart toDomain(CartEntity entity) {
 		return CartPersistenceMapper.toDomain(entity, maximumItemQuantity);
 	}

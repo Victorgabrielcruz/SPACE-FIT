@@ -18,6 +18,14 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
+/**
+ * Entidade raiz do agregado de produto no catálogo. Um produto possui preço,
+ * preço promocional opcional, status ativo/inativo, destaque (featured), e
+ * agrega pelo menos uma {@link ProductVariant} (com SKU único) e uma lista de
+ * {@link ProductImage} (com no máximo uma imagem primária). Garante que
+ * produtos ativos pertençam a uma categoria publicamente visível e possuam ao
+ * menos uma variante ativa.
+ */
 public final class Product {
 
 	private final UUID id;
@@ -36,6 +44,31 @@ public final class Product {
 	private final List<ProductVariant> variants;
 	private final List<ProductImage> images;
 
+	/**
+	 * Constrói e valida o produto a partir de seus componentes, incluindo as
+	 * variantes e imagens associadas.
+	 *
+	 * @param id identificador do produto
+	 * @param category categoria do produto
+	 * @param name nome do produto
+	 * @param description descrição opcional
+	 * @param brand marca opcional
+	 * @param price preço regular
+	 * @param promotionalPrice preço promocional opcional, não superior ao regular
+	 * @param tags conjunto de tags do produto
+	 * @param active indica se o produto está ativo
+	 * @param featured indica se o produto está em destaque
+	 * @param createdAt instante de criação
+	 * @param updatedAt instante da última atualização
+	 * @param version versão de controle de concorrência otimista
+	 * @param variants variantes do produto, deve conter ao menos uma
+	 * @param images imagens do produto
+	 * @throws DomainValidationException se algum dado for inválido, o produto
+	 *         ativo pertencer a uma categoria não publicamente visível, ou os
+	 *         timestamps/versão forem inconsistentes
+	 * @throws ProductVariantConflictException se as variantes forem inválidas,
+	 *         duplicadas, ou o produto ativo não possuir variante ativa
+	 */
 	private Product(UUID id, Category category, String name, String description, String brand,
 			BigDecimal price, BigDecimal promotionalPrice, Collection<String> tags, boolean active, boolean featured,
 			Instant createdAt, Instant updatedAt, long version, List<ProductVariant> variants,
@@ -69,12 +102,47 @@ public final class Product {
 		this.images = validateImages(images);
 	}
 
+	/**
+	 * Cria um novo produto ativo, sem destaque, sem tags e sem imagens.
+	 *
+	 * @param id identificador do novo produto
+	 * @param category categoria do produto
+	 * @param name nome do produto
+	 * @param description descrição opcional
+	 * @param brand marca opcional
+	 * @param price preço regular
+	 * @param promotionalPrice preço promocional opcional
+	 * @param variants variantes do produto, deve conter ao menos uma
+	 * @param now instante de criação
+	 * @return o novo produto criado
+	 * @throws DomainValidationException se algum dado for inválido
+	 * @throws ProductVariantConflictException se as variantes forem inválidas
+	 *         ou nenhuma estiver ativa
+	 */
 	public static Product create(UUID id, Category category, String name, String description,
 			String brand, BigDecimal price, BigDecimal promotionalPrice,
 			List<ProductVariant> variants, Instant now) {
 		return create(id, category, name, description, brand, price, promotionalPrice, List.of(), variants, now);
 	}
 
+	/**
+	 * Cria um novo produto ativo, sem destaque e sem imagens.
+	 *
+	 * @param id identificador do novo produto
+	 * @param category categoria do produto
+	 * @param name nome do produto
+	 * @param description descrição opcional
+	 * @param brand marca opcional
+	 * @param price preço regular
+	 * @param promotionalPrice preço promocional opcional
+	 * @param tags conjunto de tags do produto
+	 * @param variants variantes do produto, deve conter ao menos uma
+	 * @param now instante de criação
+	 * @return o novo produto criado
+	 * @throws DomainValidationException se algum dado for inválido
+	 * @throws ProductVariantConflictException se as variantes forem inválidas
+	 *         ou nenhuma estiver ativa
+	 */
 	public static Product create(UUID id, Category category, String name, String description,
 			String brand, BigDecimal price, BigDecimal promotionalPrice, Collection<String> tags,
 			List<ProductVariant> variants, Instant now) {
@@ -82,6 +150,28 @@ public final class Product {
 				tags, true, false, now, now, 0, variants, List.of());
 	}
 
+	/**
+	 * Reconstrói um produto existente a partir de dados persistidos, sem tags,
+	 * sem reaplicar regras de criação.
+	 *
+	 * @param id identificador do produto
+	 * @param category categoria do produto
+	 * @param name nome do produto
+	 * @param description descrição opcional
+	 * @param brand marca opcional
+	 * @param price preço regular
+	 * @param promotionalPrice preço promocional opcional
+	 * @param active indica se o produto está ativo
+	 * @param featured indica se o produto está em destaque
+	 * @param createdAt instante de criação original
+	 * @param updatedAt instante da última atualização
+	 * @param version versão de controle de concorrência otimista
+	 * @param variants variantes do produto
+	 * @param images imagens do produto
+	 * @return o produto reconstruído
+	 * @throws DomainValidationException se os dados persistidos forem inconsistentes
+	 * @throws ProductVariantConflictException se as variantes persistidas forem inconsistentes
+	 */
 	public static Product restore(UUID id, Category category, String name, String description,
 			String brand, BigDecimal price, BigDecimal promotionalPrice, boolean active,
 			boolean featured, Instant createdAt, Instant updatedAt, long version,
@@ -90,6 +180,29 @@ public final class Product {
 				featured, createdAt, updatedAt, version, variants, images);
 	}
 
+	/**
+	 * Reconstrói um produto existente a partir de dados persistidos, sem
+	 * reaplicar regras de criação.
+	 *
+	 * @param id identificador do produto
+	 * @param category categoria do produto
+	 * @param name nome do produto
+	 * @param description descrição opcional
+	 * @param brand marca opcional
+	 * @param price preço regular
+	 * @param promotionalPrice preço promocional opcional
+	 * @param tags conjunto de tags do produto
+	 * @param active indica se o produto está ativo
+	 * @param featured indica se o produto está em destaque
+	 * @param createdAt instante de criação original
+	 * @param updatedAt instante da última atualização
+	 * @param version versão de controle de concorrência otimista
+	 * @param variants variantes do produto
+	 * @param images imagens do produto
+	 * @return o produto reconstruído
+	 * @throws DomainValidationException se os dados persistidos forem inconsistentes
+	 * @throws ProductVariantConflictException se as variantes persistidas forem inconsistentes
+	 */
 	public static Product restore(UUID id, Category category, String name, String description,
 			String brand, BigDecimal price, BigDecimal promotionalPrice, Collection<String> tags, boolean active,
 			boolean featured, Instant createdAt, Instant updatedAt, long version,
@@ -98,11 +211,40 @@ public final class Product {
 				tags, active, featured, createdAt, updatedAt, version, variants, images);
 	}
 
+	/**
+	 * Atualiza os dados básicos do produto, mantendo as tags atuais.
+	 *
+	 * @param category nova categoria
+	 * @param name novo nome
+	 * @param description nova descrição opcional
+	 * @param brand nova marca opcional
+	 * @param price novo preço regular
+	 * @param promotionalPrice novo preço promocional opcional
+	 * @param now instante da atualização
+	 * @throws DomainValidationException se os dados informados forem inválidos,
+	 *         o produto estiver ativo e a nova categoria não for publicamente
+	 *         visível, ou o instante retroceder
+	 */
 	public void update(Category category, String name, String description, String brand,
 			BigDecimal price, BigDecimal promotionalPrice, Instant now) {
 		update(category, name, description, brand, price, promotionalPrice, tags, now);
 	}
 
+	/**
+	 * Atualiza os dados básicos do produto, incluindo as tags.
+	 *
+	 * @param category nova categoria
+	 * @param name novo nome
+	 * @param description nova descrição opcional
+	 * @param brand nova marca opcional
+	 * @param price novo preço regular
+	 * @param promotionalPrice novo preço promocional opcional
+	 * @param tags novo conjunto de tags
+	 * @param now instante da atualização
+	 * @throws DomainValidationException se os dados informados forem inválidos,
+	 *         o produto estiver ativo e a nova categoria não for publicamente
+	 *         visível, ou o instante retroceder
+	 */
 	public void update(Category category, String name, String description, String brand,
 			BigDecimal price, BigDecimal promotionalPrice, Collection<String> tags, Instant now) {
 		Category candidateCategory = Objects.requireNonNull(category, "Product category is required");
@@ -125,6 +267,15 @@ public final class Product {
 		updatedAt = now;
 	}
 
+	/**
+	 * Ativa o produto, exigindo que sua categoria seja publicamente visível e
+	 * que exista ao menos uma variante ativa.
+	 *
+	 * @param now instante da operação
+	 * @throws DomainValidationException se a categoria não for publicamente
+	 *         visível ou o instante informado retroceder
+	 * @throws ProductVariantConflictException se não houver variante ativa
+	 */
 	public void activate(Instant now) {
 		if (active) {
 			return;
@@ -140,6 +291,12 @@ public final class Product {
 		updatedAt = now;
 	}
 
+	/**
+	 * Desativa o produto.
+	 *
+	 * @param now instante da operação
+	 * @throws DomainValidationException se o instante informado retroceder
+	 */
 	public void deactivate(Instant now) {
 		if (active) {
 			requireMutationTime(now);
@@ -148,6 +305,13 @@ public final class Product {
 		}
 	}
 
+	/**
+	 * Define se o produto está em destaque (featured).
+	 *
+	 * @param featured novo valor do destaque
+	 * @param now instante da operação
+	 * @throws DomainValidationException se o instante informado retroceder
+	 */
 	public void setFeatured(boolean featured, Instant now) {
 		if (this.featured != featured) {
 			requireMutationTime(now);
@@ -156,6 +320,17 @@ public final class Product {
 		}
 	}
 
+	/**
+	 * Adiciona uma nova variante ao produto, garantindo unicidade de SKU e
+	 * código de barras e revalidando a variante primária.
+	 *
+	 * @param variant variante a adicionar
+	 * @param now instante da operação
+	 * @throws DomainValidationException se a variante for nula, pertencer a
+	 *         outro produto ou o instante retroceder
+	 * @throws ProductVariantConflictException se o id, SKU ou código de barras
+	 *         já estiverem em uso por outra variante do produto
+	 */
 	public void addVariant(ProductVariant variant, Instant now) {
 		Objects.requireNonNull(variant, "Product variant is required");
 		if (!id.equals(variant.productId())) {
@@ -168,6 +343,16 @@ public final class Product {
 		updatedAt = now;
 	}
 
+	/**
+	 * Remove uma variante do produto, promovendo outra variante a primária se
+	 * necessário. A última variante do produto não pode ser removida.
+	 *
+	 * @param variantId identificador da variante a remover
+	 * @param now instante da operação
+	 * @return a variante removida
+	 * @throws DomainValidationException se a variante não pertencer ao produto
+	 * @throws ProductVariantConflictException se for a última variante do produto
+	 */
 	public ProductVariant removeVariant(UUID variantId, Instant now) {
 		ProductVariant removed = variant(variantId);
 		if (variants.size() == 1) {
@@ -182,6 +367,14 @@ public final class Product {
 		return removed;
 	}
 
+	/**
+	 * Ativa uma variante específica do produto.
+	 *
+	 * @param variantId identificador da variante a ativar
+	 * @param now instante da operação
+	 * @throws DomainValidationException se a variante não pertencer ao produto
+	 *         ou o instante retroceder
+	 */
 	public void activateVariant(UUID variantId, Instant now) {
 		ProductVariant variant = variant(variantId);
 		if (!variant.active()) {
@@ -191,6 +384,15 @@ public final class Product {
 		}
 	}
 
+	/**
+	 * Desativa uma variante específica do produto, desde que não seja a
+	 * última variante ativa.
+	 *
+	 * @param variantId identificador da variante a desativar
+	 * @param now instante da operação
+	 * @throws DomainValidationException se a variante não pertencer ao produto
+	 * @throws ProductVariantConflictException se for a última variante ativa do produto
+	 */
 	public void deactivateVariant(UUID variantId, Instant now) {
 		ProductVariant variant = variant(variantId);
 		if (!variant.active()) {
@@ -204,6 +406,15 @@ public final class Product {
 		updatedAt = now;
 	}
 
+	/**
+	 * Adiciona uma nova imagem ao produto, tornando-a primária se for a
+	 * primeira imagem registrada.
+	 *
+	 * @param image imagem a adicionar
+	 * @param now instante da operação
+	 * @throws DomainValidationException se a imagem for nula, pertencer a
+	 *         outro produto, tiver id ou posição já utilizados, ou o instante retroceder
+	 */
 	public void addImage(ProductImage image, Instant now) {
 		Objects.requireNonNull(image, "Product image is required");
 		if (!id.equals(image.productId())) {
@@ -223,6 +434,15 @@ public final class Product {
 		updatedAt = now;
 	}
 
+	/**
+	 * Define uma imagem existente como a imagem primária do produto,
+	 * desmarcando a anterior.
+	 *
+	 * @param imageId identificador da imagem a tornar primária
+	 * @param now instante da operação
+	 * @throws DomainValidationException se a imagem não pertencer ao produto
+	 *         ou o instante retroceder
+	 */
 	public void setPrimaryImage(UUID imageId, Instant now) {
 		ProductImage selected = image(imageId);
 		if (selected.primary()) {
@@ -234,6 +454,15 @@ public final class Product {
 		updatedAt = now;
 	}
 
+	/**
+	 * Atualiza a URL de uma imagem existente do produto.
+	 *
+	 * @param imageId identificador da imagem a atualizar
+	 * @param url nova URL da imagem
+	 * @param now instante da operação
+	 * @throws DomainValidationException se a imagem não pertencer ao produto,
+	 *         a URL for inválida, ou o instante retroceder
+	 */
 	public void updateImage(UUID imageId, String url, Instant now) {
 		ProductImage image = image(imageId);
 		requireMutationTime(now);
@@ -241,6 +470,16 @@ public final class Product {
 		updatedAt = now;
 	}
 
+	/**
+	 * Remove uma imagem do produto, promovendo a imagem de menor posição a
+	 * primária se a removida era a primária.
+	 *
+	 * @param imageId identificador da imagem a remover
+	 * @param now instante da operação
+	 * @return a imagem removida
+	 * @throws DomainValidationException se a imagem não pertencer ao produto
+	 *         ou o instante retroceder
+	 */
 	public ProductImage removeImage(UUID imageId, Instant now) {
 		ProductImage removed = image(imageId);
 		requireMutationTime(now);
@@ -252,6 +491,15 @@ public final class Product {
 		return removed;
 	}
 
+	/**
+	 * Reordena todas as imagens do produto de acordo com a lista de
+	 * identificadores informada, que deve conter exatamente todas as imagens existentes.
+	 *
+	 * @param orderedImageIds lista com todos os ids das imagens, na nova ordem desejada
+	 * @param now instante da operação
+	 * @throws DomainValidationException se a lista não contiver exatamente
+	 *         cada imagem do produto uma única vez, ou o instante retroceder
+	 */
 	public void reorderImages(List<UUID> orderedImageIds, Instant now) {
 		if (orderedImageIds == null || orderedImageIds.size() != images.size()
 				|| new HashSet<>(orderedImageIds).size() != images.size()
@@ -265,6 +513,14 @@ public final class Product {
 		updatedAt = now;
 	}
 
+	/**
+	 * Calcula o preço efetivo de venda de uma variante: o preço de override da
+	 * variante, se houver, senão o preço promocional do produto, senão o preço regular.
+	 *
+	 * @param variantId identificador da variante
+	 * @return o preço efetivo para a variante
+	 * @throws DomainValidationException se a variante não pertencer ao produto
+	 */
 	public BigDecimal effectivePrice(UUID variantId) {
 		ProductVariant variant = variant(variantId);
 		if (variant.price() != null) {
@@ -273,24 +529,61 @@ public final class Product {
 		return promotionalPrice != null ? promotionalPrice : price;
 	}
 
+	/**
+	 * Verifica se uma variante do produto está disponível para venda: produto
+	 * e categoria ativos/visíveis, variante ativa, e estoque com quantidade disponível.
+	 *
+	 * @param variantId identificador da variante
+	 * @param stock estoque da variante, pode ser {@code null}
+	 * @return {@code true} se a variante puder ser vendida no momento
+	 * @throws DomainValidationException se a variante não pertencer ao produto
+	 */
 	public boolean sellable(UUID variantId, Stock stock) {
 		ProductVariant variant = variant(variantId);
 		return active && category.publiclyVisible() && variant.active()
 				&& stock != null && variant.id().equals(stock.productVariantId()) && stock.availableQuantity() > 0;
 	}
 
+	/**
+	 * Obtém uma variante do produto pelo identificador.
+	 *
+	 * @param variantId identificador da variante
+	 * @return a variante correspondente
+	 * @throws DomainValidationException se o id for nulo ou a variante não
+	 *         pertencer ao produto
+	 */
 	public ProductVariant variant(UUID variantId) {
 		Objects.requireNonNull(variantId, "Variant id is required");
 		return variants.stream().filter(candidate -> candidate.id().equals(variantId)).findFirst()
 				.orElseThrow(() -> new DomainValidationException("Variant does not belong to product"));
 	}
 
+	/**
+	 * Obtém uma imagem do produto pelo identificador.
+	 *
+	 * @param imageId identificador da imagem
+	 * @return a imagem correspondente
+	 * @throws DomainValidationException se o id for nulo ou a imagem não
+	 *         pertencer ao produto
+	 */
 	public ProductImage image(UUID imageId) {
 		Objects.requireNonNull(imageId, "Image id is required");
 		return images.stream().filter(candidate -> candidate.id().equals(imageId)).findFirst()
 				.orElseThrow(() -> new DomainValidationException("Image does not belong to product"));
 	}
 
+	/**
+	 * Valida a coleção de variantes recebida na construção do produto,
+	 * garantindo que não seja vazia e que não haja duplicidade de id, SKU ou
+	 * código de barras.
+	 *
+	 * @param source coleção de variantes a validar
+	 * @return cópia mutável e validada das variantes
+	 * @throws ProductVariantConflictException se a coleção for nula/vazia ou
+	 *         houver variantes duplicadas
+	 * @throws DomainValidationException se alguma variante for nula ou
+	 *         pertencer a outro produto
+	 */
 	private ArrayList<ProductVariant> validateVariants(Collection<ProductVariant> source) {
 		if (source == null || source.isEmpty()) {
 			throw new ProductVariantConflictException("Product requires at least one variant");
@@ -307,6 +600,12 @@ public final class Product {
 		return copy;
 	}
 
+	/**
+	 * Garante que exista exatamente uma variante primária, promovendo a
+	 * primeira variante da lista quando nenhuma estiver marcada.
+	 *
+	 * @throws ProductVariantConflictException se houver mais de uma variante primária
+	 */
 	private void ensurePrimaryVariant() {
 		long primaryCount = variants.stream().filter(ProductVariant::primary).count();
 		if (primaryCount > 1) {
@@ -317,6 +616,16 @@ public final class Product {
 		}
 	}
 
+	/**
+	 * Valida a coleção de imagens recebida na construção do produto, garantindo
+	 * unicidade de id e posição, e no máximo uma imagem primária.
+	 *
+	 * @param source coleção de imagens a validar
+	 * @return cópia mutável e validada das imagens
+	 * @throws DomainValidationException se a coleção for nula, contiver
+	 *         imagens inválidas/duplicadas, ou a contagem de imagens primárias
+	 *         for inconsistente
+	 */
 	private ArrayList<ProductImage> validateImages(Collection<ProductImage> source) {
 		if (source == null) {
 			throw new DomainValidationException("Product images are required");
@@ -337,6 +646,7 @@ public final class Product {
 		return copy;
 	}
 
+	/** Garante que a variante candidata não duplica id, SKU ou código de barras entre as variantes existentes. */
 	private static void requireVariantUniqueness(ProductVariant candidate, Collection<ProductVariant> existing) {
 		boolean duplicate = existing.stream().anyMatch(variant -> variant.id().equals(candidate.id())
 				|| variant.sku().equals(candidate.sku())
@@ -346,12 +656,23 @@ public final class Product {
 		}
 	}
 
+	/** Valida e aplica os preços regular e promocional ao produto. */
 	private void setPrices(BigDecimal price, BigDecimal promotionalPrice) {
 		Prices prices = validatePrices(price, promotionalPrice);
 		this.price = prices.regular();
 		this.promotionalPrice = prices.promotional();
 	}
 
+	/**
+	 * Valida os preços regular e promocional, garantindo que o promocional,
+	 * quando informado, não exceda o regular.
+	 *
+	 * @param price preço regular a validar
+	 * @param promotionalPrice preço promocional opcional a validar
+	 * @return os preços validados e normalizados
+	 * @throws DomainValidationException se algum preço for inválido ou o
+	 *         promocional exceder o regular
+	 */
 	private static Prices validatePrices(BigDecimal price, BigDecimal promotionalPrice) {
 		BigDecimal normalizedPrice = MoneyValues.nonNegative(price, "Product price");
 		BigDecimal normalizedPromotion = promotionalPrice == null ? null
@@ -362,12 +683,23 @@ public final class Product {
 		return new Prices(normalizedPrice, normalizedPromotion);
 	}
 
+	/** Par de preços validados (regular e promocional) usado internamente na construção/atualização do produto. */
 	private record Prices(BigDecimal regular, BigDecimal promotional) {}
 
+	/** Valida a descrição opcional do produto, respeitando o tamanho máximo permitido. */
 	private static String optionalDescription(String value) {
 		return TextValues.optional(value, 10_000, "Product description");
 	}
 
+	/**
+	 * Normaliza o conjunto de tags do produto: minúsculas, sem duplicatas, com
+	 * no máximo 20 tags.
+	 *
+	 * @param source coleção de tags a normalizar
+	 * @return conjunto imutável de tags normalizadas
+	 * @throws DomainValidationException se alguma tag for inválida ou o limite
+	 *         de 20 tags for excedido
+	 */
 	private static Set<String> normalizeTags(Collection<String> source) {
 		if (source == null || source.isEmpty()) {
 			return Set.of();
@@ -383,6 +715,7 @@ public final class Product {
 		return Set.copyOf(normalized);
 	}
 
+	/** Garante que o instante informado não retrocede em relação à última atualização do produto. */
 	private void requireMutationTime(Instant now) {
 		Objects.requireNonNull(now, "Current timestamp is required");
 		if (now.isBefore(updatedAt)) {
@@ -390,20 +723,36 @@ public final class Product {
 		}
 	}
 
+	/** Retorna o identificador do produto. */
 	public UUID id() { return id; }
+	/** Retorna a categoria do produto. */
 	public Category category() { return category; }
+	/** Retorna o identificador da categoria do produto. */
 	public UUID categoryId() { return category.id(); }
+	/** Retorna o nome do produto. */
 	public String name() { return name; }
+	/** Retorna a descrição do produto, ou {@code null} se não houver. */
 	public String description() { return description; }
+	/** Retorna a marca do produto, ou {@code null} se não houver. */
 	public String brand() { return brand; }
+	/** Retorna o preço regular do produto. */
 	public BigDecimal price() { return price; }
+	/** Retorna o preço promocional do produto, ou {@code null} se não houver. */
 	public BigDecimal promotionalPrice() { return promotionalPrice; }
+	/** Retorna as tags do produto, como conjunto imutável. */
 	public Set<String> tags() { return Set.copyOf(tags); }
+	/** Retorna se o produto está ativo. */
 	public boolean active() { return active; }
+	/** Retorna se o produto está em destaque. */
 	public boolean featured() { return featured; }
+	/** Retorna o instante de criação do produto. */
 	public Instant createdAt() { return createdAt; }
+	/** Retorna o instante da última atualização do produto. */
 	public Instant updatedAt() { return updatedAt; }
+	/** Retorna a versão de controle de concorrência otimista do produto. */
 	public long version() { return version; }
+	/** Retorna as variantes do produto, como lista imutável. */
 	public List<ProductVariant> variants() { return List.copyOf(variants); }
+	/** Retorna as imagens do produto, como lista imutável. */
 	public List<ProductImage> images() { return List.copyOf(images); }
 }

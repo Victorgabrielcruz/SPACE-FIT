@@ -12,6 +12,14 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * Entidade JPA package-private mapeada para a tabela {@code customer.address},
+ * espelhando o objeto de domínio {@link Address}.
+ *
+ * <p>A conversão entre esta entidade e o domínio é feita por
+ * {@code CustomerPersistenceMapper}; esta classe nunca é exposta fora de
+ * {@code infrastructure.persistence}.</p>
+ */
 @Entity
 @Table(name = "address", schema = "customer")
 class AddressEntity {
@@ -62,15 +70,29 @@ class AddressEntity {
 	@Column(name = "updated_at", nullable = false)
 	private Instant updatedAt;
 
+	/** Construtor exigido pelo JPA; não deve ser usado diretamente pelo código da aplicação. */
 	protected AddressEntity() {
 	}
 
+	/**
+	 * Cria uma nova entidade a partir de um {@link Address} de domínio.
+	 *
+	 * @param address endereço de domínio de origem
+	 */
 	AddressEntity(Address address) {
 		this.id = address.id();
 		this.customerId = address.customerId();
 		apply(address);
 	}
 
+	/**
+	 * Copia os campos mutáveis do domínio para esta entidade, preservando o
+	 * {@code customerId} original.
+	 *
+	 * @param address endereço de domínio com os dados atualizados
+	 * @throws IllegalArgumentException se {@code address} pertencer a um
+	 *     {@code customerId} diferente do já persistido
+	 */
 	void apply(Address address) {
 		if (!customerId.equals(address.customerId())) {
 			throw new IllegalArgumentException("Address ownership cannot be changed");
@@ -90,6 +112,7 @@ class AddressEntity {
 		this.updatedAt = address.updatedAt();
 	}
 
+	/** Acessores simples de leitura dos campos persistidos. */
 	UUID id() { return id; }
 	UUID customerId() { return customerId; }
 	String label() { return label; }

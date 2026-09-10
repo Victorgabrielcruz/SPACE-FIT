@@ -27,6 +27,11 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+/**
+ * Mapeamento JPA da entidade de domínio {@link Product}, representando a persistência de um
+ * produto e de suas associações (categoria, tags, variantes e imagens) na tabela
+ * {@code catalog.product}.
+ */
 @Entity
 @Table(name = "product", schema = "catalog")
 class ProductEntity {
@@ -47,6 +52,7 @@ class ProductEntity {
 	@Column(nullable = false) private boolean featured;
 	@Column(name = "created_at", nullable = false, updatable = false) private Instant createdAt;
 	@Column(name = "updated_at", nullable = false) private Instant updatedAt;
+	/** Controle de bloqueio otimista, usado para detectar modificações concorrentes. */
 	@Version @Column(nullable = false) private long version;
 
 	@OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -57,14 +63,25 @@ class ProductEntity {
 	@BatchSize(size = 50)
 	private Set<ProductImageEntity> images = new LinkedHashSet<>();
 
+	/** Construtor exigido pelo provedor JPA. */
 	protected ProductEntity() {}
 
+	/**
+	 * @param product produto de domínio usado para inicializar a entidade
+	 * @param category categoria persistente associada
+	 */
 	ProductEntity(Product product, CategoryEntity category) {
 		id = product.id();
 		version = product.version();
 		apply(product, category);
 	}
 
+	/**
+	 * Atualiza a entidade e sincroniza suas coleções filhas com o agregado.
+	 *
+	 * @param product produto de domínio cujo estado será aplicado
+	 * @param category categoria persistente associada
+	 */
 	void apply(Product product, CategoryEntity category) {
 		this.category = category;
 		name = product.name();
@@ -82,6 +99,12 @@ class ProductEntity {
 		syncImages(product.images());
 	}
 
+	/**
+	 * Sincroniza a coleção de variantes persistidas com a lista de variantes vinda do domínio,
+	 * removendo as que não existem mais, atualizando as existentes e adicionando as novas.
+	 *
+	 * @param source lista de variantes de domínio a refletir no estado persistido
+	 */
 	private void syncVariants(java.util.List<ProductVariant> source) {
 		var existing = variants.stream().collect(Collectors.toMap(ProductVariantEntity::id, Function.identity()));
 		var sourceIds = source.stream().map(ProductVariant::id).collect(Collectors.toCollection(HashSet::new));
@@ -93,6 +116,12 @@ class ProductEntity {
 		});
 	}
 
+	/**
+	 * Sincroniza a coleção de imagens persistidas com a lista de imagens vinda do domínio,
+	 * removendo as que não existem mais, atualizando as existentes e adicionando as novas.
+	 *
+	 * @param source lista de imagens de domínio a refletir no estado persistido
+	 */
 	private void syncImages(java.util.List<ProductImage> source) {
 		var existing = images.stream().collect(Collectors.toMap(ProductImageEntity::id, Function.identity()));
 		var sourceIds = source.stream().map(ProductImage::id).collect(Collectors.toCollection(HashSet::new));
@@ -104,19 +133,34 @@ class ProductEntity {
 		});
 	}
 
+	/** @return identificador do produto */
 	UUID id() { return id; }
+	/** @return categoria persistente associada */
 	CategoryEntity category() { return category; }
+	/** @return nome do produto */
 	String name() { return name; }
+	/** @return descrição, ou {@code null} */
 	String description() { return description; }
+	/** @return marca, ou {@code null} */
 	String brand() { return brand; }
+	/** @return preço regular */
 	BigDecimal price() { return price; }
+	/** @return preço promocional, ou {@code null} */
 	BigDecimal promotionalPrice() { return promotionalPrice; }
+	/** @return cópia imutável das tags */
 	Set<String> tags() { return Set.copyOf(tags); }
+	/** @return se o produto está ativo */
 	boolean active() { return active; }
+	/** @return se o produto está destacado */
 	boolean featured() { return featured; }
+	/** @return instante de criação */
 	Instant createdAt() { return createdAt; }
+	/** @return instante da última alteração */
 	Instant updatedAt() { return updatedAt; }
+	/** @return versão usada pelo bloqueio otimista */
 	long version() { return version; }
+	/** @return variantes ordenadas com a principal primeiro */
 	java.util.List<ProductVariantEntity> variants() { return variants.stream().sorted(Comparator.comparing(ProductVariantEntity::primary).reversed().thenComparing(ProductVariantEntity::id)).toList(); }
+	/** @return imagens ordenadas pela posição de exibição */
 	java.util.List<ProductImageEntity> images() { return images.stream().sorted(Comparator.comparingInt(ProductImageEntity::position)).toList(); }
 }

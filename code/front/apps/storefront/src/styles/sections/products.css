@@ -1,0 +1,102 @@
+/* products.css
+ * Card de produto e grid de lancamentos (ProductCard.tsx, NewArrivals.tsx): imagem, badge de promocao,
+ * botao de favorito e preco. Tambem define .sf-text-link, usado em varios links de 'ver mais'. */
+.sf-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px 22px;
+}
+.sf-product-media {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--paper);
+}
+.sf-product-media > a,
+.sf-product-media img {
+  display: block;
+  height: 100%;
+}
+.sf-product-media img {
+  object-fit: cover;
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s ease;
+}
+.sf-product-secondary {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.sf-product-card:hover .sf-product-secondary {
+  opacity: 1;
+}
+.sf-product-card:hover .sf-product-primary {
+  transform: scale(1.015);
+}
+.sf-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 9px;
+  color: var(--navy);
+  background: var(--champagne);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.sf-favorite {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+}
+.sf-favorite.is-active .material-symbols-outlined {
+  font-variation-settings:
+    'wght' 500,
+    'FILL' 1;
+}
+.sf-product-name {
+  display: block;
+  min-height: 42px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.sf-price {
+  display: flex;
+  margin: 7px 0 0;
+  align-items: baseline;
+  gap: 9px;
+}
+.sf-price strong {
+  color: var(--navy);
+  font-size: 17px;
+}
+.sf-price del {
+  color: var(--muted);
+  font-size: 13px;
+}
+.sf-product-meta {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.sf-section-action {
+  margin-top: 46px;
+  text-align: right;
+}
+.sf-text-link {
+  display: inline-flex;
+  padding-bottom: 4px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}

@@ -17,6 +17,12 @@ import java.util.Arrays;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Serviço de aplicação responsável pelo caso de uso de autenticação de
+ * usuários (login/logout) e pela consulta da sessão atual. Implementa a
+ * política de bloqueio de conta por tentativas de login inválidas
+ * consecutivas (account lockout), mitigando ataques de força bruta.
+ */
 @Service
 public class AuthenticationService {
 
@@ -27,6 +33,24 @@ public class AuthenticationService {
 	private final int maximumAttempts;
 	private final Duration lockDuration;
 
+	/**
+	 * Cria o serviço de autenticação com suas dependências e a política de
+	 * bloqueio de conta.
+	 *
+	 * @param users           porta de persistência de usuários
+	 * @param authentication  porta responsável por validar as credenciais
+	 *                        (comparação da senha informada com o hash armazenado)
+	 * @param sessions        porta responsável por criar/rotacionar/invalidar sessões
+	 * @param clock           relógio utilizado para determinar o instante atual,
+	 *                        permitindo controle determinístico em testes
+	 * @param maximumAttempts número máximo de tentativas de login inválidas
+	 *                        permitidas antes de bloquear a conta; deve ser positivo
+	 * @param lockDuration    duração do bloqueio da conta após exceder o número
+	 *                        máximo de tentativas; deve ser positiva
+	 * @throws IllegalArgumentException se {@code maximumAttempts} não for positivo
+	 *                                  ou se {@code lockDuration} for {@code null},
+	 *                                  zero ou negativa
+	 */
 	public AuthenticationService(UserRepository users, AuthenticationPort authentication, SessionPort sessions,
 			Clock clock, int maximumAttempts, Duration lockDuration) {
 		this.users = users;
@@ -43,6 +67,21 @@ public class AuthenticationService {
 		this.lockDuration = lockDuration;
 	}
 
+	/**
+	 * Executa o fluxo de login: valida as credenciais informadas, verifica se a
+	 * conta está ativa e não bloqueada, registra sucesso/falha da tentativa e,
+	 * em caso de sucesso, estabelece (ou rotaciona) a sessão do usuário.
+	 * <p>
+	 * A senha em texto puro é sempre limpa da memória (zerada) após o uso,
+	 * mesmo em caso de exceção, evitando vazamento de credenciais sensíveis.
+	 *
+	 * @param command comando contendo o e-mail e a senha informados pelo usuário
+	 * @return a projeção da sessão autenticada ({@link AuthSessionView})
+	 * @throws InvalidCredentialsException se o usuário não existir, estiver
+	 *                                     inativo, estiver bloqueado ou se a
+	 *                                     senha informada estiver incorreta
+	 *                                     (normalmente resulta em HTTP 401 Unauthorized)
+	 */
 	@Transactional(noRollbackFor = InvalidCredentialsException.class)
 	public AuthSessionView login(LoginCommand command) {
 		NormalizedEmail email = NormalizedEmail.of(command.email());
@@ -76,10 +115,20 @@ public class AuthenticationService {
 		return sessions.establishOrRotate(user, user.customerId());
 	}
 
+	/**
+	 * Encerra a sessão atual do usuário autenticado, invalidando-a.
+	 */
 	public void logout() {
 		sessions.invalidate();
 	}
 
+	/**
+	 * Recupera a sessão atualmente ativa do usuário autenticado.
+	 *
+	 * @return a projeção da sessão autenticada atual
+	 * @throws UnauthenticatedException se não existir nenhuma sessão ativa
+	 *                                   (normalmente resulta em HTTP 401 Unauthorized)
+	 */
 	public AuthSessionView getCurrentSession() {
 		return sessions.current().orElseThrow(UnauthenticatedException::new);
 	}

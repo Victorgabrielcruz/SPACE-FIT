@@ -25,6 +25,18 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Serviço de aplicação responsável pelos movimentos manuais de estoque do módulo
+ * {@code catalog}: entradas, saídas manuais, devoluções, danos, ajustes de quantidade e
+ * atualização do estoque mínimo, além de consultas de estoque e histórico de movimentos.
+ * Coordena os ports {@link StockRepository} (bloqueio pessimista e persistência de estoque),
+ * {@link StockMovementRepository} (persistência e idempotência dos movimentos),
+ * {@link CatalogIdGenerator}, {@link CatalogEventPublisher} e {@link CatalogSecurityContext}
+ * (ator autenticado e auditoria). Toda operação de mutação é executada em uma única transação
+ * e é idempotente por identificador de requisição ({@code requestId}): reenvios com o mesmo
+ * id retornam o movimento já registrado, desde que os dados coincidam, evitando duplicação de
+ * movimentos de estoque.
+ */
 public class InventoryApplicationService {
 
 	private final StockRepository stocks;
@@ -34,6 +46,14 @@ public class InventoryApplicationService {
 	private final CatalogSecurityContext security;
 	private final Clock clock;
 
+	/**
+	 * @param stocks repositório de saldos
+	 * @param movements repositório do histórico de movimentações
+	 * @param ids gerador de identificadores do catálogo
+	 * @param events publicador de eventos do catálogo
+	 * @param security contexto de autorização e auditoria
+	 * @param clock relógio usado nas mutações
+	 */
 	public InventoryApplicationService(StockRepository stocks, StockMovementRepository movements,
 			CatalogIdGenerator ids, CatalogEventPublisher events, CatalogSecurityContext security, Clock clock) {
 		this.stocks = stocks;
@@ -44,6 +64,21 @@ public class InventoryApplicationService {
 		this.clock = clock;
 	}
 
+	/**
+	 * Registra um movimento manual de estoque (entrada, devolução, saída manual ou dano)
+	 * gerando um novo identificador de requisição, delegando a
+	 * {@link #record(UUID, java.time.Instant, UUID, StockMovementType, long, String, UUID, String)}.
+	 *
+	 * @param variantId identificador da variante afetada
+	 * @param type tipo do movimento (ENTRY, RETURN, MANUAL_EXIT ou DAMAGE)
+	 * @param amount quantidade movimentada
+	 * @param referenceType tipo da referência externa associada ao movimento, ou {@code null}
+	 * @param referenceId identificador da referência externa associada ao movimento, ou
+	 *        {@code null}
+	 * @param reason motivo do movimento
+	 * @return a visão do movimento registrado
+	 * @throws CatalogResourceNotFoundException se a variante/estoque não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_ADMIN_MOVEMENT_PERMISSION)
 	public MovementView record(UUID variantId, StockMovementType type, long amount,
@@ -51,6 +86,31 @@ public class InventoryApplicationService {
 		return record(ids.generate(), null, variantId, type, amount, referenceType, referenceId, reason);
 	}
 
+	/**
+	 * Registra um movimento manual de estoque de forma idempotente por {@code requestId}: se
+	 * já existir um movimento com o mesmo id, o mesmo é retornado (após validar que os dados
+	 * coincidem) em vez de duplicar a operação. Executado em uma única transação, garantindo
+	 * que a atualização do estoque, a persistência do movimento e a publicação do evento sejam
+	 * atômicas.
+	 *
+	 * @param requestId identificador idempotente da requisição de movimento
+	 * @param expectedUpdatedAt momento esperado da última atualização do estoque, para
+	 *        controle de concorrência otimista; pode ser {@code null} para ignorar a checagem
+	 * @param variantId identificador da variante afetada
+	 * @param type tipo do movimento (ENTRY, RETURN, MANUAL_EXIT ou DAMAGE)
+	 * @param amount quantidade movimentada
+	 * @param referenceType tipo da referência externa associada ao movimento, ou {@code null}
+	 * @param referenceId identificador da referência externa associada ao movimento, ou
+	 *        {@code null}
+	 * @param reason motivo do movimento
+	 * @return a visão do movimento registrado (novo ou já existente)
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se o tipo informado não for
+	 *         suportado por esta operação, ou se a referência for inconsistente
+	 * @throws com.spacefit.catalog.domain.CatalogConflictException se o {@code requestId} já
+	 *         tiver sido usado com dados diferentes, ou se o estoque tiver sido alterado desde
+	 *         que foi carregado
+	 * @throws CatalogResourceNotFoundException se a variante/estoque não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_ADMIN_MOVEMENT_PERMISSION)
 	public MovementView record(UUID requestId, java.time.Instant expectedUpdatedAt, UUID variantId,
@@ -86,12 +146,41 @@ public class InventoryApplicationService {
 		return MovementView.from(savedMovement);
 	}
 
+	/**
+	 * Ajusta a quantidade de estoque de uma variante para um valor alvo, gerando um novo
+	 * identificador de requisição, delegando a
+	 * {@link #adjust(UUID, java.time.Instant, UUID, long, String)}.
+	 *
+	 * @param variantId identificador da variante afetada
+	 * @param targetQuantity nova quantidade alvo do estoque
+	 * @param reason motivo do ajuste
+	 * @return a visão do movimento de ajuste registrado
+	 * @throws CatalogResourceNotFoundException se a variante/estoque não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_STOCK_ADJUST)
 	public MovementView adjust(UUID variantId, long targetQuantity, String reason) {
 		return adjust(ids.generate(), null, variantId, targetQuantity, reason);
 	}
 
+	/**
+	 * Ajusta a quantidade de estoque de uma variante para um valor alvo, de forma idempotente
+	 * por {@code requestId}. Executado em uma única transação, garantindo que a atualização do
+	 * estoque, a persistência do movimento, a publicação do evento e o registro de auditoria
+	 * sejam atômicos.
+	 *
+	 * @param requestId identificador idempotente da requisição de ajuste
+	 * @param expectedUpdatedAt momento esperado da última atualização do estoque, para
+	 *        controle de concorrência otimista; pode ser {@code null} para ignorar a checagem
+	 * @param variantId identificador da variante afetada
+	 * @param targetQuantity nova quantidade alvo do estoque
+	 * @param reason motivo do ajuste
+	 * @return a visão do movimento de ajuste registrado (novo ou já existente)
+	 * @throws com.spacefit.catalog.domain.CatalogConflictException se o {@code requestId} já
+	 *         tiver sido usado com dados diferentes, ou se o estoque tiver sido alterado desde
+	 *         que foi carregado
+	 * @throws CatalogResourceNotFoundException se a variante/estoque não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_STOCK_ADJUST)
 	public MovementView adjust(UUID requestId, java.time.Instant expectedUpdatedAt, UUID variantId,
@@ -123,12 +212,34 @@ public class InventoryApplicationService {
 		return MovementView.from(savedMovement);
 	}
 
+	/**
+	 * Atualiza a quantidade mínima de estoque de uma variante, sem controle de concorrência
+	 * otimista.
+	 *
+	 * @param variantId identificador da variante
+	 * @param minimumStock nova quantidade mínima de estoque
+	 * @return a visão do estoque atualizado
+	 * @throws CatalogResourceNotFoundException se a variante/estoque não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_STOCK_ADJUST)
 	public StockView updateMinimum(UUID variantId, long minimumStock) {
 		return updateMinimum(variantId, minimumStock, null);
 	}
 
+	/**
+	 * Atualiza a quantidade mínima de estoque de uma variante, registrando auditoria quando o
+	 * valor muda. Executado em uma única transação.
+	 *
+	 * @param variantId identificador da variante
+	 * @param minimumStock nova quantidade mínima de estoque
+	 * @param expectedUpdatedAt momento esperado da última atualização do estoque, para
+	 *        controle de concorrência otimista; pode ser {@code null} para ignorar a checagem
+	 * @return a visão do estoque atualizado
+	 * @throws com.spacefit.catalog.domain.CatalogConflictException se o estoque tiver sido
+	 *         alterado desde que foi carregado
+	 * @throws CatalogResourceNotFoundException se a variante/estoque não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_STOCK_ADJUST)
 	public StockView updateMinimum(UUID variantId, long minimumStock, java.time.Instant expectedUpdatedAt) {
@@ -146,6 +257,13 @@ public class InventoryApplicationService {
 		return StockView.from(saved);
 	}
 
+	/**
+	 * Consulta o estoque atual de uma variante.
+	 *
+	 * @param variantId identificador da variante
+	 * @return a visão do estoque da variante
+	 * @throws CatalogResourceNotFoundException se a variante/estoque não existir
+	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize(CatalogPermissions.HAS_STOCK_READ)
 	public StockView get(UUID variantId) {
@@ -154,12 +272,28 @@ public class InventoryApplicationService {
 				.orElseThrow(() -> new CatalogResourceNotFoundException("Stock for variant", variantId)));
 	}
 
+	/**
+	 * Lista todos os estoques cuja quantidade disponível está abaixo do estoque mínimo
+	 * configurado.
+	 *
+	 * @return a lista de visões de estoque com baixo nível de estoque
+	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize(CatalogPermissions.HAS_STOCK_READ)
 	public List<StockView> lowStock() {
 		return stocks.findLowStock().stream().map(StockView::from).toList();
 	}
 
+	/**
+	 * Lista o estoque de um conjunto de variantes.
+	 *
+	 * @param variantIds identificadores das variantes a consultar; não pode ser vazio/nulo
+	 * @return lista de visões de estoque, uma por variante única solicitada
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se a coleção estiver vazia
+	 *         ou for nula
+	 * @throws CatalogResourceNotFoundException se alguma variante solicitada não possuir
+	 *         estoque correspondente
+	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize(CatalogPermissions.HAS_STOCK_READ)
 	public List<StockView> list(Collection<UUID> variantIds) {
@@ -177,6 +311,13 @@ public class InventoryApplicationService {
 		return found.stream().map(StockView::from).toList();
 	}
 
+	/**
+	 * Pesquisa movimentos de estoque de acordo com os critérios e paginação informados.
+	 *
+	 * @param criteria critérios de busca de movimentos
+	 * @param pageRequest parâmetros de paginação
+	 * @return página de visões de movimento de estoque
+	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize(CatalogPermissions.HAS_STOCK_MOVEMENT_READ)
 	public PageResult<MovementView> movements(MovementSearchCriteria criteria, PageRequest pageRequest) {
@@ -185,12 +326,14 @@ public class InventoryApplicationService {
 				result.page(), result.size(), result.totalElements());
 	}
 
+	/** Busca o estoque da variante com bloqueio pessimista para atualização. */
 	private Stock stockForUpdate(UUID variantId) {
 		Objects.requireNonNull(variantId, "Variant id is required");
 		return stocks.findByVariantIdForUpdate(variantId)
 				.orElseThrow(() -> new CatalogResourceNotFoundException("Stock for variant", variantId));
 	}
 
+	/** Monta uma referência de estoque opcional a partir do tipo e id, exigindo que ambos estejam presentes juntos. */
 	private static StockReference optionalReference(String type, UUID id) {
 		if (type == null && id == null) {
 			return null;
@@ -201,6 +344,7 @@ public class InventoryApplicationService {
 		return new StockReference(type, id);
 	}
 
+	/** Garante que a referência informada não seja nula, exigida por certos tipos de movimento. */
 	private static StockReference requireReference(StockReference reference) {
 		if (reference == null) {
 			throw new DomainValidationException("Movement reference is required");
@@ -208,12 +352,14 @@ public class InventoryApplicationService {
 		return reference;
 	}
 
+	/** Verifica se o estoque não foi alterado desde o momento esperado, para concorrência otimista. */
 	private static void requireCurrent(Stock stock, java.time.Instant expectedUpdatedAt) {
 		if (expectedUpdatedAt != null && !stock.updatedAt().equals(expectedUpdatedAt)) {
 			throw new CatalogConflictException("Stock changed since it was loaded; reload and review the operation");
 		}
 	}
 
+	/** Valida que um movimento já existente com o mesmo requestId possui os mesmos dados da nova requisição. */
 	private static StockMovement requireSameRequest(StockMovement movement, UUID variantId,
 			StockMovementType type, long amount, StockReference reference, String reason) {
 		if (!movement.productVariantId().equals(variantId) || movement.type() != type
@@ -226,6 +372,7 @@ public class InventoryApplicationService {
 		return movement;
 	}
 
+	/** Valida que um ajuste já existente com o mesmo requestId possui os mesmos dados da nova requisição. */
 	private static StockMovement requireSameAdjustment(StockMovement movement, UUID variantId,
 			long targetQuantity, String reason) {
 		if (movement.type() != StockMovementType.ADJUSTMENT
@@ -237,6 +384,7 @@ public class InventoryApplicationService {
 		return movement;
 	}
 
+	/** Normaliza o texto do motivo, retornando {@code null} quando vazio ou em branco. */
 	private static String normalizeReason(String reason) {
 		if (reason == null || reason.isBlank()) {
 			return null;

@@ -1,0 +1,51 @@
+/* index.css
+ * Ponto de entrada dos estilos da storefront. Importa cada arquivo de `sections/`
+ * na ordem correta: primeiro o reset/base e os estilos de cada secao da home,
+ * depois os breakpoints responsivos e, por ultimo, o tema editorial final
+ * (theme-overrides.css), que sobrescreve cores e regras das secoes anteriores.
+ *
+ * Não altere a ordem dos imports abaixo sem verificar o resultado visual:
+ * `theme-overrides.css` precisa ser sempre o último, pois depende da cascata
+ * do CSS para sobrepor as regras definidas nos arquivos anteriores. */
+
+/* Reset, variaveis de tema e utilitario de container */
+@import './sections/base.css';
+
+/* Cabecalho / navegacao (StorefrontHeader.tsx) */
+@import './sections/header.css';
+
+/* Banner principal (Hero.tsx) */
+@import './sections/hero.css';
+
+/* Vitrine de categorias (Categories.tsx) */
+@import './sections/categories.css';
+
+/* Cards e grid de produtos (ProductCard.tsx, NewArrivals.tsx) */
+@import './sections/products.css';
+
+/* Frase de efeito e favoritos (Manifesto.tsx, Favorites.tsx) */
+@import './sections/manifesto-favorites.css';
+
+/* Editorial "Musas Space Fit" (Musas.tsx) */
+@import './sections/musas.css';
+
+/* Grade do Instagram (Social.tsx) */
+@import './sections/social.css';
+
+/* Beneficios da loja (Benefits.tsx) */
+@import './sections/benefits.css';
+
+/* Newsletter (Newsletter.tsx) */
+@import './sections/newsletter.css';
+
+/* Rodape (Footer.tsx) */
+@import './sections/footer.css';
+
+/* Estados de carregamento/erro (LoadingHome.tsx) */
+@import './sections/states.css';
+
+/* Breakpoints responsivos gerais */
+@import './sections/responsive.css';
+
+/* Tema editorial final aprovado — deve ser o ultimo import */
+@import './sections/theme-overrides.css';

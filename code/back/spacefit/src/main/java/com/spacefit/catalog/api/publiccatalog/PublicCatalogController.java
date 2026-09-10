@@ -24,6 +24,12 @@ import java.util.List;
 import java.time.Clock;
 import java.util.UUID;
 
+/**
+ * Controller REST público que expõe endpoints de consulta ao catálogo (categorias
+ * e produtos), destinado à vitrine (storefront) sem exigir autenticação. Retorna
+ * apenas dados públicos: categorias visíveis, produtos ativos, sem custo interno
+ * nem estoque reservado.
+ */
 @Validated
 @RestController
 @RequestMapping("/api/v1")
@@ -34,6 +40,12 @@ public class PublicCatalogController {
 	private final CatalogStorefrontApi storefront;
 	private final Clock clock;
 
+	/**
+	 * @param categories serviço de leitura de categorias
+	 * @param products serviço de leitura de produtos
+	 * @param storefront API de vitrine e lançamentos
+	 * @param clock relógio usado para delimitar consultas temporais
+	 */
 	public PublicCatalogController(CategoryApplicationService categories, ProductApplicationService products,
 			CatalogStorefrontApi storefront, Clock clock) {
 		this.categories = categories;
@@ -42,16 +54,34 @@ public class PublicCatalogController {
 		this.clock = clock;
 	}
 
+	/**
+	 * Lista todas as categorias públicas (visíveis) do catálogo.
+	 *
+	 * @return lista de categorias públicas
+	 */
 	@GetMapping("/categories")
 	public List<PublicCategoryResponse> categories() {
 		return categories.list(true).stream().map(PublicCategoryResponse::from).toList();
 	}
 
+	/**
+	 * Retorna a árvore hierárquica de categorias públicas (visíveis) do catálogo.
+	 *
+	 * @return lista de nós raiz da árvore de categorias públicas, com seus descendentes
+	 */
 	@GetMapping("/categories/tree")
 	public List<PublicCategoryTreeResponse> categoryTree() {
 		return categories.tree(true).stream().map(PublicCategoryTreeResponse::from).toList();
 	}
 
+	/**
+	 * Retorna os dados públicos de uma categoria específica.
+	 *
+	 * @param categoryId identificador da categoria
+	 * @return a categoria pública correspondente
+	 * @throws CatalogResourceNotFoundException se a categoria não existir ou não estiver
+	 *         publicamente visível, resultando em resposta {@code 404 Not Found}
+	 */
 	@GetMapping("/categories/{categoryId}")
 	public PublicCategoryResponse category(@PathVariable UUID categoryId) {
 		var category = categories.get(categoryId);
@@ -61,6 +91,20 @@ public class PublicCatalogController {
 		return PublicCategoryResponse.from(category);
 	}
 
+	/**
+	 * Pesquisa produtos ativos do catálogo, com suporte a filtro textual, por
+	 * categoria, por destaque e paginação.
+	 *
+	 * @param query termo de busca textual, ou {@code null} para não filtrar por texto
+	 * @param categoryId identificador da categoria para filtrar, ou {@code null} para
+	 *         não filtrar por categoria
+	 * @param featured filtra apenas produtos em destaque quando {@code true}, ou
+	 *         {@code null} para não filtrar por destaque
+	 * @param page número da página desejada (indexado a partir de zero)
+	 * @param size quantidade máxima de itens por página
+	 * @return resposta HTTP 200 contendo a página de produtos públicos encontrados,
+	 *         sem cabeçalhos de cache ({@code Cache-Control: no-store})
+	 */
 	@GetMapping("/products")
 	public ResponseEntity<PageResponse<PublicProductResponse>> products(
 			@RequestParam(required = false) String query,
@@ -74,6 +118,16 @@ public class PublicCatalogController {
 				.body(PageResponse.from(result, PublicProductResponse::from));
 	}
 
+	/**
+	 * Retorna a seleção de novidades (produtos recém-chegados) para exibição na
+	 * vitrine.
+	 *
+	 * @param limit quantidade máxima de produtos a retornar, entre 1 e 24
+	 * @return resposta HTTP 200 contendo a seleção de novidades, sem cabeçalhos de
+	 *         cache ({@code Cache-Control: no-store})
+	 * @throws DomainValidationException se {@code limit} estiver fora do intervalo
+	 *         permitido (1 a 24), resultando em resposta {@code 400 Bad Request}
+	 */
 	@GetMapping("/products/new-arrivals")
 	public ResponseEntity<NewArrivalsResponse> newArrivals(
 			@RequestParam(defaultValue = "8") @Min(1) @Max(24) int limit) {
@@ -84,6 +138,15 @@ public class PublicCatalogController {
 				.body(NewArrivalsResponse.from(storefront.getNewArrivals(limit, clock.instant())));
 	}
 
+	/**
+	 * Retorna os dados públicos de um produto específico.
+	 *
+	 * @param productId identificador do produto
+	 * @return resposta HTTP 200 contendo o produto público correspondente, sem
+	 *         cabeçalhos de cache ({@code Cache-Control: no-store})
+	 * @throws CatalogResourceNotFoundException se o produto não existir ou não
+	 *         estiver ativo, resultando em resposta {@code 404 Not Found}
+	 */
 	@GetMapping("/products/{productId}")
 	public ResponseEntity<PublicProductResponse> product(@PathVariable UUID productId) {
 		ProductView product = products.get(productId);

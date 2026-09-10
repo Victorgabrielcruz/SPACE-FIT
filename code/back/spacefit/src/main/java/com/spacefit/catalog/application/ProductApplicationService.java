@@ -36,6 +36,17 @@ import java.util.UUID;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Serviço de aplicação (caso de uso) responsável pelo CRUD, status (ativar/desativar/featured),
+ * variantes e imagens de produtos do módulo {@code catalog}. Coordena os ports
+ * {@link ProductRepository} (persistência de produtos e suas variantes/imagens),
+ * {@link CategoryRepository} (validação da categoria associada), {@link StockRepository}
+ * (criação do estoque inicial zerado de cada variante), {@link CatalogIdGenerator},
+ * {@link CatalogEventPublisher} e {@link CatalogSecurityContext} (ator autenticado e
+ * auditoria). Cada operação de mutação é executada em uma única transação
+ * ({@code @Transactional}), garantindo atomicidade entre a persistência do produto/variante e a
+ * publicação dos eventos e registros de auditoria correspondentes.
+ */
 public class ProductApplicationService {
 
 	private final ProductRepository products;
@@ -46,6 +57,15 @@ public class ProductApplicationService {
 	private final CatalogSecurityContext security;
 	private final Clock clock;
 
+	/**
+	 * @param products repositório de produtos
+	 * @param categories repositório de categorias
+	 * @param stocks repositório de estoques das variantes
+	 * @param ids gerador de identificadores do catálogo
+	 * @param events publicador de eventos do catálogo
+	 * @param security contexto de autorização e auditoria
+	 * @param clock relógio usado nas mutações
+	 */
 	public ProductApplicationService(ProductRepository products, CategoryRepository categories,
 			StockRepository stocks, CatalogIdGenerator ids, CatalogEventPublisher events,
 			CatalogSecurityContext security, Clock clock) {
@@ -58,6 +78,19 @@ public class ProductApplicationService {
 		this.clock = clock;
 	}
 
+	/**
+	 * Cria um novo produto com ao menos uma variante, com o estoque de cada variante
+	 * inicializado zerado. Executado em uma única transação, garantindo que a criação do
+	 * produto, das variantes e dos registros de estoque sejam atômicas.
+	 *
+	 * @param command dados do produto e de suas variantes a criar
+	 * @return a visão do produto criado, incluindo suas variantes
+	 * @throws CatalogResourceNotFoundException se a categoria informada não existir
+	 * @throws DuplicateCatalogValueException se o SKU ou código de barras de alguma variante
+	 *         já estiver registrado
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se os dados informados
+	 *         forem inválidos
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_CREATE)
 	public ProductView create(CreateProductCommand command) {
@@ -75,6 +108,17 @@ public class ProductApplicationService {
 		return ProductView.from(saved);
 	}
 
+	/**
+	 * Atualiza os dados de um produto existente, registrando auditoria quando o preço muda.
+	 * Executado em uma única transação.
+	 *
+	 * @param productId identificador do produto a atualizar
+	 * @param command novos dados do produto
+	 * @return a visão do produto atualizado
+	 * @throws CatalogResourceNotFoundException se o produto ou a nova categoria não existirem
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se os dados informados
+	 *         forem inválidos
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_UPDATE)
 	public ProductView update(UUID productId, UpdateProductCommand command) {
@@ -93,6 +137,15 @@ public class ProductApplicationService {
 		return ProductView.from(saved);
 	}
 
+	/**
+	 * Ativa ou desativa um produto, publicando o evento correspondente e registrando auditoria
+	 * ao desativar. Executado em uma única transação.
+	 *
+	 * @param productId identificador do produto
+	 * @param active {@code true} para ativar, {@code false} para desativar
+	 * @return a visão do produto após a mudança de status
+	 * @throws CatalogResourceNotFoundException se o produto não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_STATUS_PERMISSION)
 	public ProductView setActive(UUID productId, boolean active) {
@@ -115,6 +168,14 @@ public class ProductApplicationService {
 		return ProductView.from(saved);
 	}
 
+	/**
+	 * Marca ou desmarca um produto como destaque (featured) na vitrine.
+	 *
+	 * @param productId identificador do produto
+	 * @param featured {@code true} para marcar como destaque, {@code false} para desmarcar
+	 * @return a visão do produto após a mudança
+	 * @throws CatalogResourceNotFoundException se o produto não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_UPDATE)
 	public ProductView setFeatured(UUID productId, boolean featured) {
@@ -123,6 +184,20 @@ public class ProductApplicationService {
 		return ProductView.from(products.save(product));
 	}
 
+	/**
+	 * Adiciona uma nova variante a um produto existente, criando seu registro de estoque
+	 * inicial zerado. Executado em uma única transação, garantindo que a adição da variante e
+	 * a criação do estoque sejam atômicas.
+	 *
+	 * @param productId identificador do produto
+	 * @param input dados da nova variante
+	 * @return a visão da variante criada
+	 * @throws CatalogResourceNotFoundException se o produto não existir
+	 * @throws DuplicateCatalogValueException se o SKU ou código de barras já estiver
+	 *         registrado
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se os dados informados
+	 *         forem inválidos
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_VARIANT_MANAGE)
 	public VariantView addVariant(UUID productId, VariantInput input) {
@@ -137,6 +212,18 @@ public class ProductApplicationService {
 		return VariantView.from(variant);
 	}
 
+	/**
+	 * Atualiza os dados de uma variante existente.
+	 *
+	 * @param variantId identificador da variante a atualizar
+	 * @param input novos dados da variante
+	 * @return a visão da variante atualizada
+	 * @throws CatalogResourceNotFoundException se a variante não existir
+	 * @throws DuplicateCatalogValueException se o novo SKU ou código de barras já estiver
+	 *         registrado em outra variante
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se os dados informados
+	 *         forem inválidos
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_VARIANT_MANAGE)
 	public VariantView updateVariant(UUID variantId, VariantInput input) {
@@ -149,6 +236,14 @@ public class ProductApplicationService {
 		return VariantView.from(variant);
 	}
 
+	/**
+	 * Ativa ou desativa uma variante de produto.
+	 *
+	 * @param variantId identificador da variante
+	 * @param active {@code true} para ativar, {@code false} para desativar
+	 * @return a visão da variante após a mudança de status
+	 * @throws CatalogResourceNotFoundException se a variante não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_VARIANT_MANAGE)
 	public VariantView setVariantActive(UUID variantId, boolean active) {
@@ -162,6 +257,15 @@ public class ProductApplicationService {
 		return VariantView.from(product.variant(variantId));
 	}
 
+	/**
+	 * Remove uma variante de um produto, limpando a marca de variante primária quando
+	 * necessário, e registra auditoria da remoção. Executado em uma única transação.
+	 *
+	 * @param variantId identificador da variante a remover
+	 * @throws CatalogResourceNotFoundException se a variante não existir
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se a remoção deixar o
+	 *         produto sem nenhuma variante
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_VARIANT_MANAGE)
 	public void removeVariant(UUID variantId) {
@@ -176,6 +280,13 @@ public class ProductApplicationService {
 				java.util.Map.of("productId", product.id().toString()));
 	}
 
+	/**
+	 * Exclui um produto, publica o evento de exclusão e registra auditoria. Executado em uma
+	 * única transação.
+	 *
+	 * @param productId identificador do produto a excluir
+	 * @throws CatalogResourceNotFoundException se o produto não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_DELETE)
 	public void delete(UUID productId) {
@@ -187,6 +298,20 @@ public class ProductApplicationService {
 				java.util.Map.of("productName", product.name()));
 	}
 
+	/**
+	 * Duplica um produto existente e todas as suas variantes (gerando SKUs únicos com sufixo
+	 * "-COPY"), criando o novo produto já desativado e com estoque zerado. Executado em uma
+	 * única transação, garantindo que a criação do produto duplicado e de seus estoques sejam
+	 * atômicas.
+	 *
+	 * @param sourceProductId identificador do produto de origem a duplicar
+	 * @param requestedName nome desejado para a cópia, ou {@code null}/vazio para usar um nome
+	 *        derivado automaticamente do original
+	 * @return a visão do produto duplicado
+	 * @throws CatalogResourceNotFoundException se o produto de origem não existir
+	 * @throws com.spacefit.catalog.domain.CatalogConflictException se não for possível gerar um
+	 *         SKU único para alguma variante duplicada
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_PRODUCT_CREATE)
 	public ProductView duplicate(UUID sourceProductId, String requestedName) {
@@ -209,6 +334,15 @@ public class ProductApplicationService {
 		return ProductView.from(saved);
 	}
 
+	/**
+	 * Adiciona uma imagem a um produto, na posição informada.
+	 *
+	 * @param productId identificador do produto
+	 * @param url URL da imagem já armazenada
+	 * @param position posição desejada da imagem na lista de imagens do produto
+	 * @return a visão da imagem criada
+	 * @throws CatalogResourceNotFoundException se o produto não existir
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public ImageView addImage(UUID productId, String url, int position) {
@@ -219,6 +353,15 @@ public class ProductApplicationService {
 		return ImageView.from(image);
 	}
 
+	/**
+	 * Atualiza a URL de uma imagem existente de um produto.
+	 *
+	 * @param productId identificador do produto
+	 * @param imageId identificador da imagem
+	 * @param url nova URL da imagem
+	 * @return a visão da imagem atualizada
+	 * @throws CatalogResourceNotFoundException se o produto ou a imagem não existirem
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public ImageView updateImage(UUID productId, UUID imageId, String url) {
@@ -228,6 +371,16 @@ public class ProductApplicationService {
 		return ImageView.from(product.image(imageId));
 	}
 
+	/**
+	 * Reordena as imagens de um produto de acordo com a ordem informada.
+	 *
+	 * @param productId identificador do produto
+	 * @param orderedImageIds lista com todos os identificadores das imagens, na nova ordem
+	 * @return lista de visões das imagens na nova ordem aplicada
+	 * @throws CatalogResourceNotFoundException se o produto não existir
+	 * @throws com.spacefit.catalog.domain.DomainValidationException se a lista informada não
+	 *         corresponder exatamente ao conjunto de imagens do produto
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public List<ImageView> reorderImages(UUID productId, List<UUID> orderedImageIds) {
@@ -237,6 +390,14 @@ public class ProductApplicationService {
 		return product.images().stream().map(ImageView::from).toList();
 	}
 
+	/**
+	 * Define qual imagem de um produto é a primária (destacada).
+	 *
+	 * @param productId identificador do produto
+	 * @param imageId identificador da imagem a tornar primária
+	 * @return a visão da imagem definida como primária
+	 * @throws CatalogResourceNotFoundException se o produto ou a imagem não existirem
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public ImageView setPrimaryImage(UUID productId, UUID imageId) {
@@ -246,6 +407,13 @@ public class ProductApplicationService {
 		return ImageView.from(product.image(imageId));
 	}
 
+	/**
+	 * Remove uma imagem de um produto.
+	 *
+	 * @param productId identificador do produto
+	 * @param imageId identificador da imagem a remover
+	 * @throws CatalogResourceNotFoundException se o produto ou a imagem não existirem
+	 */
 	@Transactional
 	@PreAuthorize(CatalogPermissions.HAS_IMAGE_MANAGE)
 	public void removeImage(UUID productId, UUID imageId) {
@@ -254,12 +422,26 @@ public class ProductApplicationService {
 		products.save(product);
 	}
 
+	/**
+	 * Consulta um produto pelo identificador.
+	 *
+	 * @param productId identificador do produto
+	 * @return a visão do produto encontrado
+	 * @throws CatalogResourceNotFoundException se o produto não existir
+	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize(CatalogPermissions.HAS_CATALOG_READ)
 	public ProductView get(UUID productId) {
 		return ProductView.from(product(productId));
 	}
 
+	/**
+	 * Pesquisa produtos de acordo com os critérios e paginação informados.
+	 *
+	 * @param criteria critérios de busca de produtos
+	 * @param pageRequest parâmetros de paginação
+	 * @return página de visões de produto
+	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize(CatalogPermissions.HAS_CATALOG_READ)
 	public PageResult<ProductView> search(ProductSearchCriteria criteria, PageRequest pageRequest) {
@@ -268,6 +450,11 @@ public class ProductApplicationService {
 				result.page(), result.size(), result.totalElements());
 	}
 
+	/**
+	 * Obtém o resumo agregado do catálogo de produtos referente ao mês corrente.
+	 *
+	 * @return o resumo agregado do catálogo
+	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize(CatalogPermissions.HAS_CATALOG_READ)
 	public CatalogSummaryView summary() {
@@ -275,6 +462,7 @@ public class ProductApplicationService {
 		return products.summary(monthStart);
 	}
 
+	/** Cria as variantes de um novo produto, validando a unicidade de SKU e código de barras. */
 	private List<ProductVariant> createVariants(UUID productId, List<VariantInput> inputs) {
 		if (inputs == null) {
 			return List.of();
@@ -288,11 +476,13 @@ public class ProductApplicationService {
 		return variants;
 	}
 
+	/** Cria uma única variante de produto a partir dos dados de entrada informados. */
 	private ProductVariant createVariant(UUID productId, VariantInput input) {
 		return ProductVariant.create(ids.generate(), productId, input.sku(), input.color(), input.size(),
 				input.barcode(), input.cost(), input.price());
 	}
 
+	/** Gera um SKU único derivado do SKU de origem, adicionando sufixo "-COPY" incremental. */
 	private String nextCopySku(String sourceSku, Set<String> reservedSkus) {
 		for (int sequence = 1; sequence <= 999; sequence++) {
 			String suffix = sequence == 1 ? "-COPY" : "-COPY-" + sequence;
@@ -306,11 +496,13 @@ public class ProductApplicationService {
 		throw new CatalogConflictException("Unable to generate a unique SKU for the duplicated product");
 	}
 
+	/** Gera um nome de cópia derivado do nome de origem, adicionando o sufixo " (Cópia)". */
 	private static String copyName(String sourceName) {
 		String suffix = " (Cópia)";
 		return sourceName.substring(0, Math.min(sourceName.length(), 180 - suffix.length())) + suffix;
 	}
 
+	/** Valida que o SKU e o código de barras informados na variante ainda não estão registrados. */
 	private void validateUniqueVariantValues(VariantInput input, UUID excludedVariantId) {
 		String sku = ProductVariant.normalizeSku(input.sku());
 		if (products.existsSku(sku, excludedVariantId)) {
@@ -322,24 +514,28 @@ public class ProductApplicationService {
 		}
 	}
 
+	/** Busca a categoria pelo id, lançando exceção se não existir. */
 	private Category category(UUID categoryId) {
 		Objects.requireNonNull(categoryId, "Category id is required");
 		return categories.findById(categoryId)
 				.orElseThrow(() -> new CatalogResourceNotFoundException("Category", categoryId));
 	}
 
+	/** Busca o produto pelo id, sem bloqueio pessimista, lançando exceção se não existir. */
 	private Product product(UUID productId) {
 		Objects.requireNonNull(productId, "Product id is required");
 		return products.findById(productId)
 				.orElseThrow(() -> new CatalogResourceNotFoundException("Product", productId));
 	}
 
+	/** Busca o produto pelo id com bloqueio pessimista para atualização, lançando exceção se não existir. */
 	private Product productForUpdate(UUID productId) {
 		Objects.requireNonNull(productId, "Product id is required");
 		return products.findByIdForUpdate(productId)
 				.orElseThrow(() -> new CatalogResourceNotFoundException("Product", productId));
 	}
 
+	/** Busca, com bloqueio pessimista para atualização, o produto dono da variante. */
 	private Product productByVariantForUpdate(UUID variantId) {
 		Objects.requireNonNull(variantId, "Variant id is required");
 		return products.findByVariantIdForUpdate(variantId)

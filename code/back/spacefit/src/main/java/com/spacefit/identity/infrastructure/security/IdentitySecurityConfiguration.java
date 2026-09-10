@@ -13,6 +13,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -20,11 +21,41 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.time.Duration;
 import java.util.List;
 
+import static org.springframework.security.config.Customizer.withDefaults;
+
+/**
+ * Configuração central de segurança HTTP do módulo Identity, responsável por montar a
+ * {@link SecurityFilterChain} deny-by-default da API SPACE-FIT.
+ *
+ * <p>Habilita method security ({@link EnableMethodSecurity}) para autorização declarativa em
+ * casos de uso, e as propriedades {@link IdentitySecurityProperties} (origens CORS permitidas).
+ * A cadeia de filtros configurada aplica, entre outras medidas: proteção CSRF baseada em cookie
+ * (padrão para SPAs com sessão server-side, já que não há tokens JWT), cabeçalhos de defesa em
+ * profundidade contra clickjacking/MIME-sniffing/vazamento de referrer, sessão server-side via
+ * Spring Session JDBC com proteção contra fixação de sessão (troca do id de sessão no login),
+ * tratamento centralizado de falhas de autenticação/autorização (401 via
+ * {@link IdentityAuthenticationEntryPoint} e 403 via {@link IdentityAccessDeniedHandler}) e uma
+ * política de autorização explícita por rota, finalizando com {@code denyAll()} para qualquer
+ * requisição não mapeada — reforçando a postura "deny by default" do sistema.</p>
+ */
 @Configuration(proxyBeanMethods = false)
 @EnableMethodSecurity
 @EnableConfigurationProperties(IdentitySecurityProperties.class)
 public class IdentitySecurityConfiguration {
 
+	/**
+	 * Constrói a cadeia de filtros de segurança HTTP da API, configurando CORS, CSRF, cabeçalhos
+	 * de segurança, política de sessão e regras de autorização por rota.
+	 *
+	 * @param http builder de configuração de segurança HTTP do Spring Security
+	 * @param authenticationEntryPoint handler acionado quando uma requisição não autenticada
+	 *        tenta acessar um recurso protegido
+	 * @param accessDeniedHandler handler acionado quando um usuário autenticado não possui
+	 *        autorização suficiente
+	 * @param identityCorsConfigurationSource fonte de configuração de CORS usada pela API
+	 * @return a {@link SecurityFilterChain} configurada para as rotas da API SPACE-FIT
+	 * @throws Exception se ocorrer um erro ao construir a cadeia de filtros
+	 */
 	@Bean
 	SecurityFilterChain identitySecurityFilterChain(HttpSecurity http,
 			IdentityAuthenticationEntryPoint authenticationEntryPoint,
@@ -42,6 +73,21 @@ public class IdentitySecurityConfiguration {
 				.csrf(csrf -> csrf
 						.csrfTokenRepository(csrfRepository)
 						.csrfTokenRequestHandler(csrfHandler))
+				// Defense-in-depth HTTP response headers: the API never renders HTML itself,
+				// but these headers protect the browser context of the front-end apps that
+				// consume it (clickjacking, MIME-sniffing, referrer leakage and, in case a
+				// future XSS bug slips through, script/asset origins are still restricted).
+				.headers(headers -> headers
+						.frameOptions(frame -> frame.deny())
+						.contentTypeOptions(withDefaults())
+						.referrerPolicy(referrer -> referrer.policy(ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+						.permissionsPolicyHeader(permissions -> permissions
+								.policy("camera=(), microphone=(), geolocation=(), payment=()"))
+						.contentSecurityPolicy(csp -> csp.policyDirectives(
+								"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"))
+						.httpStrictTransportSecurity(hsts -> hsts
+								.includeSubDomains(true)
+								.maxAgeInSeconds(Duration.ofDays(365).toSeconds())))
 				.sessionManagement(session -> session
 						.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
 						.sessionFixation(fixation -> fixation.changeSessionId()))
@@ -72,6 +118,13 @@ public class IdentitySecurityConfiguration {
 		return http.build();
 	}
 
+	/**
+	 * Constrói a fonte de configuração de CORS usada pelas rotas da API, restringindo as origens
+	 * permitidas às configuradas em {@link IdentitySecurityProperties#getAllowedOrigins()}.
+	 *
+	 * @param properties propriedades de segurança contendo as origens CORS permitidas
+	 * @return a fonte de configuração de CORS aplicada ao padrão de rota {@code /api/**}
+	 */
 	@Bean
 	CorsConfigurationSource identityCorsConfigurationSource(IdentitySecurityProperties properties) {
 		CorsConfiguration cors = new CorsConfiguration();
