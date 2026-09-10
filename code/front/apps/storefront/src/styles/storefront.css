@@ -204,10 +204,11 @@ img {
 }
 .sf-kicker {
   margin: 0 0 18px;
-  font-size: 11px;
+  font-size: 100px;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  font-weight: bold;
 }
 .sf-hero h1 {
   max-width: 630px;
