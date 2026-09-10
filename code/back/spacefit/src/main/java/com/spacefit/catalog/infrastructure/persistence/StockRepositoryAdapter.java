@@ -19,6 +19,7 @@ import java.util.UUID;
 @Repository
 class StockRepositoryAdapter implements StockRepository {
 	private final SpringDataStockRepository stocks;
+	/** @param stocks repositório Spring Data de saldos */
 	StockRepositoryAdapter(SpringDataStockRepository stocks) { this.stocks = stocks; }
 	/**
 	 * Implementa {@link StockRepository#findByVariantId(UUID)}.

@@ -18,6 +18,7 @@ import java.util.UUID;
 public record ReservationCommand(String referenceType, UUID referenceId,
 		List<StockItemInput> items, UUID actorId) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ReservationCommand {
 		items = items == null ? null : List.copyOf(items);
 	}

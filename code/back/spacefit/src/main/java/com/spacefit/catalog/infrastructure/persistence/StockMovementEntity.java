@@ -37,19 +37,34 @@ class StockMovementEntity {
 	@Column(name = "created_by") private UUID createdBy;
 	@Column(name = "created_at", nullable = false, updatable = false) private Instant createdAt;
 
+	/** Construtor exigido pelo provedor JPA. */
 	protected StockMovementEntity() {}
+	/** @param movement movimentação de domínio a persistir */
 	StockMovementEntity(StockMovement movement) { id = movement.id(); productVariantId = movement.productVariantId(); type = movement.type(); quantity = movement.quantity(); previousQuantity = movement.previousQuantity(); newQuantity = movement.newQuantity(); previousReservedQuantity = movement.previousReservedQuantity(); newReservedQuantity = movement.newReservedQuantity(); referenceType = movement.referenceType(); referenceId = movement.referenceId(); reason = movement.reason(); createdBy = movement.createdBy(); createdAt = movement.createdAt(); }
+	/** @return identificador da movimentação */
 	UUID id() { return id; }
+	/** @return identificador da variante afetada */
 	UUID productVariantId() { return productVariantId; }
+	/** @return tipo da movimentação */
 	StockMovementType type() { return type; }
+	/** @return quantidade movimentada */
 	long quantity() { return quantity; }
+	/** @return quantidade física anterior */
 	long previousQuantity() { return previousQuantity; }
+	/** @return quantidade física posterior */
 	long newQuantity() { return newQuantity; }
+	/** @return quantidade reservada anterior */
 	long previousReservedQuantity() { return previousReservedQuantity; }
+	/** @return quantidade reservada posterior */
 	long newReservedQuantity() { return newReservedQuantity; }
+	/** @return tipo da referência externa, ou {@code null} */
 	String referenceType() { return referenceType; }
+	/** @return identificador da referência externa, ou {@code null} */
 	UUID referenceId() { return referenceId; }
+	/** @return motivo da movimentação, ou {@code null} */
 	String reason() { return reason; }
+	/** @return identificador do ator responsável, ou {@code null} */
 	UUID createdBy() { return createdBy; }
+	/** @return instante de criação */
 	Instant createdAt() { return createdAt; }
 }

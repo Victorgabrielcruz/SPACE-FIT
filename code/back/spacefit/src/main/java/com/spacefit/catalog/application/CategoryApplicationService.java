@@ -44,6 +44,14 @@ public class CategoryApplicationService {
 	private final CatalogSecurityContext security;
 	private final Clock clock;
 
+	/**
+	 * @param categories repositório de categorias
+	 * @param products repositório usado para validar dependências de produtos
+	 * @param ids gerador de identificadores do catálogo
+	 * @param events publicador de eventos do catálogo
+	 * @param security contexto de autorização e auditoria
+	 * @param clock relógio usado nas mutações
+	 */
 	public CategoryApplicationService(CategoryRepository categories, ProductRepository products,
 			CatalogIdGenerator ids, CatalogEventPublisher events, CatalogSecurityContext security, Clock clock) {
 		this.categories = categories;

@@ -36,6 +36,7 @@ public record UpdateProductCommand(UUID categoryId, String name, String descript
 		this(categoryId, name, description, brand, price, promotionalPrice, List.of());
 	}
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public UpdateProductCommand {
 		tags = tags == null ? List.of() : List.copyOf(tags);
 	}

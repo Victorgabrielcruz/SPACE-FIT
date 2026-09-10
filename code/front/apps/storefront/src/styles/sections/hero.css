@@ -3,7 +3,8 @@
  * Tambem define .sf-kicker e .sf-button, classes utilitarias reaproveitadas em outras secoes. */
 .sf-hero {
   position: relative;
-  min-height: clamp(750px, 85vh, 980px) !important;
+  min-height: calc(100vh - 112px);
+  min-height: calc(100svh - 112px);
   overflow: hidden;
   color: var(--white);
   background: #9a9288;
@@ -20,8 +21,7 @@
 }
 .sf-hero-media img {
   object-fit: cover;
-  object-position: center bottom;
-
+  object-position: var(--focal-x, 50%) top;
 }
 .sf-hero-overlay {
   position: absolute;
@@ -42,10 +42,10 @@
   display: flex;
   min-height: inherit;
   max-width: 1408px;
-  padding-top: 120px;
+  padding-top: clamp(52px, 8vh, 84px);
   padding-bottom: 44px;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
 }
 .sf-kicker {

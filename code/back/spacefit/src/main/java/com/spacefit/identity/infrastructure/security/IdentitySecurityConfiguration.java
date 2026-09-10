@@ -81,7 +81,7 @@ public class IdentitySecurityConfiguration {
 						.frameOptions(frame -> frame.deny())
 						.contentTypeOptions(withDefaults())
 						.referrerPolicy(referrer -> referrer.policy(ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
-						.permissionsPolicy(permissions -> permissions
+						.permissionsPolicyHeader(permissions -> permissions
 								.policy("camera=(), microphone=(), geolocation=(), payment=()"))
 						.contentSecurityPolicy(csp -> csp.policyDirectives(
 								"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"))

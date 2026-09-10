@@ -30,6 +30,7 @@ public record ProductSearchCriteria(String query, UUID categoryId, Boolean activ
 		this(query, categoryId, active, featured, ProductSortField.CREATED_AT, SortDirection.DESC);
 	}
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ProductSearchCriteria {
 		sortBy = sortBy == null ? ProductSortField.CREATED_AT : sortBy;
 		sortDirection = sortDirection == null ? SortDirection.DESC : sortDirection;

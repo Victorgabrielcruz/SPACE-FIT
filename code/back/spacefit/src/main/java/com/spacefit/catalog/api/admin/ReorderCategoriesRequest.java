@@ -16,6 +16,7 @@ import java.util.UUID;
  */
 public record ReorderCategoriesRequest(UUID parentId,
 		@NotEmpty List<@NotNull UUID> orderedCategoryIds) {
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ReorderCategoriesRequest {
 		orderedCategoryIds = orderedCategoryIds == null ? null : List.copyOf(orderedCategoryIds);
 	}

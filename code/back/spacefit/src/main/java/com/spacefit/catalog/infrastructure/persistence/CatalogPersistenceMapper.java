@@ -23,6 +23,7 @@ import com.spacefit.catalog.domain.stock.StockReservationItem;
  * construtores e pelo método {@code apply} de cada entidade.</p>
  */
 final class CatalogPersistenceMapper {
+	/** Impede instanciação de uma classe composta exclusivamente por operações estáticas. */
 	private CatalogPersistenceMapper() {}
 	/**
 	 * Reconstrói uma {@link Category} de domínio a partir da entidade JPA correspondente,

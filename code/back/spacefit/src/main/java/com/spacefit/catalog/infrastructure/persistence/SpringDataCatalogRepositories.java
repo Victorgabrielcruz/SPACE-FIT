@@ -60,7 +60,15 @@ interface SpringDataCategoryRepository extends JpaRepository<CategoryEntity, UUI
 	@Query("select c from CategoryEntity c where (:parentId is null and c.parent is null) or c.parent.id = :parentId")
 	List<CategoryEntity> findSiblings(@Param("parentId") UUID parentId);
 
+	/**
+	 * @param parentId identificador da categoria pai
+	 * @return se existe filha ativa
+	 */
 	boolean existsByParentIdAndActiveTrue(UUID parentId);
+	/**
+	 * @param parentId identificador da categoria pai
+	 * @return se existe alguma filha
+	 */
 	boolean existsByParentId(UUID parentId);
 }
 
@@ -145,7 +153,15 @@ interface SpringDataProductRepository extends JpaRepository<ProductEntity, UUID>
 	@Query("select distinct p from ProductEntity p join p.variants v where v.id in :variantIds")
 	List<ProductEntity> findByVariantIds(@Param("variantIds") Collection<UUID> variantIds);
 
+	/**
+	 * @param categoryId identificador da categoria
+	 * @return se existe produto ativo associado
+	 */
 	boolean existsByCategoryIdAndActiveTrue(UUID categoryId);
+	/**
+	 * @param categoryId identificador da categoria
+	 * @return se existe qualquer produto associado
+	 */
 	boolean existsByCategoryId(UUID categoryId);
 
 	/**
@@ -163,8 +179,14 @@ interface SpringDataProductRepository extends JpaRepository<ProductEntity, UUID>
 			group by p.category.id
 			""")
 	List<CategoryProductCountProjection> countByCategoryIds(@Param("categoryIds") Collection<UUID> categoryIds);
+	/** @return quantidade de produtos ativos */
 	long countByActiveTrue();
+	/** @return quantidade de produtos destacados */
 	long countByFeaturedTrue();
+	/**
+	 * @param createdFrom limite inicial inclusivo
+	 * @return quantidade criada desde o limite
+	 */
 	long countByCreatedAtGreaterThanEqual(Instant createdFrom);
 
 	/**
@@ -220,8 +242,11 @@ interface SpringDataProductRepository extends JpaRepository<ProductEntity, UUID>
 
 /** Projeção com a contagem total e ativa de produtos de uma categoria. */
 interface CategoryProductCountProjection {
+	/** @return identificador da categoria */
 	UUID getCategoryId();
+	/** @return quantidade total de produtos */
 	long getTotal();
+	/** @return quantidade de produtos ativos */
 	long getActive();
 }
 
@@ -230,6 +255,10 @@ interface CategoryProductCountProjection {
  * por variante e bloqueio pessimista para atualização de estoque.
  */
 interface SpringDataStockRepository extends JpaRepository<StockEntity, UUID> {
+	/**
+	 * @param productVariantId identificador da variante
+	 * @return estoque encontrado, ou vazio
+	 */
 	Optional<StockEntity> findByProductVariantId(UUID productVariantId);
 
 	/**
@@ -242,6 +271,10 @@ interface SpringDataStockRepository extends JpaRepository<StockEntity, UUID> {
 	@Query("select s from StockEntity s where s.productVariantId = :variantId")
 	Optional<StockEntity> findByVariantIdForUpdate(@Param("variantId") UUID variantId);
 
+	/**
+	 * @param variantIds identificadores das variantes
+	 * @return estoques correspondentes
+	 */
 	List<StockEntity> findByProductVariantIdIn(Collection<UUID> variantIds);
 
 	/**
@@ -275,11 +308,17 @@ interface SpringDataStockRepository extends JpaRepository<StockEntity, UUID> {
 
 /** Projeção de leitura com o instantâneo de quantidades de um registro de estoque. */
 interface StockSnapshotProjection {
+	/** @return identificador do registro de estoque */
 	UUID getId();
+	/** @return identificador da variante */
 	UUID getProductVariantId();
+	/** @return quantidade física */
 	long getQuantity();
+	/** @return quantidade reservada */
 	long getReservedQuantity();
+	/** @return limite mínimo configurado */
 	long getMinimumStock();
+	/** @return instante da última atualização */
 	Instant getUpdatedAt();
 }
 
@@ -288,6 +327,11 @@ interface StockSnapshotProjection {
  * {@link JpaSpecificationExecutor} para buscas dinâmicas do histórico de movimentações.
  */
 interface SpringDataStockMovementRepository extends JpaRepository<StockMovementEntity, UUID>, JpaSpecificationExecutor<StockMovementEntity> {
+	/**
+	 * @param referenceType tipo da referência externa
+	 * @param referenceId identificador da referência externa
+	 * @return movimentações relacionadas, ordenadas por variante
+	 */
 	List<StockMovementEntity> findByReferenceTypeAndReferenceIdOrderByProductVariantId(String referenceType, UUID referenceId);
 }
 
@@ -296,6 +340,11 @@ interface SpringDataStockMovementRepository extends JpaRepository<StockMovementE
  * consumo/liberação de reservas e carregamento antecipado dos itens reservados.
  */
 interface SpringDataStockReservationRepository extends JpaRepository<StockReservationEntity, UUID> {
+	/**
+	 * @param referenceType tipo da referência externa
+	 * @param referenceId identificador da referência externa
+	 * @return reserva e itens encontrados, ou vazio
+	 */
 	@EntityGraph(attributePaths = "items")
 	Optional<StockReservationEntity> findByReferenceTypeAndReferenceId(String referenceType, UUID referenceId);
 
@@ -327,7 +376,19 @@ interface SpringDataStockReservationRepository extends JpaRepository<StockReserv
  * por variante, código e código de barras.
  */
 interface SpringDataLabelRepository extends JpaRepository<LabelEntity, UUID> {
+	/**
+	 * @param productVariantId identificador da variante
+	 * @return etiqueta encontrada, ou vazio
+	 */
 	Optional<LabelEntity> findByProductVariantId(UUID productVariantId);
+	/**
+	 * @param code código legível
+	 * @return etiqueta encontrada, ou vazio
+	 */
 	Optional<LabelEntity> findByCode(String code);
+	/**
+	 * @param barcode código de barras
+	 * @return etiqueta encontrada, ou vazio
+	 */
 	Optional<LabelEntity> findByBarcode(String barcode);
 }

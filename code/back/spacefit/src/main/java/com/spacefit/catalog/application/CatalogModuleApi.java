@@ -42,6 +42,11 @@ public class CatalogModuleApi implements CatalogQueryApi, CatalogInventoryApi, C
 	private final StockReservationApplicationService inventory;
 	private final CatalogCorrelationScope correlations;
 
+	/**
+	 * @param queries serviço de consulta do catálogo
+	 * @param inventory serviço de reservas e baixas de estoque
+	 * @param correlations escopo técnico de ator e correlação entre módulos
+	 */
 	public CatalogModuleApi(CatalogQueryService queries, StockReservationApplicationService inventory,
 			CatalogCorrelationScope correlations) {
 		this.queries = queries;

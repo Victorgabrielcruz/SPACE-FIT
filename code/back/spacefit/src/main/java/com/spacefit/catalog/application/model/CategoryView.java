@@ -73,12 +73,25 @@ public record CategoryView(UUID id, String name, String description, String imag
 				category.publiclyVisible(), category.createdAt(), category.updatedAt());
 	}
 
+	/**
+	 * Monta recursivamente o caminho público da categoria a partir de seus ancestrais.
+	 *
+	 * @param category categoria cujo caminho será calculado
+	 * @return caminho público hierárquico iniciado por {@code /categoria}
+	 */
 	private static String publicPath(Category category) {
 		String current = slug(category.name(), category.id());
 		return category.parent() == null ? "/categoria/" + current
 				: publicPath(category.parent()) + "/" + current;
 	}
 
+	/**
+	 * Converte um nome em segmento de URL estável e seguro.
+	 *
+	 * @param value nome a normalizar
+	 * @param fallback identificador usado quando o nome não produz caracteres válidos
+	 * @return segmento de URL sem acentos, em minúsculas e separado por hífens
+	 */
 	private static String slug(String value, UUID fallback) {
 		String normalized = Normalizer.normalize(value, Normalizer.Form.NFD)
 				.replaceAll("\\p{M}+", "")

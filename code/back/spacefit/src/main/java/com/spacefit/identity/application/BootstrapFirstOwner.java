@@ -119,36 +119,3 @@ public class BootstrapFirstOwner {
 		return new OwnerBootstrapResult(OwnerBootstrapResult.Status.CREATED, ownerId);
 	}
 }
-		if (!command.enabled()) {
-			return new OwnerBootstrapResult(OwnerBootstrapResult.Status.DISABLED, null);
-		}
-		if (command.email() == null || command.email().isBlank() || command.password() == null
-				|| command.correlationId() == null) {
-			throw new BootstrapConfigurationException("Owner bootstrap requires email, password and correlation id");
-		}
-		if (users.existsActiveOwner()) {
-			return new OwnerBootstrapResult(OwnerBootstrapResult.Status.ALREADY_EXISTS, null);
-		}
-		NormalizedEmail email = NormalizedEmail.of(command.email());
-		if (users.findByEmail(email).isPresent()) {
-			throw new EmailAlreadyRegisteredException();
-		}
-		Role ownerRole = roles.findByCode(RoleCode.OWNER)
-				.orElseThrow(() -> new RoleNotFoundException(RoleCode.OWNER));
-		ownerRole.requireActive();
-		char[] rawPassword = command.password().copy();
-		PasswordHash hash;
-		try {
-			hash = passwordHashing.encode(rawPassword);
-		} finally {
-			Arrays.fill(rawPassword, '\0');
-			command.password().close();
-		}
-		UUID ownerId = uuidGenerator.generate();
-		User owner = User.createManaged(ownerId, email, hash, Set.of(ownerRole), clock.instant());
-		users.save(owner);
-		audit.record(null, AuditAction.OWNER_BOOTSTRAPPED, "USER", ownerId.toString(), command.correlationId(),
-				Map.of("ownerUserId", ownerId.toString()));
-		return new OwnerBootstrapResult(OwnerBootstrapResult.Status.CREATED, ownerId);
-	}
-}

@@ -20,6 +20,7 @@ import java.util.Locale;
  * para as camadas superiores.</p>
  */
 final class CatalogConstraintTranslator {
+	/** Impede instanciação de uma classe composta exclusivamente por operações estáticas. */
 	private CatalogConstraintTranslator() {}
 
 	/**

@@ -46,6 +46,7 @@ public record UpdateProductRequest(
 		this(categoryId, name, description, brand, price, promotionalPrice, List.of());
 	}
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public UpdateProductRequest {
 		tags = tags == null ? List.of() : List.copyOf(tags);
 	}

@@ -42,6 +42,10 @@ public class AdminCategoryController {
 	private final CategoryApplicationService categories;
 	private final CategoryImageUploadService imageUploads;
 
+	/**
+	 * @param categories serviço de aplicação de categorias
+	 * @param imageUploads serviço de validação e armazenamento de imagens de categoria
+	 */
 	public AdminCategoryController(CategoryApplicationService categories,
 			CategoryImageUploadService imageUploads) {
 		this.categories = categories;

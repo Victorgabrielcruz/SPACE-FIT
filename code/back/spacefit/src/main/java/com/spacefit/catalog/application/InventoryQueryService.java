@@ -20,6 +20,7 @@ import java.util.UUID;
 public class InventoryQueryService {
 	private final InventoryQueryRepository inventory;
 
+	/** @param inventory porta de leitura otimizada do inventário */
 	public InventoryQueryService(InventoryQueryRepository inventory) {
 		this.inventory = inventory;
 	}

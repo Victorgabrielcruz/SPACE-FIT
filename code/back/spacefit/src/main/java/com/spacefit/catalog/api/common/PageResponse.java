@@ -18,6 +18,7 @@ import java.util.function.Function;
  */
 public record PageResponse<T>(List<T> content, int page, int size, long totalElements, int totalPages) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public PageResponse {
 		content = List.copyOf(content);
 	}

@@ -14,6 +14,7 @@ import com.spacefit.catalog.domain.DomainValidationException;
  */
 public record PageRequest(int page, int size) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public PageRequest {
 		if (page < 0 || size < 1 || size > 100) {
 			throw new DomainValidationException("Page must be non-negative and size between 1 and 100");

@@ -42,6 +42,11 @@ public class CatalogQueryService {
 	private final StockRepository stocks;
 	private final LabelRepository labels;
 
+	/**
+	 * @param products repositório de produtos
+	 * @param stocks repositório de saldos por variante
+	 * @param labels repositório de etiquetas
+	 */
 	public CatalogQueryService(ProductRepository products, StockRepository stocks, LabelRepository labels) {
 		this.products = products;
 		this.stocks = stocks;

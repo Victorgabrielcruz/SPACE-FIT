@@ -15,6 +15,7 @@ import java.util.UUID;
  * @param deletedAt instante em que a exclusão foi confirmada
  */
 public record ProductDeletedEvent(UUID productId, UUID actorId, UUID correlationId, Instant deletedAt) {
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ProductDeletedEvent {
 		Objects.requireNonNull(productId, "Product id is required");
 		Objects.requireNonNull(actorId, "Actor id is required");

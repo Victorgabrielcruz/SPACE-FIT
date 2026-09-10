@@ -15,6 +15,7 @@ import java.util.UUID;
  */
 public record ProductDeactivatedPayload(UUID productId, long aggregateVersion, Instant deactivatedAt,
 		UUID actorUserId, String reason) {
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ProductDeactivatedPayload {
 		productId = CatalogEventSupport.required(productId, "Product id is required");
 		if (aggregateVersion < 0) throw new IllegalArgumentException("Aggregate version cannot be negative");

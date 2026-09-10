@@ -33,6 +33,7 @@ public class AdminLabelController {
 
 	private final LabelApplicationService labels;
 
+	/** @param labels serviço de aplicação de etiquetas */
 	public AdminLabelController(LabelApplicationService labels) {
 		this.labels = labels;
 	}

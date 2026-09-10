@@ -28,6 +28,7 @@ class NewArrivalsRepositoryAdapter implements NewArrivalsRepository {
 
 	private final SpringDataNewArrivalsRepository products;
 
+	/** @param products repositório Spring Data das projeções de vitrine */
 	NewArrivalsRepositoryAdapter(SpringDataNewArrivalsRepository products) {
 		this.products = products;
 	}
@@ -146,6 +147,7 @@ class NewArrivalsRepositoryAdapter implements NewArrivalsRepository {
 		private final Map<UUID, StorefrontVariantView> variants = new LinkedHashMap<>();
 		private final Map<UUID, StorefrontImageView> images = new LinkedHashMap<>();
 
+		/** @param row primeira linha da projeção, usada para inicializar os dados do produto */
 		private ProductProjectionBuilder(NewArrivalRowProjection row) {
 			id = row.getProductId();
 			categoryId = row.getCategoryId();
@@ -157,6 +159,12 @@ class NewArrivalsRepositoryAdapter implements NewArrivalsRepository {
 			featured = row.getProductFeatured();
 		}
 
+		/**
+		 * Incorpora uma linha da consulta plana ao produto em construção, eliminando
+		 * duplicações produzidas pelos joins de tags, variantes e imagens.
+		 *
+		 * @param row linha projetada a agregar
+		 */
 		private void add(NewArrivalRowProjection row) {
 			if (row.getProductTag() != null) {
 				tags.add(row.getProductTag());
@@ -170,6 +178,11 @@ class NewArrivalsRepositoryAdapter implements NewArrivalsRepository {
 			}
 		}
 
+		/**
+		 * Finaliza a agregação da projeção e cria a visão imutável da vitrine.
+		 *
+		 * @return produto de vitrine montado a partir das linhas agregadas
+		 */
 		private StorefrontProductView build() {
 			return new StorefrontProductView(id, categoryId, name, description, brand, price,
 					promotionalPrice, featured, List.copyOf(tags), List.copyOf(variants.values()),

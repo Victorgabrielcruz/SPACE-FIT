@@ -42,6 +42,10 @@ public class AdminProductController {
 	private final ProductApplicationService products;
 	private final CatalogQueryService queries;
 
+	/**
+	 * @param products serviço de comandos e consultas administrativas de produtos
+	 * @param queries serviço de consultas auxiliares por variante
+	 */
 	public AdminProductController(ProductApplicationService products, CatalogQueryService queries) {
 		this.products = products;
 		this.queries = queries;

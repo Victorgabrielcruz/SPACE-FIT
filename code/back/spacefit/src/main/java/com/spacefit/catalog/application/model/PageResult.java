@@ -17,6 +17,7 @@ import java.util.List;
  */
 public record PageResult<T>(List<T> content, int page, int size, long totalElements) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public PageResult {
 		content = List.copyOf(content);
 	}

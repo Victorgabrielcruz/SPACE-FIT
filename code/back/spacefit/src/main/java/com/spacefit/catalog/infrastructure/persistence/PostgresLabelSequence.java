@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 class PostgresLabelSequence implements LabelSequence {
 	private final EntityManager entityManager;
+	/** @param entityManager contexto JPA usado para consultar a sequence do PostgreSQL */
 	PostgresLabelSequence(EntityManager entityManager) { this.entityManager = entityManager; }
 	/**
 	 * Implementa {@link LabelSequence#nextValue()}, obtendo o próximo valor da sequence nativa

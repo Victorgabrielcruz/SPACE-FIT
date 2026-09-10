@@ -14,6 +14,7 @@ public record CategoryProductCount(long total, long active) {
 	/** Instância representando ausência de produtos (total e ativos iguais a zero). */
 	public static final CategoryProductCount ZERO = new CategoryProductCount(0, 0);
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public CategoryProductCount {
 		if (total < 0 || active < 0 || active > total) {
 			throw new IllegalArgumentException("Invalid category product counts");

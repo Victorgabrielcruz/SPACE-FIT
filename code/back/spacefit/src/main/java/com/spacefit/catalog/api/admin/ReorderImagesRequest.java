@@ -14,6 +14,7 @@ import java.util.UUID;
  */
 public record ReorderImagesRequest(@NotEmpty List<@NotNull UUID> imageIds) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ReorderImagesRequest {
 		imageIds = imageIds == null ? null : List.copyOf(imageIds);
 	}

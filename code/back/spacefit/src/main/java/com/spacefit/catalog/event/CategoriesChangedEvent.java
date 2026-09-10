@@ -13,6 +13,7 @@ import java.util.UUID;
  * @param changedAt instante em que a mudança de categoria foi confirmada
  */
 public record CategoriesChangedEvent(UUID correlationId, Instant changedAt) {
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public CategoriesChangedEvent {
 		Objects.requireNonNull(correlationId, "Correlation id is required");
 		Objects.requireNonNull(changedAt, "Category change timestamp is required");

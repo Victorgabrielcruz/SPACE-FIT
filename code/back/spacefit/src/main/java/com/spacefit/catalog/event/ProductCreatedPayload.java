@@ -19,6 +19,7 @@ import java.util.UUID;
  */
 public record ProductCreatedPayload(UUID productId, UUID categoryId, String name, String brand,
 		boolean active, long aggregateVersion, Instant createdAt) {
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ProductCreatedPayload {
 		productId = CatalogEventSupport.required(productId, "Product id is required");
 		categoryId = CatalogEventSupport.required(categoryId, "Category id is required");

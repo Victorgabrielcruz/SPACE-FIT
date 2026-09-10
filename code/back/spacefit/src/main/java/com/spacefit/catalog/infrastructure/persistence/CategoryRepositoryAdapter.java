@@ -19,6 +19,7 @@ import java.util.UUID;
 @Repository
 class CategoryRepositoryAdapter implements CategoryRepository {
 	private final SpringDataCategoryRepository categories;
+	/** @param categories repositório Spring Data de categorias */
 	CategoryRepositoryAdapter(SpringDataCategoryRepository categories) { this.categories = categories; }
 
 	/**

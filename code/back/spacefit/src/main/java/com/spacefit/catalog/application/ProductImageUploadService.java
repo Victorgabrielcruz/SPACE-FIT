@@ -22,6 +22,11 @@ public class ProductImageUploadService {
 	private final CatalogImageStorage storage;
 	private final long maximumSize;
 
+	/**
+	 * @param products serviço responsável por associar a imagem ao produto
+	 * @param storage armazenamento binário de imagens
+	 * @param maximumSize tamanho máximo permitido, em bytes
+	 */
 	public ProductImageUploadService(ProductApplicationService products, CatalogImageStorage storage,
 			long maximumSize) {
 		this.products = products;

@@ -27,13 +27,22 @@ class StockEntity {
 	/** Controle de bloqueio otimista, usado para detectar modificações concorrentes. */
 	@Version @Column(nullable = false) private long version;
 
+	/** Construtor exigido pelo provedor JPA. */
 	protected StockEntity() {}
+	/** @param stock estoque de domínio usado para inicializar a entidade */
 	StockEntity(Stock stock) { id = stock.id(); apply(stock); }
+	/** @param stock estoque de domínio cujo estado será aplicado */
 	void apply(Stock stock) { productVariantId = stock.productVariantId(); quantity = stock.quantity(); reservedQuantity = stock.reservedQuantity(); minimumStock = stock.minimumStock(); updatedAt = stock.updatedAt(); }
+	/** @return identificador persistido do estoque */
 	UUID id() { return id; }
+	/** @return identificador da variante associada */
 	UUID productVariantId() { return productVariantId; }
+	/** @return quantidade física */
 	long quantity() { return quantity; }
+	/** @return quantidade reservada */
 	long reservedQuantity() { return reservedQuantity; }
+	/** @return limite mínimo configurado */
 	long minimumStock() { return minimumStock; }
+	/** @return instante da última alteração */
 	Instant updatedAt() { return updatedAt; }
 }

@@ -25,6 +25,7 @@ public record ProductActivatedEvent(UUID eventId, String eventType, Instant occu
 	/** Versão atual do esquema deste evento. */
 	public static final int SCHEMA_VERSION = 1;
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ProductActivatedEvent {
 		payload = Objects.requireNonNull(payload, "ProductActivated payload is required");
 		CatalogEventSupport.validate(eventId, eventType, occurredAt, correlationId, aggregateId,

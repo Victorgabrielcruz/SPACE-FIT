@@ -51,10 +51,16 @@ public interface CatalogImageStorage {
 	 * @param content conteúdo binário bruto da imagem
 	 */
 	record StoredImageContent(String contentType, byte[] content) {
+		/** Cria o conteúdo armazenado preservando os bytes por cópia defensiva. */
 		public StoredImageContent {
 			content = content.clone();
 		}
 
+		/**
+		 * Retorna uma cópia defensiva do conteúdo armazenado.
+		 *
+		 * @return bytes da imagem armazenada
+		 */
 		@Override
 		public byte[] content() {
 			return content.clone();

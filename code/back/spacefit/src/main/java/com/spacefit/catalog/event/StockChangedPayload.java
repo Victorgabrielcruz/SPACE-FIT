@@ -26,6 +26,7 @@ public record StockChangedPayload(UUID stockMovementId, UUID productVariantId,
 		String movementType, long quantity, long previousQuantity, long newQuantity,
 		long previousReservedQuantity, long newReservedQuantity, long availableQuantity,
 		long minimumStock, String referenceType, UUID referenceId, Instant changedAt) {
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public StockChangedPayload {
 		stockMovementId = CatalogEventSupport.required(stockMovementId, "Stock movement id is required");
 		productVariantId = CatalogEventSupport.required(productVariantId, "Variant id is required");

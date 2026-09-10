@@ -36,6 +36,10 @@ import java.time.Instant;
 class ProductRepositoryAdapter implements ProductRepository {
 	private final SpringDataProductRepository products;
 	private final SpringDataCategoryRepository categories;
+	/**
+	 * @param products repositório Spring Data de produtos
+	 * @param categories repositório Spring Data de categorias
+	 */
 	ProductRepositoryAdapter(SpringDataProductRepository products, SpringDataCategoryRepository categories) { this.products = products; this.categories = categories; }
 
 	/**

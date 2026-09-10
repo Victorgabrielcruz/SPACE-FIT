@@ -44,6 +44,7 @@ public final class CatalogExceptionHandler {
 	private static final String CORRELATION_HEADER = "X-Correlation-ID";
 	private final Clock clock;
 
+	/** @param clock relógio usado no timestamp das respostas de erro */
 	public CatalogExceptionHandler(Clock clock) {
 		this.clock = clock;
 	}

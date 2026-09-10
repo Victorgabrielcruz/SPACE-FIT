@@ -13,6 +13,7 @@ public enum ProductSortField {
 
 	private final String property;
 
+	/** @param property propriedade persistente usada na ordenação */
 	ProductSortField(String property) {
 		this.property = property;
 	}

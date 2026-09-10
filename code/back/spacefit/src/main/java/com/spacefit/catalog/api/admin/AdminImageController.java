@@ -41,6 +41,10 @@ public class AdminImageController {
 	private final ProductApplicationService products;
 	private final ProductImageUploadService uploads;
 
+	/**
+	 * @param products serviço que gerencia os metadados das imagens do produto
+	 * @param uploads serviço que valida e armazena o arquivo enviado
+	 */
 	public AdminImageController(ProductApplicationService products, ProductImageUploadService uploads) {
 		this.products = products;
 		this.uploads = uploads;

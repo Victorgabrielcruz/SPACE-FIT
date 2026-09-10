@@ -57,6 +57,15 @@ public class ProductApplicationService {
 	private final CatalogSecurityContext security;
 	private final Clock clock;
 
+	/**
+	 * @param products repositório de produtos
+	 * @param categories repositório de categorias
+	 * @param stocks repositório de estoques das variantes
+	 * @param ids gerador de identificadores do catálogo
+	 * @param events publicador de eventos do catálogo
+	 * @param security contexto de autorização e auditoria
+	 * @param clock relógio usado nas mutações
+	 */
 	public ProductApplicationService(ProductRepository products, CategoryRepository categories,
 			StockRepository stocks, CatalogIdGenerator ids, CatalogEventPublisher events,
 			CatalogSecurityContext security, Clock clock) {

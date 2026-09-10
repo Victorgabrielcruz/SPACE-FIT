@@ -40,8 +40,11 @@ class StockReservationEntity {
 	@OneToMany(mappedBy = "reservation", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<StockReservationItemEntity> items = new ArrayList<>();
 
+	/** Construtor exigido pelo provedor JPA. */
 	protected StockReservationEntity() {}
+	/** @param reservation reserva de domínio usada para inicializar a entidade */
 	StockReservationEntity(StockReservation reservation) { id = reservation.id(); apply(reservation); }
+	/** @param reservation reserva de domínio cujo estado será aplicado */
 	void apply(StockReservation reservation) {
 		referenceType = reservation.referenceType(); referenceId = reservation.referenceId(); status = reservation.status();
 		createdAt = reservation.createdAt(); consumedAt = reservation.consumedAt(); releasedAt = reservation.releasedAt();
@@ -50,13 +53,21 @@ class StockReservationEntity {
 					UUID.nameUUIDFromBytes((id + ":" + item.productVariantId()).getBytes(StandardCharsets.UTF_8)), item.productVariantId(), item.quantity())));
 		}
 	}
+	/** @return identificador persistido da reserva */
 	UUID id() { return id; }
+	/** @return tipo da referência externa */
 	String referenceType() { return referenceType; }
+	/** @return identificador da referência externa */
 	UUID referenceId() { return referenceId; }
+	/** @return estado persistido da reserva */
 	StockReservationStatus status() { return status; }
+	/** @return instante de criação */
 	Instant createdAt() { return createdAt; }
+	/** @return instante de consumo, ou {@code null} */
 	Instant consumedAt() { return consumedAt; }
+	/** @return instante de liberação, ou {@code null} */
 	Instant releasedAt() { return releasedAt; }
+	/** @return itens persistidos ordenados pelo identificador da variante */
 	List<StockReservationItemEntity> items() { return items.stream().sorted(Comparator.comparing(item -> item.productVariantId().toString())).toList(); }
 }
 
@@ -72,8 +83,17 @@ class StockReservationItemEntity {
 	@JoinColumn(name = "reservation_id", nullable = false) private StockReservationEntity reservation;
 	@Column(name = "product_variant_id", nullable = false) private UUID productVariantId;
 	@Column(nullable = false) private long quantity;
+	/** Construtor exigido pelo provedor JPA. */
 	protected StockReservationItemEntity() {}
+	/**
+	 * @param reservation reserva proprietária do item
+	 * @param id identificador persistente do item
+	 * @param productVariantId identificador da variante reservada
+	 * @param quantity quantidade reservada
+	 */
 	StockReservationItemEntity(StockReservationEntity reservation, UUID id, UUID productVariantId, long quantity) { this.reservation = reservation; this.id = id; this.productVariantId = productVariantId; this.quantity = quantity; }
+	/** @return identificador da variante reservada */
 	UUID productVariantId() { return productVariantId; }
+	/** @return quantidade reservada */
 	long quantity() { return quantity; }
 }

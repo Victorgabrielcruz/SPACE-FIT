@@ -46,6 +46,14 @@ public class InventoryApplicationService {
 	private final CatalogSecurityContext security;
 	private final Clock clock;
 
+	/**
+	 * @param stocks repositório de saldos
+	 * @param movements repositório do histórico de movimentações
+	 * @param ids gerador de identificadores do catálogo
+	 * @param events publicador de eventos do catálogo
+	 * @param security contexto de autorização e auditoria
+	 * @param clock relógio usado nas mutações
+	 */
 	public InventoryApplicationService(StockRepository stocks, StockMovementRepository movements,
 			CatalogIdGenerator ids, CatalogEventPublisher events, CatalogSecurityContext security, Clock clock) {
 		this.stocks = stocks;

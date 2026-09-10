@@ -21,6 +21,10 @@ import java.util.UUID;
 class StockReservationRepositoryAdapter implements StockReservationRepository {
 	private final SpringDataStockReservationRepository reservations;
 	private final EntityManager entityManager;
+	/**
+	 * @param reservations repositório Spring Data
+	 * @param entityManager contexto JPA usado nas operações em lote
+	 */
 	StockReservationRepositoryAdapter(SpringDataStockReservationRepository reservations, EntityManager entityManager) { this.reservations = reservations; this.entityManager = entityManager; }
 	/**
 	 * Implementa {@link StockReservationRepository#findByIdForUpdate(UUID)}, buscando a reserva

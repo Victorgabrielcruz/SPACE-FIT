@@ -47,6 +47,10 @@ public class AdminStockController {
 	private final InventoryApplicationService inventory;
 	private final InventoryQueryService queries;
 
+	/**
+	 * @param inventory serviço de comandos de estoque
+	 * @param queries serviço de consultas de inventário
+	 */
 	public AdminStockController(InventoryApplicationService inventory, InventoryQueryService queries) {
 		this.inventory = inventory;
 		this.queries = queries;

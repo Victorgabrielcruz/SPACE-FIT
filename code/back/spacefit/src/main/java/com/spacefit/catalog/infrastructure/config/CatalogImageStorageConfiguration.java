@@ -99,6 +99,12 @@ public class CatalogImageStorageConfiguration {
 		return new CategoryImageUploadService(categories, storage, properties.getMaximumSize().toBytes());
 	}
 
+	/**
+	 * Verifica se uma propriedade textual opcional não foi informada.
+	 *
+	 * @param value valor de configuração a verificar
+	 * @return {@code true} para valor nulo, vazio ou composto apenas por espaços
+	 */
 	private static boolean blank(String value) {
 		return value == null || value.isBlank();
 	}

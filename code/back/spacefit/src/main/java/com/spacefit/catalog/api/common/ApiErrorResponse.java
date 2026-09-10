@@ -20,6 +20,7 @@ import java.util.UUID;
 public record ApiErrorResponse(Instant timestamp, int status, String error, String message,
 		String path, UUID correlationId, List<FieldErrorResponse> fieldErrors) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ApiErrorResponse {
 		fieldErrors = List.copyOf(fieldErrors);
 	}

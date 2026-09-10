@@ -22,6 +22,11 @@ public class CategoryImageUploadService {
 	private final CatalogImageStorage storage;
 	private final long maximumSize;
 
+	/**
+	 * @param categories serviço responsável por associar a imagem à categoria
+	 * @param storage armazenamento binário de imagens
+	 * @param maximumSize tamanho máximo permitido, em bytes
+	 */
 	public CategoryImageUploadService(CategoryApplicationService categories,
 			CatalogImageStorage storage, long maximumSize) {
 		this.categories = categories;

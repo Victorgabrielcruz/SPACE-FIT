@@ -70,12 +70,19 @@ interface SpringDataNewArrivalsRepository extends Repository<ProductEntity, UUID
 
 /** Projeção de leitura de uma categoria pública para a vitrine da loja. */
 interface StorefrontCategoryRowProjection {
+	/** @return identificador da categoria */
 	UUID getCategoryId();
+	/** @return nome de exibição da categoria */
 	String getCategoryName();
+	/** @return caminho público da categoria */
 	String getPublicPath();
+	/** @return URL da imagem, ou {@code null} */
 	String getImageUrl();
+	/** @return texto alternativo da imagem, ou {@code null} */
 	String getImageAlt();
+	/** @return identificador da categoria pai, ou {@code null} */
 	UUID getParentId();
+	/** @return posição de ordenação da categoria */
 	Integer getCategoryPosition();
 }
 
@@ -85,24 +92,43 @@ interface StorefrontCategoryRowProjection {
  * adapter em um único {@code StorefrontProductView}.
  */
 interface NewArrivalRowProjection {
+	/** @return identificador do produto */
 	UUID getProductId();
+	/** @return identificador da categoria */
 	UUID getCategoryId();
+	/** @return nome do produto */
 	String getProductName();
+	/** @return descrição do produto, ou {@code null} */
 	String getProductDescription();
+	/** @return marca do produto, ou {@code null} */
 	String getProductBrand();
+	/** @return preço regular do produto */
 	BigDecimal getProductPrice();
+	/** @return preço promocional, ou {@code null} */
 	BigDecimal getPromotionalPrice();
+	/** @return se o produto está destacado */
 	boolean getProductFeatured();
+	/** @return tag da linha, ou {@code null} */
 	String getProductTag();
+	/** @return identificador da variante */
 	UUID getVariantId();
+	/** @return SKU da variante */
 	String getVariantSku();
+	/** @return cor da variante */
 	String getVariantColor();
+	/** @return tamanho da variante */
 	String getVariantSize();
+	/** @return código de barras da variante, ou {@code null} */
 	String getVariantBarcode();
+	/** @return preço efetivo da variante */
 	BigDecimal getVariantPrice();
+	/** @return identificador da imagem, ou {@code null} */
 	UUID getImageId();
+	/** @return URL da imagem, ou {@code null} */
 	String getImageUrl();
+	/** @return posição da imagem, ou {@code null} */
 	Integer getImagePosition();
+	/** @return se a imagem é principal, ou {@code null} */
 	Boolean getImagePrimary();
 }
 
@@ -113,6 +139,7 @@ interface NewArrivalRowProjection {
  * vendáveis (produto ativo com ao menos uma variante ativa com estoque disponível).
  */
 final class NewArrivalsSql {
+	/** Impede instanciação do agrupador de constantes SQL. */
 	private NewArrivalsSql() {}
 
 	/** Busca produtos vendáveis publicados dentro de uma janela de datas, mais recentes primeiro. */

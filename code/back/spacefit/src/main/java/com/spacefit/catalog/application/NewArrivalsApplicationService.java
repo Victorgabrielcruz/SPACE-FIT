@@ -33,6 +33,7 @@ public class NewArrivalsApplicationService implements CatalogStorefrontApi {
 
 	private final NewArrivalsRepository products;
 
+	/** @param products porta de consulta otimizada dos produtos novos e vendáveis */
 	public NewArrivalsApplicationService(NewArrivalsRepository products) {
 		this.products = products;
 	}

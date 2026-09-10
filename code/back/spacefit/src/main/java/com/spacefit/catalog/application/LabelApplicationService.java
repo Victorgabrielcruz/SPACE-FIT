@@ -34,6 +34,13 @@ public class LabelApplicationService {
 	private final CatalogIdGenerator ids;
 	private final Clock clock;
 
+	/**
+	 * @param labels repositório de etiquetas
+	 * @param products repositório de produtos e variantes
+	 * @param sequence gerador sequencial de códigos de etiqueta
+	 * @param ids gerador de identificadores do catálogo
+	 * @param clock relógio usado na criação das etiquetas
+	 */
 	public LabelApplicationService(LabelRepository labels, ProductRepository products,
 			LabelSequence sequence, CatalogIdGenerator ids, Clock clock) {
 		this.labels = labels;

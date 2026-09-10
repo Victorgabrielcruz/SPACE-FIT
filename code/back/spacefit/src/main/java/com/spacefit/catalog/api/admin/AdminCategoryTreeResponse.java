@@ -16,6 +16,7 @@ import java.util.UUID;
 public record AdminCategoryTreeResponse(UUID id, String name, boolean active,
 		List<AdminCategoryTreeResponse> children) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public AdminCategoryTreeResponse {
 		children = List.copyOf(children);
 	}

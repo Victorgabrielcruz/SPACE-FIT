@@ -16,6 +16,7 @@ import java.util.UUID;
 @Repository
 class LabelRepositoryAdapter implements LabelRepository {
 	private final SpringDataLabelRepository labels;
+	/** @param labels repositório Spring Data de etiquetas */
 	LabelRepositoryAdapter(SpringDataLabelRepository labels) { this.labels = labels; }
 	/**
 	 * Implementa {@link LabelRepository#findById(UUID)}.

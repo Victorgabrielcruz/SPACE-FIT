@@ -23,6 +23,7 @@ public class CatalogImageContentController {
 
 	private final ProductImageUploadService uploads;
 
+	/** @param uploads serviço que recupera o conteúdo binário das imagens */
 	public CatalogImageContentController(ProductImageUploadService uploads) {
 		this.uploads = uploads;
 	}

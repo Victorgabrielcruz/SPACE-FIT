@@ -14,10 +14,16 @@ package com.spacefit.catalog.application.model;
  */
 public record CategoryImageUploadCommand(String contentType, byte[] content, String imageAlt) {
 
+	/** Cria o comando preservando o conteúdo binário por cópia defensiva. */
 	public CategoryImageUploadCommand {
 		content = content == null ? null : content.clone();
 	}
 
+	/**
+	 * Retorna uma cópia defensiva do conteúdo da imagem.
+	 *
+	 * @return bytes da imagem, ou {@code null} quando nenhum conteúdo foi informado
+	 */
 	@Override
 	public byte[] content() {
 		return content == null ? null : content.clone();

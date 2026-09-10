@@ -40,6 +40,12 @@ public class PublicCatalogController {
 	private final CatalogStorefrontApi storefront;
 	private final Clock clock;
 
+	/**
+	 * @param categories serviço de leitura de categorias
+	 * @param products serviço de leitura de produtos
+	 * @param storefront API de vitrine e lançamentos
+	 * @param clock relógio usado para delimitar consultas temporais
+	 */
 	public PublicCatalogController(CategoryApplicationService categories, ProductApplicationService products,
 			CatalogStorefrontApi storefront, Clock clock) {
 		this.categories = categories;

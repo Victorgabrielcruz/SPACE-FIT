@@ -27,6 +27,7 @@ public record ReservationView(UUID id, String referenceType, UUID referenceId,
 		StockReservationStatus status, Instant createdAt, Instant consumedAt, Instant releasedAt,
 		List<StockItemInput> items) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ReservationView {
 		items = List.copyOf(items);
 	}

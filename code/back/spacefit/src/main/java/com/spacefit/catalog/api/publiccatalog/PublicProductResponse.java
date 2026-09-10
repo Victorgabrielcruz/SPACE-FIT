@@ -28,6 +28,7 @@ public record PublicProductResponse(UUID id, UUID categoryId, String name, Strin
 		String brand, BigDecimal price, BigDecimal promotionalPrice, boolean featured,
 		List<String> tags, List<PublicVariantResponse> variants, List<PublicImageResponse> images) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public PublicProductResponse {
 		variants = List.copyOf(variants);
 		images = List.copyOf(images);

@@ -17,6 +17,7 @@ import java.util.List;
 public record NewArrivalsResponse(String title, NewArrivalsSelectionWindow selectionWindow,
 		List<PublicProductResponse> products) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public NewArrivalsResponse {
 		products = List.copyOf(products);
 	}

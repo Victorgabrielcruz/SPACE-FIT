@@ -25,6 +25,7 @@ import java.util.UUID;
 @Repository
 class StockMovementRepositoryAdapter implements StockMovementRepository {
 	private final SpringDataStockMovementRepository movements;
+	/** @param movements repositório Spring Data do ledger de estoque */
 	StockMovementRepositoryAdapter(SpringDataStockMovementRepository movements) { this.movements = movements; }
 
 	/**

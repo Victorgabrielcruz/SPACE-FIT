@@ -19,6 +19,7 @@ import java.math.BigDecimal;
 public record CatalogSummaryView(long totalProducts, long activeProducts, long featuredProducts,
 		long totalVariants, BigDecimal averagePrice, long newThisMonth) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public CatalogSummaryView {
 		averagePrice = averagePrice == null ? BigDecimal.ZERO : averagePrice;
 	}

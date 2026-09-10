@@ -47,6 +47,7 @@ class InventoryQueryRepositoryAdapter implements InventoryQueryRepository {
 
 	private final NamedParameterJdbcTemplate jdbc;
 
+	/** @param jdbc executor JDBC nomeado usado pelas projeções de inventário */
 	InventoryQueryRepositoryAdapter(NamedParameterJdbcTemplate jdbc) {
 		this.jdbc = jdbc;
 	}

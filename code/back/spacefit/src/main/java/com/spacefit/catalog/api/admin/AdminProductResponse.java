@@ -32,6 +32,7 @@ public record AdminProductResponse(UUID id, UUID categoryId, String name, String
 		Instant createdAt, Instant updatedAt, long version, List<AdminVariantResponse> variants,
 		List<AdminImageResponse> images) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public AdminProductResponse {
 		variants = List.copyOf(variants);
 		images = List.copyOf(images);

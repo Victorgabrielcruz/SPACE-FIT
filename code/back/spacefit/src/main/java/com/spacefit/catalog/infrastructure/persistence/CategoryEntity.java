@@ -38,13 +38,22 @@ class CategoryEntity {
 	@Column(name = "created_at", nullable = false, updatable = false) private Instant createdAt;
 	@Column(name = "updated_at", nullable = false) private Instant updatedAt;
 
+	/** Construtor exigido pelo provedor JPA. */
 	protected CategoryEntity() {}
 
+	/**
+	 * @param category categoria de domínio usada para inicializar a entidade
+	 * @param parent entidade persistente da categoria pai, ou {@code null}
+	 */
 	CategoryEntity(Category category, CategoryEntity parent) {
 		this.id = category.id();
 		apply(category, parent);
 	}
 
+	/**
+	 * @param category categoria de domínio cujo estado será aplicado
+	 * @param parent entidade persistente da categoria pai, ou {@code null}
+	 */
 	void apply(Category category, CategoryEntity parent) {
 		name = category.name();
 		normalizedName = category.normalizedName();
@@ -58,15 +67,26 @@ class CategoryEntity {
 		updatedAt = category.updatedAt();
 	}
 
+	/** @return identificador da categoria */
 	UUID id() { return id; }
+	/** @return nome da categoria */
 	String name() { return name; }
+	/** @return descrição, ou {@code null} */
 	String description() { return description; }
+	/** @return URL da imagem, ou {@code null} */
 	String imageUrl() { return imageUrl; }
+	/** @return texto alternativo da imagem, ou {@code null} */
 	String imageAlt() { return imageAlt; }
+	/** @return categoria pai persistente, ou {@code null} */
 	CategoryEntity parent() { return parent; }
+	/** @return identificador da categoria pai, ou {@code null} */
 	UUID parentId() { return parent == null ? null : parent.id; }
+	/** @return posição entre categorias irmãs */
 	int position() { return position; }
+	/** @return se a categoria está ativa */
 	boolean active() { return active; }
+	/** @return instante de criação */
 	Instant createdAt() { return createdAt; }
+	/** @return instante da última alteração */
 	Instant updatedAt() { return updatedAt; }
 }

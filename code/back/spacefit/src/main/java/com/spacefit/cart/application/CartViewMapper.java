@@ -13,13 +13,22 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+/** Converte o agregado e as cotações atuais em um modelo de leitura do carrinho. */
 final class CartViewMapper {
 
 	private static final String CURRENCY = "BRL";
 
+	/** Impede instanciação de utilitário estático. */
 	private CartViewMapper() {
 	}
 
+	/**
+	 * Enriquece todos os itens e calcula totais monetários em BRL.
+	 *
+	 * @param cart agregado a apresentar
+	 * @param quotes cotações indexadas por variante
+	 * @return visão completa do carrinho
+	 */
 	static CartView toView(Cart cart, Map<UUID, CatalogQuote> quotes) {
 		BigDecimal subtotal = new BigDecimal("0.00");
 		List<CartItemView> items = new ArrayList<>();
@@ -40,6 +49,7 @@ final class CartViewMapper {
 				CURRENCY, cart.updatedAt(), cart.version());
 	}
 
+	/** Exige preço não negativo com no máximo duas casas decimais. */
 	private static BigDecimal normalizedPrice(BigDecimal price) {
 		if (price == null || price.signum() < 0) {
 			throw new CatalogQuoteMismatchException("Catalog unit price must be non-negative");

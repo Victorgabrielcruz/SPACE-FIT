@@ -40,6 +40,7 @@ public record CreateProductCommand(UUID categoryId, String name, String descript
 		this(categoryId, name, description, brand, price, promotionalPrice, List.of(), variants);
 	}
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public CreateProductCommand {
 		variants = variants == null ? null : List.copyOf(variants);
 		tags = tags == null ? List.of() : List.copyOf(tags);

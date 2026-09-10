@@ -55,6 +55,14 @@ public class StockReservationApplicationService {
 	private final CatalogEventPublisher events;
 	private final Clock clock;
 
+	/**
+	 * @param reservations repositório de reservas
+	 * @param stocks repositório de saldos de estoque
+	 * @param movements repositório do histórico de movimentações
+	 * @param ids gerador de identificadores do catálogo
+	 * @param events publicador de eventos do catálogo
+	 * @param clock relógio usado para registrar instantes consistentes
+	 */
 	public StockReservationApplicationService(StockReservationRepository reservations,
 			StockRepository stocks, StockMovementRepository movements,
 			CatalogIdGenerator ids, CatalogEventPublisher events, Clock clock) {

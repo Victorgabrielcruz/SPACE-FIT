@@ -60,6 +60,7 @@ public record ProductView(UUID id, UUID categoryId, String name, String descript
 				featured, createdAt, updatedAt, version, variants, images);
 	}
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public ProductView {
 		variants = List.copyOf(variants);
 		images = List.copyOf(images);

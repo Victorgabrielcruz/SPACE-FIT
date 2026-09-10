@@ -51,15 +51,16 @@
     bottom: -76px;
   }
   .sf-hero {
-    min-height: 680px;
+    min-height: calc(100vh - 100px);
+    min-height: calc(100svh - 100px);
   }
   .sf-hero-overlay {
     background: linear-gradient(0deg, rgba(10, 26, 43, 0.82), rgba(10, 26, 43, 0.08) 78%);
   }
   .sf-hero-content {
-    padding-top: 260px;
+    padding-top: clamp(96px, 18vh, 150px);
     padding-bottom: 30px;
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
   .sf-hero h1 {
     font-size: 56px;
@@ -74,6 +75,7 @@
     margin-top: 38px;
     justify-content: space-between;
     gap: 12px;
+    transform: none;
   }
   .sf-hero-values dt {
     font-size: 20px;

@@ -25,6 +25,7 @@ public record StockReleasedEvent(UUID eventId, String eventType, Instant occurre
 	/** Versão atual do esquema deste evento. */
 	public static final int SCHEMA_VERSION = 1;
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public StockReleasedEvent {
 		payload = Objects.requireNonNull(payload, "StockReleased payload is required");
 		CatalogEventSupport.validate(eventId, eventType, occurredAt, correlationId, aggregateId,

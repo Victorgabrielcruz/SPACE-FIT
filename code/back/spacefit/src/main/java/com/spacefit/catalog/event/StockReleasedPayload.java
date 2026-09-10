@@ -18,6 +18,7 @@ import java.util.UUID;
  */
 public record StockReleasedPayload(UUID reservationId, String referenceType, UUID referenceId,
 		List<StockReservationItemPayload> items, Instant releasedAt, String reasonCode) {
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public StockReleasedPayload {
 		reservationId = CatalogEventSupport.required(reservationId, "Reservation id is required");
 		referenceType = Objects.requireNonNull(referenceType, "Reference type is required");

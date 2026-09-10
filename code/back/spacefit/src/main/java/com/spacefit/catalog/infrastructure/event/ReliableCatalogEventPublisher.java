@@ -62,6 +62,14 @@ class ReliableCatalogEventPublisher implements CatalogEventPublisher {
 	private final CurrentActor currentActor;
 	private final CatalogCorrelationScope catalogCorrelations;
 
+	/**
+	 * @param messages publicador confiável de mensagens externas
+	 * @param springEvents publicador de eventos internos do Spring
+	 * @param eventIds gerador de identificadores de evento
+	 * @param correlations resolvedor de correlação da requisição
+	 * @param catalogCorrelations escopo de correlação das chamadas entre módulos
+	 * @param security contexto que fornece o ator autenticado
+	 */
 	ReliableCatalogEventPublisher(BusinessMessagePublisher messages,
 			ApplicationEventPublisher springEvents, CatalogEventIdGenerator eventIds,
 			CorrelationContext correlations, CurrentActor currentActor,
@@ -224,6 +232,7 @@ class ReliableCatalogEventPublisher implements CatalogEventPublisher {
 		if (TransactionSynchronizationManager.isActualTransactionActive()
 				&& TransactionSynchronizationManager.isSynchronizationActive()) {
 			TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+				/** {@inheritDoc} */
 				@Override
 				public void afterCommit() {
 					springEvents.publishEvent(event);
@@ -261,6 +270,7 @@ class ReliableCatalogEventPublisher implements CatalogEventPublisher {
 			UUID generated = eventIds.generate();
 			TransactionSynchronizationManager.bindResource(FALLBACK_CORRELATION_RESOURCE, generated);
 			TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+				/** {@inheritDoc} */
 				@Override
 				public void afterCompletion(int status) {
 					TransactionSynchronizationManager.unbindResourceIfPossible(FALLBACK_CORRELATION_RESOURCE);

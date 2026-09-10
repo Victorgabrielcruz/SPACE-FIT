@@ -17,6 +17,7 @@ import java.util.UUID;
  */
 public record CategoryTreeView(UUID id, String name, boolean active, List<CategoryTreeView> children) {
 
+	/** Valida e normaliza os componentes recebidos pelo construtor canônico. */
 	public CategoryTreeView {
 		children = List.copyOf(children);
 	}
