@@ -55,6 +55,10 @@ public enum AuditAction {
 	STOREFRONT_MUSA_FIT_PUBLISHED(Set.of("status")),
 	/** Arquivamento de conteúdo da seção "Musa Fit" da vitrine. */
 	STOREFRONT_MUSA_FIT_ARCHIVED(Set.of("status")),
+	/** Desarquivamento de conteúdo da seção "Musa Fit" para novo rascunho. */
+	STOREFRONT_MUSA_FIT_UNARCHIVED(Set.of("status")),
+	/** Exclusão definitiva de conteúdo da seção "Musa Fit". */
+	STOREFRONT_MUSA_FIT_DELETED(Set.of("status")),
 	/** Reordenação dos itens da seção "Musa Fit" da vitrine. */
 	STOREFRONT_MUSA_FIT_REORDERED(Set.of("itemCount")),
 	/** Upload de uma nova mídia (imagem) para a vitrine. */

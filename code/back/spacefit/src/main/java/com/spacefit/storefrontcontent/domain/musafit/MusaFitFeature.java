@@ -18,6 +18,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
+/** Representa {@code MusaFitFeature} e concentra as regras de negócio relacionadas no módulo de conteúdo da vitrine. */
 public final class MusaFitFeature {
 
 	private final UUID id;
@@ -40,6 +41,7 @@ public final class MusaFitFeature {
 	private final UUID createdBy;
 	private UUID updatedBy;
 
+	/** Inicializa {@code MusaFitFeature} e valida as invariantes necessárias. */
 	private MusaFitFeature(UUID id, String internalName, String name, String subtitle, String quote,
 			UUID desktopMediaId, UUID mobileMediaId, String imageAlt, boolean decorativeImage,
 			FocalPoint focalPoint, ContentLink link, int position, PublicationStatus status,
@@ -64,6 +66,7 @@ public final class MusaFitFeature {
 		}
 	}
 
+	/** Cria uma nova instância válida para iniciar seu ciclo de vida. */
 	public static MusaFitFeature create(UUID id, String internalName, String name, String subtitle,
 			String quote, UUID desktopMediaId, UUID mobileMediaId, String imageAlt,
 			boolean decorativeImage, FocalPoint focalPoint, ContentLink link, int position,
@@ -73,6 +76,7 @@ public final class MusaFitFeature {
 				PublicationStatus.DRAFT, PublicationWindow.unbounded(), 0, now, now, actorId, actorId);
 	}
 
+	/** Reconstrói uma instância previamente persistida, reaplicando suas invariantes. */
 	public static MusaFitFeature restore(UUID id, String internalName, String name, String subtitle,
 			String quote, UUID desktopMediaId, UUID mobileMediaId, String imageAlt,
 			boolean decorativeImage, FocalPoint focalPoint, ContentLink link, int position,
@@ -84,6 +88,7 @@ public final class MusaFitFeature {
 				createdAt, updatedAt, createdBy, updatedBy);
 	}
 
+	/** Atualiza o estado da entidade após validar as regras de mutação. */
 	public void update(String internalName, String name, String subtitle, String quote,
 			UUID desktopMediaId, UUID mobileMediaId, String imageAlt, boolean decorativeImage,
 			FocalPoint focalPoint, ContentLink link, int position, UUID actorId, Instant now) {
@@ -94,6 +99,7 @@ public final class MusaFitFeature {
 		touch(actorId, now);
 	}
 
+	/** Altera a posição do item preservando as invariantes de ordenação. */
 	public void reorder(int position, UUID actorId, Instant now) {
 		requireNotArchived();
 		int candidate = requirePosition(position);
@@ -104,6 +110,7 @@ public final class MusaFitFeature {
 		}
 	}
 
+	/** Publica o conteúdo na janela informada, quando a transição de estado é válida. */
 	public void publish(Instant publishedFrom, Instant publishedUntil, UUID actorId, Instant now) {
 		if (status != PublicationStatus.DRAFT) {
 			throw new ContentPublicationStateException("Only a draft Musa Fit feature can be published");
@@ -114,6 +121,7 @@ public final class MusaFitFeature {
 		touch(actorId, now);
 	}
 
+	/** Arquiva o conteúdo e informa se ocorreu uma mudança efetiva de estado. */
 	public boolean archive(UUID actorId, Instant now) {
 		if (status == PublicationStatus.ARCHIVED) {
 			return false;
@@ -127,20 +135,36 @@ public final class MusaFitFeature {
 		return true;
 	}
 
+	/** Retorna um item arquivado ao estado de rascunho em uma posição ativa livre. */
+	public void unarchive(int position, UUID actorId, Instant now) {
+		if (status != PublicationStatus.ARCHIVED) {
+			throw new ContentPublicationStateException("Only an archived Musa Fit feature can be unarchived");
+		}
+		requireMutation(actorId, now);
+		this.position = requirePosition(position);
+		status = PublicationStatus.DRAFT;
+		publicationWindow = PublicationWindow.unbounded();
+		touch(actorId, now);
+	}
+
+	/** Indica se o conteúdo está efetivamente publicado no instante de referência. */
 	public boolean effectivelyPublishedAt(Instant instant) {
 		return status == PublicationStatus.PUBLISHED && publicationWindow.includes(instant);
 	}
 
+	/** Indica se o conteúdo está efetivamente publicado no instante de referência. */
 	public boolean effectivelyPublished(Clock clock) {
 		return status == PublicationStatus.PUBLISHED && publicationWindow.includes(clock);
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	public void requireDeletable() {
-		if (status != PublicationStatus.DRAFT) {
-			throw new ContentPublicationStateException("A Musa Fit feature with publication history cannot be deleted");
+		if (status == PublicationStatus.PUBLISHED) {
+			throw new ContentPublicationStateException("A published Musa Fit feature must be archived before deletion");
 		}
 	}
 
+	/** Seleciona e ordena os itens efetivamente públicos de maneira determinística. */
 	public static List<MusaFitFeature> publicOrder(Collection<MusaFitFeature> features, Instant referenceTime,
 			int limit) {
 		Objects.requireNonNull(features, "Musa Fit features are required");
@@ -154,11 +178,13 @@ public final class MusaFitFeature {
 				.limit(limit).toList();
 	}
 
+	/** Seleciona e ordena os itens efetivamente públicos de maneira determinística. */
 	public static List<MusaFitFeature> publicOrder(Collection<MusaFitFeature> features, Clock clock, int limit) {
 		return publicOrder(features,
 				Objects.requireNonNull(clock, "Musa Fit selection clock is required").instant(), limit);
 	}
 
+	/** Valida as invariantes da operação e rejeita dados inconsistentes. */
 	public static void validateActivePositions(Collection<MusaFitFeature> features) {
 		Objects.requireNonNull(features, "Musa Fit features are required");
 		Set<Integer> activePositions = new HashSet<>();
@@ -172,6 +198,7 @@ public final class MusaFitFeature {
 		}
 	}
 
+	/** Valida e aplica os dados editoriais ao estado atual. */
 	private void setEditorialContent(String internalName, String name, String subtitle, String quote,
 			UUID desktopMediaId, UUID mobileMediaId, String imageAlt, boolean decorativeImage,
 			FocalPoint focalPoint, ContentLink link, int position) {
@@ -198,6 +225,7 @@ public final class MusaFitFeature {
 		this.position = candidatePosition;
 	}
 
+	/** Valida as invariantes da operação e rejeita dados inconsistentes. */
 	private static String validateImageAlt(String imageAlt, boolean decorativeImage) {
 		String normalized = TextValues.optional(imageAlt, 180, "Musa Fit image alt text");
 		if (decorativeImage && normalized != null) {
@@ -209,6 +237,7 @@ public final class MusaFitFeature {
 		return normalized;
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	private static int requirePosition(int position) {
 		if (position < 0) {
 			throw new DomainValidationException("Musa Fit position cannot be negative");
@@ -216,12 +245,14 @@ public final class MusaFitFeature {
 		return position;
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	private void requireNotArchived() {
 		if (status == PublicationStatus.ARCHIVED) {
 			throw new ContentPublicationStateException("An archived Musa Fit feature cannot be changed or reactivated");
 		}
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	private void requireMutation(UUID actorId, Instant now) {
 		Objects.requireNonNull(actorId, "Musa Fit actor id is required");
 		Objects.requireNonNull(now, "Current timestamp is required");
@@ -230,30 +261,52 @@ public final class MusaFitFeature {
 		}
 	}
 
+	/** Executa a operação de domínio {@code touch} preservando as invariantes do agregado. */
 	private void touch(UUID actorId, Instant now) {
 		updatedBy = actorId;
 		updatedAt = now;
 	}
 
+	/** Retorna o valor de {@code id}. */
 	public UUID id() { return id; }
+	/** Retorna o valor de {@code internalName}. */
 	public String internalName() { return internalName; }
+	/** Retorna o valor de {@code name}. */
 	public String name() { return name; }
+	/** Retorna o valor de {@code subtitle}. */
 	public String subtitle() { return subtitle; }
+	/** Retorna o valor de {@code quote}. */
 	public String quote() { return quote; }
+	/** Retorna o valor de {@code desktopMediaId}. */
 	public UUID desktopMediaId() { return desktopMediaId; }
+	/** Retorna o valor de {@code mobileMediaId}. */
 	public UUID mobileMediaId() { return mobileMediaId; }
+	/** Retorna a mídia mobile ou, quando ausente, a mídia desktop usada como fallback. */
 	public UUID effectiveMobileMediaId() { return mobileMediaId == null ? desktopMediaId : mobileMediaId; }
+	/** Retorna o valor de {@code imageAlt}. */
 	public String imageAlt() { return imageAlt; }
+	/** Retorna o valor de {@code decorativeImage}. */
 	public boolean decorativeImage() { return decorativeImage; }
+	/** Retorna o valor de {@code focalPoint}. */
 	public FocalPoint focalPoint() { return focalPoint; }
+	/** Retorna o valor de {@code link}. */
 	public ContentLink link() { return link; }
+	/** Retorna o valor de {@code position}. */
 	public int position() { return position; }
+	/** Retorna o valor de {@code status}. */
 	public PublicationStatus status() { return status; }
+	/** Publica o conteúdo na janela informada, quando a transição de estado é válida. */
 	public Instant publishedFrom() { return publicationWindow.from(); }
+	/** Publica o conteúdo na janela informada, quando a transição de estado é válida. */
 	public Instant publishedUntil() { return publicationWindow.until(); }
+	/** Retorna o valor de {@code version}. */
 	public long version() { return version; }
+	/** Retorna o instante de criação. */
 	public Instant createdAt() { return createdAt; }
+	/** Retorna o instante da última atualização. */
 	public Instant updatedAt() { return updatedAt; }
+	/** Cria uma nova instância válida para iniciar seu ciclo de vida. */
 	public UUID createdBy() { return createdBy; }
+	/** Retorna o ator responsável pela última atualização. */
 	public UUID updatedBy() { return updatedBy; }
 }

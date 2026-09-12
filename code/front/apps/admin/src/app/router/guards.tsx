@@ -13,7 +13,7 @@ export function RequireSession() {
         <DataState
           kind="loading"
           title="Verificando sessão"
-          description="Conectando ao ambiente seguro da SPACE FIT."
+          description="Conectando ao ambiente seguro da OUSE FLOW."
         />
       </main>
     );

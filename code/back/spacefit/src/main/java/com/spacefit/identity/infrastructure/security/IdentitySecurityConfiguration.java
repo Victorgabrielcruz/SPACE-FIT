@@ -102,6 +102,7 @@ public class IdentitySecurityConfiguration {
 						.requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/auth/registrations/*").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
+						.requestMatchers(HttpMethod.POST, "/api/v1/newsletter/subscriptions").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/catalog/**", "/api/v1/categories/**",
 								"/api/v1/products/**", "/api/v1/storefront/home",
 								"/api/v1/storefront-content/media/*/content").permitAll()

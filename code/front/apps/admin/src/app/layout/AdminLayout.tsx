@@ -3,7 +3,7 @@ import { IconButton } from '@space-fit/ui';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AppErrorBoundary } from '../../components/AppErrorBoundary';
-import { SPACE_FIT_LOGO_URL } from '../../assets/brand';
+import { OUSE_FLOW_LOGO_URL } from '../../assets/brand';
 import { useAuth } from '../providers/AuthProvider';
 import { NotificationPopover } from './NotificationPopover';
 import { HelpPopover } from './HelpPopover';
@@ -93,7 +93,7 @@ export function AdminLayout() {
         aria-label="Navegação administrativa"
       >
         <div className="sf-brand">
-          <img src={SPACE_FIT_LOGO_URL} alt="SPACE FIT" />
+          <img src={OUSE_FLOW_LOGO_URL} alt="OUSE FLOW" />
           <small>{catalogContext ? 'BOUTIQUE BACKOFFICE' : storefrontContext ? 'EDITORIAL COMMERCE' : 'BACKOFFICE LUXO'}</small>
         </div>
         <nav>
@@ -155,7 +155,7 @@ export function AdminLayout() {
             </span>
           </IconButton>
           <div className="sf-crumb">
-            <strong>{catalogContext || stockContext ? 'Administração' : 'Space Fit'}</strong>
+            <strong>{catalogContext || stockContext ? 'Administração' : 'OUSE FLOW'}</strong>
             <span>›</span>{stockContext ? 'Estoque' : catalogContext ? 'Catálogo' : 'Administração'}
           </div>
           <button className="sf-global-search">

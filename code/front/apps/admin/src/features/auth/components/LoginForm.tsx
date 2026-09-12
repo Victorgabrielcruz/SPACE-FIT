@@ -40,7 +40,7 @@ export function LoginForm({
             type="email"
             inputMode="email"
             autoComplete="username"
-            placeholder="gestao@spacefit.com.br"
+            placeholder="gestao@exemplo.com"
             value={email}
             onChange={(event) => onEmailChange(event.target.value)}
             disabled={isSubmitting}

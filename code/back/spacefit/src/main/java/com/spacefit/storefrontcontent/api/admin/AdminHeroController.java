@@ -18,13 +18,16 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.UUID;
 
+/** Expõe os endpoints HTTP de {@code AdminHeroController} e traduz o contrato REST para casos de uso da aplicação. */
 @RestController
 @RequestMapping("/api/v1/admin/storefront-content/heroes")
 public class AdminHeroController {
 
 	private final HeroApplicationService heroes;
+	/** Cria o controller e injeta os casos de uso necessários para atender suas rotas. */
 	public AdminHeroController(HeroApplicationService heroes) { this.heroes = heroes; }
 
+	/** Lista os recursos administrativos disponíveis. */
 	@GetMapping
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_READ')")
 	public ResponseEntity<List<HeroAdminResponse>> list() {
@@ -32,6 +35,7 @@ public class AdminHeroController {
 				.body(heroes.list().stream().map(HeroAdminResponse::from).toList());
 	}
 
+	/** Retorna o recurso administrativo solicitado. */
 	@GetMapping("/{heroId}")
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_READ')")
 	public ResponseEntity<HeroAdminResponse> get(@PathVariable UUID heroId) {
@@ -39,6 +43,7 @@ public class AdminHeroController {
 				.body(HeroAdminResponse.from(heroes.get(heroId)));
 	}
 
+	/** Valida a requisição e cria um novo rascunho editorial. */
 	@PostMapping
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_MANAGE')")
 	public ResponseEntity<HeroAdminResponse> create(@Valid @RequestBody CreateHeroRequest request) {
@@ -46,6 +51,7 @@ public class AdminHeroController {
 				.body(HeroAdminResponse.from(heroes.createDraft(request.toCommand())));
 	}
 
+	/** Valida a requisição e atualiza o rascunho com controle de versão. */
 	@PutMapping("/{heroId}")
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_MANAGE')")
 	public ResponseEntity<HeroAdminResponse> update(@PathVariable UUID heroId,
@@ -55,6 +61,7 @@ public class AdminHeroController {
 						heroes.updateDraft(heroId, request.expectedVersion(), request.toCommand())));
 	}
 
+	/** Publica o recurso na janela informada, exigindo permissão específica. */
 	@PatchMapping("/{heroId}/publish")
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_PUBLISH')")
 	public ResponseEntity<HeroAdminResponse> publish(@PathVariable UUID heroId,
@@ -63,6 +70,7 @@ public class AdminHeroController {
 				.body(HeroAdminResponse.from(heroes.publish(heroId, request.toCommand())));
 	}
 
+	/** Arquiva o recurso com controle otimista de concorrência. */
 	@PatchMapping("/{heroId}/archive")
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_PUBLISH')")
 	public ResponseEntity<HeroAdminResponse> archive(@PathVariable UUID heroId,

@@ -1,6 +1,6 @@
 import type { StorefrontFeaturedCategoryResponse } from '@space-fit/contracts';
-import { type FormEvent, useState } from 'react';
-import logo from '../../assets/images/logo-sem-fundo.png'
+import { type FormEvent, useRef, useState } from 'react';
+import logo from '../../assets/images/ouse-flow-logo.png';
 import { Icon } from '../Icon';
 
 type StorefrontHeaderProps = {
@@ -10,6 +10,7 @@ type StorefrontHeaderProps = {
 export function StorefrontHeader({ categories = [] }: StorefrontHeaderProps) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const searchButton = useRef<HTMLButtonElement>(null);
 
   function submitSearch(event: FormEvent) {
     event.preventDefault();
@@ -24,21 +25,25 @@ export function StorefrontHeader({ categories = [] }: StorefrontHeaderProps) {
         <nav className="sf-navigation" aria-label="Navegação principal">
           <div className="sf-nav-links">
             <a href="/catalogo?sort=latest">Novo</a>
-            {categories.filter((category) => category.parentId === null).map((category) => (
-              <a href={category.publicPath} key={category.id}>
-                {category.name}
-              </a>
-            ))}
+            {categories
+              .filter((category) => category.parentId === null)
+              .map((category) => (
+                <a href={category.publicPath} key={category.id}>
+                  {category.name}
+                </a>
+              ))}
           </div>
-          <a className="sf-logo" href="/" aria-label="SPACE FIT — página inicial">
-            <img src={logo} alt="SPACE FIT" className='sf-logo-img' height="80vh" />
+          <a className="sf-logo" href="/" aria-label="OUSE FLOW — página inicial">
+            <img src={logo} alt="OUSE FLOW" className="sf-logo-img" height={64} />
           </a>
           <div className="sf-header-actions">
             <form className="sf-header-search" onSubmit={submitSearch}>
               <label className="sf-visually-hidden" htmlFor="desktop-storefront-search">
                 Buscar na boutique
               </label>
-              <Icon>search</Icon>
+              <button type="submit" aria-label="Pesquisar na boutique">
+                <Icon>search</Icon>
+              </button>
               <input
                 id="desktop-storefront-search"
                 value={query}
@@ -48,28 +53,54 @@ export function StorefrontHeader({ categories = [] }: StorefrontHeaderProps) {
             </form>
             <button
               type="button"
-              className="sf-icon-button"
-              aria-label="Buscar"
+              ref={searchButton}
+              className="sf-icon-button sf-search-toggle"
+              aria-label={searchOpen ? 'Fechar busca' : 'Buscar'}
+              title={searchOpen ? 'Fechar busca' : 'Buscar'}
               aria-expanded={searchOpen}
               aria-controls="storefront-search"
               onClick={() => setSearchOpen((open) => !open)}
             >
-              <Icon>search</Icon>
+              <Icon>{searchOpen ? 'close' : 'search'}</Icon>
             </button>
-            <a className="sf-icon-button" href="/favoritos" aria-label="Favoritos">
+            <a
+              className="sf-icon-button"
+              href="/favoritos"
+              aria-label="Favoritos"
+              title="Meus favoritos"
+            >
               <Icon>favorite</Icon>
             </a>
-            <a className="sf-icon-button" href="/sacola" aria-label="Sacola de compras">
+            <a
+              className="sf-icon-button"
+              href="/sacola"
+              aria-label="Sacola de compras"
+              title="Minha sacola"
+            >
               <Icon>shopping_bag</Icon>
-              <span className="sf-bag-count">0</span>
             </a>
-            <a className="sf-icon-button" href="/minha-conta" aria-label="Minha conta">
+            <a
+              className="sf-icon-button sf-account-action"
+              href="/minha-conta"
+              aria-label="Minha conta"
+              title="Minha conta"
+            >
               <Icon>person</Icon>
             </a>
           </div>
         </nav>
         {searchOpen && (
-          <form id="storefront-search" className="sf-search" onSubmit={submitSearch}>
+          <form
+            id="storefront-search"
+            className="sf-search"
+            onSubmit={submitSearch}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                setSearchOpen(false);
+                searchButton.current?.focus();
+              }
+            }}
+          >
             <label htmlFor="storefront-search-input">O que você procura?</label>
             <div>
               <input

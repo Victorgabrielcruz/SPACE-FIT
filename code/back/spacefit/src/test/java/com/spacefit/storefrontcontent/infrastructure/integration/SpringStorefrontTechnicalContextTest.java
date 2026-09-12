@@ -18,8 +18,10 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/** Documenta os cenários automatizados de {@code SpringStorefrontTechnicalContextTest}. */
 class SpringStorefrontTechnicalContextTest {
 
+	/** Verifica o comportamento descrito pelo cenário {@code derivesAuditIdentityAndCorrelationWithoutCallerControlledFields}. */
 	@Test
 	void derivesAuditIdentityAndCorrelationWithoutCallerControlledFields() {
 		UUID actorId = UUID.randomUUID();

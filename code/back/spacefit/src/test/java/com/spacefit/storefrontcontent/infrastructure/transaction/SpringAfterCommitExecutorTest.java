@@ -9,7 +9,9 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
+/** Documenta os cenários automatizados de {@code SpringAfterCommitExecutorTest}. */
 class SpringAfterCommitExecutorTest {
+	/** Verifica o comportamento descrito pelo cenário {@code clearTransactionState}. */
 	@AfterEach
 	void clearTransactionState() {
 		if (TransactionSynchronizationManager.isSynchronizationActive()) {
@@ -18,6 +20,7 @@ class SpringAfterCommitExecutorTest {
 		TransactionSynchronizationManager.setActualTransactionActive(false);
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code runsOnlyAfterCommitAndNotAfterRollback}. */
 	@Test
 	void runsOnlyAfterCommitAndNotAfterRollback() {
 		Runnable committed = mock(Runnable.class);

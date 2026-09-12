@@ -7,6 +7,7 @@ import java.util.Comparator;
 import java.util.Objects;
 import java.util.Optional;
 
+/** Representa {@code HeroBannerSelector} e concentra as regras de negócio relacionadas no módulo de conteúdo da vitrine. */
 public final class HeroBannerSelector {
 
 	private static final Comparator<HeroBanner> PUBLIC_ORDER = Comparator
@@ -15,9 +16,11 @@ public final class HeroBannerSelector {
 			.thenComparing(HeroBanner::updatedAt, Comparator.reverseOrder())
 			.thenComparing(HeroBanner::id);
 
+	/** Inicializa {@code HeroBannerSelector} e valida as invariantes necessárias. */
 	private HeroBannerSelector() {
 	}
 
+	/** Executa a operação de domínio {@code select} preservando as invariantes do agregado. */
 	public static Optional<HeroBanner> select(Collection<HeroBanner> heroes, Instant referenceTime) {
 		Objects.requireNonNull(heroes, "Heroes are required");
 		Objects.requireNonNull(referenceTime, "Hero selection time is required");
@@ -26,10 +29,12 @@ public final class HeroBannerSelector {
 				.sorted(PUBLIC_ORDER).findFirst();
 	}
 
+	/** Executa a operação de domínio {@code select} preservando as invariantes do agregado. */
 	public static Optional<HeroBanner> select(Collection<HeroBanner> heroes, Clock clock) {
 		return select(heroes, Objects.requireNonNull(clock, "Hero selection clock is required").instant());
 	}
 
+	/** Executa a operação de domínio {@code selectPreview} preservando as invariantes do agregado. */
 	public static Optional<HeroBanner> selectPreview(Collection<HeroBanner> heroes) {
 		Objects.requireNonNull(heroes, "Heroes are required");
 		return heroes.stream().filter(Objects::nonNull)

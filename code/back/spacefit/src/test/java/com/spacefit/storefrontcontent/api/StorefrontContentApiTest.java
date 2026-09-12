@@ -12,6 +12,7 @@ import com.spacefit.storefrontcontent.application.StorefrontHomeApplicationServi
 import com.spacefit.storefrontcontent.application.StorefrontMediaApplicationService;
 import com.spacefit.storefrontcontent.application.model.HomeConfigurationAdminView;
 import com.spacefit.storefrontcontent.application.model.HeroAdminView;
+import com.spacefit.storefrontcontent.application.model.MusaFitAdminView;
 import com.spacefit.storefrontcontent.application.model.StorefrontHomeView;
 import com.spacefit.storefrontcontent.application.port.StorefrontHomeCache;
 import com.spacefit.storefrontcontent.application.port.StorefrontMediaStorage;
@@ -54,6 +55,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -62,6 +64,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 
+/** Documenta os cenários automatizados de {@code StorefrontContentApiTest}. */
 @SuppressWarnings("removal")
 @SpringJUnitConfig(StorefrontContentApiTest.TestConfiguration.class)
 @WebAppConfiguration
@@ -71,17 +74,20 @@ class StorefrontContentApiTest {
 	private static final UUID MEDIA_ID = UUID.fromString("4b57e4a8-d8be-4dc4-bbf6-e4ebd5a79a43");
 	private final MockMvc mvc;
 
+	/** Inicializa a classe de teste e suas dependências. */
 	@Autowired
 	StorefrontContentApiTest(WebApplicationContext context) {
 		mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
 	}
 
+	/** Prepara o estado controlado necessário para os cenários de teste. */
 	@BeforeEach
 	void reset() {
 		clearInvocations(TestConfiguration.HOMES, TestConfiguration.HEROES,
 				TestConfiguration.MUSAS, TestConfiguration.MEDIA);
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code publicHomeReturnsOnlyPublicShapeAndSupportsEtag}. */
 	@Test
 	void publicHomeReturnsOnlyPublicShapeAndSupportsEtag() throws Exception {
 		StorefrontHomeView view = new StorefrontHomeView(NOW, false, List.of(
@@ -103,6 +109,7 @@ class StorefrontContentApiTest {
 				.andExpect(status().isNotModified());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code adminReadAndMutationUseDistinctPermissionsAndCsrf}. */
 	@Test
 	void adminReadAndMutationUseDistinctPermissionsAndCsrf() throws Exception {
 		HomeConfigurationAdminView response = new HomeConfigurationAdminView(MEDIA_ID, 0, NOW, NOW,
@@ -132,6 +139,7 @@ class StorefrontContentApiTest {
 		verify(TestConfiguration.HOMES).updateHomeSections(any());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code adminHeroSerializesDomainLinkAsStableApiContract}. */
 	@Test
 	void adminHeroSerializesDomainLinkAsStableApiContract() throws Exception {
 		UUID productId = UUID.fromString("54274b1e-7d56-4aa8-af68-1db01160a8bd");
@@ -150,6 +158,7 @@ class StorefrontContentApiTest {
 				.andExpect(jsonPath("$.link.ctaLabel").value("Comprar"));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code adminCanPreviewUnpublishedMediaWithoutMakingItPublic}. */
 	@Test
 	void adminCanPreviewUnpublishedMediaWithoutMakingItPublic() throws Exception {
 		byte[] image = {(byte) 0x89, 0x50, 0x4e, 0x47};
@@ -166,6 +175,7 @@ class StorefrontContentApiTest {
 		verify(TestConfiguration.MEDIA).read(MEDIA_ID);
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code mapsVersionConflictWithoutLeakingPersistenceDetails}. */
 	@Test
 	void mapsVersionConflictWithoutLeakingPersistenceDetails() throws Exception {
 		when(TestConfiguration.HEROES.publish(any(), any()))
@@ -181,6 +191,30 @@ class StorefrontContentApiTest {
 				.andExpect(header().exists("X-Correlation-ID"));
 	}
 
+	/** Verifica as rotas protegidas de desarquivamento e exclusão de Musas. */
+	@Test
+	void adminCanUnarchiveAndDeleteMusaWithDistinctPermissions() throws Exception {
+		MusaFitAdminView draft = new MusaFitAdminView(MEDIA_ID, "musa-home", "Ana", null,
+				null, MEDIA_ID, null, "Ana treinando", false, FocalPoint.centered(),
+				ContentLink.none(), 2, PublicationStatus.DRAFT, null, null, 4,
+				NOW, NOW, MEDIA_ID, MEDIA_ID);
+		when(TestConfiguration.MUSAS.unarchive(MEDIA_ID, 3)).thenReturn(draft);
+
+		mvc.perform(patch("/api/v1/admin/storefront-content/musas/" + MEDIA_ID + "/unarchive")
+				.with(csrf()).with(authority("STOREFRONT_CONTENT_PUBLISH"))
+				.contentType(MediaType.APPLICATION_JSON).content("{\"expectedVersion\":3}"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.status").value("DRAFT"));
+		verify(TestConfiguration.MUSAS).unarchive(MEDIA_ID, 3);
+
+		mvc.perform(delete("/api/v1/admin/storefront-content/musas/" + MEDIA_ID)
+				.queryParam("expectedVersion", "4").with(csrf())
+				.with(authority("STOREFRONT_CONTENT_MANAGE")))
+				.andExpect(status().isNoContent());
+		verify(TestConfiguration.MUSAS).delete(MEDIA_ID, 4);
+	}
+
+	/** Verifica o comportamento descrito pelo cenário {@code authority}. */
 	private static RequestPostProcessor authority(String permission) {
 		return user("owner").authorities(new SimpleGrantedAuthority(permission));
 	}
@@ -193,6 +227,7 @@ class StorefrontContentApiTest {
 			AdminStorefrontHomeController.class, AdminHeroController.class,
 			AdminMusaFitController.class, AdminStorefrontMediaController.class,
 			StorefrontContentExceptionHandler.class})
+	/** Documenta os cenários automatizados de {@code TestConfiguration}. */
 	static class TestConfiguration {
 		static final StorefrontHomeApplicationService HOMES = mock(StorefrontHomeApplicationService.class);
 		static final HeroApplicationService HEROES = mock(HeroApplicationService.class);

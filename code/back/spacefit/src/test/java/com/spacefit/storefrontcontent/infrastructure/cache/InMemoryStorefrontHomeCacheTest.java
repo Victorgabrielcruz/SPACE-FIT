@@ -17,7 +17,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Documenta os cenários automatizados de {@code InMemoryStorefrontHomeCacheTest}. */
 class InMemoryStorefrontHomeCacheTest {
+	/** Verifica o comportamento descrito pelo cenário {@code createsStrongEtagSupportsConditionalReadsAndInvalidatesExplicitly}. */
 	@Test
 	void createsStrongEtagSupportsConditionalReadsAndInvalidatesExplicitly() {
 		SimpleMeterRegistry registry = new SimpleMeterRegistry();

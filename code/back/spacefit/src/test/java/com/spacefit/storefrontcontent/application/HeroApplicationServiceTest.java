@@ -32,12 +32,14 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/** Documenta os cenários automatizados de {@code HeroApplicationServiceTest}. */
 class HeroApplicationServiceTest {
 
 	private static final Instant NOW = Instant.parse("2026-09-08T15:00:00Z");
 	private static final UUID ACTOR = UUID.randomUUID();
 	private static final UUID CORRELATION = UUID.randomUUID();
 
+	/** Verifica o comportamento descrito pelo cenário {@code createsDraftWithTechnicalActorAndExistingMedia}. */
 	@Test
 	void createsDraftWithTechnicalActorAndExistingMedia() {
 		Fixture fixture = new Fixture();
@@ -51,6 +53,7 @@ class HeroApplicationServiceTest {
 		verify(fixture.heroes).save(any(HeroBanner.class));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code publishingRevalidatesVersionMediaAndCatalogThenPublishesInternalChangeEvent}. */
 	@Test
 	void publishingRevalidatesVersionMediaAndCatalogThenPublishesInternalChangeEvent() {
 		Fixture fixture = new Fixture();
@@ -73,6 +76,27 @@ class HeroApplicationServiceTest {
 	}
 
 	@Test
+	void updatesPublishedHeroAndInvalidatesTheStorefrontHome() {
+		Fixture fixture = new Fixture();
+		HeroBanner hero = HeroBanner.create(fixture.heroId, "Hero", null, "Título antigo", null,
+				fixture.mediaId, null, "Alt", false, FocalPoint.centered(), ContentLink.none(),
+				1, ACTOR, NOW.minusSeconds(10));
+		hero.publish(null, null, ACTOR, NOW.minusSeconds(5));
+		when(fixture.heroes.findByIdForUpdate(fixture.heroId)).thenReturn(Optional.of(hero));
+		when(fixture.heroes.save(hero)).thenReturn(hero);
+		when(fixture.media.findById(fixture.mediaId)).thenReturn(Optional.of(media(fixture.mediaId)));
+
+		var result = fixture.service.updateDraft(fixture.heroId, hero.version(),
+				new HeroDraftCommand("Hero", null, "Título atualizado", null, fixture.mediaId,
+						null, "Alt", false, FocalPoint.centered(), ContentLink.none(), 1));
+
+		assertEquals(PublicationStatus.PUBLISHED, result.status());
+		assertEquals("Título atualizado", result.title());
+		verify(fixture.events).homeContentChanged(CORRELATION);
+	}
+
+	/** Verifica o comportamento descrito pelo cenário {@code rejectsStaleVersionBeforeCallingCatalog}. */
+	@Test
 	void rejectsStaleVersionBeforeCallingCatalog() {
 		Fixture fixture = new Fixture();
 		HeroBanner hero = HeroBanner.restore(fixture.heroId, "Hero", null, "Title", null,
@@ -87,6 +111,7 @@ class HeroApplicationServiceTest {
 		verify(fixture.heroes, never()).save(any());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code archivesWithAMinimalAuditRecord}. */
 	@Test
 	void archivesWithAMinimalAuditRecord() {
 		Fixture fixture = new Fixture();
@@ -104,21 +129,25 @@ class HeroApplicationServiceTest {
 				fixture.heroId.toString(), java.util.Map.of("status", "ARCHIVED"));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code command}. */
 	private static HeroDraftCommand command(ContentLink link, UUID mediaId) {
 		return new HeroDraftCommand("Hero", null, "Title", null, mediaId, null,
 				"Alt", false, FocalPoint.centered(), link, 1);
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code media}. */
 	private static StorefrontMedia media(UUID id) {
 		return StorefrontMedia.create(id, "opaque", "hero.png", "image/png", 10,
 				10, 10, "a".repeat(64), NOW, ACTOR);
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code product}. */
 	private static StorefrontProductView product(UUID id) {
 		return new StorefrontProductView(id, UUID.randomUUID(), "Product", null, null,
 				BigDecimal.TEN, null, false, List.of(), List.of(), List.of());
 	}
 
+	/** Documenta os cenários automatizados de {@code Fixture}. */
 	private static final class Fixture {
 		private final UUID heroId = UUID.randomUUID();
 		private final UUID mediaId = UUID.randomUUID();
@@ -130,6 +159,7 @@ class HeroApplicationServiceTest {
 		private final StorefrontContentEventPublisher events = mock(StorefrontContentEventPublisher.class);
 		private final HeroApplicationService service;
 
+		/** Prepara o estado controlado necessário para os cenários de teste. */
 		private Fixture() {
 			when(ids.generate()).thenReturn(heroId);
 			when(context.requireActorId()).thenReturn(ACTOR);

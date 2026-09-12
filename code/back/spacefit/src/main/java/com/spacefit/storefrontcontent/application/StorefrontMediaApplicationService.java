@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+/** Orquestra os casos de uso de {@code StorefrontMediaApplicationService}, coordenando domínio, portas e contexto técnico. */
 public class StorefrontMediaApplicationService {
 
 	private final StorefrontMediaRepository media;
@@ -27,6 +28,7 @@ public class StorefrontMediaApplicationService {
 	private final AfterCommitExecutor afterCommit;
 	private final Clock clock;
 
+	/** Cria o serviço e recebe explicitamente todas as dependências exigidas pelo caso de uso. */
 	public StorefrontMediaApplicationService(StorefrontMediaRepository media,
 			StorefrontMediaStorage storage, StorefrontContentIdGenerator ids,
 			StorefrontTechnicalContext technicalContext, AfterCommitExecutor afterCommit, Clock clock) {
@@ -38,6 +40,7 @@ public class StorefrontMediaApplicationService {
 		this.clock = clock;
 	}
 
+	/** Valida e armazena uma mídia, compensando o objeto remoto se a persistência falhar. */
 	@Transactional
 	@PreAuthorize(StorefrontContentPermissions.MEDIA_MANAGE)
 	public StorefrontMediaAdminView upload(StorefrontMediaUploadCommand command) {
@@ -70,6 +73,7 @@ public class StorefrontMediaApplicationService {
 		}
 	}
 
+	/** Lista as projeções administrativas em ordem determinística. */
 	@Transactional(readOnly = true)
 	@PreAuthorize(StorefrontContentPermissions.READ)
 	public StorefrontMediaStorage.StoredMediaContent read(UUID mediaId) {
@@ -80,6 +84,12 @@ public class StorefrontMediaApplicationService {
 				selectedMedia.sha256() == null ? content.sha256() : selectedMedia.sha256());
 	}
 
+	/**
+	 * Lê uma mídia somente se ela for usada por conteúdo efetivamente publicado.
+	 *
+	 * @param mediaId identificador da mídia solicitada
+	 * @return conteúdo binário e metadados seguros para cache público
+	 */
 	@Transactional(readOnly = true)
 	public StorefrontMediaStorage.StoredMediaContent readPublic(UUID mediaId) {
 		if (!media.isPubliclyReferenced(mediaId, clock.instant())) {
@@ -88,6 +98,11 @@ public class StorefrontMediaApplicationService {
 		return read(mediaId);
 	}
 
+	/**
+	 * Lista as mídias cadastradas para administração, das mais recentes para as mais antigas.
+	 *
+	 * @return projeções administrativas das mídias
+	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize(StorefrontContentPermissions.READ)
 	public List<StorefrontMediaAdminView> list() {
@@ -97,6 +112,7 @@ public class StorefrontMediaApplicationService {
 				.map(StorefrontMediaAdminView::from).toList();
 	}
 
+	/** Remove uma mídia sem referências e agenda a exclusão do objeto somente após o commit. */
 	@Transactional
 	@PreAuthorize(StorefrontContentPermissions.MEDIA_MANAGE)
 	public void removeUnused(UUID mediaId) {
@@ -108,6 +124,7 @@ public class StorefrontMediaApplicationService {
 		afterCommit.execute(() -> storage.delete(selected.storageId()));
 	}
 
+	/** Busca o agregado solicitado ou lança uma exceção de recurso inexistente. */
 	private StorefrontMedia media(UUID mediaId) {
 		Objects.requireNonNull(mediaId, "Storefront media id is required");
 		return media.findById(mediaId)

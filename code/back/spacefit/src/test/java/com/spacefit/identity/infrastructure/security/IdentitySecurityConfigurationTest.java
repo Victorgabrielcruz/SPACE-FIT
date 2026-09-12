@@ -93,6 +93,13 @@ class IdentitySecurityConfigurationTest {
 	}
 
 	@Test
+	void allowsNewsletterSignupOnlyWithCsrfAndKeepsSubscriberReadsPrivate() throws Exception {
+		mvc.perform(post("/api/v1/newsletter/subscriptions")).andExpect(status().isForbidden());
+		mvc.perform(post("/api/v1/newsletter/subscriptions").with(csrf())).andExpect(status().isOk());
+		mvc.perform(get("/api/v1/newsletter/subscriptions")).andExpect(status().isUnauthorized());
+	}
+
+	@Test
 	void deniesUnknownRoutesByDefault() throws Exception {
 		mvc.perform(get("/not-explicitly-allowed").with(user("owner")))
 				.andExpect(status().isForbidden())
@@ -205,6 +212,11 @@ class IdentitySecurityConfigurationTest {
 
 		@PostMapping("/api/v1/auth/login")
 		String login() {
+			return "ok";
+		}
+
+		@PostMapping("/api/v1/newsletter/subscriptions")
+		String newsletter() {
 			return "ok";
 		}
 

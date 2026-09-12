@@ -15,11 +15,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Documenta os cenários automatizados de {@code MusaFitFeatureTest}. */
 class MusaFitFeatureTest {
 
 	private static final Instant NOW = Instant.parse("2026-09-08T10:00:00Z");
 	private static final UUID ACTOR = UUID.randomUUID();
 
+	/** Verifica o comportamento descrito pelo cenário {@code publishesOrdersAndLimitsEffectiveFeatures}. */
 	@Test
 	void publishesOrdersAndLimitsEffectiveFeatures() {
 		MusaFitFeature second = feature(UUID.randomUUID(), 1);
@@ -37,6 +39,7 @@ class MusaFitFeatureTest {
 		assertTrue(future.effectivelyPublishedAt(NOW.plusSeconds(20)));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code enforcesUniqueNonArchivedPositionsAndAccessibleImages}. */
 	@Test
 	void enforcesUniqueNonArchivedPositionsAndAccessibleImages() {
 		MusaFitFeature first = feature(UUID.randomUUID(), 0);
@@ -50,8 +53,9 @@ class MusaFitFeatureTest {
 						ContentLink.none(), 0, ACTOR, NOW));
 	}
 
+	/** Verifica publicação, arquivamento, desarquivamento e as regras de exclusão. */
 	@Test
-	void followsStrictLifecycleAndPreventsPhysicalDeleteAfterPublication() {
+	void followsStrictLifecycleAndRequiresArchivingBeforeDeletingPublishedContent() {
 		MusaFitFeature feature = feature(UUID.randomUUID(), 0);
 		feature.requireDeletable();
 		assertThrows(ContentPublicationStateException.class,
@@ -61,10 +65,15 @@ class MusaFitFeatureTest {
 		assertThrows(ContentPublicationStateException.class, feature::requireDeletable);
 		assertTrue(feature.archive(ACTOR, NOW.plusSeconds(2)));
 		assertFalse(feature.archive(ACTOR, NOW.plusSeconds(3)));
+		feature.requireDeletable();
+		feature.unarchive(3, ACTOR, NOW.plusSeconds(4));
+		assertEquals(com.spacefit.storefrontcontent.domain.PublicationStatus.DRAFT, feature.status());
+		assertEquals(3, feature.position());
 		assertThrows(ContentPublicationStateException.class,
-				() -> feature.publish(null, null, ACTOR, NOW.plusSeconds(4)));
+				() -> feature.unarchive(4, ACTOR, NOW.plusSeconds(5)));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code feature}. */
 	private static MusaFitFeature feature(UUID id, int position) {
 		return MusaFitFeature.create(id, "Musa Ana", "Ana", "Atleta", "Minha força",
 				UUID.randomUUID(), null, "Ana treinando", false, FocalPoint.centered(),

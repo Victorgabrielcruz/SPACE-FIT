@@ -3,11 +3,14 @@ package com.spacefit.storefrontcontent.domain;
 import java.text.Normalizer;
 import java.util.Locale;
 
+/** Representa {@code TextValues} e concentra as regras de negócio relacionadas no módulo de conteúdo da vitrine. */
 public final class TextValues {
 
+	/** Inicializa {@code TextValues} e valida as invariantes necessárias. */
 	private TextValues() {
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	public static String required(String value, int maxLength, String field) {
 		if (value == null || value.isBlank()) {
 			throw new DomainValidationException(field + " is required");
@@ -20,6 +23,7 @@ public final class TextValues {
 		return normalized;
 	}
 
+	/** Executa a operação de domínio {@code optional} preservando as invariantes do agregado. */
 	public static String optional(String value, int maxLength, String field) {
 		if (value == null || value.isBlank()) {
 			return null;
@@ -27,6 +31,7 @@ public final class TextValues {
 		return required(value, maxLength, field);
 	}
 
+	/** Valida as invariantes da operação e rejeita dados inconsistentes. */
 	private static void validatePlainText(String value, String field) {
 		String lowerCase = value.toLowerCase(Locale.ROOT);
 		if (value.indexOf('<') >= 0 || value.indexOf('>') >= 0
@@ -42,6 +47,7 @@ public final class TextValues {
 		}
 	}
 
+	/** Indica se o ponto de código Unicode não é seguro para texto editorial. */
 	private static boolean isUnsafeControl(int codePoint) {
 		if (codePoint == '\n' || codePoint == '\r' || codePoint == '\t') return false;
 		int type = Character.getType(codePoint);

@@ -696,6 +696,32 @@ export class AdminClient {
     );
   }
 
+  unarchiveMusaFit(
+    featureId: UUID,
+    body: ExpectedVersionRequest,
+    signal?: AbortSignal,
+  ): Promise<MusaFitAdminResponse> {
+    return this.http.request(
+      `${ADMIN}/storefront-content/musas/${encodeURIComponent(featureId)}/unarchive`,
+      {
+        method: 'PATCH',
+        body,
+        signal,
+      },
+    );
+  }
+
+  deleteMusaFit(
+    featureId: UUID,
+    expectedVersion: number,
+    signal?: AbortSignal,
+  ): Promise<void> {
+    return this.http.request(
+      `${ADMIN}/storefront-content/musas/${encodeURIComponent(featureId)}?expectedVersion=${encodeURIComponent(String(expectedVersion))}`,
+      { method: 'DELETE', signal },
+    );
+  }
+
   listStorefrontMedia(signal?: AbortSignal): Promise<StorefrontMediaAdminResponse[]> {
     return this.http.request(`${ADMIN}/storefront-content/media`, { signal });
   }

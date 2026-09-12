@@ -38,6 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 		"spring.jpa.hibernate.ddl-auto=validate",
 		"spring.jpa.properties.hibernate.generate_statistics=true"
 })
+/** Documenta os cenários automatizados de {@code StorefrontContentPersistenceIntegrationTest}. */
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 class StorefrontContentPersistenceIntegrationTest {
 
@@ -46,6 +47,7 @@ class StorefrontContentPersistenceIntegrationTest {
 			.withDatabaseName("spacefit_storefront_content_test")
 			.withUsername("spacefit").withPassword("spacefit_test");
 
+	/** Verifica o comportamento descrito pelo cenário {@code databaseProperties}. */
 	@DynamicPropertySource
 	static void databaseProperties(DynamicPropertyRegistry registry) {
 		registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
@@ -61,6 +63,7 @@ class StorefrontContentPersistenceIntegrationTest {
 	@Autowired JdbcTemplate jdbc;
 	@Autowired EntityManagerFactory entityManagerFactory;
 
+	/** Verifica o comportamento descrito pelo cenário {@code createsValidatedSchemaAndOnlyTheStructuralHomeSeed}. */
 	@Test
 	void createsValidatedSchemaAndOnlyTheStructuralHomeSeed() {
 		List<String> tables = jdbc.queryForList("""
@@ -77,6 +80,7 @@ class StorefrontContentPersistenceIntegrationTest {
 		assertEquals(0, jdbc.queryForObject("select count(*) from storefront_content.hero_banner", Integer.class));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code persistsVersionedContentAndLoadsPublicationQueriesWithoutNPlusOne}. */
 	@Test
 	void persistsVersionedContentAndLoadsPublicationQueriesWithoutNPlusOne() {
 		Instant now = Instant.now();
@@ -110,6 +114,7 @@ class StorefrontContentPersistenceIntegrationTest {
 		assertEquals(2, sessions.getStatistics().getPrepareStatementCount());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code reordersHomeAndMusaInTwoPhasesUnderSetLocks}. */
 	@Test
 	void reordersHomeAndMusaInTwoPhasesUnderSetLocks() {
 		HomePageConfigurationRepositoryAdapter homes = new HomePageConfigurationRepositoryAdapter(springHomes, springSections);
@@ -135,6 +140,7 @@ class StorefrontContentPersistenceIntegrationTest {
 		assertEquals(List.of(0, 1), reordered.stream().map(MusaFitFeature::position).sorted().toList());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code translatesJpaOptimisticLockFailureToApplicationConflict}. */
 	@Test
 	void translatesJpaOptimisticLockFailureToApplicationConflict() {
 		Instant now = Instant.now();
@@ -153,6 +159,7 @@ class StorefrontContentPersistenceIntegrationTest {
 		assertThrows(ContentVersionConflictException.class, () -> heroes.save(stale));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code feature}. */
 	private static MusaFitFeature feature(UUID mediaId, int position, UUID actor, Instant now) {
 		return MusaFitFeature.create(UUID.randomUUID(), "Musa " + position, "Nome " + position,
 				null, null, mediaId, null, "Alt", false, FocalPoint.centered(),

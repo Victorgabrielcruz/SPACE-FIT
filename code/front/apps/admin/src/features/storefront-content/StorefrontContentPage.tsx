@@ -8,290 +8,25 @@ import type {
   StorefrontMediaAdminResponse,
 } from '@space-fit/contracts';
 import { ApiClientError } from '@space-fit/api-client';
-import { Button, Field, StatusBadge, Toast } from '@space-fit/ui';
+import { Button, Field, Modal, StatusBadge, Toast } from '@space-fit/ui';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { api } from '../../app/providers/api';
 import { useAuth } from '../../app/providers/AuthProvider';
 import { EmptyState, LoadingState, QueryError } from '../../components/AsyncState';
 
-type Notice = { tone: 'success' | 'error' | 'warning'; message: string };
-type ContentItem = HeroAdminResponse | MusaFitAdminResponse;
-
-const sectionNames: Record<HomeConfigurationAdminResponse['sections'][number]['type'], string> = {
-  HERO: 'Hero editorial',
-  FEATURED_CATEGORIES: 'Categorias em destaque',
-  NEW_ARRIVALS: 'Lançamentos da semana',
-  MUSA_FIT: 'Musas Space Fit',
-};
-const statusNames: Record<ContentItem['status'], string> = {
-  DRAFT: 'Rascunho',
-  PUBLISHED: 'Publicado',
-  ARCHIVED: 'Arquivado',
-};
-const selectionWindowNames: Record<string, string> = {
-  LAST_7_DAYS: 'os últimos 7 dias',
-  LAST_30_DAYS: 'os últimos 30 dias',
-  LAST_90_DAYS: 'os últimos 90 dias',
-  LATEST: 'os itens mais recentes',
-};
-
-function isoFromLocal(value: string) {
-  return value ? new Date(value).toISOString() : null;
-}
-function localFromIso(value: string | null) {
-  return value ? value.slice(0, 16) : '';
-}
-function errorText(error: unknown, fallback: string) {
-  if (!(error instanceof Error)) return fallback;
-  const translations: Record<string, string> = {
-    'Content was changed by another transaction':
-      'Este conteúdo foi alterado em outra ação. Os dados foram atualizados; revise e tente novamente.',
-    'Only valid JPEG or PNG media is accepted': 'Envie uma imagem válida nos formatos JPEG ou PNG.',
-    'Media dimensions exceed the configured limit':
-      'A imagem ultrapassa o limite de 4096 × 4096 pixels.',
-    'Media file is required': 'Selecione uma imagem para continuar.',
-    'A decorative Hero image cannot have alt text':
-      'Uma imagem decorativa não deve possuir texto alternativo.',
-    'A non-decorative Hero image requires alt text':
-      'Informe o texto alternativo ou marque a imagem como decorativa.',
-  };
-  const translatedMessage = translations[error.message];
-  if (translatedMessage) return translatedMessage;
-  if (error instanceof ApiClientError) {
-    const byCode: Record<string, string> = {
-      VALIDATION_ERROR: 'Revise os campos informados e tente novamente.',
-      INVALID_REQUEST: 'Não foi possível entender os dados enviados. Revise o formulário.',
-      MEDIA_TOO_LARGE: 'A imagem ultrapassa o limite de 8 MB.',
-      STOREFRONT_CONTENT_NOT_FOUND: 'O conteúdo solicitado não foi encontrado.',
-      STOREFRONT_CONTENT_CONFLICT:
-        'Este conteúdo foi alterado em outra ação. Os dados foram atualizados; revise e tente novamente.',
-      MEDIA_STORAGE_UNAVAILABLE:
-        'A biblioteca de imagens está temporariamente indisponível. Tente novamente em instantes.',
-      ACCESS_DENIED: 'Você não possui permissão para realizar esta ação.',
-      INTERNAL_ERROR: 'Ocorreu um erro inesperado. Tente novamente em instantes.',
-    };
-    const code = error.response?.error;
-    if (code && byCode[code]) return byCode[code];
-  }
-  return error.message || fallback;
-}
-function statusTone(status: ContentItem['status']) {
-  return status === 'PUBLISHED' ? 'success' : status === 'ARCHIVED' ? 'neutral' : 'warning';
-}
-function previewWarningText(code: string, message: string) {
-  const messages: Record<string, string> = {
-    OVERLAPPING_HERO:
-      'Há mais de um Hero programado para este horário. Revise as datas de publicação.',
-    INACTIVE_CATALOG_REFERENCE:
-      'Um conteúdo aponta para um produto ou categoria inativa. Escolha um destino ativo.',
-  };
-  return messages[code] ?? message;
-}
-
-function ContentLinkFields({
-  value,
-  onChange,
-  categories,
-  products,
-}: {
-  value: ContentLinkRequest;
-  onChange: (value: ContentLinkRequest) => void;
-  categories: Array<{ id: string; name: string; active: boolean }>;
-  products: Array<{ id: string; name: string; active: boolean }>;
-}) {
-  const update = (patch: Partial<ContentLinkRequest>) => onChange({ ...value, ...patch });
-  return (
-    <fieldset className="sf-storefront-fieldset">
-      <legend>Botão do Hero</legend>
-      <Field
-        label="Ao clicar, levar para"
-        help="Escolha o destino do botão. Se não quiser exibir um botão no Hero, selecione “Sem botão”."
-      >
-        <select
-          value={value.type}
-          onChange={(event) =>
-            update({
-              type: event.target.value as ContentLinkRequest['type'],
-              targetId: null,
-              internalPath: null,
-            })
-          }
-        >
-          <option value="NONE">Sem botão</option>
-          <option value="PRODUCT">Produto</option>
-          <option value="CATEGORY">Categoria</option>
-          <option value="INTERNAL_PATH">Outra página da loja</option>
-        </select>
-      </Field>
-      {value.type === 'PRODUCT' && (
-        <Field
-          label="Produto de destino"
-          help="Produto que será aberto quando a cliente clicar no botão."
-        >
-          <select
-            value={value.targetId ?? ''}
-            onChange={(event) => update({ targetId: event.target.value || null })}
-          >
-            <option value="">Selecione um produto</option>
-            {products
-              .filter((item) => item.active)
-              .map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-          </select>
-        </Field>
-      )}
-      {value.type === 'CATEGORY' && (
-        <Field
-          label="Categoria de destino"
-          help="Categoria que será aberta quando a cliente clicar no botão."
-        >
-          <select
-            value={value.targetId ?? ''}
-            onChange={(event) => update({ targetId: event.target.value || null })}
-          >
-            <option value="">Selecione uma categoria</option>
-            {categories
-              .filter((item) => item.active)
-              .map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-          </select>
-        </Field>
-      )}
-      {value.type === 'INTERNAL_PATH' && (
-        <Field
-          label="Endereço da página"
-          help="Informe somente o caminho dentro da loja, começando com /. Exemplo: /products ou /categories."
-        >
-          <input
-            value={value.internalPath ?? ''}
-            placeholder="/products"
-            onChange={(event) => update({ internalPath: event.target.value || null })}
-          />
-        </Field>
-      )}
-      {value.type !== 'NONE' && (
-        <Field
-          label="Texto do botão"
-          help="Frase curta e direta exibida no botão. Exemplo: Ver novidades."
-        >
-          <input
-            value={value.ctaLabel ?? ''}
-            placeholder="Ver novidades"
-            onChange={(event) => update({ ctaLabel: event.target.value || null })}
-          />
-        </Field>
-      )}
-    </fieldset>
-  );
-}
-
-function MediaSelect({
-  label,
-  help,
-  recommendation,
-  value,
-  media,
-  onChange,
-  required = false,
-}: {
-  label: string;
-  help: string;
-  recommendation: string;
-  value: string | null;
-  media: StorefrontMediaAdminResponse[];
-  onChange: (id: string | null) => void;
-  required?: boolean;
-}) {
-  return (
-    <Field label={label} help={help}>
-      <select
-        required={required}
-        value={value ?? ''}
-        onChange={(event) => onChange(event.target.value || null)}
-      >
-        <option value="">{required ? 'Selecione uma imagem' : 'Usar imagem desktop'}</option>
-        {media.map((item) => (
-          <option key={item.id} value={item.id}>
-            {item.originalFileName ?? item.id} · {item.width}×{item.height}
-          </option>
-        ))}
-      </select>
-      <small className="sf-storefront-image-guidance">{recommendation}</small>
-    </Field>
-  );
-}
-
-function PublicationControls({
-  item,
-  kind,
-  disabled,
-  onPublish,
-  onArchive,
-}: {
-  item: ContentItem;
-  kind: 'Hero' | 'Musa';
-  disabled: boolean;
-  onPublish: (request: PublicationRequest) => void;
-  onArchive: () => void;
-}) {
-  const [from, setFrom] = useState(localFromIso(item.publishedFrom));
-  const [until, setUntil] = useState(localFromIso(item.publishedUntil));
-  return (
-    <div className="sf-storefront-publication">
-      <div>
-        <Field
-          label="Publicar a partir de"
-          help="Data e hora em que o conteúdo começa a aparecer na Home. Deixe vazio para publicar imediatamente."
-        >
-          <input
-            type="datetime-local"
-            value={from}
-            onChange={(event) => setFrom(event.target.value)}
-          />
-        </Field>
-        <Field
-          label="Encerrar publicação em"
-          help="Data e hora em que o conteúdo deixa de aparecer. Deixe vazio para permanecer publicado."
-        >
-          <input
-            type="datetime-local"
-            value={until}
-            onChange={(event) => setUntil(event.target.value)}
-          />
-        </Field>
-      </div>
-      <p>
-        O servidor valida conflitos de agenda. A prévia abaixo exibe o que estará na Home neste
-        horário.
-      </p>
-      <Button
-        variant="secondary"
-        disabled={disabled}
-        onClick={() =>
-          onPublish({
-            expectedVersion: item.version,
-            publishedFrom: isoFromLocal(from),
-            publishedUntil: isoFromLocal(until),
-          })
-        }
-      >
-        {item.status === 'PUBLISHED' ? 'Atualizar publicação' : `Publicar ${kind}`}
-      </Button>
-      {item.status !== 'ARCHIVED' && (
-        <Button variant="danger" disabled={disabled} onClick={onArchive}>
-          Arquivar
-        </Button>
-      )}
-    </div>
-  );
-}
+import {
+  sectionNames,
+  statusNames,
+  selectionWindowNames,
+  isoFromLocal,
+  errorText,
+  statusTone,
+  previewWarningText,
+  type Notice,
+} from './content-helpers';
+import { ContentLinkFields, MediaSelect, PublicationControls } from './ContentFields';
+import { MusaEditor } from './MusaEditor';
 
 export function StorefrontContentPage() {
   const { can } = useAuth();
@@ -301,7 +36,10 @@ export function StorefrontContentPage() {
   const [musaId, setMusaId] = useState<string | null>(null);
   const [previewAt, setPreviewAt] = useState('');
   const [mediaToDelete, setMediaToDelete] = useState<string | null>(null);
-  const [activePanel, setActivePanel] = useState<'home' | 'hero' | 'musas' | 'categories' | 'media'>('home');
+	const [musaToDelete, setMusaToDelete] = useState<MusaFitAdminResponse | null>(null);
+  const [activePanel, setActivePanel] = useState<
+    'home' | 'hero' | 'musas' | 'categories' | 'media'
+  >('home');
   const [sectionDraft, setSectionDraft] = useState<HomeConfigurationAdminResponse['sections']>([]);
   const [featuredDraft, setFeaturedDraft] = useState<string[]>([]);
 
@@ -465,6 +203,29 @@ export function StorefrontContentPage() {
     },
     onError: (error) => showMutationError(error, 'Não foi possível arquivar a Musa.'),
   });
+	const unarchiveMusa = useMutation({
+	  mutationFn: (item: MusaFitAdminResponse) =>
+		api.admin.unarchiveMusaFit(item.id, { expectedVersion: item.version }),
+	  onSuccess: (value) => {
+		setNotice({ tone: 'success', message: 'Musa desarquivada como rascunho.' });
+		syncMusa(value);
+	  },
+	  onError: (error) => showMutationError(error, 'Não foi possível desarquivar a Musa.'),
+	});
+	const deleteMusa = useMutation({
+	  mutationFn: (item: MusaFitAdminResponse) => api.admin.deleteMusaFit(item.id, item.version),
+	  onSuccess: (_value, item) => {
+		queryClient.setQueryData<MusaFitAdminResponse[]>(
+		  ['storefront-content', 'musas'],
+		  (current = []) => current.filter((candidate) => candidate.id !== item.id),
+		);
+		setMusaToDelete(null);
+		setMusaId(null);
+		setNotice({ tone: 'success', message: 'Musa excluída permanentemente.' });
+		void refreshPreview();
+	  },
+	  onError: (error) => showMutationError(error, 'Não foi possível excluir a Musa.'),
+	});
   const upload = useMutation({
     mutationFn: (file: File) => api.admin.uploadStorefrontMedia(file),
     onSuccess: () => {
@@ -498,7 +259,9 @@ export function StorefrontContentPage() {
     );
   }
   function moveMusa(id: string, direction: -1 | 1) {
-    const items = [...(musas.data ?? [])].sort((a, b) => a.position - b.position);
+    const items = [...(musas.data ?? [])]
+      .filter((item) => item.status !== 'ARCHIVED')
+      .sort((a, b) => a.position - b.position);
     const index = items.findIndex((item) => item.id === id);
     const target = index + direction;
     if (target < 0 || target >= items.length) return;
@@ -680,7 +443,9 @@ export function StorefrontContentPage() {
                     <strong>{item.internalName}</strong>
                     <small>{item.title}</small>
                   </span>
-                  <StatusBadge tone={statusTone(item.status)}>{statusNames[item.status]}</StatusBadge>
+                  <StatusBadge tone={statusTone(item.status)}>
+                    {statusNames[item.status]}
+                  </StatusBadge>
                 </button>
               ))}
             </div>
@@ -715,8 +480,8 @@ export function StorefrontContentPage() {
           <article id="storefront-musas" className="sf-storefront-card">
             <header>
               <div>
-                <span className="sf-eyebrow">Prova social</span>
-                <h2>Musas Space Fit</h2>
+                <span className="sf-eyebrow">Comunidade & inspiração</span>
+                <h2>Musas OUSE FLOW</h2>
               </div>
               {canManage && (
                 <Button variant="secondary" onClick={() => setMusaId('new')}>
@@ -724,8 +489,18 @@ export function StorefrontContentPage() {
                 </Button>
               )}
             </header>
+            <p>
+              A primeira musa publicada aparece em destaque. Use as setas para organizar as demais.
+            </p>
+            {!musas.data?.some((item) => item.status !== 'ARCHIVED') && (
+              <EmptyState
+                title="Sua comunidade começa aqui"
+                description="Adicione uma foto, conte a história da musa e conecte o look ao catálogo."
+              />
+            )}
             <div className="sf-storefront-list">
               {[...(musas.data ?? [])]
+                .filter((item) => item.status !== 'ARCHIVED')
                 .sort((a, b) => a.position - b.position)
                 .map((item, index, all) => (
                   <div key={item.id} className="sf-storefront-list-row">
@@ -733,22 +508,29 @@ export function StorefrontContentPage() {
                       className={musaId === item.id ? 'is-selected' : ''}
                       onClick={() => setMusaId(item.id)}
                     >
+                      <img
+                        className="sf-musa-list-image"
+                        src={api.admin.storefrontMediaContentUrl(item.desktopMediaId)}
+                        alt=""
+                      />
                       <span>
                         <strong>{item.name}</strong>
                         <small>{item.subtitle ?? 'Sem subtítulo'}</small>
                       </span>
-                      <StatusBadge tone={statusTone(item.status)}>{statusNames[item.status]}</StatusBadge>
+                      <StatusBadge tone={statusTone(item.status)}>
+                        {statusNames[item.status]}
+                      </StatusBadge>
                     </button>
                     <span className="sf-storefront-order">
                       <button
-                        disabled={!canManage || index === 0}
+                        disabled={!canManage || reorderMusa.isPending || index === 0}
                         onClick={() => moveMusa(item.id, -1)}
                         aria-label={`Mover ${item.name} para cima`}
                       >
                         ↑
                       </button>
                       <button
-                        disabled={!canManage || index === all.length - 1}
+                        disabled={!canManage || reorderMusa.isPending || index === all.length - 1}
                         onClick={() => moveMusa(item.id, 1)}
                         aria-label={`Mover ${item.name} para baixo`}
                       >
@@ -758,24 +540,67 @@ export function StorefrontContentPage() {
                   </div>
                 ))}
             </div>
+            {musas.data?.some((item) => item.status === 'ARCHIVED') && (
+              <details className="sf-musa-options">
+                <summary>Musas arquivadas</summary>
+                <div className="sf-storefront-list">
+                  {musas.data
+                    .filter((item) => item.status === 'ARCHIVED')
+                    .map((item) => (
+                      <div key={item.id} className="sf-storefront-list-row">
+                        <button
+                          className={musaId === item.id ? 'is-selected' : ''}
+                          onClick={() => setMusaId(item.id)}
+                        >
+                          <img
+                            className="sf-musa-list-image"
+                            src={api.admin.storefrontMediaContentUrl(item.desktopMediaId)}
+                            alt=""
+                          />
+                          <span>
+                            <strong>{item.name}</strong>
+                            <small>Disponível para consulta</small>
+                          </span>
+                          <StatusBadge tone={statusTone(item.status)}>
+                            {statusNames[item.status]}
+                          </StatusBadge>
+                        </button>
+                      </div>
+                    ))}
+                </div>
+              </details>
+            )}
             {(selectedMusa || musaId === 'new') && (
               <MusaEditor
                 key={selectedMusa?.id ?? 'new'}
+                nextPosition={Math.max(-1, ...(musas.data ?? []).map((musa) => musa.position)) + 1}
+                canMedia={canMedia}
                 item={selectedMusa}
                 media={media.data ?? []}
                 categories={categories.data ?? []}
                 products={products.data?.content ?? []}
                 canManage={canManage}
                 canPublish={canPublish}
-                publicationPending={publishMusa.isPending || archiveMusa.isPending}
+				publicationPending={
+				  publishMusa.isPending ||
+				  archiveMusa.isPending ||
+				  unarchiveMusa.isPending ||
+				  deleteMusa.isPending
+				}
                 onClose={() => setMusaId(null)}
-                onSaved={() => {
-                  setMusaId(null);
-                  void refresh();
+                onSaved={(value) => {
+                  syncMusa(value);
+                  setMusaId(value.id);
                 }}
+                onConflict={() => void refresh()}
+                onMediaUploaded={() =>
+                  void queryClient.invalidateQueries({ queryKey: ['storefront-content', 'media'] })
+                }
                 onNotice={setNotice}
                 onPublish={(item, request) => publishMusa.mutate({ id: item.id, request })}
                 onArchive={(item) => archiveMusa.mutate(item)}
+				onUnarchive={(item) => unarchiveMusa.mutate(item)}
+				onDelete={setMusaToDelete}
               />
             )}
           </article>
@@ -931,6 +756,34 @@ export function StorefrontContentPage() {
       {notice && (
         <Toast tone={notice.tone} message={notice.message} onClose={() => setNotice(null)} />
       )}
+	  <Modal
+		open={Boolean(musaToDelete)}
+		title="Excluir Musa"
+		onClose={() => !deleteMusa.isPending && setMusaToDelete(null)}
+		actions={
+		  <>
+			<Button
+			  variant="secondary"
+			  disabled={deleteMusa.isPending}
+			  onClick={() => setMusaToDelete(null)}
+			>
+			  Cancelar
+			</Button>
+			<Button
+			  variant="danger"
+			  busy={deleteMusa.isPending}
+			  onClick={() => musaToDelete && deleteMusa.mutate(musaToDelete)}
+			>
+			  Excluir permanentemente
+			</Button>
+		  </>
+		}
+	  >
+		<p>
+		  Esta ação exclui a Musa permanentemente. A imagem permanece na biblioteca para
+		  reutilização.
+		</p>
+	  </Modal>
     </section>
   );
 }
@@ -1148,214 +1001,6 @@ function HeroEditor({
   );
 }
 
-function MusaEditor({
-  item,
-  media,
-  categories,
-  products,
-  canManage,
-  canPublish,
-  publicationPending,
-  onClose,
-  onSaved,
-  onNotice,
-  onPublish,
-  onArchive,
-}: {
-  item: MusaFitAdminResponse | null;
-  media: StorefrontMediaAdminResponse[];
-  categories: Array<{ id: string; name: string; active: boolean }>;
-  products: Array<{ id: string; name: string; active: boolean }>;
-  canManage: boolean;
-  canPublish: boolean;
-  publicationPending: boolean;
-  onClose: () => void;
-  onSaved: () => void;
-  onNotice: (notice: Notice) => void;
-  onPublish: (item: MusaFitAdminResponse, request: PublicationRequest) => void;
-  onArchive: (item: MusaFitAdminResponse) => void;
-}) {
-  const [form, setForm] = useState(() => ({
-    internalName: item?.internalName ?? '',
-    name: item?.name ?? '',
-    subtitle: item?.subtitle ?? '',
-    quote: item?.quote ?? '',
-    desktopMediaId: item?.desktopMediaId ?? '',
-    mobileMediaId: item?.mobileMediaId ?? '',
-    imageAlt: item?.imageAlt ?? '',
-    decorativeImage: item?.decorativeImage ?? false,
-    focalX: item?.focalPoint.x ?? 50,
-    focalY: item?.focalPoint.y ?? 50,
-    link: (item?.link ?? {
-      type: 'NONE' as const,
-      targetId: null,
-      internalPath: null,
-      ctaLabel: null,
-    }) as ContentLinkRequest,
-    position: item?.position ?? 0,
-  }));
-  const mutation = useMutation({
-    mutationFn: () => {
-      const { focalX, focalY, ...draft } = form;
-      const body = {
-        ...draft,
-        subtitle: form.subtitle || null,
-        quote: form.quote || null,
-        desktopMediaId: form.desktopMediaId,
-        mobileMediaId: form.mobileMediaId || null,
-        imageAlt: form.imageAlt || null,
-        focalPoint: { x: Number(focalX), y: Number(focalY) },
-      };
-      return item
-        ? api.admin.updateMusaFit(item.id, { ...body, expectedVersion: item.version })
-        : api.admin.createMusaFit(body);
-    },
-    onSuccess: () => {
-      onNotice({ tone: 'success', message: item ? 'Musa salva.' : 'Musa criada como rascunho.' });
-      onSaved();
-    },
-    onError: (error) =>
-      onNotice({ tone: 'error', message: errorText(error, 'Não foi possível salvar a Musa.') }),
-  });
-  const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
-    setForm((current) => ({ ...current, [key]: value }));
-  return (
-    <form
-      className="sf-storefront-editor"
-      onSubmit={(event: FormEvent) => {
-        event.preventDefault();
-        mutation.mutate();
-      }}
-    >
-      <h3>{item ? `Editar ${item.name}` : 'Nova Musa'}</h3>
-      <div className="sf-storefront-fields">
-        <label>
-          Nome interno
-          <input
-            required
-            disabled={!canManage}
-            value={form.internalName}
-            onChange={(event) => set('internalName', event.target.value)}
-          />
-        </label>
-        <label>
-          Nome público
-          <input
-            required
-            disabled={!canManage}
-            value={form.name}
-            onChange={(event) => set('name', event.target.value)}
-          />
-        </label>
-        <label>
-          Subtítulo
-          <input
-            disabled={!canManage}
-            value={form.subtitle}
-            onChange={(event) => set('subtitle', event.target.value)}
-          />
-        </label>
-        <label>
-          Posição
-          <input
-            type="number"
-            disabled={!canManage}
-            value={form.position}
-            onChange={(event) => set('position', Number(event.target.value))}
-          />
-        </label>
-        <label className="sf-storefront-wide">
-          Depoimento
-          <textarea
-            disabled={!canManage}
-            value={form.quote}
-            onChange={(event) => set('quote', event.target.value)}
-          />
-        </label>
-        <MediaSelect
-          required
-          label="Imagem Desktop"
-          help="Imagem principal do editorial da Musa em telas grandes."
-          recommendation="Recomendado: 1600 × 2000 px (4:5) · JPEG ou PNG · até 8 MB"
-          value={form.desktopMediaId}
-          media={media}
-          onChange={(value) => set('desktopMediaId', value ?? '')}
-        />
-        <MediaSelect
-          label="Imagem Mobile"
-          help="Imagem opcional preparada para o enquadramento em celulares."
-          recommendation="Recomendado: 1080 × 1350 px (4:5) · JPEG ou PNG · até 8 MB"
-          value={form.mobileMediaId}
-          media={media}
-          onChange={(value) => set('mobileMediaId', value ?? '')}
-        />
-        <label>
-          Texto alternativo
-          <input
-            disabled={!canManage}
-            value={form.imageAlt}
-            onChange={(event) => set('imageAlt', event.target.value)}
-          />
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            disabled={!canManage}
-            checked={form.decorativeImage}
-            onChange={(event) => set('decorativeImage', event.target.checked)}
-          />{' '}
-          Imagem decorativa
-        </label>
-        <label>
-          Ponto focal X
-          <input
-            type="number"
-            min="0"
-            max="100"
-            disabled={!canManage}
-            value={form.focalX}
-            onChange={(event) => set('focalX', Number(event.target.value))}
-          />
-        </label>
-        <label>
-          Ponto focal Y
-          <input
-            type="number"
-            min="0"
-            max="100"
-            disabled={!canManage}
-            value={form.focalY}
-            onChange={(event) => set('focalY', Number(event.target.value))}
-          />
-        </label>
-      </div>
-      <ContentLinkFields
-        value={form.link}
-        onChange={(value) => set('link', value)}
-        categories={categories}
-        products={products}
-      />
-      <div className="sf-storefront-editor-actions">
-        <Button busy={mutation.isPending} disabled={!canManage} type="submit">
-          Salvar rascunho
-        </Button>
-        <Button variant="secondary" type="button" onClick={onClose}>
-          Fechar
-        </Button>
-      </div>
-      {item && (
-        <PublicationControls
-          item={item}
-          kind="Musa"
-          disabled={!canPublish || mutation.isPending || publicationPending}
-          onPublish={(request) => onPublish(item, request)}
-          onArchive={() => onArchive(item)}
-        />
-      )}
-    </form>
-  );
-}
-
 function HomePreview({
   value,
   loading,
@@ -1417,7 +1062,7 @@ function HomePreview({
       );
     return (
       <>
-        <h3>{section.title ?? 'Musas Space Fit'}</h3>
+        <h3>{section.title ?? 'Musas OUSE FLOW'}</h3>
         {section.payload.features.map((feature) => (
           <div key={feature.name}>
             <img

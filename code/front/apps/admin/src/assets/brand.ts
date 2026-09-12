@@ -1,2 +1,3 @@
-export const SPACE_FIT_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuDaADe-b90ZrIot2wWz1yd3uNvjjnYQGCKY4n59d7vMvOEYcVTfpjfr6Tv83_ikO4QUTBPlEWQ3nXMKXA8Wa4_udLmKrEI-l0MUXotZ2bXDfnX4ySvAX8NSxMJuomzMSGpQtcz1Iu29Zc8B_9HARExwqDfUTOZYlcSVR9Yylw92ywE4w12VXdtNwy4iDoNCAlSkG9uBdbmn-LkBMNJYYGFRXF_vH5hQ4XUrHMNR8wYFWlsLckGZTD2I6xz7gbRq621JRA';
+import logo from './images/logo-sem-fundo.png';
+
+export const OUSE_FLOW_LOGO_URL = logo;

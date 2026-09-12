@@ -12,18 +12,26 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/** Adapta a porta de persistência de {@code HeroBannerRepositoryAdapter} aos repositórios Spring Data internos. */
 @Repository
 class HeroBannerRepositoryAdapter implements HeroBannerRepository {
 
 	private final SpringDataHeroRepository heroes;
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	HeroBannerRepositoryAdapter(SpringDataHeroRepository heroes) { this.heroes = heroes; }
 
+	/** {@inheritDoc} */
 	@Override public Optional<HeroBanner> findById(UUID id) { return heroes.findById(id).map(StorefrontContentPersistenceMapper::hero); }
+	/** {@inheritDoc} */
 	@Override public Optional<HeroBanner> findByIdForUpdate(UUID id) { return heroes.findByIdForUpdate(id).map(StorefrontContentPersistenceMapper::hero); }
+	/** {@inheritDoc} */
 	@Override public List<HeroBanner> findAll() { return heroes.findAll().stream().map(StorefrontContentPersistenceMapper::hero).toList(); }
+	/** {@inheritDoc} */
 	@Override public List<HeroBanner> findEffectiveAt(Instant at) { return heroes.findEffectiveAt(PublicationStatus.PUBLISHED, at).stream().map(StorefrontContentPersistenceMapper::hero).toList(); }
+	/** {@inheritDoc} */
 	@Override public List<HeroBanner> findPreviewCandidates() { return heroes.findPreviewCandidates(PublicationStatus.ARCHIVED).stream().map(StorefrontContentPersistenceMapper::hero).toList(); }
 
+	/** {@inheritDoc} */
 	@Override
 	public HeroBanner save(HeroBanner hero) {
 		try {
@@ -35,11 +43,13 @@ class HeroBannerRepositoryAdapter implements HeroBannerRepository {
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int removeProductLinks(UUID productId, UUID actorId, Instant now) {
 		return heroes.removeProductLinks(productId, actorId, now);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int removeCategoryLinks(UUID categoryId, UUID actorId, Instant now) {
 		return heroes.removeCategoryLinks(categoryId, actorId, now);

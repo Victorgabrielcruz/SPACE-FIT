@@ -42,6 +42,20 @@ class CatalogPersistenceMapperTest {
 	}
 
 	@Test
+	void mapsInactiveProductWithoutVariantsOrImages() {
+		Category category = Category.create(UUID.randomUUID(), "Roupas", null, null, List.of(), NOW);
+		Product product = Product.restore(UUID.randomUUID(), category, "Produto incompleto", null, null,
+				new BigDecimal("59.90"), null, false, false, NOW, NOW, 0, List.of(), List.of());
+
+		Product mapped = CatalogPersistenceMapper.toDomain(
+				new ProductEntity(product, new CategoryEntity(category, null)));
+
+		assertEquals(product.id(), mapped.id());
+		assertTrue(mapped.variants().isEmpty());
+		assertTrue(mapped.images().isEmpty());
+	}
+
+	@Test
 	void mapsInventoryReservationAndLabelStates() {
 		UUID variantId = UUID.randomUUID();
 		Stock stock = Stock.restore(UUID.randomUUID(), variantId, 12, 2, 3, NOW);

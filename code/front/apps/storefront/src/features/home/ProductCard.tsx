@@ -13,9 +13,10 @@ import { money, productImage } from '../../utils/format';
 
 type ProductCardProps = {
   product: PublicProductResponse;
+  badgeLabel?: string;
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, badgeLabel }: ProductCardProps) {
   const [favorite, setFavorite] = useState(false);
   const primary = productImage(product);
   const secondary = productImage(product, true);
@@ -36,7 +37,9 @@ export function ProductCard({ product }: ProductCardProps) {
             <img className="sf-product-secondary" src={secondary} alt="" loading="lazy" />
           )}
         </a>
-        {product.promotionalPrice && <span className="sf-badge">Promoção</span>}
+        {(badgeLabel || product.promotionalPrice) && (
+          <span className="sf-badge">{badgeLabel || 'Promoção'}</span>
+        )}
         <button
           type="button"
           className={`sf-favorite${favorite ? ' is-active' : ''}`}
@@ -46,9 +49,23 @@ export function ProductCard({ product }: ProductCardProps) {
           }
           aria-pressed={favorite}
         >
-          <Icon>{favorite ? 'favorite' : 'favorite_border'}</Icon>
+          <Icon>favorite</Icon>
         </button>
+        <a className="sf-product-look" href={`/produtos/${product.id}`}>
+          <Icon>shopping_bag</Icon>
+          <span>Escolher meu look</span>
+          <Icon>arrow_forward</Icon>
+        </a>
       </div>
+      {product.variants.length > 0 && (
+        <div className="sf-product-swatches" aria-label="Cores disponíveis">
+          {[...new Set(product.variants.map((variant) => variant.color))]
+            .slice(0, 3)
+            .map((color) => (
+              <span key={color} title={color} style={{ backgroundColor: color }} />
+            ))}
+        </div>
+      )}
       <a className="sf-product-name" href={`/produtos/${product.id}`}>
         {product.name}
       </a>
@@ -56,11 +73,6 @@ export function ProductCard({ product }: ProductCardProps) {
         <strong>{money.format(Number(currentPrice))}</strong>
         {product.promotionalPrice && <del>{money.format(Number(product.price))}</del>}
       </p>
-      {product.variants.length > 0 && (
-        <p className="sf-product-meta">
-          {[...new Set(product.variants.map((variant) => variant.color))].slice(0, 3).join(' · ')}
-        </p>
-      )}
     </article>
   );
 }

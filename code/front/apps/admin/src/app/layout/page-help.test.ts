@@ -14,7 +14,7 @@ describe('pageHelpFor', () => {
 
   it('fornece ajuda segura para rotas não mapeadas', () => {
     expect(pageHelpFor('/rota-futura')).toEqual({
-      title: 'Administração SPACE FIT',
+      title: 'Administração OUSE FLOW',
       description: 'Área operacional para acompanhar e administrar as atividades da boutique.',
     });
   });

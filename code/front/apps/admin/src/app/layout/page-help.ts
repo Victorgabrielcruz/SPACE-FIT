@@ -28,7 +28,7 @@ const PAGE_HELP: Array<{ matches: (pathname: string) => boolean; content: PageHe
 
 export function pageHelpFor(pathname: string): PageHelpContent {
   return PAGE_HELP.find((entry) => entry.matches(pathname))?.content ?? {
-    title: 'Administração SPACE FIT',
+    title: 'Administração OUSE FLOW',
     description: 'Área operacional para acompanhar e administrar as atividades da boutique.',
   };
 }

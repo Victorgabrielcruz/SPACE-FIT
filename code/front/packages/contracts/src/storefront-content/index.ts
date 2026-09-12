@@ -4,7 +4,7 @@ import type { PublicProductResponse } from '../catalog';
 export type PublicationStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 export type ContentLinkType = 'NONE' | 'PRODUCT' | 'CATEGORY' | 'INTERNAL_PATH';
 export type HomeSectionType = 'HERO' | 'FEATURED_CATEGORIES' | 'NEW_ARRIVALS' | 'MUSA_FIT';
-export type NewArrivalsSelectionWindow = 'LAST_7_DAYS' | 'LAST_30_DAYS' | 'LAST_90_DAYS' | 'LATEST';
+export type NewArrivalsSelectionWindow = 'LAST_7_DAYS' | 'LATEST';
 
 export interface FocalPoint {
   x: number;
@@ -67,7 +67,14 @@ export interface StorefrontFeaturedCategoryResponse {
 export interface StorefrontNewArrivalsResponse {
   title: string;
   selectionWindow: NewArrivalsSelectionWindow;
+  filters: StorefrontNewArrivalsFilterResponse[];
   products: PublicProductResponse[];
+}
+
+export interface StorefrontNewArrivalsFilterResponse {
+  categoryId: UUID;
+  label: string;
+  publicPath: string;
 }
 
 export type StorefrontSectionResponse =

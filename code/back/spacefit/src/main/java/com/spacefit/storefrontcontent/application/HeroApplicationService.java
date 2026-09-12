@@ -11,7 +11,7 @@ import com.spacefit.storefrontcontent.application.port.StorefrontMediaRepository
 import com.spacefit.storefrontcontent.application.port.StorefrontTechnicalContext;
 import com.spacefit.storefrontcontent.domain.ContentLink;
 import com.spacefit.storefrontcontent.domain.ContentLinkType;
-import com.spacefit.storefrontcontent.domain.ContentPublicationStateException;
+import com.spacefit.storefrontcontent.domain.PublicationStatus;
 import com.spacefit.storefrontcontent.domain.hero.HeroBanner;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+/** Orquestra os casos de uso de {@code HeroApplicationService}, coordenando domínio, portas e contexto técnico. */
 public class HeroApplicationService {
 
 	private final HeroBannerRepository heroes;
@@ -33,6 +34,7 @@ public class HeroApplicationService {
 	private final StorefrontContentEventPublisher events;
 	private final Clock clock;
 
+	/** Cria o serviço e recebe explicitamente todas as dependências exigidas pelo caso de uso. */
 	public HeroApplicationService(HeroBannerRepository heroes, StorefrontMediaRepository media,
 			CatalogStorefrontApi catalog, StorefrontContentIdGenerator ids,
 			StorefrontTechnicalContext technicalContext, StorefrontContentEventPublisher events,
@@ -46,6 +48,7 @@ public class HeroApplicationService {
 		this.clock = clock;
 	}
 
+	/** Cria e persiste um novo rascunho após validar mídia, posição e demais referências. */
 	@Transactional
 	@PreAuthorize(StorefrontContentPermissions.MANAGE)
 	public HeroAdminView createDraft(HeroDraftCommand command) {
@@ -59,29 +62,33 @@ public class HeroApplicationService {
 		return HeroAdminView.from(heroes.save(hero));
 	}
 
+	/** Atualiza um item não arquivado com controle otimista de versão e revalidação das dependências. */
 	@Transactional
 	@PreAuthorize(StorefrontContentPermissions.MANAGE)
 	public HeroAdminView updateDraft(UUID heroId, long expectedVersion, HeroDraftCommand command) {
 		Objects.requireNonNull(command, "Hero draft command is required");
 		HeroBanner hero = heroForUpdate(heroId);
 		requireVersion(expectedVersion, hero.version());
-		if (hero.status() != com.spacefit.storefrontcontent.domain.PublicationStatus.DRAFT) {
-			throw new ContentPublicationStateException("Only a draft Hero can be edited");
-		}
+		boolean published = hero.status() == PublicationStatus.PUBLISHED;
 		validateMedia(command.desktopMediaId(), command.mobileMediaId());
+		if (published) validateCatalogReference(command.link(), clock.instant());
 		hero.update(command.internalName(), command.eyebrow(), command.title(), command.description(),
 				command.desktopMediaId(), command.mobileMediaId(), command.imageAlt(),
 				command.decorativeImage(), command.focalPoint(), command.link(), command.priority(),
 				technicalContext.requireActorId(), clock.instant());
-		return HeroAdminView.from(heroes.save(hero));
+		HeroBanner saved = heroes.save(hero);
+		if (published) publishHomeContentChanged();
+		return HeroAdminView.from(saved);
 	}
 
+	/** Obtém a projeção administrativa do recurso solicitado. */
 	@Transactional(readOnly = true)
 	@PreAuthorize(StorefrontContentPermissions.READ)
 	public HeroAdminView get(UUID heroId) {
 		return HeroAdminView.from(hero(heroId));
 	}
 
+	/** Lista as projeções administrativas em ordem determinística. */
 	@Transactional(readOnly = true)
 	@PreAuthorize(StorefrontContentPermissions.READ)
 	public List<HeroAdminView> list() {
@@ -90,6 +97,7 @@ public class HeroApplicationService {
 				.map(HeroAdminView::from).toList();
 	}
 
+	/** Publica o conteúdo, registra auditoria e solicita a invalidação da home. */
 	@Transactional
 	@PreAuthorize(StorefrontContentPermissions.PUBLISH)
 	public HeroAdminView publish(UUID heroId, PublicationCommand command) {
@@ -107,6 +115,7 @@ public class HeroApplicationService {
 		return HeroAdminView.from(saved);
 	}
 
+	/** Arquiva o conteúdo, registra auditoria e solicita a invalidação da home. */
 	@Transactional
 	@PreAuthorize(StorefrontContentPermissions.PUBLISH)
 	public HeroAdminView archive(UUID heroId, long expectedVersion) {
@@ -120,11 +129,13 @@ public class HeroApplicationService {
 		return HeroAdminView.from(saved);
 	}
 
+	/** Valida a existência das mídias desktop e mobile referenciadas. */
 	private void validateMedia(UUID desktopMediaId, UUID mobileMediaId) {
 		requireMedia(desktopMediaId);
 		if (mobileMediaId != null) requireMedia(mobileMediaId);
 	}
 
+	/** Exige que a mídia referenciada exista no repositório do módulo. */
 	private void requireMedia(UUID mediaId) {
 		Objects.requireNonNull(mediaId, "Storefront media id is required");
 		if (media.findById(mediaId).isEmpty()) {
@@ -132,6 +143,7 @@ public class HeroApplicationService {
 		}
 	}
 
+	/** Confirma no catálogo que o alvo do vínculo continua público e ativo. */
 	private void validateCatalogReference(ContentLink link, Instant referenceTime) {
 		if (link.type() == ContentLinkType.PRODUCT
 				&& catalog.getPublicProductsByIds(List.of(link.targetId()), referenceTime).stream()
@@ -145,22 +157,26 @@ public class HeroApplicationService {
 		}
 	}
 
+	/** Converte o Hero de domínio na projeção pública, resolvendo seu CTA. */
 	private HeroBanner hero(UUID heroId) {
 		Objects.requireNonNull(heroId, "Hero id is required");
 		return heroes.findById(heroId)
 				.orElseThrow(() -> new StorefrontContentNotFoundException("Hero", heroId));
 	}
 
+	/** Busca o agregado com bloqueio de escrita para uma mutação transacional. */
 	private HeroBanner heroForUpdate(UUID heroId) {
 		Objects.requireNonNull(heroId, "Hero id is required");
 		return heroes.findByIdForUpdate(heroId)
 				.orElseThrow(() -> new StorefrontContentNotFoundException("Hero", heroId));
 	}
 
+	/** Compara a versão esperada com a persistida e rejeita atualização concorrente. */
 	private static void requireVersion(long expected, long actual) {
 		if (expected != actual) throw new ContentVersionConflictException(expected, actual);
 	}
 
+	/** Publica a sinalização interna de mudança do conteúdo da home. */
 	private void publishHomeContentChanged() {
 		events.homeContentChanged(technicalContext.correlationId());
 	}

@@ -125,6 +125,34 @@ class ProductTest {
 	}
 
 	@Test
+	void restoresInactiveProductWithoutVariantsAndRequiresOneBeforeActivation() {
+		UUID productId = UUID.randomUUID();
+		Product product = Product.restore(productId, category(), "Produto incompleto", null, null,
+				BigDecimal.ONE, null, false, false, NOW, NOW, 0, List.of(), List.of());
+
+		assertTrue(product.variants().isEmpty());
+		assertThrows(ProductVariantConflictException.class, () -> product.activate(NOW.plusSeconds(1)));
+
+		ProductVariant variant = variant(productId, "SKU-1", null);
+		product.addVariant(variant, NOW.plusSeconds(1));
+		product.activate(NOW.plusSeconds(2));
+
+		assertTrue(product.active());
+		assertTrue(variant.primary());
+	}
+
+	@Test
+	void inactiveProductCanRemoveItsLastVariant() {
+		UUID productId = UUID.randomUUID();
+		Product product = product(productId, List.of(variant(productId, "SKU-1", null)));
+		product.deactivate(NOW.plusSeconds(1));
+
+		product.removeVariant(product.variants().getFirst().id(), NOW.plusSeconds(2));
+
+		assertTrue(product.variants().isEmpty());
+	}
+
+	@Test
 	void normalizesTagsAndAllowsRemovingOnlyNonLastVariant() {
 		UUID productId = UUID.randomUUID();
 		ProductVariant first = variant(productId, "SKU-1", null);

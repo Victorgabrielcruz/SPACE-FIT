@@ -1,0 +1,257 @@
+/* Musas: um destaque editorial e uma coleção que vira trilho no celular. */
+.sf-musas {
+  background: var(--paper);
+}
+.sf-musas .sf-section-heading {
+  display: block;
+  max-width: 640px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+.sf-musas .sf-section-heading > p:last-child {
+  margin: 14px auto 0;
+  max-width: 510px;
+}
+.sf-musas-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.sf-musas-editorial--single {
+  grid-template-columns: minmax(0, 780px);
+  justify-content: center;
+}
+.sf-musa-card {
+  min-width: 0;
+  background: var(--white);
+}
+.sf-musa-portrait {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #e9e7e2;
+}
+.sf-editorial-image,
+.sf-editorial-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sf-editorial-image img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.sf-musa-card:focus-within .sf-editorial-image img,
+.sf-musa-card:hover .sf-editorial-image img {
+  transform: scale(1.025);
+}
+.sf-musa-label {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.sf-musa-label .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--champagne);
+}
+.sf-musa-story {
+  padding: 18px;
+}
+.sf-musa-identity h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 400 23px/1.2 var(--display);
+}
+.sf-musa-identity p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.sf-musa-story blockquote {
+  margin: 0 0 24px;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  color: var(--ink);
+  font: italic 400 clamp(23px, 2.1vw, 29px)/1.4 var(--display);
+  overflow-wrap: anywhere;
+}
+.sf-musa-card .sf-musa-link {
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 8px 0;
+  color: var(--champagne);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.sf-musa-card--featured .sf-musa-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 24px;
+  padding: 28px;
+}
+.sf-musa-card--featured .sf-musa-link {
+  margin: 0;
+  align-self: end;
+}
+.sf-musa-collection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.sf-musa-collection .sf-musa-portrait {
+  aspect-ratio: 4 / 3;
+}
+.sf-musa-collection .sf-musa-identity h3 {
+  font-size: 20px;
+}
+.sf-musa-collection--scrollable {
+  max-height: 760px;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #d8b98a transparent;
+}
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .sf-musas-editorial {
+    gap: 18px;
+  }
+  .sf-musa-card--featured .sf-musa-story {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+  .sf-musa-card--featured .sf-musa-link {
+    justify-self: start;
+    margin-top: 12px;
+  }
+  .sf-musa-collection {
+    gap: 12px;
+  }
+  .sf-musa-story {
+    padding: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .sf-musas.sf-section {
+    padding-block: 36px;
+  }
+  .sf-musas .sf-section-heading {
+    text-align: left;
+    margin-bottom: 22px;
+  }
+  .sf-musas .sf-section-heading h2 {
+    font-size: 30px;
+  }
+  .sf-musas .sf-section-heading > p:last-child {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  .sf-musas-editorial {
+    display: block;
+  }
+  .sf-musa-card--featured {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--line);
+  }
+  .sf-musa-card--featured .sf-musa-portrait {
+    width: 56px;
+    height: 56px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .sf-musa-label {
+    display: none;
+  }
+  .sf-musa-card--featured .sf-musa-story {
+    display: contents;
+  }
+  .sf-musa-card--featured .sf-musa-identity {
+    align-self: center;
+  }
+  .sf-musa-card--featured .sf-musa-identity h3 {
+    font: 600 14px/1.4 var(--body);
+  }
+  .sf-musa-card--featured .sf-musa-identity p {
+    font-size: 10px;
+  }
+  .sf-musa-story blockquote {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.45;
+  }
+  .sf-musa-card--featured .sf-musa-link {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding: 12px;
+    background: var(--paper);
+    border: 0;
+  }
+  .sf-musa-collection {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 124px;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 2px 0 12px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #d8b98a transparent;
+  }
+  .sf-musa-collection--scrollable {
+    max-height: none;
+    overflow-y: hidden;
+  }
+  .sf-musa-collection .sf-musa-card {
+    padding: 14px 10px 6px;
+    text-align: center;
+    border: 1px solid var(--line);
+    scroll-snap-align: start;
+  }
+  .sf-musa-collection .sf-musa-portrait {
+    width: 58px;
+    height: 58px;
+    margin-inline: auto;
+    border-radius: 50%;
+  }
+  .sf-musa-collection .sf-musa-story {
+    padding: 12px 0 0;
+  }
+  .sf-musa-collection .sf-musa-identity h3 {
+    font: 600 11px/1.4 var(--body);
+  }
+  .sf-musa-collection .sf-musa-identity p {
+    font-size: 10px;
+  }
+  .sf-musa-card .sf-musa-link {
+    font-size: 9px;
+    letter-spacing: 0.03em;
+    gap: 5px;
+  }
+  .sf-musa-collection .sf-musa-link {
+    margin-top: 4px;
+    border: 0;
+  }
+  .sf-musa-link .material-symbols-outlined {
+    font-size: 16px;
+  }
+}

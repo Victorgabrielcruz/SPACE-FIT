@@ -17,17 +17,25 @@ export function Social({ images }: SocialProps) {
     <section className="sf-section sf-social sf-container">
       <SectionHeading
         kicker="Siga no Instagram"
-        title="@space_fit_"
-        description="Compartilhe seus treinos marcando nossa tag oficial para aparecer aqui."
+        title="O movimento continua por lá"
+        description="Inspirações da nossa curadoria. Acompanhe os looks e bastidores da OUSE FLOW."
       />
+      <a
+        className="sf-social-profile sf-text-link"
+        href="https://www.instagram.com/ouseflow/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <Icon>photo_camera</Icon> @ouseflow <Icon>north_east</Icon>
+      </a>
       <div className="sf-social-grid">
         {images.slice(0, 6).map((src, index) => (
           <a
-            href="https://www.instagram.com/space_fit_/"
+            href="https://www.instagram.com/ouseflow/"
             target="_blank"
             rel="noreferrer"
             key={`${src}-${index}`}
-            aria-label="Abrir Instagram da SPACE FIT"
+            aria-label="Abrir Instagram da OUSE FLOW"
           >
             <img src={src} alt="" loading="lazy" />
             <span>

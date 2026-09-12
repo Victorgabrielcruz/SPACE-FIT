@@ -1,81 +1,80 @@
-/**
- * Musas.tsx
- *
- * Secao editorial "Musas Space Fit" (`MUSA_FIT`): um destaque principal
- * (lead) e ate 4 destaques secundarios ao lado, cada um usando `MusaImage`
- * para posicionar a imagem pelo ponto focal vindo da API.
- */
 import type { StorefrontMusaFitResponse } from '@space-fit/contracts';
-import type { CSSProperties } from 'react';
 
+import { EditorialImage } from '../../components/common/EditorialImage';
 import { SectionHeading } from '../../components/common/SectionHeading';
 import { Icon } from '../../components/Icon';
 
-/** Imagem responsiva (desktop/mobile) com foco definido via CSS custom properties. */
-function MusaImage({ feature }: { feature: StorefrontMusaFitResponse }) {
-  const style = {
-    '--focal-x': `${feature.focalPoint.x}%`,
-    '--focal-y': `${feature.focalPoint.y}%`,
-  } as CSSProperties;
+function MusaCard({
+  feature,
+  featured = false,
+}: {
+  feature: StorefrontMusaFitResponse;
+  featured?: boolean;
+}) {
   return (
-    <picture>
-      <source
-        media="(max-width: 720px)"
-        srcSet={feature.mobileImageUrl ?? feature.desktopImageUrl}
-      />
-      <img
-        src={feature.desktopImageUrl}
-        alt={feature.decorativeImage ? '' : (feature.imageAlt ?? feature.name)}
-        style={style}
-        loading="lazy"
-      />
-    </picture>
+    <article className={`sf-musa-card${featured ? ' sf-musa-card--featured' : ''}`}>
+      <div className="sf-musa-portrait">
+        <EditorialImage {...feature} imageAlt={feature.imageAlt ?? feature.name} />
+        {featured && (
+          <span className="sf-musa-label">
+            <Icon>auto_awesome</Icon> Nossa comunidade
+          </span>
+        )}
+      </div>
+      <div className="sf-musa-story">
+        <div className="sf-musa-identity">
+          <h3>{feature.name}</h3>
+          {feature.subtitle && <p>{feature.subtitle}</p>}
+        </div>
+        {featured && feature.quote && <blockquote>“{feature.quote}”</blockquote>}
+        {feature.cta && (
+          <a
+            className="sf-text-link sf-musa-link"
+            href={feature.cta.href}
+            aria-label={`${feature.cta.label} de ${feature.name}`}
+          >
+            {feature.cta.label}
+            <Icon>arrow_forward</Icon>
+          </a>
+        )}
+      </div>
+    </article>
   );
 }
 
-type MusasProps = {
+export function Musas({
+  title,
+  features,
+}: {
   title: string | null;
   features: StorefrontMusaFitResponse[];
-};
-
-export function Musas({ title, features }: MusasProps) {
-  if (!features.length) return null;
+}) {
   const [lead, ...rest] = features;
   if (!lead) return null;
+
   return (
-    <section className="sf-section sf-musas">
+    <section className="sf-section sf-musas" id="musas" aria-labelledby="musas-title">
       <div className="sf-container">
         <SectionHeading
+          id="musas-title"
           kicker="Comunidade & inspiração"
-          title={title ?? 'Musas Space Fit'}
+          title={title || 'Musas OUSE FLOW'}
           description="Nossas musas inspiram, usam e mostram que é real. Você também pode ser."
         />
-        <div className="sf-musas-grid">
-          <article className="sf-musa-lead">
-            <MusaImage feature={lead} />
-            <div>
-              <p className="sf-kicker">✦ Editorial oficial</p>
-              {lead.quote && <blockquote>“{lead.quote}”</blockquote>}
-              <h3>{lead.name}</h3>
-              {lead.subtitle && <p>{lead.subtitle}</p>}
-              {lead.cta && (
-                <a className="sf-text-link" href={lead.cta.href}>
-                  {lead.cta.label}
-                  <Icon>arrow_forward</Icon>
-                </a>
-              )}
+        <div className={`sf-musas-editorial${rest.length ? '' : ' sf-musas-editorial--single'}`}>
+          <MusaCard feature={lead} featured />
+          {rest.length > 0 && (
+            <div
+              className={`sf-musa-collection${rest.length > 4 ? ' sf-musa-collection--scrollable' : ''}`}
+              role="region"
+              aria-label="Mais musas OUSE FLOW"
+              tabIndex={0}
+            >
+              {rest.map((feature, index) => (
+                <MusaCard key={`${feature.desktopImageUrl}-${index}`} feature={feature} />
+              ))}
             </div>
-          </article>
-          <div className="sf-musa-side">
-            {rest.slice(0, 4).map((feature) => (
-              <article key={`${feature.name}-${feature.desktopImageUrl}`}>
-                <MusaImage feature={feature} />
-                <h3>{feature.name}</h3>
-                {feature.subtitle && <p>{feature.subtitle}</p>}
-                {feature.cta && <a href={feature.cta.href}>{feature.cta.label} →</a>}
-              </article>
-            ))}
-          </div>
+          )}
         </div>
       </div>
     </section>

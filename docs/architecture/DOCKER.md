@@ -243,7 +243,7 @@ docker compose down
 - logs legíveis, sem segredo;
 - CORS local allowlisted;
 - Secure cookie pode ser relaxado somente para HTTP local por configuração explícita;
-- FakePaymentProvider ativo por padrão; Mercado Pago opcional permanece desabilitado sem configuração externa.
+- FakePaymentProvider atende o checkout enquanto faltar configuração Mercado Pago; a implementação Mercado Pago faz parte do MVP e passa a ser selecionada quando a configuração estiver completa e válida.
 
 ### `test`
 

@@ -16,6 +16,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
+/** Implementa em memória o cache da home pública com expiração e ETag. */
 public final class InMemoryStorefrontHomeCache implements StorefrontHomeCache {
 
 	private final ObjectMapper objectMapper;
@@ -24,6 +25,7 @@ public final class InMemoryStorefrontHomeCache implements StorefrontHomeCache {
 	private final StorefrontContentMetrics metrics;
 	private final AtomicReference<Cached> cached = new AtomicReference<>();
 
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	public InMemoryStorefrontHomeCache(ObjectMapper objectMapper, Clock clock, Duration ttl,
 			StorefrontContentMetrics metrics) {
 		this.objectMapper = objectMapper;
@@ -32,6 +34,7 @@ public final class InMemoryStorefrontHomeCache implements StorefrontHomeCache {
 		this.metrics = metrics;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Optional<Entry> get() {
 		Cached candidate = cached.get();
@@ -44,6 +47,7 @@ public final class InMemoryStorefrontHomeCache implements StorefrontHomeCache {
 		return Optional.of(candidate.entry());
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Entry put(StorefrontHomeView home) {
 		Entry entry = new Entry(etag(home), home);
@@ -51,11 +55,13 @@ public final class InMemoryStorefrontHomeCache implements StorefrontHomeCache {
 		return entry;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void invalidate(UUID correlationId) {
 		cached.set(null);
 	}
 
+	/** Calcula um ETag determinístico a partir da representação serializada da home. */
 	private String etag(StorefrontHomeView home) {
 		try {
 			byte[] serialized = objectMapper.writeValueAsBytes(home);
@@ -68,5 +74,6 @@ public final class InMemoryStorefrontHomeCache implements StorefrontHomeCache {
 		}
 	}
 
+	/** Representa um valor técnico imutável usado internamente pela infraestrutura. */
 	private record Cached(Entry entry, Instant expiresAt) {}
 }

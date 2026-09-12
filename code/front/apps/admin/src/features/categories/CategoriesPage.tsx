@@ -234,7 +234,7 @@ export function CategoriesPage() {
         })}</tbody></table></div>
       )}
 
-      <div className="sf-categories29-footer">Mostrando {rows.length} de {allCategories.length} categorias estruturais da SPACE FIT <span>Modo de visualização: <strong>Árvore completa</strong></span></div>
+      <div className="sf-categories29-footer">Mostrando {rows.length} de {allCategories.length} categorias estruturais da OUSE FLOW <span>Modo de visualização: <strong>Árvore completa</strong></span></div>
 
       <CategoryFormModal open={formOpen} category={editing} initialParentId={initialParentId} categories={allCategories} saving={save.isPending} error={save.error} canUploadImage={can('CATEGORY_UPDATE')} onClose={() => { if (!save.isPending) { setFormOpen(false); save.reset(); } }} onSubmit={(values) => save.mutate(values)} />
       <Modal open={Boolean(pendingStatus)} title={pendingStatus?.active ? 'Desativar categoria' : 'Ativar categoria'} onClose={() => { if (!changeStatus.isPending) setPendingStatus(null); }} actions={<><Button variant="secondary" onClick={() => setPendingStatus(null)} disabled={changeStatus.isPending}>Cancelar</Button><Button variant={pendingStatus?.active ? 'danger' : 'primary'} busy={changeStatus.isPending} onClick={() => pendingStatus && changeStatus.mutate(pendingStatus)}>Confirmar</Button></>}><p>{pendingStatus?.active ? `“${pendingStatus.name}” deixará de aparecer nos canais de venda.` : `“${pendingStatus?.name}” voltará a aparecer quando toda a hierarquia estiver ativa.`}</p>{changeStatus.error && <div className="sf-alert" role="alert">{errorMessage(changeStatus.error, 'Não foi possível alterar o status.')}</div>}</Modal>

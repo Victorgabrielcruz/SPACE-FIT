@@ -13,7 +13,12 @@ export function Manifesto() {
         <br />
         Pois aqui a gente vai como se fosse.”
       </blockquote>
-      <p>SPACE FIT · MODA FITNESS FEMININA</p>
+      <p>OUSE FLOW · MODA FITNESS FEMININA</p>
+      <div className="sf-manifesto-details">
+        <span>Conforto em cada detalhe</span>
+        <span aria-hidden="true">✦</span>
+        <span>Liberdade para se mover</span>
+      </div>
     </aside>
   );
 }

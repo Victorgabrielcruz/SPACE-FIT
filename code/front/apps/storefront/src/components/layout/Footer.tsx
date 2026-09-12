@@ -13,9 +13,9 @@ export function Footer() {
       <div className="sf-container sf-footer-grid">
         <div className="sf-footer-brand">
           <a className="sf-logo sf-logo--footer" href="/">
-            <span>SPACE</span>
+            <span>OUSE</span>
             <b>✦</b>
-            <span>FIT</span>
+            <span>FLOW</span>
           </a>
           <p>O melhor pré treino é sempre um look novo.</p>
           <small>Moda activewear boutique para o movimento consciente feminino.</small>
@@ -30,8 +30,8 @@ export function Footer() {
         />
         <div>
           <h3>Social</h3>
-          <a href="https://www.instagram.com/space_fit_/" target="_blank" rel="noreferrer">
-            @space_fit_
+          <a href="https://www.instagram.com/ouseflow/" target="_blank" rel="noreferrer">
+            @ouseflow
           </a>
           <p className="sf-shipping">
             <Icon>local_shipping</Icon> Enviamos para todo o Brasil
@@ -39,7 +39,7 @@ export function Footer() {
         </div>
       </div>
       <div className="sf-container sf-footer-bottom">
-        <span>© {new Date().getFullYear()} SPACE FIT Boutique</span>
+        <span>© {new Date().getFullYear()} OUSE FLOW Boutique</span>
         <span>Design editorial · Alta alfaiataria esportiva</span>
       </div>
     </footer>

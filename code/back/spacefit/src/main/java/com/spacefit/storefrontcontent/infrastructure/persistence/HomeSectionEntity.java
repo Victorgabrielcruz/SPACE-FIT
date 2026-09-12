@@ -11,6 +11,7 @@ import jakarta.persistence.Table;
 
 import java.util.UUID;
 
+/** Representa a entidade JPA interna {@code HomeSectionEntity}; não deve atravessar a fronteira da infraestrutura. */
 @Entity
 @Table(name = "home_section", schema = "storefront_content")
 class HomeSectionEntity {
@@ -22,13 +23,16 @@ class HomeSectionEntity {
 	@Column(nullable = false) private boolean enabled;
 	@Column(nullable = false) private int position;
 
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	protected HomeSectionEntity() {}
 
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	HomeSectionEntity(HomeSection section) {
 		id = section.id();
 		apply(section);
 	}
 
+	/** Copia para a entidade o estado atual do agregado de domínio. */
 	void apply(HomeSection section) {
 		homePageId = section.homePageId();
 		type = section.type();
@@ -37,11 +41,18 @@ class HomeSectionEntity {
 		position = section.position();
 	}
 
+	/** Executa a operação técnica {@code temporaryPosition} conforme o contrato do adapter. */
 	void temporaryPosition(int value) { position = value; }
+	/** Retorna o valor persistido de {@code id}. */
 	UUID id() { return id; }
+	/** Retorna o valor persistido de {@code homePageId}. */
 	UUID homePageId() { return homePageId; }
+	/** Retorna o valor persistido de {@code type}. */
 	HomeSectionType type() { return type; }
+	/** Retorna o valor persistido de {@code title}. */
 	String title() { return title; }
+	/** Retorna o valor persistido de {@code enabled}. */
 	boolean enabled() { return enabled; }
+	/** Retorna o valor persistido de {@code position}. */
 	int position() { return position; }
 }

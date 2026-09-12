@@ -6,6 +6,8 @@ Especificar a experiência e os contratos frontend do Checkout Transparente. O s
 
 Esta é uma especificação; os contratos TypeScript serão derivados dos DTOs Java quando o backend for implementado.
 
+Mercado Pago faz parte da implementação planejada. Sem configuração completa, o backend usa FAKE e o storefront não oferece cartão/Pix; com configuração válida, o backend seleciona Mercado Pago automaticamente. O request de checkout não escolhe o provider.
+
 ## 2. Princípios
 
 - `cartItemIds` é a seleção transitória de linhas; o backend é autoridade de variante, quantidade, preço, desconto, frete, total, moeda e estado;
@@ -23,7 +25,7 @@ Esta é uma especificação; os contratos TypeScript serão derivados dos DTOs J
 ### 3.1 Checkout
 
 1. revisar itens, endereço e entrega;
-2. escolher `CREDIT_CARD` ou `PIX`;
+2. quando Mercado Pago estiver configurado, escolher `CREDIT_CARD` ou `PIX`; enquanto não estiver, seguir com FAKE;
 3. enviar `POST /api/v1/checkout`;
 4. guardar somente `orderId` e a rota retornada;
 5. cartão: tokenizar e enviar tentativa;
@@ -57,7 +59,6 @@ type CheckoutRequest = {
   cartItemIds: string[];
   fulfillmentType: 'DELIVERY' | 'PICKUP';
   addressId?: string;
-  paymentProvider: 'FAKE' | 'MERCADO_PAGO';
 };
 
 type CheckoutResponse = {
@@ -142,7 +143,7 @@ type PaymentAttemptView = {
 ## 5. Tokenização de cartão
 
 - carregar o SDK somente na etapa de pagamento;
-- inicializar com Public Key fornecida por configuração pública do ambiente;
+- consultar a disponibilidade do provider e a Public Key expostas pelo backend; inicializar o SDK somente quando Mercado Pago estiver disponível;
 - usar os campos seguros suportados pelo SDK;
 - tokenizar apenas no submit e manter token em variável local pelo menor tempo possível;
 - limpar campos e referência ao token depois do `202` ou erro;

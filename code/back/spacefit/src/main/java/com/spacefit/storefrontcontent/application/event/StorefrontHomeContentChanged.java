@@ -9,6 +9,7 @@ import java.util.UUID;
  */
 public record StorefrontHomeContentChanged(UUID correlationId) {
 
+	/** Garante que todo evento interno possa ser rastreado por correlação. */
 	public StorefrontHomeContentChanged {
 		Objects.requireNonNull(correlationId, "Storefront content correlation id is required");
 	}

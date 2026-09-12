@@ -118,7 +118,7 @@ export function DashboardPage() {
     <div className="sf-dashboard-page">
       <header className="sf-dashboard-header">
         <div>
-          <span className="sf-eyebrow">Space Fit Boutique · Painel Diretor</span>
+          <span className="sf-eyebrow">OUSE FLOW Boutique · Painel Diretor</span>
           <h1>Visão Geral</h1>
           <p>Acompanhamento em tempo real das vendas, estoque crítico e pedidos da boutique.</p>
         </div>

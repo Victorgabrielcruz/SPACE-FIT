@@ -21,10 +21,10 @@ import java.util.UUID;
 /**
  * Entidade raiz do agregado de produto no catálogo. Um produto possui preço,
  * preço promocional opcional, status ativo/inativo, destaque (featured), e
- * agrega pelo menos uma {@link ProductVariant} (com SKU único) e uma lista de
- * {@link ProductImage} (com no máximo uma imagem primária). Garante que
- * produtos ativos pertençam a uma categoria publicamente visível e possuam ao
- * menos uma variante ativa.
+ * agrega variantes com SKU único e uma lista de {@link ProductImage} (com no
+ * máximo uma imagem primária). Produtos inativos podem permanecer sem variantes
+ * enquanto são preparados. Produtos ativos devem pertencer a uma categoria
+ * publicamente visível e possuir ao menos uma variante ativa.
  */
 public final class Product {
 
@@ -61,7 +61,8 @@ public final class Product {
 	 * @param createdAt instante de criação
 	 * @param updatedAt instante da última atualização
 	 * @param version versão de controle de concorrência otimista
-	 * @param variants variantes do produto, deve conter ao menos uma
+	 * @param variants variantes do produto; pode estar vazia somente quando o
+	 *        produto estiver inativo
 	 * @param images imagens do produto
 	 * @throws DomainValidationException se algum dado for inválido, o produto
 	 *         ativo pertencer a uma categoria não publicamente visível, ou os
@@ -345,22 +346,23 @@ public final class Product {
 
 	/**
 	 * Remove uma variante do produto, promovendo outra variante a primária se
-	 * necessário. A última variante do produto não pode ser removida.
+	 * necessário. A última variante de um produto ativo não pode ser removida;
+	 * produtos inativos podem permanecer sem variantes enquanto são preparados.
 	 *
 	 * @param variantId identificador da variante a remover
 	 * @param now instante da operação
 	 * @return a variante removida
 	 * @throws DomainValidationException se a variante não pertencer ao produto
-	 * @throws ProductVariantConflictException se for a última variante do produto
+	 * @throws ProductVariantConflictException se for a última variante de um produto ativo
 	 */
 	public ProductVariant removeVariant(UUID variantId, Instant now) {
 		ProductVariant removed = variant(variantId);
-		if (variants.size() == 1) {
+		if (active && variants.size() == 1) {
 			throw new ProductVariantConflictException("The last product variant cannot be removed");
 		}
 		requireMutationTime(now);
 		variants.remove(removed);
-		if (removed.primary()) {
+		if (removed.primary() && !variants.isEmpty()) {
 			variants.getFirst().markPrimary();
 		}
 		updatedAt = now;
@@ -574,19 +576,19 @@ public final class Product {
 
 	/**
 	 * Valida a coleção de variantes recebida na construção do produto,
-	 * garantindo que não seja vazia e que não haja duplicidade de id, SKU ou
-	 * código de barras.
+	 * permitindo que produtos inativos permaneçam vazios e garantindo que não
+	 * haja duplicidade de id, SKU ou código de barras.
 	 *
 	 * @param source coleção de variantes a validar
 	 * @return cópia mutável e validada das variantes
-	 * @throws ProductVariantConflictException se a coleção for nula/vazia ou
-	 *         houver variantes duplicadas
+	 * @throws ProductVariantConflictException se a coleção for nula ou houver
+	 *         variantes duplicadas
 	 * @throws DomainValidationException se alguma variante for nula ou
 	 *         pertencer a outro produto
 	 */
 	private ArrayList<ProductVariant> validateVariants(Collection<ProductVariant> source) {
-		if (source == null || source.isEmpty()) {
-			throw new ProductVariantConflictException("Product requires at least one variant");
+		if (source == null) {
+			throw new ProductVariantConflictException("Product variants are required");
 		}
 		ArrayList<ProductVariant> copy = new ArrayList<>();
 		for (ProductVariant variant : source) {
@@ -607,6 +609,9 @@ public final class Product {
 	 * @throws ProductVariantConflictException se houver mais de uma variante primária
 	 */
 	private void ensurePrimaryVariant() {
+		if (variants.isEmpty()) {
+			return;
+		}
 		long primaryCount = variants.stream().filter(ProductVariant::primary).count();
 		if (primaryCount > 1) {
 			throw new ProductVariantConflictException("A product can have only one primary variant");

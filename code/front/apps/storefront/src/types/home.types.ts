@@ -8,6 +8,7 @@
 
 /** Props do cabecalho de secao (kicker + titulo + descricao opcional). */
 export type SectionHeadingProps = {
+  id?: string;
   kicker: string;
   title: string;
   description?: string;

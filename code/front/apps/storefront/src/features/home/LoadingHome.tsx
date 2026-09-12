@@ -6,9 +6,9 @@
  */
 export function LoadingHome() {
   return (
-    <main aria-busy="true">
+    <main className="sf-home-main" id="conteudo" aria-busy="true" tabIndex={-1}>
       <div className="sf-hero sf-skeleton" />
-      <div className="sf-container sf-loading-copy">Preparando sua curadoria SPACE FIT…</div>
+      <div className="sf-container sf-loading-copy">Preparando sua curadoria OUSE FLOW…</div>
     </main>
   );
 }
