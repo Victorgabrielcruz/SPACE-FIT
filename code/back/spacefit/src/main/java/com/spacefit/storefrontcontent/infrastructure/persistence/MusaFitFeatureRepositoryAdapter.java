@@ -15,19 +15,28 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
+/** Adapta a porta de persistência de {@code MusaFitFeatureRepositoryAdapter} aos repositórios Spring Data internos. */
 @Repository
 class MusaFitFeatureRepositoryAdapter implements MusaFitFeatureRepository {
 
 	private final SpringDataMusaFitRepository features;
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	MusaFitFeatureRepositoryAdapter(SpringDataMusaFitRepository features) { this.features = features; }
 
+	/** {@inheritDoc} */
 	@Override public Optional<MusaFitFeature> findById(UUID id) { return features.findById(id).map(StorefrontContentPersistenceMapper::musa); }
+	/** {@inheritDoc} */
 	@Override public Optional<MusaFitFeature> findByIdForUpdate(UUID id) { return features.findByIdForUpdate(id).map(StorefrontContentPersistenceMapper::musa); }
+	/** {@inheritDoc} */
 	@Override public List<MusaFitFeature> findAll() { return features.findAll().stream().map(StorefrontContentPersistenceMapper::musa).toList(); }
+	/** {@inheritDoc} */
 	@Override public List<MusaFitFeature> findAllForUpdate() { return features.findAllForUpdate().stream().map(StorefrontContentPersistenceMapper::musa).toList(); }
+	/** {@inheritDoc} */
 	@Override public List<MusaFitFeature> findEffectiveAt(Instant at, int limit) { return features.findEffectiveAt(PublicationStatus.PUBLISHED, at, PageRequest.of(0, limit)).stream().map(StorefrontContentPersistenceMapper::musa).toList(); }
+	/** {@inheritDoc} */
 	@Override public List<MusaFitFeature> findPreviewCandidates(int limit) { return features.findPreviewCandidates(PublicationStatus.ARCHIVED, PageRequest.of(0, limit)).stream().map(StorefrontContentPersistenceMapper::musa).toList(); }
 
+	/** {@inheritDoc} */
 	@Override
 	public MusaFitFeature save(MusaFitFeature feature) {
 		try {
@@ -39,6 +48,14 @@ class MusaFitFeatureRepositoryAdapter implements MusaFitFeatureRepository {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public void delete(MusaFitFeature feature) {
+		features.deleteById(feature.id());
+		features.flush();
+	}
+
+	/** {@inheritDoc} */
 	@Override
 	public List<MusaFitFeature> reorderInTwoPhases(List<MusaFitFeature> ordered) {
 		try {
@@ -59,11 +76,13 @@ class MusaFitFeatureRepositoryAdapter implements MusaFitFeatureRepository {
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int removeProductLinks(UUID productId, UUID actorId, Instant now) {
 		return features.removeProductLinks(productId, actorId, now);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int removeCategoryLinks(UUID categoryId, UUID actorId, Instant now) {
 		return features.removeCategoryLinks(categoryId, actorId, now);

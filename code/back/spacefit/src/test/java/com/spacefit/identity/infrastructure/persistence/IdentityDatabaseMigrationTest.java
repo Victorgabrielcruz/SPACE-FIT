@@ -57,7 +57,7 @@ class IdentityDatabaseMigrationTest {
 				where table_schema = 'identity'
 				""", String.class);
 
-		assertEquals(10, migrations);
+		assertEquals(11, migrations);
 		assertTrue(tables.containsAll(Set.of("app_user", "role", "permission", "user_role",
 				"role_permission", "audit_log", "spring_session", "spring_session_attributes")));
 	}
@@ -135,6 +135,21 @@ class IdentityDatabaseMigrationTest {
 		assertEquals(1, count("""
 				select count(*) from identity.audit_log
 				where action = 'STOREFRONT_HERO_PUBLISHED'
+				"""));
+
+		jdbc.update("""
+				insert into identity.audit_log
+				(id, action, resource_type, resource_id, timestamp, correlation_id, metadata)
+				values (?, 'STOREFRONT_MUSA_FIT_UNARCHIVED', 'MusaFitFeature', ?, current_timestamp, ?,
+						'{"status":"DRAFT"}'::jsonb),
+				       (?, 'STOREFRONT_MUSA_FIT_DELETED', 'MusaFitFeature', ?, current_timestamp, ?,
+						'{"status":"ARCHIVED"}'::jsonb)
+				""", UUID.randomUUID(), UUID.randomUUID().toString(), UUID.randomUUID(),
+				UUID.randomUUID(), UUID.randomUUID().toString(), UUID.randomUUID());
+
+		assertEquals(2, count("""
+				select count(*) from identity.audit_log
+				where action in ('STOREFRONT_MUSA_FIT_UNARCHIVED', 'STOREFRONT_MUSA_FIT_DELETED')
 				"""));
 	}
 

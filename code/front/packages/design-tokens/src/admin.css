@@ -1,8 +1,15 @@
 :root {
-  --sf-navy: #13243a;
-  --sf-navy-deep: #000e22;
+  --sf-blush: #f2d2d2;
+  --sf-lilac: #b65cc5;
+  --sf-lilac-soft: #d89bdd;
+  --sf-off-white: #f7f5f0;
+  --sf-lilac-text: #7f2d91;
+  --sf-cta-text: var(--sf-ink);
+  /* Alias legado: o antigo Navy agora representa o Rosa Blush. */
+  --sf-navy: var(--sf-blush);
+  --sf-navy-deep: var(--sf-blush);
   --sf-champagne: #d8b98a;
-  --sf-canvas: #f7f5f0;
+  --sf-canvas: var(--sf-off-white);
   --sf-surface: #fff;
   --sf-surface-subtle: #faf9f6;
   --sf-surface-soft: var(--sf-surface-subtle);
@@ -15,10 +22,10 @@
   --sf-text-inverse: #fff;
   --sf-text-accent: #725b33;
   --sf-text-accent-strong: #755b31;
-  --sf-primary: var(--sf-navy);
+  --sf-primary: var(--sf-lilac-text);
   --sf-white: var(--sf-surface);
-  --sf-sidebar-text: #c4cbd4;
-  --sf-sidebar-muted: #758295;
+  --sf-sidebar-text: var(--sf-ink);
+  --sf-sidebar-muted: var(--sf-muted);
   --sf-border: #e9e7e2;
   --sf-border-control: var(--sf-muted-strong);
   --sf-border-accent: #ecdfc8;
@@ -29,9 +36,9 @@
   --sf-error: #963747;
   --sf-error-bg: #fceef1;
   --sf-info-bg: #eef2f6;
-  --sf-overlay: rgba(19, 36, 58, 0.48);
-  --sf-sidebar-hover: rgba(255, 255, 255, 0.09);
-  --sf-sidebar-panel: rgba(0, 0, 0, 0.18);
+  --sf-overlay: rgba(23, 23, 23, 0.48);
+  --sf-sidebar-hover: rgba(255, 255, 255, 0.35);
+  --sf-sidebar-panel: rgba(255, 255, 255, 0.42);
   --sf-sidebar: 260px;
   --sf-topbar: 64px;
   --sf-content-max: 1280px;
@@ -39,11 +46,11 @@
   --sf-radius-surface: 8px;
   --sf-radius-sm: var(--sf-radius-control);
   --sf-radius-md: var(--sf-radius-surface);
-  --sf-shadow-float: 0 4px 16px rgba(19, 36, 58, 0.08);
-  --sf-shadow-overlay: 0 24px 64px rgba(19, 36, 58, 0.2);
-  --sf-shadow-drawer: 12px 0 40px rgba(0, 14, 34, 0.24);
-  --sf-shadow-sticky: 0 4px 18px rgba(19, 36, 58, 0.08);
-  --sf-focus: 0 0 0 2px #fff, 0 0 0 4px #13243a;
+  --sf-shadow-float: 0 4px 16px rgba(23, 23, 23, 0.08);
+  --sf-shadow-overlay: 0 24px 64px rgba(23, 23, 23, 0.2);
+  --sf-shadow-drawer: 12px 0 40px rgba(23, 23, 23, 0.24);
+  --sf-shadow-sticky: 0 4px 18px rgba(23, 23, 23, 0.08);
+  --sf-focus: 0 0 0 2px #fff, 0 0 0 4px var(--sf-lilac-text);
   --sf-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sf-font-body: Montserrat, 'Helvetica Neue', Arial, sans-serif;
   --sf-font-size-caption: 12px;

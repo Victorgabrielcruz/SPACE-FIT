@@ -19,6 +19,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 
+/** Expõe os endpoints HTTP de {@code AdminStorefrontHomeController} e traduz o contrato REST para casos de uso da aplicação. */
 @RestController
 @RequestMapping("/api/v1/admin/storefront-content/home")
 public class AdminStorefrontHomeController {
@@ -27,17 +28,20 @@ public class AdminStorefrontHomeController {
 	private final StorefrontHomeApplicationService homes;
 	private final Clock clock;
 
+	/** Cria o controller e injeta os casos de uso necessários para atender suas rotas. */
 	public AdminStorefrontHomeController(StorefrontHomeApplicationService homes, Clock clock) {
 		this.homes = homes;
 		this.clock = clock;
 	}
 
+	/** Retorna o recurso administrativo solicitado. */
 	@GetMapping
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_READ')")
 	public ResponseEntity<HomeConfigurationAdminView> get() {
 		return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(homes.getHomeConfiguration());
 	}
 
+	/** Atualiza títulos, visibilidade e ordem de todas as seções da home. */
 	@PutMapping("/sections")
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_MANAGE')")
 	public ResponseEntity<HomeConfigurationAdminView> updateSections(
@@ -46,6 +50,7 @@ public class AdminStorefrontHomeController {
 				.body(homes.updateHomeSections(request.toCommand()));
 	}
 
+	/** Executa a operação HTTP {@code featuredCategories} deste contrato. */
 	@PutMapping("/featured-categories")
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_MANAGE')")
 	public ResponseEntity<HomeConfigurationAdminView> featuredCategories(
@@ -54,6 +59,7 @@ public class AdminStorefrontHomeController {
 				.body(homes.setFeaturedCategories(request.toCommand()));
 	}
 
+	/** Retorna a pré-visualização administrativa sem permitir cache compartilhado. */
 	@GetMapping("/preview")
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_READ')")
 	public ResponseEntity<StorefrontHomeResponse> preview(@RequestParam(required = false) Instant at) {

@@ -1,0 +1,219 @@
+/* header.css
+ * Estilos do topo da loja: aviso de frete, navegacao, logo, acoes (busca, favoritos, sacola, conta)
+ * e o formulario de busca expansivel (StorefrontHeader.tsx). */
+.sf-announcement {
+  display: grid;
+  height: 34px;
+  place-items: center;
+  color: var(--ink);
+  background: var(--navy);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.sf-header {
+  position: relative;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.12);
+  margin-bottom: 20px;
+}
+.sf-navigation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(100% - 96px, 1344px);
+  min-height: 88px;
+  margin: auto;
+}
+.sf-nav-links,
+.sf-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.sf-nav-links a {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.sf-nav-links a:hover,
+.sf-nav-links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+.sf-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+.sf-logo b {
+  color: var(--champagne);
+  font-size: 17px;
+}
+.sf-header-actions {
+  justify-content: flex-end;
+  gap: 6px;
+}
+.sf-icon-button,
+.sf-favorite {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.sf-icon-button:hover {
+  background: var(--paper);
+}
+.sf-search {
+  position: absolute;
+  right: 48px;
+  bottom: -79px;
+  width: min(440px, calc(100vw - 32px));
+  padding: 16px 20px;
+  background: var(--white);
+  box-shadow: 0 16px 40px rgba(23, 23, 23, 0.16);
+}
+.sf-search label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sf-search div {
+  display: flex;
+  border-bottom: 1px solid var(--navy);
+}
+.sf-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+}
+.sf-search button {
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.sf-header .sf-logo-img {
+  width: auto;
+  max-width: 156px;
+  height: 64px;
+  object-fit: contain;
+}
+.sf-header .sf-icon-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.sf-header .sf-account-action {
+  background: var(--navy);
+  color: var(--ink);
+  width: 38px;
+  height: 38px;
+  margin-left: 4px;
+}
+.sf-header .sf-account-action:hover {
+  background: var(--champagne);
+}
+.sf-header .sf-header-search {
+  padding: 0 8px 0 0;
+}
+.sf-header-search button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.sf-header .sf-header-search:focus-within {
+  outline: 2px solid #7f2d91;
+  outline-offset: 2px;
+}
+.sf-mobile-nav {
+  display: none;
+}
+@media (min-width: 1101px) {
+  .sf-header .sf-search-toggle {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .sf-header .sf-header-search {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .sf-header .sf-logo-img {
+    height: 48px;
+    max-width: 120px;
+  }
+  .sf-header .sf-header-actions {
+    gap: 2px;
+  }
+  .sf-header .sf-header-actions > a[href='/favoritos'],
+  .sf-header .sf-account-action {
+    display: none;
+  }
+  .sf-mobile-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(251, 249, 244, 0.97);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+  }
+  .sf-mobile-nav a {
+    display: flex;
+    flex: 1;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--muted);
+  }
+  .sf-mobile-nav a > span:last-child {
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .sf-mobile-nav a[aria-current] {
+    color: var(--ink);
+  }
+  .sf-mobile-nav a[aria-current] .material-symbols-outlined {
+    font-variation-settings:
+      'FILL' 1,
+      'wght' 400;
+  }
+  .sf-footer {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+}

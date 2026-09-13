@@ -13,6 +13,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
+/** Representa {@code HeroBanner} e concentra as regras de negócio relacionadas no módulo de conteúdo da vitrine. */
 public final class HeroBanner {
 
 	private final UUID id;
@@ -35,6 +36,7 @@ public final class HeroBanner {
 	private final UUID createdBy;
 	private UUID updatedBy;
 
+	/** Inicializa {@code HeroBanner} e valida as invariantes necessárias. */
 	private HeroBanner(UUID id, String internalName, String eyebrow, String title, String description,
 			UUID desktopMediaId, UUID mobileMediaId, String imageAlt, boolean decorativeImage,
 			FocalPoint focalPoint, ContentLink link, PublicationStatus status,
@@ -58,6 +60,7 @@ public final class HeroBanner {
 		}
 	}
 
+	/** Cria uma nova instância válida para iniciar seu ciclo de vida. */
 	public static HeroBanner create(UUID id, String internalName, String eyebrow, String title,
 			String description, UUID desktopMediaId, UUID mobileMediaId, String imageAlt,
 			boolean decorativeImage, FocalPoint focalPoint, ContentLink link, int priority,
@@ -67,6 +70,7 @@ public final class HeroBanner {
 				PublicationWindow.unbounded(), priority, 0, now, now, actorId, actorId);
 	}
 
+	/** Reconstrói uma instância previamente persistida, reaplicando suas invariantes. */
 	public static HeroBanner restore(UUID id, String internalName, String eyebrow, String title,
 			String description, UUID desktopMediaId, UUID mobileMediaId, String imageAlt,
 			boolean decorativeImage, FocalPoint focalPoint, ContentLink link, PublicationStatus status,
@@ -78,6 +82,7 @@ public final class HeroBanner {
 				createdAt, updatedAt, createdBy, updatedBy);
 	}
 
+	/** Atualiza o estado da entidade após validar as regras de mutação. */
 	public void update(String internalName, String eyebrow, String title, String description,
 			UUID desktopMediaId, UUID mobileMediaId, String imageAlt, boolean decorativeImage,
 			FocalPoint focalPoint, ContentLink link, int priority, UUID actorId, Instant now) {
@@ -88,6 +93,7 @@ public final class HeroBanner {
 		touch(actorId, now);
 	}
 
+	/** Publica o conteúdo na janela informada, quando a transição de estado é válida. */
 	public void publish(Instant publishedFrom, Instant publishedUntil, UUID actorId, Instant now) {
 		if (status != PublicationStatus.DRAFT) {
 			throw new ContentPublicationStateException("Only a draft Hero can be published");
@@ -98,6 +104,7 @@ public final class HeroBanner {
 		touch(actorId, now);
 	}
 
+	/** Arquiva o conteúdo e informa se ocorreu uma mudança efetiva de estado. */
 	public boolean archive(UUID actorId, Instant now) {
 		if (status == PublicationStatus.ARCHIVED) {
 			return false;
@@ -111,20 +118,24 @@ public final class HeroBanner {
 		return true;
 	}
 
+	/** Indica se o conteúdo está efetivamente publicado no instante de referência. */
 	public boolean effectivelyPublishedAt(Instant instant) {
 		return status == PublicationStatus.PUBLISHED && publicationWindow.includes(instant);
 	}
 
+	/** Indica se o conteúdo está efetivamente publicado no instante de referência. */
 	public boolean effectivelyPublished(Clock clock) {
 		return status == PublicationStatus.PUBLISHED && publicationWindow.includes(clock);
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	public void requireDeletable() {
 		if (status != PublicationStatus.DRAFT) {
 			throw new ContentPublicationStateException("A Hero with publication history cannot be deleted");
 		}
 	}
 
+	/** Valida e aplica os dados editoriais ao estado atual. */
 	private void setEditorialContent(String internalName, String eyebrow, String title,
 			String description, UUID desktopMediaId, UUID mobileMediaId, String imageAlt,
 			boolean decorativeImage, FocalPoint focalPoint, ContentLink link, int priority) {
@@ -152,6 +163,7 @@ public final class HeroBanner {
 		this.priority = priority;
 	}
 
+	/** Valida as invariantes da operação e rejeita dados inconsistentes. */
 	private static String validateImageAlt(String imageAlt, boolean decorativeImage) {
 		String normalized = TextValues.optional(imageAlt, 180, "Hero image alt text");
 		if (decorativeImage && normalized != null) {
@@ -163,12 +175,14 @@ public final class HeroBanner {
 		return normalized;
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	private void requireNotArchived() {
 		if (status == PublicationStatus.ARCHIVED) {
 			throw new ContentPublicationStateException("An archived Hero cannot be changed or reactivated");
 		}
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	private void requireMutation(UUID actorId, Instant now) {
 		Objects.requireNonNull(actorId, "Hero actor id is required");
 		Objects.requireNonNull(now, "Current timestamp is required");
@@ -177,30 +191,52 @@ public final class HeroBanner {
 		}
 	}
 
+	/** Executa a operação de domínio {@code touch} preservando as invariantes do agregado. */
 	private void touch(UUID actorId, Instant now) {
 		updatedBy = actorId;
 		updatedAt = now;
 	}
 
+	/** Retorna o valor de {@code id}. */
 	public UUID id() { return id; }
+	/** Retorna o valor de {@code internalName}. */
 	public String internalName() { return internalName; }
+	/** Retorna o valor de {@code eyebrow}. */
 	public String eyebrow() { return eyebrow; }
+	/** Retorna o valor de {@code title}. */
 	public String title() { return title; }
+	/** Retorna o valor de {@code description}. */
 	public String description() { return description; }
+	/** Retorna o valor de {@code desktopMediaId}. */
 	public UUID desktopMediaId() { return desktopMediaId; }
+	/** Retorna o valor de {@code mobileMediaId}. */
 	public UUID mobileMediaId() { return mobileMediaId; }
+	/** Retorna a mídia mobile ou, quando ausente, a mídia desktop usada como fallback. */
 	public UUID effectiveMobileMediaId() { return mobileMediaId == null ? desktopMediaId : mobileMediaId; }
+	/** Retorna o valor de {@code imageAlt}. */
 	public String imageAlt() { return imageAlt; }
+	/** Retorna o valor de {@code decorativeImage}. */
 	public boolean decorativeImage() { return decorativeImage; }
+	/** Retorna o valor de {@code focalPoint}. */
 	public FocalPoint focalPoint() { return focalPoint; }
+	/** Retorna o valor de {@code link}. */
 	public ContentLink link() { return link; }
+	/** Retorna o valor de {@code status}. */
 	public PublicationStatus status() { return status; }
+	/** Publica o conteúdo na janela informada, quando a transição de estado é válida. */
 	public Instant publishedFrom() { return publicationWindow.from(); }
+	/** Publica o conteúdo na janela informada, quando a transição de estado é válida. */
 	public Instant publishedUntil() { return publicationWindow.until(); }
+	/** Retorna o valor de {@code priority}. */
 	public int priority() { return priority; }
+	/** Retorna o valor de {@code version}. */
 	public long version() { return version; }
+	/** Retorna o instante de criação. */
 	public Instant createdAt() { return createdAt; }
+	/** Retorna o instante da última atualização. */
 	public Instant updatedAt() { return updatedAt; }
+	/** Cria uma nova instância válida para iniciar seu ciclo de vida. */
 	public UUID createdBy() { return createdBy; }
+	/** Retorna o ator responsável pela última atualização. */
 	public UUID updatedBy() { return updatedBy; }
 }

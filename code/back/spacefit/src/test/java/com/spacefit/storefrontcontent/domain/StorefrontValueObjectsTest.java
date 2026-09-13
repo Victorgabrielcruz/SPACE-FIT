@@ -11,8 +11,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Documenta os cenários automatizados de {@code StorefrontValueObjectsTest}. */
 class StorefrontValueObjectsTest {
 
+	/** Verifica o comportamento descrito pelo cenário {@code publicationWindowUsesInclusiveStartAndExclusiveEnd}. */
 	@Test
 	void publicationWindowUsesInclusiveStartAndExclusiveEnd() {
 		Instant from = Instant.parse("2026-09-08T10:00:00Z");
@@ -26,6 +28,7 @@ class StorefrontValueObjectsTest {
 		assertThrows(InvalidPublicationWindowException.class, () -> new PublicationWindow(from, from));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code validatesFocalPointBounds}. */
 	@Test
 	void validatesFocalPointBounds() {
 		assertEquals(new FocalPoint(50, 50), FocalPoint.centered());
@@ -33,6 +36,7 @@ class StorefrontValueObjectsTest {
 		assertThrows(DomainValidationException.class, () -> new FocalPoint(50, 101));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code rejectsExecutableMarkupAndUnsafeUnicodeFromEditorialText}. */
 	@Test
 	void rejectsExecutableMarkupAndUnsafeUnicodeFromEditorialText() {
 		assertThrows(DomainValidationException.class,
@@ -43,6 +47,7 @@ class StorefrontValueObjectsTest {
 				() -> TextValues.required("safe\u202Eevil", 160, "Title"));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code contentLinkEnforcesShapeSafePathsAndAllowlist}. */
 	@Test
 	void contentLinkEnforcesShapeSafePathsAndAllowlist() {
 		UUID productId = UUID.randomUUID();

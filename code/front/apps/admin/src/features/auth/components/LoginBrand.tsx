@@ -1,10 +1,10 @@
-import { SPACE_FIT_LOGO_URL } from '../../../assets/brand';
+import { OUSE_FLOW_LOGO_URL } from '../../../assets/brand';
 
 export function LoginBrand() {
   return (
     <>
       <header className="sf-login-brand">
-        <img src={SPACE_FIT_LOGO_URL} alt="SPACE FIT - Moda Fitness Feminina" />
+        <img src={OUSE_FLOW_LOGO_URL} alt="OUSE FLOW - Moda Fitness Feminina" />
         <span className="sf-login-badge">
           <i aria-hidden="true" />
           <span className="sf-login-badge-desktop">Backoffice Operacional</span>

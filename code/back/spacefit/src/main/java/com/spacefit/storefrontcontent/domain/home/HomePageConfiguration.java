@@ -13,6 +13,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
+/** Representa {@code HomePageConfiguration} e concentra as regras de negócio relacionadas no módulo de conteúdo da vitrine. */
 public final class HomePageConfiguration {
 
 	public static final String LOGICAL_KEY = "CURRENT";
@@ -24,6 +25,7 @@ public final class HomePageConfiguration {
 	private long version;
 	private final List<HomeSection> sections;
 
+	/** Inicializa {@code HomePageConfiguration} e valida as invariantes necessárias. */
 	private HomePageConfiguration(UUID id, Instant createdAt, Instant updatedAt, UUID updatedBy,
 			long version, Collection<HomeSection> sections) {
 		this.id = Objects.requireNonNull(id, "Home page configuration id is required");
@@ -40,11 +42,13 @@ public final class HomePageConfiguration {
 		this.sections = validateSections(sections);
 	}
 
+	/** Cria uma nova instância válida para iniciar seu ciclo de vida. */
 	public static HomePageConfiguration create(UUID id, Collection<HomeSection> sections,
 			UUID actorId, Instant now) {
 		return new HomePageConfiguration(id, now, now, actorId, 0, sections);
 	}
 
+	/** Cria uma nova instância válida para iniciar seu ciclo de vida. */
 	public static HomePageConfiguration create(UUID id, Collection<HomeSection> sections,
 			Collection<HomePageConfiguration> existingConfigurations, UUID actorId, Instant now) {
 		if (existingConfigurations == null) {
@@ -56,11 +60,13 @@ public final class HomePageConfiguration {
 		return create(id, sections, actorId, now);
 	}
 
+	/** Reconstrói uma instância previamente persistida, reaplicando suas invariantes. */
 	public static HomePageConfiguration restore(UUID id, Instant createdAt, Instant updatedAt,
 			UUID updatedBy, long version, Collection<HomeSection> sections) {
 		return new HomePageConfiguration(id, createdAt, updatedAt, updatedBy, version, sections);
 	}
 
+	/** Atualiza o estado da entidade após validar as regras de mutação. */
 	public void updateSection(UUID sectionId, String title, boolean enabled, UUID actorId, Instant now) {
 		HomeSection section = section(sectionId);
 		String previousTitle = section.title();
@@ -72,6 +78,7 @@ public final class HomePageConfiguration {
 		}
 	}
 
+	/** Altera a posição do item preservando as invariantes de ordenação. */
 	public void reorderSections(List<UUID> orderedSectionIds, UUID actorId, Instant now) {
 		if (orderedSectionIds == null || orderedSectionIds.size() != sections.size()
 				|| orderedSectionIds.stream().anyMatch(Objects::isNull)
@@ -97,17 +104,20 @@ public final class HomePageConfiguration {
 		}
 	}
 
+	/** Executa a operação de domínio {@code section} preservando as invariantes do agregado. */
 	public HomeSection section(UUID sectionId) {
 		Objects.requireNonNull(sectionId, "Home section id is required");
 		return sections.stream().filter(section -> section.id().equals(sectionId)).findFirst()
 				.orElseThrow(() -> new DomainValidationException("Home section was not found"));
 	}
 
+	/** Executa a operação de domínio {@code markChanged} preservando as invariantes do agregado. */
 	public void markChanged(UUID actorId, Instant now) {
 		requireMutation(actorId, now);
 		touch(actorId, now);
 	}
 
+	/** Valida as invariantes da operação e rejeita dados inconsistentes. */
 	private ArrayList<HomeSection> validateSections(Collection<HomeSection> source) {
 		if (source == null) {
 			throw new DomainValidationException("Home sections are required");
@@ -138,11 +148,13 @@ public final class HomePageConfiguration {
 		return copy;
 	}
 
+	/** Executa a operação de domínio {@code touch} preservando as invariantes do agregado. */
 	private void touch(UUID actorId, Instant now) {
 		updatedAt = now;
 		updatedBy = actorId;
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	private void requireMutation(UUID actorId, Instant now) {
 		Objects.requireNonNull(actorId, "Home page actor id is required");
 		Objects.requireNonNull(now, "Current timestamp is required");
@@ -151,11 +163,17 @@ public final class HomePageConfiguration {
 		}
 	}
 
+	/** Retorna o valor de {@code id}. */
 	public UUID id() { return id; }
+	/** Retorna o instante de criação. */
 	public Instant createdAt() { return createdAt; }
+	/** Retorna o instante da última atualização. */
 	public Instant updatedAt() { return updatedAt; }
+	/** Retorna o ator responsável pela última atualização. */
 	public UUID updatedBy() { return updatedBy; }
+	/** Retorna o valor de {@code version}. */
 	public long version() { return version; }
+	/** Executa a operação de domínio {@code sections} preservando as invariantes do agregado. */
 	public List<HomeSection> sections() {
 		return sections.stream().sorted(Comparator.comparingInt(HomeSection::position)
 				.thenComparing(HomeSection::id)).toList();

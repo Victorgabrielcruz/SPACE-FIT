@@ -1,0 +1,61 @@
+/* benefits.css
+ * Cartoes de beneficios da loja (Benefits.tsx): compra segura, escolha do look e frete nacional. */
+.sf-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-block: 80px;
+  border-top: 1px solid var(--line);
+  gap: 54px;
+}
+.sf-benefits article {
+  text-align: center;
+}
+.sf-benefits .material-symbols-outlined {
+  color: #7f2d91;
+  font-size: 28px;
+}
+.sf-benefits h3 {
+  margin: 18px 0 10px;
+  color: var(--ink);
+  font: 600 25px var(--display);
+}
+.sf-benefits p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.sf-benefits article {
+  transition: transform 0.25s ease;
+}
+.sf-benefits article:hover {
+  transform: translateY(-3px);
+}
+@media (max-width: 760px) {
+  .sf-page .sf-benefits {
+    padding-block: 24px;
+    gap: 12px;
+  }
+  .sf-page .sf-benefits article {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 6px 14px;
+    padding: 18px;
+  }
+  .sf-page .sf-benefits article > .material-symbols-outlined {
+    grid-row: 1 / 3;
+    width: 42px;
+    height: 42px;
+  }
+  .sf-page .sf-benefits h3 {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .sf-page .sf-benefits p {
+    grid-column: 2;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+}

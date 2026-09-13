@@ -15,6 +15,7 @@ import jakarta.persistence.Version;
 import java.time.Instant;
 import java.util.UUID;
 
+/** Representa a entidade JPA interna {@code MusaFitFeatureEntity}; não deve atravessar a fronteira da infraestrutura. */
 @Entity
 @Table(name = "musa_fit_feature", schema = "storefront_content")
 class MusaFitFeatureEntity {
@@ -44,12 +45,15 @@ class MusaFitFeatureEntity {
 	@Column(name = "created_by", nullable = false, updatable = false) private UUID createdBy;
 	@Column(name = "updated_by", nullable = false) private UUID updatedBy;
 
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	protected MusaFitFeatureEntity() {}
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	MusaFitFeatureEntity(MusaFitFeature feature) {
 		id = feature.id(); version = feature.version(); createdAt = feature.createdAt(); createdBy = feature.createdBy();
 		apply(feature);
 	}
 
+	/** Copia para a entidade o estado atual do agregado de domínio. */
 	void apply(MusaFitFeature feature) {
 		internalName = feature.internalName(); name = feature.name(); subtitle = feature.subtitle(); quote = feature.quote();
 		desktopMediaId = feature.desktopMediaId(); mobileMediaId = feature.mobileMediaId(); imageAlt = feature.imageAlt();
@@ -60,29 +64,54 @@ class MusaFitFeatureEntity {
 		updatedAt = feature.updatedAt(); updatedBy = feature.updatedBy();
 	}
 
+	/** Executa a operação técnica {@code temporaryPosition} conforme o contrato do adapter. */
 	void temporaryPosition(int value) { position = value; }
+	/** Retorna o valor persistido de {@code id}. */
 	UUID id() { return id; }
+	/** Executa a operação técnica {@code internalName} conforme o contrato do adapter. */
 	String internalName() { return internalName; }
+	/** Executa a operação técnica {@code name} conforme o contrato do adapter. */
 	String name() { return name; }
+	/** Executa a operação técnica {@code subtitle} conforme o contrato do adapter. */
 	String subtitle() { return subtitle; }
+	/** Executa a operação técnica {@code quote} conforme o contrato do adapter. */
 	String quote() { return quote; }
+	/** Executa a operação técnica {@code desktopMediaId} conforme o contrato do adapter. */
 	UUID desktopMediaId() { return desktopMediaId; }
+	/** Executa a operação técnica {@code mobileMediaId} conforme o contrato do adapter. */
 	UUID mobileMediaId() { return mobileMediaId; }
+	/** Executa a operação técnica {@code imageAlt} conforme o contrato do adapter. */
 	String imageAlt() { return imageAlt; }
+	/** Executa a operação técnica {@code decorativeImage} conforme o contrato do adapter. */
 	boolean decorativeImage() { return decorativeImage; }
+	/** Executa a operação técnica {@code focalX} conforme o contrato do adapter. */
 	int focalX() { return focalX; }
+	/** Executa a operação técnica {@code focalY} conforme o contrato do adapter. */
 	int focalY() { return focalY; }
+	/** Executa a operação técnica {@code linkType} conforme o contrato do adapter. */
 	ContentLinkType linkType() { return linkType; }
+	/** Executa a operação técnica {@code linkTargetId} conforme o contrato do adapter. */
 	UUID linkTargetId() { return linkTargetId; }
+	/** Executa a operação técnica {@code internalPath} conforme o contrato do adapter. */
 	String internalPath() { return internalPath; }
+	/** Executa a operação técnica {@code ctaLabel} conforme o contrato do adapter. */
 	String ctaLabel() { return ctaLabel; }
+	/** Retorna o valor persistido de {@code position}. */
 	int position() { return position; }
+	/** Executa a operação técnica {@code status} conforme o contrato do adapter. */
 	PublicationStatus status() { return status; }
+	/** Executa a operação técnica {@code publishedFrom} conforme o contrato do adapter. */
 	Instant publishedFrom() { return publishedFrom; }
+	/** Executa a operação técnica {@code publishedUntil} conforme o contrato do adapter. */
 	Instant publishedUntil() { return publishedUntil; }
+	/** Retorna o valor persistido de {@code version}. */
 	long version() { return version; }
+	/** Retorna o valor persistido de {@code createdAt}. */
 	Instant createdAt() { return createdAt; }
+	/** Retorna o valor persistido de {@code updatedAt}. */
 	Instant updatedAt() { return updatedAt; }
+	/** Retorna o valor persistido de {@code createdBy}. */
 	UUID createdBy() { return createdBy; }
+	/** Retorna o valor persistido de {@code updatedBy}. */
 	UUID updatedBy() { return updatedBy; }
 }

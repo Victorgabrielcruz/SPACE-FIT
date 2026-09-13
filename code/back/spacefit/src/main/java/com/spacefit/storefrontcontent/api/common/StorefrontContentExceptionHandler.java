@@ -34,6 +34,7 @@ import java.time.Clock;
 import java.util.List;
 import java.util.UUID;
 
+/** Converte exceções conhecidas do módulo em respostas HTTP estáveis e seguras. */
 @RestControllerAdvice(basePackages = "com.spacefit.storefrontcontent.api")
 public final class StorefrontContentExceptionHandler {
 
@@ -41,8 +42,10 @@ public final class StorefrontContentExceptionHandler {
 	private static final String CORRELATION_HEADER = "X-Correlation-ID";
 	private final Clock clock;
 
+	/** Cria o controller e injeta os casos de uso necessários para atender suas rotas. */
 	public StorefrontContentExceptionHandler(Clock clock) { this.clock = clock; }
 
+	/** Consolida erros de validação de campos em uma resposta HTTP 400. */
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	ResponseEntity<ApiErrorResponse> validation(MethodArgumentNotValidException exception,
 			HttpServletRequest request) {
@@ -51,6 +54,7 @@ public final class StorefrontContentExceptionHandler {
 		return response(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Request is invalid", fields, request);
 	}
 
+	/** Mapeia requisições malformadas ou incompatíveis para o contrato HTTP 400. */
 	@ExceptionHandler({HttpMessageNotReadableException.class, ConstraintViolationException.class,
 			HandlerMethodValidationException.class, MethodArgumentTypeMismatchException.class,
 			ServletRequestBindingException.class, MissingServletRequestPartException.class})
@@ -58,11 +62,13 @@ public final class StorefrontContentExceptionHandler {
 		return response(HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "Request is invalid", List.of(), request);
 	}
 
+	/** Executa a operação HTTP {@code invalidDomain} deste contrato. */
 	@ExceptionHandler({DomainValidationException.class, InvalidMediaContentException.class})
 	ResponseEntity<ApiErrorResponse> invalidDomain(RuntimeException exception, HttpServletRequest request) {
 		return response(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", exception.getMessage(), List.of(), request);
 	}
 
+	/** Executa a operação HTTP {@code tooLarge} deste contrato. */
 	@ExceptionHandler({MaxUploadSizeExceededException.class, MediaTooLargeException.class})
 	ResponseEntity<ApiErrorResponse> tooLarge(Exception exception,
 			HttpServletRequest request) {
@@ -70,6 +76,7 @@ public final class StorefrontContentExceptionHandler {
 				"Media file exceeds the maximum allowed size", List.of(), request);
 	}
 
+	/** Executa a operação HTTP {@code notFound} deste contrato. */
 	@ExceptionHandler(StorefrontContentNotFoundException.class)
 	ResponseEntity<ApiErrorResponse> notFound(StorefrontContentNotFoundException exception,
 			HttpServletRequest request) {
@@ -77,6 +84,7 @@ public final class StorefrontContentExceptionHandler {
 				exception.getMessage(), List.of(), request);
 	}
 
+	/** Mapeia conflitos de versão, estado, referência e integridade para HTTP 409. */
 	@ExceptionHandler({ContentVersionConflictException.class, ContentPublicationStateException.class,
 			InactiveCatalogReferenceException.class, DuplicateFeaturedCategoryException.class,
 			StorefrontMediaInUseException.class, OptimisticLockingFailureException.class,
@@ -88,6 +96,7 @@ public final class StorefrontContentExceptionHandler {
 		return response(HttpStatus.CONFLICT, "STOREFRONT_CONTENT_CONFLICT", message, List.of(), request);
 	}
 
+	/** Executa a operação HTTP {@code storage} deste contrato. */
 	@ExceptionHandler(StorefrontMediaStorageException.class)
 	ResponseEntity<ApiErrorResponse> storage(StorefrontMediaStorageException exception,
 			HttpServletRequest request) {
@@ -95,12 +104,14 @@ public final class StorefrontContentExceptionHandler {
 				"Storefront media storage is temporarily unavailable", List.of(), request);
 	}
 
+	/** Executa a operação HTTP {@code forbidden} deste contrato. */
 	@ExceptionHandler(AccessDeniedException.class)
 	ResponseEntity<ApiErrorResponse> forbidden(AccessDeniedException exception, HttpServletRequest request) {
 		return response(HttpStatus.FORBIDDEN, "ACCESS_DENIED",
 				"You do not have permission to perform this operation", List.of(), request);
 	}
 
+	/** Executa a operação HTTP {@code unexpected} deste contrato. */
 	@ExceptionHandler(Exception.class)
 	ResponseEntity<ApiErrorResponse> unexpected(Exception exception, HttpServletRequest request) {
 		UUID correlationId = correlationId(request);
@@ -110,11 +121,13 @@ public final class StorefrontContentExceptionHandler {
 				List.of(), request, correlationId);
 	}
 
+	/** Executa a operação HTTP {@code response} deste contrato. */
 	private ResponseEntity<ApiErrorResponse> response(HttpStatus status, String error, String message,
 			List<FieldErrorResponse> fields, HttpServletRequest request) {
 		return response(status, error, message, fields, request, correlationId(request));
 	}
 
+	/** Executa a operação HTTP {@code response} deste contrato. */
 	private ResponseEntity<ApiErrorResponse> response(HttpStatus status, String error, String message,
 			List<FieldErrorResponse> fields, HttpServletRequest request, UUID correlationId) {
 		return ResponseEntity.status(status).header(CORRELATION_HEADER, correlationId.toString())
@@ -122,6 +135,7 @@ public final class StorefrontContentExceptionHandler {
 						request.getRequestURI(), correlationId, fields));
 	}
 
+	/** Executa a operação HTTP {@code correlationId} deste contrato. */
 	private static UUID correlationId(HttpServletRequest request) {
 		Object resolved = request.getAttribute(CorrelationContext.REQUEST_ATTRIBUTE);
 		if (resolved instanceof UUID value) return value;

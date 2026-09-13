@@ -14,8 +14,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
+/** Documenta os cenários automatizados de {@code StorefrontHomeCacheInvalidationListenerTest}. */
 class StorefrontHomeCacheInvalidationListenerTest {
 
+	/** Verifica o comportamento descrito pelo cenário {@code invalidatesCacheForTheEventCorrelationIdOnlyAfterCommit}. */
 	@Test
 	void invalidatesCacheForTheEventCorrelationIdOnlyAfterCommit() throws NoSuchMethodException {
 		StorefrontHomeCache cache = mock(StorefrontHomeCache.class);

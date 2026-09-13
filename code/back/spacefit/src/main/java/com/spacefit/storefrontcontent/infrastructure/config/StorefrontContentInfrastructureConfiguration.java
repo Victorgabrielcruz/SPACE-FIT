@@ -51,54 +51,67 @@ import java.net.URI;
 import java.time.Clock;
 import java.util.UUID;
 
+/** Declara e conecta os adapters de infraestrutura usados pelo módulo de conteúdo da vitrine. */
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties({StorefrontContentProperties.class, StorefrontMediaStorageProperties.class})
 public class StorefrontContentInfrastructureConfiguration {
 
+	/** Cria o gerador padrão de UUIDs usado pelas entidades do módulo. */
 	@Bean StorefrontContentIdGenerator storefrontContentIdGenerator() { return UUID::randomUUID; }
+	/** Cria o executor de efeitos colaterais posteriores ao commit. */
 	@Bean AfterCommitExecutor storefrontAfterCommitExecutor() { return new SpringAfterCommitExecutor(); }
+	/** Cria o publicador Spring dos eventos internos de alteração da home. */
 	@Bean
 	StorefrontContentEventPublisher storefrontContentEventPublisher(ApplicationEventPublisher events) {
 		return new SpringStorefrontContentEventPublisher(events);
 	}
+	/** Cria o listener que invalida o cache depois que a transação de conteúdo confirma. */
 	@Bean
 	StorefrontHomeCacheInvalidationListener storefrontHomeCacheInvalidationListener(StorefrontHomeCache cache) {
 		return new StorefrontHomeCacheInvalidationListener(cache);
 	}
+	/** Cria o serviço que remove referências editoriais a itens excluídos do catálogo. */
 	@Bean
 	StorefrontProductRemovalService storefrontProductRemovalService(HeroBannerRepository heroes,
 			MusaFitFeatureRepository musaFit, FeaturedCategorySlotRepository featured,
 			StorefrontHomeCache cache) {
 		return new StorefrontProductRemovalService(heroes, musaFit, featured, cache);
 	}
+	/** Cria o consumidor do evento de exclusão de produto do catálogo. */
 	@Bean
 	CatalogProductDeletedListener catalogProductDeletedListener(StorefrontProductRemovalService removals) {
 		return new CatalogProductDeletedListener(removals);
 	}
+	/** Cria o consumidor do evento de exclusão de categoria do catálogo. */
 	@Bean
 	CatalogCategoryDeletedListener catalogCategoryDeletedListener(StorefrontProductRemovalService removals) {
 		return new CatalogCategoryDeletedListener(removals);
 	}
+	/** Cria o consumidor que invalida a home quando dados públicos de categorias mudam. */
 	@Bean
 	CatalogCategoriesChangedListener catalogCategoriesChangedListener(StorefrontHomeCache cache) {
 		return new CatalogCategoriesChangedListener(cache);
 	}
 
+	/** Adapta ator, auditoria e correlação compartilhados ao contrato do módulo. */
 	@Bean
 	StorefrontTechnicalContext storefrontTechnicalContext(CurrentActor actors, AuditApi audit,
 			CorrelationContext correlations) {
 		return new SpringStorefrontTechnicalContext(actors, audit, correlations);
 	}
 
+	/** Fornece um registry mínimo quando a aplicação não configurou Micrometer. */
 	@Bean
 	@ConditionalOnMissingBean(MeterRegistry.class)
 	MeterRegistry storefrontMeterRegistry() { return new SimpleMeterRegistry(); }
 
+	/** Cria o coletor de métricas específico de Storefront Content. */
 	@Bean
 	StorefrontContentMetrics storefrontContentMetrics(MeterRegistry registry) {
 		return new StorefrontContentMetrics(registry);
 	}
 
+	/** Cria o cache em memória com serialização, relógio e TTL configuráveis. */
 	@Bean
 	StorefrontHomeCache storefrontHomeCache(ObjectMapper objectMapper, Clock clock,
 			StorefrontContentProperties properties, StorefrontContentMetrics metrics) {
@@ -106,6 +119,7 @@ public class StorefrontContentInfrastructureConfiguration {
 		return new InMemoryStorefrontHomeCache(objectMapper, clock, properties.getHomeCacheTtl(), metrics);
 	}
 
+	/** Cria e expõe o bean de {@code storefrontMediaS3Client} usado pela composição do módulo. */
 	@Bean(name = "storefrontMediaS3Client", destroyMethod = "close")
 	S3Client storefrontMediaS3Client(StorefrontMediaStorageProperties properties) {
 		properties.validate();
@@ -117,6 +131,7 @@ public class StorefrontContentInfrastructureConfiguration {
 		return builder.build();
 	}
 
+	/** Cria e expõe o bean de {@code storefrontMediaStorage} usado pela composição do módulo. */
 	@Bean
 	StorefrontMediaStorage storefrontMediaStorage(
 			@Qualifier("storefrontMediaS3Client") S3Client s3,
@@ -126,6 +141,7 @@ public class StorefrontContentInfrastructureConfiguration {
 				properties.getMaximumHeight(), metrics);
 	}
 
+	/** Cria e expõe o bean de {@code storefrontHomeApplicationService} usado pela composição do módulo. */
 	@Bean
 	StorefrontHomeApplicationService storefrontHomeApplicationService(
 			HomePageConfigurationRepository homes, HeroBannerRepository heroes,
@@ -138,6 +154,7 @@ public class StorefrontContentInfrastructureConfiguration {
 				ids, technicalContext, cache, events, clock, observability);
 	}
 
+	/** Executa a operação técnica {@code heroApplicationService} conforme o contrato do adapter. */
 	@Bean
 	HeroApplicationService heroApplicationService(HeroBannerRepository heroes,
 			StorefrontMediaRepository media, CatalogStorefrontApi catalog,
@@ -146,6 +163,7 @@ public class StorefrontContentInfrastructureConfiguration {
 		return new HeroApplicationService(heroes, media, catalog, ids, technicalContext, events, clock);
 	}
 
+	/** Executa a operação técnica {@code musaFitApplicationService} conforme o contrato do adapter. */
 	@Bean
 	MusaFitApplicationService musaFitApplicationService(MusaFitFeatureRepository features,
 			StorefrontMediaRepository media, CatalogStorefrontApi catalog,
@@ -154,6 +172,7 @@ public class StorefrontContentInfrastructureConfiguration {
 		return new MusaFitApplicationService(features, media, catalog, ids, technicalContext, events, clock);
 	}
 
+	/** Cria e expõe o bean de {@code storefrontMediaApplicationService} usado pela composição do módulo. */
 	@Bean
 	StorefrontMediaApplicationService storefrontMediaApplicationService(
 			StorefrontMediaRepository media, StorefrontMediaStorage storage,
@@ -162,5 +181,6 @@ public class StorefrontContentInfrastructureConfiguration {
 		return new StorefrontMediaApplicationService(media, storage, ids, technicalContext, afterCommit, clock);
 	}
 
+	/** Indica se o valor textual está ausente ou vazio. */
 	private static boolean blank(String value) { return value == null || value.isBlank(); }
 }

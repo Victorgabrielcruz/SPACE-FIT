@@ -9,11 +9,13 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/** Documenta os cenários automatizados de {@code StorefrontMediaTest}. */
 class StorefrontMediaTest {
 
 	private static final Instant NOW = Instant.parse("2026-09-08T10:00:00Z");
 	private static final UUID ACTOR = UUID.randomUUID();
 
+	/** Verifica o comportamento descrito pelo cenário {@code normalizesSupportedMetadataAndProtectsReferencedMedia}. */
 	@Test
 	void normalizesSupportedMetadataAndProtectsReferencedMedia() {
 		StorefrontMedia media = StorefrontMedia.create(UUID.randomUUID(), "opaque-id_1",
@@ -25,6 +27,7 @@ class StorefrontMediaTest {
 		assertThrows(StorefrontMediaInUseException.class, () -> media.requireRemovable(true));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code rejectsPathsUnsupportedContentAndInvalidDimensionsOrDigest}. */
 	@Test
 	void rejectsPathsUnsupportedContentAndInvalidDimensionsOrDigest() {
 		assertThrows(DomainValidationException.class,
@@ -37,6 +40,7 @@ class StorefrontMediaTest {
 				() -> media("opaque", "image/jpeg", 1, 1, "not-a-digest"));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code media}. */
 	private static StorefrontMedia media(String storageId, String contentType,
 			int width, int height, String digest) {
 		return StorefrontMedia.create(UUID.randomUUID(), storageId, "image.jpg", contentType,

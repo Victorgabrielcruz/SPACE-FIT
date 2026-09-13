@@ -12,11 +12,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/** Documenta os cenários automatizados de {@code HomePageConfigurationTest}. */
 class HomePageConfigurationTest {
 
 	private static final Instant NOW = Instant.parse("2026-09-08T10:00:00Z");
 	private static final UUID ACTOR = UUID.randomUUID();
 
+	/** Verifica o comportamento descrito pelo cenário {@code requiresExactlyOneOfEverySupportedSectionWithContiguousPositions}. */
 	@Test
 	void requiresExactlyOneOfEverySupportedSectionWithContiguousPositions() {
 		UUID homeId = UUID.randomUUID();
@@ -36,6 +38,7 @@ class HomePageConfigurationTest {
 				() -> HomePageConfiguration.create(homeId, duplicateType, ACTOR, NOW));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code updatesVisibilityAndNormalizesACompleteReorder}. */
 	@Test
 	void updatesVisibilityAndNormalizesACompleteReorder() {
 		UUID homeId = UUID.randomUUID();
@@ -52,6 +55,7 @@ class HomePageConfigurationTest {
 		assertEquals(NOW.plusSeconds(2), home.updatedAt());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code rejectsPartialUnknownOrDuplicateOrderAndSecondLogicalConfiguration}. */
 	@Test
 	void rejectsPartialUnknownOrDuplicateOrderAndSecondLogicalConfiguration() {
 		UUID homeId = UUID.randomUUID();
@@ -69,6 +73,7 @@ class HomePageConfigurationTest {
 						List.of(home), ACTOR, NOW));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code sections}. */
 	private static List<HomeSection> sections(UUID homeId) {
 		return List.of(
 				HomeSection.create(UUID.randomUUID(), homeId, HomeSectionType.HERO, null, true, 0),

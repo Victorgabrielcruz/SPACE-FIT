@@ -7,11 +7,11 @@
  */
 import type { SectionHeadingProps } from '../../types/home.types';
 
-export function SectionHeading({ kicker, title, description }: SectionHeadingProps) {
+export function SectionHeading({ id, kicker, title, description }: SectionHeadingProps) {
   return (
     <header className="sf-section-heading">
       <p className="sf-kicker">✦ {kicker}</p>
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       {description && <p>{description}</p>}
     </header>
   );

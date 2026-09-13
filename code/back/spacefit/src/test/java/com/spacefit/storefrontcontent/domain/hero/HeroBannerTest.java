@@ -17,11 +17,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/** Documenta os cenários automatizados de {@code HeroBannerTest}. */
 class HeroBannerTest {
 
 	private static final Instant NOW = Instant.parse("2026-09-08T10:00:00Z");
 	private static final UUID ACTOR = UUID.randomUUID();
 
+	/** Verifica o comportamento descrito pelo cenário {@code publishesOnlyInsideInclusiveExclusiveWindowAndArchivesIdempotently}. */
 	@Test
 	void publishesOnlyInsideInclusiveExclusiveWindowAndArchivesIdempotently() {
 		HeroBanner hero = hero(UUID.randomUUID(), 1, NOW);
@@ -39,6 +41,7 @@ class HeroBannerTest {
 		assertEquals(PublicationStatus.ARCHIVED, hero.status());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code forbidsInvalidTransitionsReactivationAndDeletingPublishedContent}. */
 	@Test
 	void forbidsInvalidTransitionsReactivationAndDeletingPublishedContent() {
 		HeroBanner draft = hero(UUID.randomUUID(), 1, NOW);
@@ -59,6 +62,7 @@ class HeroBannerTest {
 						ACTOR, NOW.plusSeconds(3)));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code validatesAccessibleImageAndUsesDesktopAsMobileFallback}. */
 	@Test
 	void validatesAccessibleImageAndUsesDesktopAsMobileFallback() {
 		UUID desktop = UUID.randomUUID();
@@ -77,6 +81,7 @@ class HeroBannerTest {
 						0, ACTOR, NOW));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code selectsWinnerByPriorityThenWindowThenUpdateAndId}. */
 	@Test
 	void selectsWinnerByPriorityThenWindowThenUpdateAndId() {
 		UUID firstId = UUID.fromString("00000000-0000-0000-0000-000000000001");
@@ -96,6 +101,7 @@ class HeroBannerTest {
 		assertEquals(firstId, selected.id());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code hero}. */
 	private static HeroBanner hero(UUID id, int priority, Instant createdAt) {
 		return HeroBanner.create(id, "Principal", "Coleção", "Movimente-se", "Descrição",
 				UUID.randomUUID(), null, "Modelo usando roupa esportiva", false,

@@ -24,11 +24,13 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/** Documenta os cenários automatizados de {@code StorefrontMediaApplicationServiceTest}. */
 class StorefrontMediaApplicationServiceTest {
 
 	private static final Instant NOW = Instant.parse("2026-09-08T15:00:00Z");
 	private static final UUID ACTOR = UUID.randomUUID();
 
+	/** Verifica o comportamento descrito pelo cenário {@code removesStoredObjectWhenMetadataPersistenceFails}. */
 	@Test
 	void removesStoredObjectWhenMetadataPersistenceFails() {
 		Fixture fixture = new Fixture();
@@ -40,6 +42,7 @@ class StorefrontMediaApplicationServiceTest {
 		verify(fixture.storage).delete("opaque-id");
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code createsMetadataFromStorageResultAndDeletesUnusedContentOnlyAfterCommit}. */
 	@Test
 	void createsMetadataFromStorageResultAndDeletesUnusedContentOnlyAfterCommit() {
 		Fixture fixture = new Fixture();
@@ -64,6 +67,7 @@ class StorefrontMediaApplicationServiceTest {
 		verify(fixture.storage).delete("opaque-id");
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code servesOnlyEffectivelyPublishedMediaAndUsesPersistedHashForItsImmutableEtag}. */
 	@Test
 	void servesOnlyEffectivelyPublishedMediaAndUsesPersistedHashForItsImmutableEtag() {
 		Fixture fixture = new Fixture();
@@ -83,6 +87,7 @@ class StorefrontMediaApplicationServiceTest {
 				() -> fixture.service.readPublic(fixture.mediaId));
 	}
 
+	/** Documenta os cenários automatizados de {@code Fixture}. */
 	private static final class Fixture {
 		private final UUID mediaId = UUID.randomUUID();
 		private final StorefrontMediaRepository repository = mock(StorefrontMediaRepository.class);
@@ -92,6 +97,7 @@ class StorefrontMediaApplicationServiceTest {
 		private final CapturingAfterCommit afterCommit = new CapturingAfterCommit();
 		private final StorefrontMediaApplicationService service;
 
+		/** Prepara o estado controlado necessário para os cenários de teste. */
 		private Fixture() {
 			when(ids.generate()).thenReturn(mediaId);
 			when(context.requireActorId()).thenReturn(ACTOR);
@@ -103,9 +109,12 @@ class StorefrontMediaApplicationServiceTest {
 		}
 	}
 
+	/** Documenta os cenários automatizados de {@code CapturingAfterCommit}. */
 	private static final class CapturingAfterCommit implements AfterCommitExecutor {
 		private Runnable action;
+		/** {@inheritDoc} */
 		@Override public void execute(Runnable action) { this.action = action; }
+		/** Executa a ação capturada para simular a confirmação da transação. */
 		private void run() { action.run(); }
 	}
 }

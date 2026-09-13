@@ -6,6 +6,8 @@ Este é o guia oficial de identidade da SPACE FIT para comunicação, campanhas,
 
 O guia documenta a identidade; não redesenha a logo nem substitui os arquivos mestres aprovados. Aplicações digitais devem também seguir [`docs/frontend/design-system.md`](../frontend/design-system.md).
 
+> **Atualização cromática (12/09/2026):** a seção 5 define a paleta vigente. Referências a Space Navy nas demais seções descrevem a decisão anterior; substitua esse papel pelo Rosa Blush. Champagne permanece na paleta.
+
 ### Dados essenciais
 
 | Item | Definição |
@@ -17,7 +19,7 @@ O guia documenta a identidade; não redesenha a logo nem substitui os arquivos m
 | Instagram | `@space_fit_` |
 | Slogan atual | “O melhor pré treino é sempre um look novo.” |
 | Abrangência | Envio para todo o Brasil |
-| Assinatura cromática | Space Navy `#13243A` |
+| Assinatura cromática | Rosa Blush `#F2D2D2`, Lilás suave `#D89BDD` nos botões e Champagne `#D8B98A` nos detalhes |
 
 ## 1. Essência da marca
 
@@ -222,73 +224,56 @@ O público secundário não deve desviar a marca para moda casual genérica nem 
 
 ### 5.1 Cores
 
-| Cor | Hex | Papel na marca | Usar em | Não usar em |
-|---|---|---|---|---|
-| **Space Navy** | `#13243A` | Cor principal e assinatura visual | Logo, títulos, CTAs, header/footer, banners, fundos editoriais | Grandes blocos repetidos que deixem toda a experiência escura |
-| **Off White** | `#F7F5F0` | Fundo acolhedor e editorial | Seções, fundos de fotografia, áreas de conteúdo, alternância suave | Texto de baixo contraste ou efeito “amarelado” excessivo por filtro |
-| **White** | `#FFFFFF` | Leveza, clareza e espaço visual | Fundo principal, cards sem moldura, formulários, texto sobre navy | Único fundo de todas as campanhas sem elemento de assinatura |
-| **Champagne** | `#D8B98A` | Acento quente e sofisticado | Filetes, pequenos detalhes, badge selecionado, ícone decorativo, destaque editorial | Grandes áreas, texto branco, CTA primário recorrente ou concorrência com navy |
-| **Gray** | `#747474` | Informação secundária | Metadados sobre branco, preço anterior, legendas grandes, estados neutros | Texto pequeno sobre off-white ou conteúdo principal |
-| **Black** | `#171717` | Leitura e contraste neutro | Texto corrido, preço, detalhes técnicos e formulários | Fundo dominante, substituição sistemática do Space Navy |
+| Cor | Hex | Função |
+|---|---|---|
+| **Rosa Blush — principal** | `#F2D2D2` | Substitui o antigo Space Navy em superfícies de assinatura |
+| **Off White** | `#F7F5F0` | Fundo editorial e alternância suave |
+| **White** | `#FFFFFF` | Fundo principal, cards e formulários |
+| **Champagne** | `#D8B98A` | Detalhes quentes e navegação administrativa |
+| **Gray** | `#747474` | Informação secundária em fundo branco |
+| **Black** | `#171717` | Texto principal e texto sobre Rosa Blush ou Lilás |
+| **Lilás — acento** | `#B65CC5` | Hover de botões, detalhes e ícones |
+| **Lilás suave** | `#D89BDD` | Fundo de botões, tags e fundos secundários |
 
-O nome “azul-marinho” em textos internos sempre se refere ao **Space Navy `#13243A`**, não a um azul aproximado.
+As imagens anexadas pelo cliente servem como referência de clima, delicadeza e uso de rosa/lilás. Seus textos e marcas não substituem a identidade SPACE FIT.
 
 ### 5.2 Proporção visual
 
-Referência para uma página ou campanha completa:
-
-```text
-55%  White / Off White
-30%  Space Navy
-10%  Gray / Black
- 5%  Champagne
-```
-
-Essa proporção não é uma fórmula por componente. Ela orienta a percepção do conjunto:
-
-- superfícies claras dão protagonismo à fotografia;
-- Space Navy estabelece a assinatura;
-- preto e cinza resolvem leitura e hierarquia;
-- champagne aparece como acabamento, nunca como segunda cor dominante.
+White e Off White dominam as superfícies. Rosa Blush substitui o antigo Navy como assinatura visual. Champagne permanece nos detalhes; Lilás suave colore botões e tags; Lilás mais intenso marca hover, ícones e detalhes. Black e Gray preservam a hierarquia de leitura.
 
 ### 5.3 Hierarquia cromática
 
-1. **Space Navy:** identificação e ação principal.
-2. **White/Off White:** espaço, produto e respiração.
-3. **Black/Gray:** legibilidade e informação.
-4. **Champagne:** detalhe emocional/editorial.
-
-Em caso de dúvida entre navy e champagne para um CTA importante, escolher navy. Em fundo navy, escolher botão off-white/branco com texto navy.
+1. **Rosa Blush:** assinatura da marca em superfícies.
+2. **White e Off White:** espaço, produto e respiro.
+3. **Black e Gray:** informação e leitura.
+4. **Lilás suave:** botões, tags e pequenos fundos; **Lilás:** hover, ícones e detalhes.
+5. **Champagne:** acabamento e detalhes da navegação administrativa.
 
 ### 5.4 Combinações recomendadas
 
-| Fundo | Texto principal | Texto/detalhe secundário | Acento |
-|---|---|---|---|
-| White | Space Navy ou Black | Gray com tamanho adequado | Champagne |
-| Off White | Space Navy ou Black | Neutro acessível mais escuro | Champagne |
-| Space Navy | White ou Off White | Champagne para detalhe grande/decorativo | White |
-| Champagne | Black ou Space Navy | Space Navy | White apenas como espaço, não texto pequeno |
+| Fundo | Texto normal | Acento |
+|---|---|---|
+| White / Off White | Black; Gray apenas sobre White em texto pequeno | Lilás em ícones e detalhes |
+| Rosa Blush | Black | Champagne apenas como detalhe decorativo |
+| Lilás | Black | White somente em texto grande |
+| Lilás suave | Black | Tags e pequenos fundos |
 
 ### 5.5 Contraste e acessibilidade
 
-Relações aproximadas calculadas pelas cores oficiais:
-
-| Combinação | Contraste | Diretriz |
+| Combinação | Contraste aproximado | Diretriz |
 |---|---:|---|
-| Space Navy / White | `15.66:1` | Excelente para qualquer texto |
-| Space Navy / Off White | `14.37:1` | Excelente para qualquer texto |
-| Space Navy / Champagne | `8.37:1` | Adequado; usar com moderação visual |
-| Black / White | `17.93:1` | Excelente para texto corrido |
-| Black / Off White | `16.45:1` | Excelente para texto corrido |
-| Gray / White | `4.67:1` | Atende AA para texto normal, com pouca margem |
-| Gray / Off White | `4.29:1` | Não atende AA para texto normal; usar neutro mais escuro |
-| Champagne / White | `1.87:1` | Não usar como relação texto/fundo |
+| Black / Rosa Blush | `12.74:1` | Texto e navegação sobre a cor principal |
+| Black / Lilás | `4.55:1` | Texto normal de CTA |
+| Black / Lilás suave | `8.24:1` | Texto em tags |
+| Black / Off White | `16.45:1` | Texto principal |
+| Gray / White | `4.67:1` | Texto secundário, com pouca margem |
+| Gray / Off White | `4.29:1` | Não usar em texto pequeno |
+| White / Lilás | `3.94:1` | Somente texto grande; não usar em botões pequenos |
 
-- Texto normal deve atingir no mínimo `4.5:1`.
-- Texto grande deve atingir no mínimo `3:1`, mas a preferência é manter `4.5:1` sempre que possível.
-- Controles, ícones informativos e indicadores de foco precisam de ao menos `3:1` contra a superfície adjacente.
-- Champagne nunca comunica estado ou ação sozinho; deve ser acompanhado de texto, ícone, forma ou Space Navy.
-- Cores funcionais de sucesso, aviso e erro são utilitárias e definidas no Design System. Elas não se tornam cores principais de marca.
+- Texto normal precisa de pelo menos `4.5:1`; texto grande e ícones informativos precisam de pelo menos `3:1`.
+- Lilás como texto pequeno em fundo claro usa uma variação escurecida (`#7F2D91`); botões usam Lilás suave como fundo e Black como texto.
+- Champagne permanece como detalhe de marca, inclusive na navegação administrativa. Sobre Rosa Blush, não deve ser a única pista de um estado ativo.
+- Cores de sucesso, aviso e erro permanecem funcionais e não integram a paleta de marca.
 
 ## 6. Tipografia
 
@@ -810,4 +795,3 @@ Antes de aprovar uma peça, campanha ou tela, responder:
 - [ ] Acessibilidade não foi sacrificada por elegância?
 
 Se uma resposta for “não”, a peça ainda não está pronta para representar a SPACE FIT.
-

@@ -77,7 +77,7 @@ function downloadCsv(products: AdminProductResponse[], categoryNames: Map<string
   const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' }));
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'catalogo-space-fit.csv';
+  anchor.download = 'catalogo-ouse-flow.csv';
   anchor.click();
   URL.revokeObjectURL(url);
 }

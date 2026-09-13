@@ -10,6 +10,7 @@ import jakarta.persistence.Version;
 import java.time.Instant;
 import java.util.UUID;
 
+/** Representa a entidade JPA interna {@code HomePageConfigurationEntity}; não deve atravessar a fronteira da infraestrutura. */
 @Entity
 @Table(name = "home_page_configuration", schema = "storefront_content")
 class HomePageConfigurationEntity {
@@ -21,8 +22,10 @@ class HomePageConfigurationEntity {
 	@Column(name = "updated_at", nullable = false) private Instant updatedAt;
 	@Column(name = "updated_by", nullable = false) private UUID updatedBy;
 
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	protected HomePageConfigurationEntity() {}
 
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	HomePageConfigurationEntity(HomePageConfiguration home) {
 		id = home.id();
 		logicalKey = HomePageConfiguration.LOGICAL_KEY;
@@ -31,14 +34,20 @@ class HomePageConfigurationEntity {
 		apply(home);
 	}
 
+	/** Copia para a entidade o estado atual do agregado de domínio. */
 	void apply(HomePageConfiguration home) {
 		updatedAt = home.updatedAt();
 		updatedBy = home.updatedBy();
 	}
 
+	/** Retorna o valor persistido de {@code id}. */
 	UUID id() { return id; }
+	/** Retorna o valor persistido de {@code version}. */
 	long version() { return version; }
+	/** Retorna o valor persistido de {@code createdAt}. */
 	Instant createdAt() { return createdAt; }
+	/** Retorna o valor persistido de {@code updatedAt}. */
 	Instant updatedAt() { return updatedAt; }
+	/** Retorna o valor persistido de {@code updatedBy}. */
 	UUID updatedBy() { return updatedBy; }
 }

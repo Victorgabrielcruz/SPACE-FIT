@@ -10,10 +10,12 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+/** Documenta os cenários automatizados de {@code FeaturedCategorySlotTest}. */
 class FeaturedCategorySlotTest {
 
 	private static final Instant NOW = Instant.parse("2026-09-08T10:00:00Z");
 
+	/** Verifica o comportamento descrito pelo cenário {@code validatesExternalCategoryUniquenessAndContiguousPositions}. */
 	@Test
 	void validatesExternalCategoryUniquenessAndContiguousPositions() {
 		UUID homeId = UUID.randomUUID();
@@ -31,6 +33,7 @@ class FeaturedCategorySlotTest {
 				() -> FeaturedCategorySlot.validateSelection(homeId, List.of(first, gap)));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code reordersOnlyWithTheCompleteSet}. */
 	@Test
 	void reordersOnlyWithTheCompleteSet() {
 		UUID homeId = UUID.randomUUID();

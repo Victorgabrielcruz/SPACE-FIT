@@ -22,20 +22,24 @@ import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
+/** Expõe os endpoints HTTP de {@code AdminStorefrontMediaController} e traduz o contrato REST para casos de uso da aplicação. */
 @RestController
 @Validated
 @RequestMapping("/api/v1/admin/storefront-content/media")
 public class AdminStorefrontMediaController {
 
 	private final StorefrontMediaApplicationService media;
+	/** Cria o controller e injeta os casos de uso necessários para atender suas rotas. */
 	public AdminStorefrontMediaController(StorefrontMediaApplicationService media) { this.media = media; }
 
+	/** Lista os recursos administrativos disponíveis. */
 	@GetMapping
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_READ')")
 	public ResponseEntity<List<StorefrontMediaAdminView>> list() {
 		return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(media.list());
 	}
 
+	/** Entrega os bytes da mídia com tipo de conteúdo, ETag e política de cache apropriados. */
 	@GetMapping("/{mediaId}/content")
 	@PreAuthorize("hasAuthority('STOREFRONT_CONTENT_READ')")
 	public ResponseEntity<byte[]> content(@PathVariable UUID mediaId) {
@@ -46,6 +50,7 @@ public class AdminStorefrontMediaController {
 				.body(stored.content());
 	}
 
+	/** Recebe a mídia multipart e delega sua validação e armazenamento ao caso de uso. */
 	@PostMapping(value = "/upload", consumes = "multipart/form-data")
 	@PreAuthorize("hasAuthority('STOREFRONT_MEDIA_MANAGE')")
 	public ResponseEntity<StorefrontMediaAdminView> upload(@RequestParam("file") @NotNull MultipartFile file)
@@ -55,6 +60,7 @@ public class AdminStorefrontMediaController {
 						file.getContentType(), file.getBytes())));
 	}
 
+	/** Executa a operação HTTP {@code delete} deste contrato. */
 	@DeleteMapping("/{mediaId}")
 	@PreAuthorize("hasAuthority('STOREFRONT_MEDIA_MANAGE')")
 	public ResponseEntity<Void> delete(@PathVariable UUID mediaId) {

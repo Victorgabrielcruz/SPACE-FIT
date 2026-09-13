@@ -12,8 +12,10 @@ import java.util.UUID;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
+/** Documenta os cenários automatizados de {@code StorefrontProductRemovalServiceTest}. */
 class StorefrontProductRemovalServiceTest {
 
+	/** Verifica o comportamento descrito pelo cenário {@code removesEveryStorefrontReferenceToADelistedCategory}. */
 	@Test
 	void removesEveryStorefrontReferenceToADelistedCategory() {
 		HeroBannerRepository heroes = mock(HeroBannerRepository.class);

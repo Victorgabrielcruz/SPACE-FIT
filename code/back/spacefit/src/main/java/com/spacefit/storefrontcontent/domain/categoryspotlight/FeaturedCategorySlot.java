@@ -10,6 +10,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
+/** Representa {@code FeaturedCategorySlot} e concentra as regras de negócio relacionadas no módulo de conteúdo da vitrine. */
 public final class FeaturedCategorySlot {
 
 	private final UUID id;
@@ -19,6 +20,7 @@ public final class FeaturedCategorySlot {
 	private final Instant createdAt;
 	private Instant updatedAt;
 
+	/** Inicializa {@code FeaturedCategorySlot} e valida as invariantes necessárias. */
 	private FeaturedCategorySlot(UUID id, UUID homePageId, UUID categoryId, int position,
 			Instant createdAt, Instant updatedAt) {
 		this.id = Objects.requireNonNull(id, "Featured category slot id is required");
@@ -32,16 +34,19 @@ public final class FeaturedCategorySlot {
 		}
 	}
 
+	/** Cria uma nova instância válida para iniciar seu ciclo de vida. */
 	public static FeaturedCategorySlot create(UUID id, UUID homePageId, UUID categoryId,
 			int position, Instant now) {
 		return new FeaturedCategorySlot(id, homePageId, categoryId, position, now, now);
 	}
 
+	/** Reconstrói uma instância previamente persistida, reaplicando suas invariantes. */
 	public static FeaturedCategorySlot restore(UUID id, UUID homePageId, UUID categoryId,
 			int position, Instant createdAt, Instant updatedAt) {
 		return new FeaturedCategorySlot(id, homePageId, categoryId, position, createdAt, updatedAt);
 	}
 
+	/** Altera a posição do item preservando as invariantes de ordenação. */
 	public void reorder(int position, Instant now) {
 		int candidate = requirePosition(position);
 		if (candidate != this.position) {
@@ -51,6 +56,7 @@ public final class FeaturedCategorySlot {
 		}
 	}
 
+	/** Valida as invariantes da operação e rejeita dados inconsistentes. */
 	public static void validateSelection(UUID homePageId, Collection<FeaturedCategorySlot> slots) {
 		Objects.requireNonNull(homePageId, "Featured category home page id is required");
 		if (slots == null) {
@@ -83,6 +89,7 @@ public final class FeaturedCategorySlot {
 		}
 	}
 
+	/** Reordena todo o conjunto de forma contígua e consistente. */
 	public static void reorderAll(Collection<FeaturedCategorySlot> slots, List<UUID> orderedSlotIds,
 			Instant now) {
 		if (slots == null || orderedSlotIds == null || slots.size() != orderedSlotIds.size()
@@ -106,6 +113,7 @@ public final class FeaturedCategorySlot {
 		}
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	private static int requirePosition(int position) {
 		if (position < 0) {
 			throw new DomainValidationException("Featured category position cannot be negative");
@@ -113,6 +121,7 @@ public final class FeaturedCategorySlot {
 		return position;
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	private void requireMutationTime(Instant now) {
 		Objects.requireNonNull(now, "Current timestamp is required");
 		if (now.isBefore(updatedAt)) {
@@ -120,10 +129,16 @@ public final class FeaturedCategorySlot {
 		}
 	}
 
+	/** Retorna o valor de {@code id}. */
 	public UUID id() { return id; }
+	/** Retorna o valor de {@code homePageId}. */
 	public UUID homePageId() { return homePageId; }
+	/** Retorna o valor de {@code categoryId}. */
 	public UUID categoryId() { return categoryId; }
+	/** Retorna o valor de {@code position}. */
 	public int position() { return position; }
+	/** Retorna o instante de criação. */
 	public Instant createdAt() { return createdAt; }
+	/** Retorna o instante da última atualização. */
 	public Instant updatedAt() { return updatedAt; }
 }

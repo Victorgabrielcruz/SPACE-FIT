@@ -1,4 +1,8 @@
-import type { StorefrontHomeResponse, UUID } from '@space-fit/contracts';
+import type {
+  NewsletterSubscriptionRequest,
+  StorefrontHomeResponse,
+  UUID,
+} from '@space-fit/contracts';
 
 import type { HttpClient } from '../core/http-client';
 
@@ -7,6 +11,10 @@ export class StorefrontClient {
 
   getHome(signal?: AbortSignal): Promise<StorefrontHomeResponse> {
     return this.http.request('/storefront/home', { signal });
+  }
+
+  subscribeNewsletter(body: NewsletterSubscriptionRequest, signal?: AbortSignal): Promise<void> {
+    return this.http.request('/newsletter/subscriptions', { method: 'POST', body, signal });
   }
 
   mediaContentUrl(mediaId: UUID): string {

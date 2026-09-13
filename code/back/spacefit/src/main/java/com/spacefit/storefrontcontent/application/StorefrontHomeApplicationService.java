@@ -50,6 +50,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
+/** Orquestra os casos de uso de {@code StorefrontHomeApplicationService}, coordenando domínio, portas e contexto técnico. */
 public class StorefrontHomeApplicationService {
 
 	public static final int DEFAULT_NEW_ARRIVALS_LIMIT = 8;
@@ -67,6 +68,7 @@ public class StorefrontHomeApplicationService {
 	private final Clock clock;
 	private final StorefrontContentObservability observability;
 
+	/** Cria o serviço e recebe explicitamente todas as dependências exigidas pelo caso de uso. */
 	public StorefrontHomeApplicationService(HomePageConfigurationRepository homes,
 			HeroBannerRepository heroes, MusaFitFeatureRepository musaFit,
 			FeaturedCategorySlotRepository featuredCategories, CatalogStorefrontApi catalog,
@@ -85,6 +87,7 @@ public class StorefrontHomeApplicationService {
 		this.observability = StorefrontContentObservability.NO_OP;
 	}
 
+	/** Cria o serviço e recebe explicitamente todas as dependências exigidas pelo caso de uso. */
 	public StorefrontHomeApplicationService(HomePageConfigurationRepository homes,
 			HeroBannerRepository heroes, MusaFitFeatureRepository musaFit,
 			FeaturedCategorySlotRepository featuredCategories, CatalogStorefrontApi catalog,
@@ -104,11 +107,13 @@ public class StorefrontHomeApplicationService {
 		this.observability = Objects.requireNonNull(observability);
 	}
 
+	/** Compõe e retorna a página inicial pública, aproveitando o cache quando disponível. */
 	@Transactional(readOnly = true)
 	public StorefrontHomeView getPublicStorefrontHome() {
 		return getPublicStorefrontHomeResource().home();
 	}
 
+	/** Compõe uma pré-visualização administrativa no instante informado, incluindo avisos editoriais. */
 	@Transactional(readOnly = true)
 	public StorefrontHomeCache.Entry getPublicStorefrontHomeResource() {
 		java.util.Optional<StorefrontHomeCache.Entry> cached = cache.get();
@@ -118,12 +123,19 @@ public class StorefrontHomeApplicationService {
 		return stored == null ? new StorefrontHomeCache.Entry(null, home) : stored;
 	}
 
+	/**
+	 * Compõe uma pré-visualização administrativa no instante informado.
+	 *
+	 * @param referenceTime instante em que as janelas de publicação serão avaliadas
+	 * @return representação da home para pré-visualização, incluindo avisos editoriais
+	 */
 	@Transactional(readOnly = true)
 	@PreAuthorize(StorefrontContentPermissions.READ)
 	public StorefrontHomeView getStorefrontHomePreview(Instant referenceTime) {
 		return measuredCompose(Objects.requireNonNull(referenceTime, "Preview reference time is required"), true);
 	}
 
+	/** Mede a duração e delega a composição da home, distinguindo leitura pública de preview. */
 	private StorefrontHomeView measuredCompose(Instant referenceTime, boolean preview) {
 		long started = System.nanoTime();
 		try {
@@ -133,6 +145,7 @@ public class StorefrontHomeApplicationService {
 		}
 	}
 
+	/** Retorna a configuração administrativa atual da página inicial. */
 	@Transactional(readOnly = true)
 	@PreAuthorize(StorefrontContentPermissions.READ)
 	public HomeConfigurationAdminView getHomeConfiguration() {
@@ -140,6 +153,7 @@ public class StorefrontHomeApplicationService {
 		return HomeConfigurationAdminView.from(home, featuredCategories.findByHomePageId(home.id()));
 	}
 
+	/** Atualiza conteúdo, visibilidade e ordem das seções com controle de versão. */
 	@Transactional
 	@PreAuthorize(StorefrontContentPermissions.MANAGE)
 	public HomeConfigurationAdminView updateHomeSections(UpdateHomeSectionsCommand command) {
@@ -175,6 +189,7 @@ public class StorefrontHomeApplicationService {
 		return HomeConfigurationAdminView.from(saved, featuredCategories.findByHomePageId(saved.id()));
 	}
 
+	/** Substitui atomicamente a seleção ordenada de categorias em destaque. */
 	@Transactional
 	@PreAuthorize(StorefrontContentPermissions.MANAGE)
 	public HomeConfigurationAdminView setFeaturedCategories(SetFeaturedCategoriesCommand command) {
@@ -218,6 +233,7 @@ public class StorefrontHomeApplicationService {
 		return HomeConfigurationAdminView.from(savedHome, savedSlots);
 	}
 
+	/** Carrega conteúdo editorial e dados do catálogo em lote e monta as seções visíveis na ordem configurada. */
 	private StorefrontHomeView compose(Instant referenceTime, boolean preview) {
 		HomePageConfiguration home = home();
 		List<HomeSection> enabledSections = home.sections().stream().filter(HomeSection::enabled).toList();
@@ -242,6 +258,7 @@ public class StorefrontHomeApplicationService {
 		return new StorefrontHomeView(referenceTime, preview, sections, warnings);
 	}
 
+	/** Resolve em lote todas as referências externas necessárias para a composição. */
 	private CatalogData loadCatalogData(HeroBanner hero, List<MusaFitFeature> features,
 			List<FeaturedCategorySlot> slots, Instant referenceTime, boolean includeNewArrivals) {
 		Set<UUID> productIds = new LinkedHashSet<>();
@@ -285,6 +302,7 @@ public class StorefrontHomeApplicationService {
 		return new CatalogData(products, categories, newArrivals, missing);
 	}
 
+	/** Monta o payload correspondente ao tipo da seção configurada. */
 	private StorefrontHomeView.Section section(HomeSection section, HeroBanner hero,
 			List<MusaFitFeature> features, List<FeaturedCategorySlot> slots, CatalogData catalogData) {
 		StorefrontHomeView.Payload payload = switch (section.type()) {
@@ -300,6 +318,7 @@ public class StorefrontHomeApplicationService {
 		return new StorefrontHomeView.Section(section.type(), title, section.position(), payload);
 	}
 
+	/** Executa a operação de aplicação {@code orderedCategories} conforme o contrato desta classe. */
 	private static List<StorefrontCategoryView> orderedCategories(List<FeaturedCategorySlot> slots,
 			Map<UUID, StorefrontCategoryView> categories) {
 		Map<UUID, Integer> configuredPositions = slots.stream()
@@ -314,18 +333,21 @@ public class StorefrontHomeApplicationService {
 						.thenComparing(StorefrontCategoryView::id)).toList();
 	}
 
+	/** Converte o Hero selecionado em projeção pública e resolve seu CTA. */
 	private static StorefrontHomeView.Hero hero(HeroBanner hero, CatalogData data) {
 		return new StorefrontHomeView.Hero(hero.eyebrow(), hero.title(), hero.description(),
 				hero.desktopMediaId(), hero.effectiveMobileMediaId(), hero.imageAlt(), hero.decorativeImage(),
 				hero.focalPoint(), resolve(hero.link(), data));
 	}
 
+	/** Converte um destaque Musa Fit em projeção pública e resolve seu CTA. */
 	private static StorefrontHomeView.Musa musa(MusaFitFeature feature, CatalogData data) {
 		return new StorefrontHomeView.Musa(feature.name(), feature.subtitle(), feature.quote(),
 				feature.desktopMediaId(), feature.effectiveMobileMediaId(), feature.imageAlt(),
 				feature.decorativeImage(), feature.focalPoint(), resolve(feature.link(), data));
 	}
 
+	/** Resolve o CTA apenas quando seu alvo continua disponível publicamente. */
 	private static StorefrontHomeView.ResolvedLink resolve(ContentLink link, CatalogData data) {
 		return switch (link.type()) {
 			case NONE -> null;
@@ -338,6 +360,7 @@ public class StorefrontHomeApplicationService {
 		};
 	}
 
+	/** Produz avisos não bloqueantes para conflitos visíveis na pré-visualização. */
 	private static List<StorefrontHomeView.PreviewWarning> previewWarnings(List<HeroBanner> heroes,
 			Instant referenceTime, Set<UUID> missingReferences) {
 		List<StorefrontHomeView.PreviewWarning> warnings = new ArrayList<>();
@@ -353,29 +376,35 @@ public class StorefrontHomeApplicationService {
 		return List.copyOf(warnings);
 	}
 
+	/** Cria a representação vazia usada quando a seção de lançamentos não precisa ser consultada. */
 	private static NewArrivalsView emptyNewArrivals() {
 		return new NewArrivalsView(NewArrivalsSelectionWindow.LATEST.title(),
 				NewArrivalsSelectionWindow.LATEST, List.of());
 	}
 
+	/** Busca o agregado solicitado ou lança uma exceção de recurso inexistente. */
 	private HomePageConfiguration home() {
 		return homes.findCurrent()
 				.orElseThrow(() -> new StorefrontContentNotFoundException("Home page configuration"));
 	}
 
+	/** Busca o agregado com bloqueio de escrita para uma mutação transacional. */
 	private HomePageConfiguration homeForUpdate() {
 		return homes.findCurrentForUpdate()
 				.orElseThrow(() -> new StorefrontContentNotFoundException("Home page configuration"));
 	}
 
+	/** Compara a versão esperada com a persistida e rejeita atualização concorrente. */
 	private static void requireVersion(long expected, long actual) {
 		if (expected != actual) throw new ContentVersionConflictException(expected, actual);
 	}
 
+	/** Publica a sinalização interna de mudança do conteúdo da home. */
 	private void publishHomeContentChanged() {
 		events.homeContentChanged(technicalContext.correlationId());
 	}
 
+	/** Transporta, de forma imutável, os dados de {@code CatalogData} entre a API e a aplicação. */
 	private record CatalogData(Map<UUID, StorefrontProductView> products,
 			Map<UUID, StorefrontCategoryView> categories, NewArrivalsView newArrivals,
 			Set<UUID> missingReferences) {}

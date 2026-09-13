@@ -25,6 +25,7 @@ import java.util.HexFormat;
 import java.util.Map;
 import java.util.UUID;
 
+/** Implementa o armazenamento privado de mídias no serviço compatível com Amazon S3. */
 public final class S3StorefrontMediaStorage implements StorefrontMediaStorage {
 
 	private static final String KEY_PREFIX = "storefront-content/";
@@ -39,6 +40,7 @@ public final class S3StorefrontMediaStorage implements StorefrontMediaStorage {
 	private final int maximumHeight;
 	private final StorefrontContentMetrics metrics;
 
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	public S3StorefrontMediaStorage(S3Client s3, String bucket, long maximumSize,
 			int maximumWidth, int maximumHeight, StorefrontContentMetrics metrics) {
 		this.s3 = s3;
@@ -49,6 +51,7 @@ public final class S3StorefrontMediaStorage implements StorefrontMediaStorage {
 		this.metrics = metrics;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public StoredMedia store(UUID mediaId, String originalFileName, String contentType, byte[] content) {
 		ValidatedImage image = validate(contentType, content);
@@ -69,6 +72,7 @@ public final class S3StorefrontMediaStorage implements StorefrontMediaStorage {
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public StoredMediaContent read(String storageId) {
 		try {
@@ -88,6 +92,7 @@ public final class S3StorefrontMediaStorage implements StorefrontMediaStorage {
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void delete(String storageId) {
 		try {
@@ -101,6 +106,7 @@ public final class S3StorefrontMediaStorage implements StorefrontMediaStorage {
 		}
 	}
 
+	/** Valida a coerência e a presença das propriedades obrigatórias. */
 	private ValidatedImage validate(String claimedContentType, byte[] content) {
 		if (content == null || content.length == 0) throw new InvalidMediaContentException("Media file is required");
 		if (content.length > maximumSize) throw new MediaTooLargeException();
@@ -119,12 +125,14 @@ public final class S3StorefrontMediaStorage implements StorefrontMediaStorage {
 		}
 	}
 
+	/** Executa a operação técnica {@code startsWith} conforme o contrato do adapter. */
 	private static boolean startsWith(byte[] content, byte[] signature) {
 		if (content.length < signature.length) return false;
 		for (int index = 0; index < signature.length; index++) if (content[index] != signature[index]) return false;
 		return true;
 	}
 
+	/** Retorna o valor persistido de {@code sha256}. */
 	private static String sha256(byte[] content) {
 		try {
 			return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(content));
@@ -133,7 +141,10 @@ public final class S3StorefrontMediaStorage implements StorefrontMediaStorage {
 		}
 	}
 
+	/** Executa a operação técnica {@code extension} conforme o contrato do adapter. */
 	private static String extension(String contentType) { return "image/png".equals(contentType) ? ".png" : ".jpg"; }
+	/** Executa a operação técnica {@code key} conforme o contrato do adapter. */
 	private static String key(String storageId) { return KEY_PREFIX + storageId; }
+	/** Representa um valor técnico imutável usado internamente pela infraestrutura. */
 	private record ValidatedImage(String contentType, int width, int height, String sha256) {}
 }

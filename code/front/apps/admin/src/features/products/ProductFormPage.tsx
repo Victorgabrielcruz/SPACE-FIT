@@ -12,7 +12,7 @@ import { ProductAssets } from './ProductAssets';
 import { calculateMarkupPercentage, calculateProfit, calculateSalePrice } from './pricing';
 import { generateSku } from './sku';
 
-const empty = { categoryId: '', name: '', brand: 'SPACE FIT', description: '', tags: '', price: '', promotionalPrice: '', markupPercentage: '', sku: '', color: '', size: '', barcode: '', cost: '', variantPrice: '' };
+const empty = { categoryId: '', name: '', brand: 'OUSE FLOW', description: '', tags: '', price: '', promotionalPrice: '', markupPercentage: '', sku: '', color: '', size: '', barcode: '', cost: '', variantPrice: '' };
 
 export function ProductFormPage() {
   const { productId } = useParams();

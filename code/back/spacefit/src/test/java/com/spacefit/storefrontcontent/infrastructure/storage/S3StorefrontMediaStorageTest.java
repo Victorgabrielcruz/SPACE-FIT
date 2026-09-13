@@ -26,8 +26,10 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/** Documenta os cenários automatizados de {@code S3StorefrontMediaStorageTest}. */
 class S3StorefrontMediaStorageTest {
 
+	/** Verifica o comportamento descrito pelo cenário {@code validatesDecodesHashesAndStoresUnderAnExclusiveServerGeneratedPrefix}. */
 	@Test
 	void validatesDecodesHashesAndStoresUnderAnExclusiveServerGeneratedPrefix() throws IOException {
 		S3Client s3 = mock(S3Client.class);
@@ -48,6 +50,7 @@ class S3StorefrontMediaStorageTest {
 		assertNull(request.getValue().acl());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code rejectsSpoofedOversizedAndOverDimensionedContentBeforeS3}. */
 	@Test
 	void rejectsSpoofedOversizedAndOverDimensionedContentBeforeS3() throws IOException {
 		S3Client s3 = mock(S3Client.class);
@@ -61,6 +64,7 @@ class S3StorefrontMediaStorageTest {
 		verify(s3, never()).putObject(any(PutObjectRequest.class), any(RequestBody.class));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code storage}. */
 	private static S3StorefrontMediaStorage storage(S3Client s3, long maximumSize,
 			int maximumWidth, int maximumHeight) {
 		return new S3StorefrontMediaStorage(s3, "private-media", maximumSize,
@@ -68,6 +72,7 @@ class S3StorefrontMediaStorageTest {
 				new StorefrontContentMetrics(new SimpleMeterRegistry()));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code png}. */
 	private static byte[] png(int width, int height) throws IOException {
 		ByteArrayOutputStream output = new ByteArrayOutputStream();
 		ImageIO.write(new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB), "png", output);

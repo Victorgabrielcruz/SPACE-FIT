@@ -20,8 +20,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+/** Documenta os cenários automatizados de {@code StorefrontCachingControllerTest}. */
 class StorefrontCachingControllerTest {
 
+	/** Verifica o comportamento descrito pelo cenário {@code returnsHomeEtagAndHonorsIfNoneMatchWith304}. */
 	@Test
 	void returnsHomeEtagAndHonorsIfNoneMatchWith304() {
 		StorefrontHomeApplicationService homes = mock(StorefrontHomeApplicationService.class);
@@ -41,6 +43,7 @@ class StorefrontCachingControllerTest {
 		assertNull(unchanged.getBody());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code returnsImmutableMediaAndHonorsItsContentHash}. */
 	@Test
 	void returnsImmutableMediaAndHonorsItsContentHash() {
 		StorefrontMediaApplicationService media = mock(StorefrontMediaApplicationService.class);

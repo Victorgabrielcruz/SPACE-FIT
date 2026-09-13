@@ -6,6 +6,8 @@ Este documento transforma o [Brand Guide da SPACE FIT](../brand/space-fit-brand.
 
 Este arquivo é uma especificação, não uma implementação. Os exemplos CSS documentam contratos visuais; nenhum componente, página ou framework é criado nesta etapa.
 
+> **Paleta vigente (12/09/2026):** a seção 2 e a [paleta oficial](../brand/space-fit-brand.md#5-paleta-oficial) substituem referências históricas a Navy nas seções de componentes abaixo. White, Off White, Champagne, Gray e Black permanecem; Lilás e Lilás suave foram acrescentados.
+
 ### Escopo
 
 - storefront responsivo da SPACE FIT;
@@ -50,7 +52,7 @@ O respiro não é área vazia a preencher. Ele constrói elegância e permite qu
 
 #### Uma ação principal por contexto
 
-Cada seção ou etapa deve ter um CTA dominante. A cor champagne não compete com o Space Navy pela ação principal.
+Cada seção ou etapa deve ter um CTA dominante. Lilás suave colore os botões; Lilás marca hover e detalhes. Rosa Blush substitui o antigo Navy e Champagne permanece nos detalhes.
 
 #### Mobile é o caso principal
 
@@ -86,20 +88,24 @@ Não transformar o storefront em:
 
 ### 2.1 Fonte de verdade
 
-Tokens semânticos devem ser usados por componentes. Valores de base preservam a identidade oficial. Alterar `--space-navy`, fontes ou proporções exige revisão do Brand Guide.
+Tokens semânticos devem ser usados por componentes. A paleta oficial está em [Brand Guide](../brand/space-fit-brand.md#5-paleta-oficial). Mudanças de cor devem atualizar os tokens compartilhados e a loja.
 
 Exemplo normativo:
 
 ```css
 :root {
-  /* Brand colors — não alterar sem revisão de marca */
-  --space-navy: #13243A;
-  --space-champagne: #D8B98A;
+  /* Paleta oficial */
+  --brand-blush: #F2D2D2;
+  --brand-lilac: #B65CC5;
+  --brand-lilac-soft: #D89BDD;
+  --brand-champagne: #D8B98A;
+  --brand-off-white: #F7F5F0;
+  --brand-white: #FFFFFF;
+  --brand-ink: #171717;
+  --brand-gray: #747474;
 
-  --space-white: #FFFFFF;
-  --space-off-white: #F7F5F0;
-  --space-gray: #747474;
-  --space-black: #171717;
+  /* Variações de acessibilidade para texto pequeno e CTA */
+  --brand-lilac-text: #7F2D91;
 
   /* Typography families */
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -115,27 +121,28 @@ Exemplo normativo:
   --radius-pill: 999px;
 
   /* Semantic text colors */
-  --text-primary: var(--space-black);
-  --text-heading: var(--space-navy);
+  --text-primary: var(--brand-ink);
+  --text-heading: var(--brand-ink);
   --text-muted: #646464;
-  --text-subtle: var(--space-gray);
-  --text-inverse: var(--space-white);
-  --text-link: var(--space-navy);
+  --text-subtle: var(--brand-gray);
+  --text-inverse: var(--brand-ink);
+  --text-on-photo: var(--brand-white);
+  --text-link: var(--brand-lilac-text);
   --text-disabled: var(--text-muted);
 
   /* Semantic backgrounds */
-  --background-page: var(--space-white);
-  --background-subtle: var(--space-off-white);
-  --background-inverse: var(--space-navy);
-  --background-accent: var(--space-champagne);
+  --background-page: var(--brand-white);
+  --background-subtle: var(--brand-off-white);
+  --background-inverse: var(--brand-blush);
+  --background-accent: var(--brand-blush);
   --background-disabled: #F0EEE9;
-  --background-overlay: rgba(19, 36, 58, 0.52);
+  --background-overlay: rgba(23, 23, 23, 0.52);
 
   /* Semantic borders */
   --border-subtle: var(--border-light);
-  --border-default: var(--space-gray);
-  --border-strong: var(--space-navy);
-  --border-focus: var(--space-navy);
+  --border-default: var(--brand-gray);
+  --border-strong: var(--brand-ink);
+  --border-focus: var(--brand-lilac-text);
 
   /* Functional colors — feedback only, não são cores da marca */
   --color-success: #2F6B4F;
@@ -144,7 +151,7 @@ Exemplo normativo:
   --color-warning-background: #FFF6E2;
   --color-error: #963747;
   --color-error-background: #FCEEF1;
-  --color-info: var(--space-navy);
+  --color-info: var(--brand-ink);
   --color-info-background: #EEF2F6;
 
   /* Spacing — base 4px */
@@ -197,15 +204,15 @@ Exemplo normativo:
   --tracking-action: 0.08em;
   --tracking-navigation: 0.1em;
 
-  /* Shadows — navy-based and subtle */
-  --shadow-sm: 0 1px 3px rgba(19, 36, 58, 0.10);
-  --shadow-md: 0 10px 30px rgba(19, 36, 58, 0.14);
-  --shadow-lg: 0 24px 64px rgba(19, 36, 58, 0.20);
-  --shadow-sticky: 0 4px 18px rgba(19, 36, 58, 0.08);
+  /* Sombras neutras e sutis */
+  --shadow-sm: 0 1px 3px rgba(23, 23, 23, 0.10);
+  --shadow-md: 0 10px 30px rgba(23, 23, 23, 0.14);
+  --shadow-lg: 0 24px 64px rgba(23, 23, 23, 0.20);
+  --shadow-sticky: 0 4px 18px rgba(23, 23, 23, 0.08);
 
   /* Focus */
-  --focus-ring: 0 0 0 2px var(--space-white), 0 0 0 4px var(--space-navy);
-  --focus-ring-inverse: 0 0 0 2px var(--space-navy), 0 0 0 4px var(--space-champagne);
+  --focus-ring: 0 0 0 2px var(--brand-off-white), 0 0 0 4px var(--brand-lilac-text);
+  --focus-ring-inverse: 0 0 0 2px var(--brand-ink), 0 0 0 4px var(--brand-champagne);
 
   /* Z-index */
   --z-base: 0;
@@ -253,9 +260,9 @@ Exemplo normativo:
 | `--background-page` | Superfície principal e-commerce |
 | `--background-subtle` | Alternância editorial e agrupamento leve |
 | `--background-inverse` | Footer, announcement bar e banners navy |
-| `--background-accent` | Detalhes champagne, não superfície predominante |
+| `--background-accent` | Rosa Blush em áreas de destaque |
 
-`--text-muted: #646464` é um neutro operacional mais escuro que o Gray oficial. Ele existe para garantir contraste em Off White e não altera a paleta de marca.
+`--text-muted: #646464` é um neutro operacional mais escuro que Gray. Gray oficial não deve ser usado em texto pequeno sobre Off White.
 
 `--border-subtle` é exclusivo de divisórias decorativas cuja ausência não impede compreensão. Campos e controles usam `--border-default`, pois sua borda precisa permanecer identificável com contraste não textual suficiente.
 
@@ -266,7 +273,7 @@ Success, warning e error aparecem somente em feedback, validação e status. O e
 - nunca usar cor funcional em hero, campanha ou decoração;
 - nunca comunicar erro/sucesso somente por cor;
 - ícone e mensagem acompanham o estado;
-- o Space Navy continua sendo ação principal mesmo em telas com feedback.
+- o Lilás continua sendo o acento de ação mesmo em telas com feedback.
 
 ### 2.4 Tipografia aplicada
 
@@ -433,13 +440,13 @@ Label curta, ícone opcional e indicador de loading. Um botão não recebe subt�
 
 | Variante | Visual | Uso |
 |---|---|---|
-| Primary | Fundo Space Navy, texto White | CTA comercial principal |
-| Secondary | Fundo transparente, borda/texto Space Navy | Ação secundária |
-| Inverse | Fundo White/Off White, texto Space Navy | CTA sobre Navy/fotografia escura |
-| Text | Sem caixa; texto Navy com underline no hover | Ação terciária/editorial |
+| Primary | Fundo Lilás suave `#D89BDD`, texto Black `#171717` | CTA comercial principal com contraste AA |
+| Secondary | Fundo Off-white, borda e texto Preto suave | Ação secundária |
+| Inverse | Fundo Off-white, texto Preto suave | CTA sobre fotografia escura ou Preto suave |
+| Text | Sem caixa; texto Lilás escurecido `#7F2D91` com underline no hover | Ação terciária/editorial |
 | Destructive | Borda ou fundo funcional error, uso restrito | Remoção destrutiva confirmada |
 
-Champagne não é variante primária recorrente. Se usado pontualmente como pequeno CTA editorial, recebe texto Space Navy e passa por revisão de hierarquia.
+Rosa Blush identifica a marca. Champagne permanece como detalhe; Lilás suave colore a ação principal e as tags, com Lilás no hover e em detalhes.
 
 #### Tamanhos
 
@@ -456,9 +463,9 @@ Champagne não é variante primária recorrente. Se usado pontualmente como pequ
 
 #### Estados
 
-- **Hover Primary:** Navy discretamente mais escuro por overlay, sem trocar para champagne.
+- **Hover Primary:** Lilás `#B65CC5`, mantendo texto Black legível.
 - **Active:** deslocamento vertical de `1px`, duração rápida.
-- **Focus-visible:** `--focus-ring`; em fundo Navy, `--focus-ring-inverse`.
+- **Focus-visible:** `--focus-ring`; em fundo escuro, `--focus-ring-inverse`.
 - **Disabled:** fundo disabled, texto disabled, cursor default; label permanece legível.
 - **Loading:** spinner de `16–18px`, label pode permanecer como “ADICIONANDO...” e largura não muda.
 

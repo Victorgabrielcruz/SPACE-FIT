@@ -1,0 +1,67 @@
+/* social.css
+ * Grade de fotos do Instagram (Social.tsx): grid responsivo com overlay ao passar o mouse. */
+.sf-social .sf-section-heading {
+  margin-inline: auto;
+  text-align: center;
+}
+.sf-social-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.sf-social-grid a {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--paper);
+}
+.sf-social-grid img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.sf-social-grid span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  background: rgba(23, 23, 23, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.sf-social-grid a:hover img {
+  transform: scale(1.03);
+}
+.sf-social-grid a:hover span {
+  opacity: 1;
+}
+.sf-social {
+  text-align: center;
+}
+.sf-social .sf-section-heading {
+  margin-bottom: 18px;
+}
+.sf-social-profile {
+  margin-bottom: 28px;
+  min-height: 44px;
+}
+.sf-social-grid a:focus-visible span {
+  opacity: 1;
+}
+.sf-social-grid > a > span > .material-symbols-outlined {
+  position: static;
+  background: transparent;
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .sf-social.sf-section {
+    padding-block: 36px;
+  }
+  .sf-social .sf-section-heading h2 {
+    font-size: 28px;
+  }
+  .sf-social .sf-section-heading > p:last-child {
+    font-size: 12px;
+  }
+}

@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 
+/** Representa {@code StorefrontMedia} e concentra as regras de negócio relacionadas no módulo de conteúdo da vitrine. */
 public final class StorefrontMedia {
 
 	private final UUID id;
@@ -21,6 +22,7 @@ public final class StorefrontMedia {
 	private final Instant createdAt;
 	private final UUID createdBy;
 
+	/** Inicializa {@code StorefrontMedia} e valida as invariantes necessárias. */
 	private StorefrontMedia(UUID id, String storageId, String originalFileName, String contentType,
 			long sizeBytes, int width, int height, String sha256, Instant createdAt, UUID createdBy) {
 		this.id = Objects.requireNonNull(id, "Storefront media id is required");
@@ -41,6 +43,7 @@ public final class StorefrontMedia {
 		this.createdBy = Objects.requireNonNull(createdBy, "Storefront media actor id is required");
 	}
 
+	/** Cria uma nova instância válida para iniciar seu ciclo de vida. */
 	public static StorefrontMedia create(UUID id, String storageId, String originalFileName,
 			String contentType, long sizeBytes, int width, int height, String sha256,
 			Instant now, UUID actorId) {
@@ -48,6 +51,7 @@ public final class StorefrontMedia {
 				width, height, sha256, now, actorId);
 	}
 
+	/** Reconstrói uma instância previamente persistida, reaplicando suas invariantes. */
 	public static StorefrontMedia restore(UUID id, String storageId, String originalFileName,
 			String contentType, long sizeBytes, int width, int height, String sha256,
 			Instant createdAt, UUID createdBy) {
@@ -55,12 +59,14 @@ public final class StorefrontMedia {
 				width, height, sha256, createdAt, createdBy);
 	}
 
+	/** Garante a pré-condição necessária para continuar a operação. */
 	public void requireRemovable(boolean referenced) {
 		if (referenced) {
 			throw new StorefrontMediaInUseException();
 		}
 	}
 
+	/** Normaliza e valida o valor recebido antes de armazená-lo. */
 	private static String normalizeStorageId(String value) {
 		String normalized = TextValues.required(value, 255, "Storefront media storage id");
 		if (!normalized.matches("[A-Za-z0-9][A-Za-z0-9._-]*")) {
@@ -69,6 +75,7 @@ public final class StorefrontMedia {
 		return normalized;
 	}
 
+	/** Normaliza e valida o valor recebido antes de armazená-lo. */
 	private static String normalizeFileName(String value) {
 		String normalized = TextValues.required(value, 255, "Storefront media original file name");
 		if (normalized.contains("/") || normalized.contains("\\")
@@ -78,6 +85,7 @@ public final class StorefrontMedia {
 		return normalized;
 	}
 
+	/** Normaliza e valida o valor recebido antes de armazená-lo. */
 	private static String normalizeContentType(String value) {
 		String normalized = TextValues.required(value, 32, "Storefront media content type")
 				.toLowerCase(Locale.ROOT);
@@ -87,6 +95,7 @@ public final class StorefrontMedia {
 		return normalized;
 	}
 
+	/** Normaliza e valida o valor recebido antes de armazená-lo. */
 	private static String normalizeSha256(String value) {
 		if (value == null || value.isBlank()) {
 			return null;
@@ -98,14 +107,24 @@ public final class StorefrontMedia {
 		return normalized;
 	}
 
+	/** Retorna o valor de {@code id}. */
 	public UUID id() { return id; }
+	/** Retorna o valor de {@code storageId}. */
 	public String storageId() { return storageId; }
+	/** Retorna o valor de {@code originalFileName}. */
 	public String originalFileName() { return originalFileName; }
+	/** Retorna o valor de {@code contentType}. */
 	public String contentType() { return contentType; }
+	/** Retorna o valor de {@code sizeBytes}. */
 	public long sizeBytes() { return sizeBytes; }
+	/** Retorna o valor de {@code width}. */
 	public int width() { return width; }
+	/** Retorna o valor de {@code height}. */
 	public int height() { return height; }
+	/** Retorna o valor de {@code sha256}. */
 	public String sha256() { return sha256; }
+	/** Retorna o instante de criação. */
 	public Instant createdAt() { return createdAt; }
+	/** Cria uma nova instância válida para iniciar seu ciclo de vida. */
 	public UUID createdBy() { return createdBy; }
 }

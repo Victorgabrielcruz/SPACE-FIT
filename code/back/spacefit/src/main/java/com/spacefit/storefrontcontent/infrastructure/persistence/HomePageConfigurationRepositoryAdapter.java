@@ -15,28 +15,33 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+/** Adapta a porta de persistência de {@code HomePageConfigurationRepositoryAdapter} aos repositórios Spring Data internos. */
 @Repository
 class HomePageConfigurationRepositoryAdapter implements HomePageConfigurationRepository {
 
 	private final SpringDataHomeRepository homes;
 	private final SpringDataHomeSectionRepository sections;
 
+	/** Inicializa o adapter com as dependências técnicas necessárias. */
 	HomePageConfigurationRepositoryAdapter(SpringDataHomeRepository homes,
 			SpringDataHomeSectionRepository sections) {
 		this.homes = homes;
 		this.sections = sections;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Optional<HomePageConfiguration> findCurrent() {
 		return homes.findByLogicalKey(HomePageConfiguration.LOGICAL_KEY).map(this::map);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Optional<HomePageConfiguration> findCurrentForUpdate() {
 		return homes.findByLogicalKeyForUpdate(HomePageConfiguration.LOGICAL_KEY).map(this::map);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public HomePageConfiguration save(HomePageConfiguration home) {
 		try {
@@ -64,11 +69,13 @@ class HomePageConfigurationRepositoryAdapter implements HomePageConfigurationRep
 		}
 	}
 
+	/** Executa a operação técnica {@code map} conforme o contrato do adapter. */
 	private HomePageConfiguration map(HomePageConfigurationEntity entity) {
 		return StorefrontContentPersistenceMapper.home(entity,
 				sections.findByHomePageIdOrderByPositionAscIdAsc(entity.id()));
 	}
 
+	/** Executa a operação técnica {@code upsert} conforme o contrato do adapter. */
 	private static HomeSectionEntity upsert(HomeSection section, Map<UUID, HomeSectionEntity> existing) {
 		HomeSectionEntity entity = existing.get(section.id());
 		if (entity == null) return new HomeSectionEntity(section);

@@ -1,0 +1,285 @@
+/* products.css
+ * Card de produto e grid de lancamentos (ProductCard.tsx, NewArrivals.tsx): imagem, badge de promocao,
+ * botao de favorito e preco. Tambem define .sf-text-link, usado em varios links de 'ver mais'. */
+.sf-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px 22px;
+}
+.sf-arrivals-heading-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+.sf-arrivals .sf-section-heading {
+  display: block;
+  margin-bottom: 0;
+}
+.sf-arrivals .sf-section-heading > p:last-child {
+  max-width: 620px;
+  margin-top: 10px;
+}
+.sf-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.sf-filter-chips button {
+  min-height: 36px;
+  padding: 8px 16px;
+  color: var(--ink);
+  background: #f0eee9;
+  border: 0;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+.sf-filter-chips button:hover {
+  background: var(--line);
+}
+.sf-filter-chips button:focus-visible {
+  outline: 2px solid var(--lilac-text);
+  outline-offset: 3px;
+}
+.sf-filter-chips button.is-selected {
+  color: var(--ink);
+  background: var(--lilac-soft);
+}
+.sf-filter-chips button:active {
+  transform: translateY(1px);
+}
+.sf-product-card {
+  padding: 12px;
+  background: var(--white);
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+.sf-product-card:hover {
+  box-shadow: 0 12px 34px rgba(23, 23, 23, 0.1);
+  transform: translateY(-2px);
+}
+.sf-product-media {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--paper);
+}
+.sf-product-media > a,
+.sf-product-media img {
+  display: block;
+  height: 100%;
+}
+.sf-product-media img {
+  object-fit: cover;
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s ease;
+}
+.sf-product-secondary {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.sf-product-card:hover .sf-product-secondary {
+  opacity: 1;
+}
+.sf-product-card:hover .sf-product-primary {
+  transform: scale(1.015);
+}
+.sf-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 9px;
+  color: var(--ink);
+  background: var(--lilac-soft);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.sf-favorite {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+}
+.sf-favorite.is-active .material-symbols-outlined {
+  font-variation-settings:
+    'wght' 500,
+    'FILL' 1;
+}
+.sf-product-name {
+  display: block;
+  min-height: 42px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.sf-product-swatches {
+  display: flex;
+  min-height: 14px;
+  margin-top: 14px;
+  align-items: center;
+  gap: 7px;
+}
+.sf-product-swatches span {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(23, 23, 23, 0.2);
+  border-radius: 50%;
+  background-color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+.sf-price {
+  display: flex;
+  margin: 7px 0 0;
+  align-items: baseline;
+  gap: 9px;
+}
+.sf-price strong {
+  color: var(--ink);
+  font-size: 17px;
+}
+.sf-price del {
+  color: var(--muted);
+  font-size: 13px;
+}
+.sf-product-meta {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.sf-section-action {
+  margin-top: 46px;
+  text-align: right;
+}
+.sf-text-link {
+  display: inline-flex;
+  padding-bottom: 4px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.sf-product-card .sf-favorite {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  backdrop-filter: blur(6px);
+}
+.sf-product-card .sf-favorite.is-active {
+  color: #9b384b;
+  background: #fff2f4;
+}
+.sf-product-card .sf-favorite:hover {
+  background: white;
+}
+.sf-product-card .sf-product-look {
+  position: absolute;
+  inset: auto 10px 10px;
+  z-index: 1;
+  display: flex;
+  height: auto;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition:
+    transform 0.25s,
+    opacity 0.25s;
+}
+.sf-product-look .material-symbols-outlined {
+  font-size: 18px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sf-product-look {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .sf-product-card:hover .sf-product-look,
+  .sf-product-card:focus-within .sf-product-look {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .sf-product-card .sf-product-look {
+    inset: auto 0 0;
+    font-size: 8px;
+    gap: 5px;
+    padding: 8px 4px;
+  }
+  .sf-product-look > .material-symbols-outlined:last-child {
+    display: none;
+  }
+  .sf-price {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .sf-filter-chips button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sf-arrivals-heading-row {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+  .sf-filter-chips {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .sf-arrivals-heading-row {
+    margin-bottom: 30px;
+  }
+  .sf-filter-chips {
+    width: calc(100vw - 16px);
+    margin-left: -16px;
+    padding: 3px 16px 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .sf-filter-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .sf-filter-chips button {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+  .sf-product-card {
+    padding: 7px;
+  }
+  .sf-product-swatches {
+    margin-top: 10px;
+  }
+}

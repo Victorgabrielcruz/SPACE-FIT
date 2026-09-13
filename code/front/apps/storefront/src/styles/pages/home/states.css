@@ -1,0 +1,38 @@
+/* states.css
+ * Estados de carregamento e erro da home (LoadingHome.tsx, mensagem de erro em App.tsx):
+ * skeleton animado, texto de carregamento e tela de erro. */
+.sf-skeleton {
+  animation: pulse 1.5s ease-in-out infinite;
+  background: linear-gradient(100deg, #f7f5f0 20%, #f7f5f0 50%, #f7f5f0 80%);
+  background-size: 200% 100%;
+}
+.sf-loading-copy {
+  padding-block: 40px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.sf-error {
+  display: grid;
+  min-height: 65vh;
+  padding: 80px 24px;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.sf-error h1 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 58px var(--display);
+}
+.sf-error > p:not(.sf-kicker) {
+  color: var(--muted);
+}
+.sf-error .sf-button {
+  margin-top: 20px;
+}
+@keyframes pulse {
+  to {
+    background-position: -200% 0;
+  }
+}

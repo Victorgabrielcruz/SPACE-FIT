@@ -9,8 +9,10 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+/** Documenta os cenários automatizados de {@code StorefrontSecurityPolicyTest}. */
 class StorefrontSecurityPolicyTest {
 
+	/** Verifica o comportamento descrito pelo cenário {@code protectsEveryAdministrativeUseCaseWithItsSpecificPermission}. */
 	@Test
 	void protectsEveryAdministrativeUseCaseWithItsSpecificPermission() {
 		assertPermissions(HeroApplicationService.class, Map.of(
@@ -27,7 +29,9 @@ class StorefrontSecurityPolicyTest {
 				"list", StorefrontContentPermissions.READ,
 				"reorder", StorefrontContentPermissions.MANAGE,
 				"publish", StorefrontContentPermissions.PUBLISH,
-				"archive", StorefrontContentPermissions.PUBLISH));
+				"archive", StorefrontContentPermissions.PUBLISH,
+				"unarchive", StorefrontContentPermissions.PUBLISH,
+				"delete", StorefrontContentPermissions.MANAGE));
 		assertPermissions(StorefrontHomeApplicationService.class, Map.of(
 				"getStorefrontHomePreview", StorefrontContentPermissions.READ,
 				"getHomeConfiguration", StorefrontContentPermissions.READ,
@@ -45,12 +49,14 @@ class StorefrontSecurityPolicyTest {
 				"readPublic").getAnnotation(PreAuthorize.class));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code assertPermissions}. */
 	private static void assertPermissions(Class<?> type, Map<String, String> expected) {
 		expected.forEach((methodName, permission) -> assertEquals(permission,
 				method(type, methodName).getAnnotation(PreAuthorize.class).value(),
 				() -> type.getSimpleName() + "." + methodName + " has the wrong permission"));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code method}. */
 	private static Method method(Class<?> type, String name) {
 		return java.util.Arrays.stream(type.getDeclaredMethods())
 				.filter(candidate -> candidate.getName().equals(name)).findFirst().orElseThrow();

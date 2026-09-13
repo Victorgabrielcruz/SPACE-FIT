@@ -48,12 +48,14 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/** Documenta os cenários automatizados de {@code StorefrontHomeApplicationServiceTest}. */
 class StorefrontHomeApplicationServiceTest {
 
 	private static final Instant NOW = Instant.parse("2026-09-08T15:00:00Z");
 	private static final UUID ACTOR = UUID.randomUUID();
 	private static final UUID CORRELATION = UUID.randomUUID();
 
+	/** Verifica o comportamento descrito pelo cenário {@code composesPublicHomeWithBatchCatalogLookupsAndOmitsInactiveReferences}. */
 	@Test
 	void composesPublicHomeWithBatchCatalogLookupsAndOmitsInactiveReferences() {
 		Fixture fixture = new Fixture();
@@ -90,6 +92,7 @@ class StorefrontHomeApplicationServiceTest {
 		verify(fixture.catalog).getPublicCategories();
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code degradesOnlyUnavailableCatalogProjectionAndWarnsInPreview}. */
 	@Test
 	void degradesOnlyUnavailableCatalogProjectionAndWarnsInPreview() {
 		Fixture fixture = new Fixture();
@@ -115,6 +118,7 @@ class StorefrontHomeApplicationServiceTest {
 		assertNull(heroPayload.hero().cta());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code includesEveryPublicCategoryWithParentsFirstWhenNoOrderWasConfigured}. */
 	@Test
 	void includesEveryPublicCategoryWithParentsFirstWhenNoOrderWasConfigured() {
 		Fixture fixture = new Fixture();
@@ -135,6 +139,7 @@ class StorefrontHomeApplicationServiceTest {
 				payload.categories().stream().map(StorefrontCategoryView::id).toList());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code replacesFeaturedCategoriesAtomicallyAndInvalidatesAfterCommit}. */
 	@Test
 	void replacesFeaturedCategoriesAtomicallyAndInvalidatesAfterCommit() {
 		Fixture fixture = new Fixture();
@@ -161,6 +166,7 @@ class StorefrontHomeApplicationServiceTest {
 		verify(fixture.events).homeContentChanged(CORRELATION);
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code rejectsAnOrderThatDoesNotContainEveryPublicCategory}. */
 	@Test
 	void rejectsAnOrderThatDoesNotContainEveryPublicCategory() {
 		Fixture fixture = new Fixture();
@@ -177,6 +183,7 @@ class StorefrontHomeApplicationServiceTest {
 		verify(fixture.slots, never()).replace(any(), any());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code auditsStructuralHomeChangesWithoutEditorialText}. */
 	@Test
 	void auditsStructuralHomeChangesWithoutEditorialText() {
 		Fixture fixture = new Fixture();
@@ -193,27 +200,32 @@ class StorefrontHomeApplicationServiceTest {
 				fixture.home.id().toString(), java.util.Map.of("sectionCount", "4"));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code hero}. */
 	private static HeroBanner hero(ContentLink link, int priority) {
 		return HeroBanner.create(UUID.randomUUID(), "Hero", null, "Title", null,
 				UUID.randomUUID(), null, "Alt", false, FocalPoint.centered(), link,
 				priority, ACTOR, NOW.minusSeconds(1));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code musa}. */
 	private static MusaFitFeature musa(ContentLink link) {
 		return MusaFitFeature.create(UUID.randomUUID(), "Musa", "Ana", null, null,
 				UUID.randomUUID(), null, "Alt", false, FocalPoint.centered(), link,
 				0, ACTOR, NOW.minusSeconds(1));
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code product}. */
 	private static StorefrontProductView product(UUID id) {
 		return new StorefrontProductView(id, UUID.randomUUID(), "Product", null, null,
 				BigDecimal.TEN, null, false, List.of(), List.of(), List.of());
 	}
 
+	/** Verifica o comportamento descrito pelo cenário {@code category}. */
 	private static StorefrontCategoryView category(UUID id) {
 		return new StorefrontCategoryView(id, "Category", "/categories/" + id, null);
 	}
 
+	/** Documenta os cenários automatizados de {@code Fixture}. */
 	private static final class Fixture {
 		private final HomePageConfigurationRepository homes = mock(HomePageConfigurationRepository.class);
 		private final HeroBannerRepository heroes = mock(HeroBannerRepository.class);
@@ -227,6 +239,7 @@ class StorefrontHomeApplicationServiceTest {
 		private final HomePageConfiguration home;
 		private final StorefrontHomeApplicationService service;
 
+		/** Prepara o estado controlado necessário para os cenários de teste. */
 		private Fixture() {
 			UUID homeId = UUID.randomUUID();
 			home = HomePageConfiguration.create(homeId, List.of(

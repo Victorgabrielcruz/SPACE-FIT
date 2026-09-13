@@ -382,7 +382,7 @@ export function LabelsPage() {
                           key={`${selection.item.id}-${index}`}
                         >
                           <header>
-                            <strong>SPACE FIT</strong>
+                            <strong>OUSE FLOW</strong>
                             <small>BOUTIQUE · ACTIVEWEAR</small>
                           </header>
                           <h3>{data.productName}</h3>
