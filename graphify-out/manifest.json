@@ -5688,15 +5688,15 @@
     "semantic_hash": ""
   },
   "docs/back/payment/TASKS.md": {
-    "mtime": 1789250774.5046687,
-    "seen": 1789252571.8803272,
-    "ast_hash": "bb8f23d5134e7a72cb2b64e9a878b051",
+    "mtime": 1789313889.347129,
+    "seen": 1789313989.3061876,
+    "ast_hash": "c1b4d84670b637d88a1ae3922d9c1d9e",
     "semantic_hash": ""
   },
   "docs/back/payment/TECHNICAL.md": {
-    "mtime": 1789252600.2482288,
-    "seen": 1789252841.977081,
-    "ast_hash": "e6efc191a0ab259d2a9ba2a7c17ffb34",
+    "mtime": 1789313877.6916995,
+    "seen": 1789313989.30619,
+    "ast_hash": "170808d5effa9e720198ddee508b4298",
     "semantic_hash": ""
   },
   "docs/back/reporting/TASKS.md": {
@@ -6006,9 +6006,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/payment/domain/payment/Payment.java": {
-    "mtime": 1789251837.821457,
-    "seen": 1789252571.8385613,
-    "ast_hash": "569a36faa25fd2f8fe04fd217b612069",
+    "mtime": 1789313660.328127,
+    "seen": 1789313744.2236173,
+    "ast_hash": "d2557ff7c4bc7034bd829ec37ee95a6c",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/payment/domain/payment/PaymentAmount.java": {
@@ -6039,6 +6039,30 @@
     "mtime": 1789251876.6224432,
     "seen": 1789252571.86067,
     "ast_hash": "346e0c5cfb7e9b867476b5191ab50713",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/domain/payment/PaymentAttempt.java": {
+    "mtime": 1789311785.047185,
+    "seen": 1789313641.0142875,
+    "ast_hash": "44e4ce9393996faa8f7b00ed668612f8",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/domain/payment/PaymentAttemptStatus.java": {
+    "mtime": 1789311517.299259,
+    "seen": 1789313641.0142899,
+    "ast_hash": "8094d670a334e796d3e908ab2282fbb4",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/domain/payment/PaymentMethod.java": {
+    "mtime": 1789313875.6999931,
+    "seen": 1789313989.2551613,
+    "ast_hash": "ed26488b66d845b34425c1d1852299eb",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/payment/domain/payment/PaymentAttemptTest.java": {
+    "mtime": 1789313876.6895914,
+    "seen": 1789313989.2809608,
+    "ast_hash": "5f26e414753dbf5bee661be07351cedf",
     "semantic_hash": ""
   }
 }

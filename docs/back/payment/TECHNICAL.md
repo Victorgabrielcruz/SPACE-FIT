@@ -21,7 +21,7 @@ O módulo `payment` isola estado e processamento de pagamento dos módulos Order
 ### Mercado Pago no MVP — configuração posterior
 
 - `MercadoPagoPaymentProvider` usando **Checkout Transparente via Orders API**;
-- cartão tokenizado no navegador por `MercadoPago.js`, sem PAN/CVV no SPACE-FIT;
+- cartão de crédito ou débito tokenizado no navegador por `MercadoPago.js`, sem PAN/CVV no SPACE-FIT;
 - Pix com QR Code/copia-e-cola obtido de forma assíncrona;
 - processamento da tentativa por worker SQS com idempotência no provider;
 - webhook do tópico `order` com validação de assinatura;
@@ -84,14 +84,14 @@ com.spacefit.payment
 
 ### PaymentAttempt
 
-Cada `Payment` possui uma ou mais tentativas. Isso permite nova tentativa após recusa ou erro técnico sem alterar amount/currency nem criar outro pedido.
+Cada `Payment` começa sem tentativas e pode receber várias ao longo do checkout. Isso permite nova tentativa após recusa sem alterar amount/currency nem criar outro pedido.
 
 | Atributo | Tipo | Obrigatório | Regra |
 |---|---|:---:|---|
 | `id` | UUID | sim | aggregate child e `X-Idempotency-Key` do provider |
 | `paymentId` | UUID | sim | FK interna para Payment |
 | `clientRequestId` | UUID | sim | deduplica timeout/duplo clique do frontend por Payment |
-| `method` | PaymentMethod | sim | CREDIT_CARD/PIX com Mercado Pago; FAKE no checkout sem configuração e no CounterSale |
+| `method` | PaymentMethod | sim | CREDIT_CARD/DEBIT_CARD/PIX com Mercado Pago; FAKE no checkout sem configuração e no CounterSale |
 | `status` | PaymentAttemptStatus | sim | state machine própria |
 | `externalOrderId` | String | não | ID da Order na Orders API; unique quando presente |
 | `externalPaymentId` | String | não | ID da transação, quando retornado |
@@ -107,7 +107,7 @@ O token de cartão é uma instrução efêmera, não atributo de domínio. Quand
 - `PaymentProviderType`: FAKE, MERCADO_PAGO (provider efetivo resolvido no servidor pela configuração).
 - `PaymentStatus`: PENDING, APPROVED, REJECTED, CANCELLED, REFUNDED.
 - `PaymentAttemptStatus`: QUEUED, PROCESSING, PENDING_PROVIDER, APPROVED, REJECTED, RETRYABLE_ERROR, CANCELLED.
-- `PaymentMethod`: CREDIT_CARD, PIX, FAKE.
+- `PaymentMethod`: CREDIT_CARD, DEBIT_CARD, PIX, FAKE.
 - `PaymentReferenceType`: ORDER, COUNTER_SALE.
 - `PaymentAmount`: BigDecimal/currency BRL, scale 2.
 - `ProviderResult`: pending/approved/rejected + IDs externos, instruções Pix allowlisted/expiração ou failure code mínimo.
@@ -163,7 +163,7 @@ class MercadoPagoPaymentProvider
 
 Payment --> PaymentStatus
 Payment --> PaymentProviderType
-Payment "1" *-- "1..*" PaymentAttempt
+Payment "1" *-- "0..*" PaymentAttempt
 PaymentAttempt --> PaymentAttemptStatus
 PaymentProvider <|.. FakePaymentProvider
 PaymentProvider <|.. MercadoPagoPaymentProvider
@@ -203,6 +203,15 @@ REJECTED, CANCELLED e REFUNDED são terminais. Duplicata do mesmo resultado é n
 8. Tentativa APPROVED aprova o Payment; tentativa REJECTED não encerra automaticamente o Payment quando a política permitir novo meio/tentativa.
 9. Expiração da reserva, cancelamento explícito ou política terminal encerram o Payment pendente e publicam o fato correspondente.
 
+### Política de múltiplas tentativas no domínio
+
+- `(paymentId, clientRequestId)` identifica a solicitação do cliente. Repetir o mesmo ID e método devolve a tentativa existente, inclusive após resultado terminal, mesmo que o servidor tenha gerado outro `attemptId` provisório no replay; trocar o método gera conflito.
+- Uma nova solicitação exige `Payment` PENDING e nenhuma tentativa ativa (`QUEUED`, `PROCESSING`, `PENDING_PROVIDER` ou `RETRYABLE_ERROR`). `RETRYABLE_ERROR` volta a `QUEUED` com o **mesmo** `attemptId`, preservando a chave de idempotência do provider; não libera outra tentativa.
+- `REJECTED` e `CANCELLED` encerram apenas a tentativa. `REJECTED` comercial não rejeita automaticamente o `Payment`; uma nova tentativa pode usar outro método. `APPROVED` aprova o `Payment` e impede novas tentativas.
+- O método é compatível com o provider selecionado pelo servidor: `FAKE` usa somente `FAKE`; Mercado Pago usa `CREDIT_CARD`, `DEBIT_CARD` ou `PIX`. CounterSale usa `FAKE` neste MVP. A ausência de configuração do Mercado Pago continua selecionando `FAKE` no servidor.
+- Resultado duplicado idêntico é no-op; resultado terminal divergente é conflito. IDs externos conhecidos não podem ser trocados numa tentativa. Somente códigos de falha allowlisted são mantidos; token de cartão e payload bruto não entram no domínio.
+- O agregado verifica ownership, IDs de tentativa e solicitação únicos, no máximo uma tentativa ativa e coerência de aprovação ao restaurar. A unicidade concorrente entre transações e entre pagamentos depende das constraints da migration futura.
+
 ## 7. PaymentProvider
 
 O provider é executado pelo consumer `payment-processing`, fora da requisição HTTP e fora de transação longa. Seu contrato recebe:
@@ -236,7 +245,7 @@ O adapter implementa Checkout Transparente pela Orders API. O formulário perman
 - usa `attemptId` em `X-Idempotency-Key` e `external_reference`;
 - o frontend envia apenas token, método, parcelas/emissor e identificação mínima; PAN/CVV nunca passam pelo backend;
 - o worker cria a cobrança em `POST /v1/orders` com `processing_mode=automatic`;
-- cartão pode retornar aprovado, recusado ou pendente; Pix normalmente retorna pendente e instruções de QR Code;
+- cartão de crédito ou débito pode retornar aprovado, recusado ou pendente; Pix normalmente retorna pendente e instruções de QR Code. Na Orders API, mapear `CREDIT_CARD` para `credit_card` e `DEBIT_CARD` para `debit_card`;
 - persiste `externalOrderId`, IDs de transação e resposta allowlisted antes de concluir o receive;
 - mantém o Payment em `PENDING` enquanto a tentativa estiver QUEUED/PROCESSING/PENDING_PROVIDER/RETRYABLE_ERROR;
 - valida `x-signature` e `x-request-id`, extrai o ID notificado e consulta `GET /v1/orders/{id}`;

@@ -3,10 +3,10 @@
 ## 1. Domain
 
 - [ ] Criar Payment com reference, provider, status, amount, timestamps e version.
-- [ ] Criar PaymentAttempt com clientRequestId, método, status, IDs externos, expiração e version.
-- [ ] Permitir múltiplas tentativas por Payment e deduplicar `(paymentId, clientRequestId)`.
+- [x] Criar PaymentAttempt com clientRequestId, método, status, IDs externos, expiração e version.
+- [x] Permitir múltiplas tentativas por Payment e deduplicar `(paymentId, clientRequestId)` no domínio; a constraint de banco fica na seção Database.
 - [ ] Criar enums Provider/Status/ReferenceType.
-- [ ] Criar enums PaymentMethod e PaymentAttemptStatus.
+- [x] Criar enums PaymentMethod e PaymentAttemptStatus.
 - [ ] Implementar state machine e idempotência de resultado repetido.
 - [ ] Validar BigDecimal BRL positivo/scale.
 - [ ] Definir ProviderResult/failureCode allowlisted.
@@ -113,9 +113,9 @@
 
 - [ ] Criar properties tipadas e seleção automática do Mercado Pago quando a configuração exigida estiver completa e válida, sem flag adicional.
 - [ ] Manter FAKE com configuração ausente ou parcial; informar campos faltantes sem revelar valores e rejeitar valores fornecidos mas inválidos.
-- [ ] Expor cartão/Pix somente quando Mercado Pago estiver configurado; o cliente não escolhe o provider.
+- [ ] Expor cartão de crédito, cartão de débito e Pix somente quando Mercado Pago estiver configurado; o cliente não escolhe o provider.
 - [ ] Inicializar MercadoPago.js no storefront somente com Public Key.
-- [ ] Tokenizar cartão no navegador e enviar somente token, método, parcelas/emissor e identificação mínima.
+- [ ] Tokenizar cartão de crédito/débito no navegador e enviar somente token, método, parcelas/emissor quando aplicável e identificação mínima; mapear `DEBIT_CARD` para `debit_card` na Orders API.
 - [ ] Criar Order em `POST /v1/orders` com `processing_mode=automatic`.
 - [ ] Implementar Pix e persistir/retornar QR Code, copia-e-cola e expiração de forma allowlisted.
 - [ ] Configurar webhook do tópico `order` e `notification_url` HTTPS.
