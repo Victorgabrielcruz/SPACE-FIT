@@ -5688,15 +5688,15 @@
     "semantic_hash": ""
   },
   "docs/back/payment/TASKS.md": {
-    "mtime": 1789316542.0559015,
-    "seen": 1789316579.8321438,
-    "ast_hash": "7a1df4afcf37d16470b6a26d4bd70f87",
+    "mtime": 1789317456.9861631,
+    "seen": 1789317486.0662398,
+    "ast_hash": "6c5f49272c6e7c7e8319017698093e75",
     "semantic_hash": ""
   },
   "docs/back/payment/TECHNICAL.md": {
-    "mtime": 1789316542.963473,
-    "seen": 1789316579.832146,
-    "ast_hash": "d0c2f8c57bcceaddb1d64b281cdf851e",
+    "mtime": 1789317508.0258389,
+    "seen": 1789317536.7635863,
+    "ast_hash": "d1100bb5d6a83256783ec6cd518f6edf",
     "semantic_hash": ""
   },
   "docs/back/reporting/TASKS.md": {
@@ -6156,9 +6156,63 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/config/PaymentInfrastructureConfiguration.java": {
-    "mtime": 1789316165.483652,
-    "seen": 1789316579.7894144,
-    "ast_hash": "085d0aac63d69151422c6ccd0ac5b1bd",
+    "mtime": 1789317227.6237333,
+    "seen": 1789317486.022871,
+    "ast_hash": "c7e953885823b0357ea2dc968de6fa3c",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/application/PaymentProviderIdempotencyConflictException.java": {
+    "mtime": 1789317224.043537,
+    "seen": 1789317486.0213344,
+    "ast_hash": "ead06814978a8061073055157513c8e5",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/application/PaymentProviderTemporaryException.java": {
+    "mtime": 1789317223.1662421,
+    "seen": 1789317486.0213373,
+    "ast_hash": "b23d4b7920c72747c850499fde03147c",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/application/port/PaymentProvider.java": {
+    "mtime": 1789317219.3740804,
+    "seen": 1789317486.0216374,
+    "ast_hash": "2ec3eec5480fd8e1a20f637c2e988e47",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/application/port/ProviderPaymentCommand.java": {
+    "mtime": 1789317220.3097286,
+    "seen": 1789317486.0218499,
+    "ast_hash": "2be2700ae7813c9feda52f62f18a736e",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/application/port/ProviderResult.java": {
+    "mtime": 1789317222.2494657,
+    "seen": 1789317486.021851,
+    "ast_hash": "770741fb113b0e9229554458f59bbee4",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/application/port/ProviderResultStatus.java": {
+    "mtime": 1789317221.306015,
+    "seen": 1789317486.0218525,
+    "ast_hash": "ff5f309a26c7e92f553ada77470df6a4",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/provider/fake/FakePaymentMode.java": {
+    "mtime": 1789317225.5799253,
+    "seen": 1789317486.0234747,
+    "ast_hash": "f7ff2901a939dce0d8df25819d207627",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/provider/fake/FakePaymentProvider.java": {
+    "mtime": 1789317503.2734766,
+    "seen": 1789317536.725268,
+    "ast_hash": "5bac4f87311b943388ef287f130b2d77",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/payment/infrastructure/provider/fake/FakePaymentProviderTest.java": {
+    "mtime": 1789317260.8943994,
+    "seen": 1789317486.0462356,
+    "ast_hash": "be2fccce8e8e488c325da74ea6746fc0",
     "semantic_hash": ""
   }
 }

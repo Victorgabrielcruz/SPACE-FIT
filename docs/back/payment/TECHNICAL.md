@@ -226,14 +226,11 @@ Retorna resultado tipado. `PENDING` pode carregar instruções Pix allowlisted e
 
 ### FakePaymentProvider
 
-- implementação única ativa;
-- decisão é server-side;
-- modo padrão configurado (`ALWAYS_APPROVE` em local, por exemplo);
-- testes injetam outcome determinístico sem campo público “approve=true”;
-- gera `externalPaymentId` fake único/idempotente derivado do identificador recebido, sem usar como autorização;
-- repetição com o mesmo attemptId — ou paymentId no CounterSale síncrono — retorna o mesmo resultado;
-- pode simular erro transitório em teste controlado;
-- não chama rede.
+- O bean é sempre registrado. Nesta etapa, o resolver seleciona FAKE; a seleção automática do Mercado Pago quando sua configuração estiver completa faz parte do adapter futuro.
+- `spacefit.payment.fake.mode` (ou `SPACEFIT_PAYMENT_FAKE_MODE`) controla o resultado no servidor. O padrão é `ALWAYS_APPROVE`; os demais modos são `ALWAYS_REJECT`, `ALWAYS_RETRYABLE_ERROR` e `FAIL_ONCE_THEN_APPROVE`.
+- O contrato recebe uma chave idempotente: `attemptId` no processamento assíncrono ou `paymentId` no CounterSale síncrono. O `externalPaymentId` é `fake-` seguido dessa chave. Mesmo comando e chave retornam o mesmo resultado em um processo; a mesma chave com outro Payment, referência, valor, moeda ou método gera conflito.
+- `ALWAYS_REJECT` retorna `REJECTED` com `DECLINED`. Os modos de erro lançam exceção transitória, sem transformar falha técnica em recusa comercial. `FAIL_ONCE_THEN_APPROVE` conta a primeira chamada por chave na instância em memória, portanto reiniciar a aplicação reinicia essa simulação.
+- Não há chamada de rede, dado de cartão ou campo público para escolher aprovação/recusa. O consumer `payment-processing` e o fluxo síncrono de CounterSale ainda serão implementados em suas tasks.
 
 Cliente não escolhe “aprovar” no request.
 

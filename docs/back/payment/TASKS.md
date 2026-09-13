@@ -9,7 +9,7 @@
 - [x] Criar enums PaymentMethod e PaymentAttemptStatus.
 - [ ] Implementar state machine e idempotência de resultado repetido.
 - [ ] Validar BigDecimal BRL positivo/scale.
-- [ ] Definir ProviderResult/failureCode allowlisted.
+- [x] Definir ProviderResult/failureCode allowlisted.
 
 ## 2. Application
 
@@ -25,9 +25,9 @@
 
 ## 3. Infrastructure
 
-- [ ] Definir porta interna `PaymentProvider`.
-- [ ] Implementar FakePaymentProvider idempotente e server-driven.
-- [ ] Configurar modo/outcome por profile/injeção, não request público.
+- [x] Definir porta interna `PaymentProvider`.
+- [x] Implementar FakePaymentProvider idempotente e server-driven.
+- [x] Configurar modo/outcome por profile/injeção, não request público.
 - [x] Criar adapter JPA/repository/locks.
 - [ ] Criar adapter Checkout Transparente/Orders API condicional, sem contaminar domínio/API pública com tipos do SDK.
 - [ ] Enviar `attemptId` como `X-Idempotency-Key` e `external_reference`.
@@ -86,7 +86,7 @@
 
 - [ ] Testar Payment/state machine unitariamente.
 - [x] Testar create idempotente/conflito.
-- [ ] Testar Fake approve/reject e replay.
+- [x] Testar Fake approve/reject e replay.
 - [ ] Testar cliente não controla outcome.
 - [ ] Testar post-commit Event Registry/retry.
 - [ ] Testar Outbox → SNS → SQS, entrega duplicada, visibility timeout e DLQ.
@@ -127,7 +127,7 @@
 
 ## 12. Definition of Done
 
-- [ ] Fake provider processa de forma idempotente.
+- [x] Fake provider processa de forma idempotente.
 - [ ] Order/Sales usam PaymentApi sem acoplamento a provider.
 - [ ] Eventos de resultado são confiáveis/retryable.
 - [ ] Cliente não manipula amount/status/outcome.
