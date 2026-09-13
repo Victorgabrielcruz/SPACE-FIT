@@ -384,7 +384,9 @@ Payloads e retries em `architecture/EVENTS.md`. Eventos não carregam Order enti
 
 ## 17. Migrations e testes
 
-Migration cria schema, tabelas Payment/PaymentAttempt/instrução efêmera cifrada, constraints, checks, índices e version.
+As migrations Flyway em `db/migration/payment` criam o schema `payment`, as tabelas `payment`, `payment_attempt` e `attempt_instruction`, constraints, checks, índices e colunas de versionamento. A referência de Order/CounterSale é um UUID externo sem FK entre módulos. A referência comercial é única, assim como `(payment_id, client_request_id)` e `external_order_id` quando presente. Um índice parcial permite somente uma tentativa ativa por Payment, inclusive sob concorrência.
+
+`attempt_instruction` guarda apenas ciphertext de curta duração, nonce AES-GCM de 12 bytes, identificador não secreto da chave e expiração. O worker deverá apagar a linha após consumo ou vencimento; a migration não faz criptografia nem limpeza por conta própria. O adapter JPA e sua validação Hibernate pertencem à implementação de persistência posterior.
 
 Testes:
 

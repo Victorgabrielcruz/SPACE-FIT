@@ -48,12 +48,12 @@
 
 ## 5. Database
 
-- [ ] Criar schema `payment` e tabela Payment.
-- [ ] Criar tabela PaymentAttempt e storage cifrado/efêmero da instrução de provider.
-- [ ] Criar unique reference no Payment e partial unique externalOrderId no PaymentAttempt.
-- [ ] Criar unique `(payment_id, client_request_id)` e externalOrderId.
-- [ ] Criar checks amount/currency/status/provider.
-- [ ] Criar índices status/date/reference.
+- [x] Criar schema `payment` e tabela Payment.
+- [x] Criar tabela PaymentAttempt e storage cifrado/efêmero da instrução de provider.
+- [x] Criar unique reference no Payment e partial unique externalOrderId no PaymentAttempt.
+- [x] Criar unique `(payment_id, client_request_id)` e externalOrderId.
+- [x] Criar checks amount/currency/status/provider.
+- [x] Criar índices status/date/reference.
 - [ ] Validar Flyway/Hibernate/PostgreSQL.
 
 ## 6. Events

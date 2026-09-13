@@ -5688,15 +5688,15 @@
     "semantic_hash": ""
   },
   "docs/back/payment/TASKS.md": {
-    "mtime": 1789313889.347129,
-    "seen": 1789313989.3061876,
-    "ast_hash": "c1b4d84670b637d88a1ae3922d9c1d9e",
+    "mtime": 1789314596.7973337,
+    "seen": 1789314629.3795683,
+    "ast_hash": "1f1ab44eb918d7bf232ae07e1e03e5d6",
     "semantic_hash": ""
   },
   "docs/back/payment/TECHNICAL.md": {
-    "mtime": 1789313877.6916995,
-    "seen": 1789313989.30619,
-    "ast_hash": "170808d5effa9e720198ddee508b4298",
+    "mtime": 1789314597.6780188,
+    "seen": 1789314629.379571,
+    "ast_hash": "65161c8d46b61c8b592016269cc20729",
     "semantic_hash": ""
   },
   "docs/back/reporting/TASKS.md": {
@@ -6063,6 +6063,12 @@
     "mtime": 1789313876.6895914,
     "seen": 1789313989.2809608,
     "ast_hash": "5f26e414753dbf5bee661be07351cedf",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/payment/infrastructure/persistence/PaymentDatabaseMigrationTest.java": {
+    "mtime": 1789314654.9076881,
+    "seen": 1789314715.5384989,
+    "ast_hash": "cd7b869942ea8ec07b7400420b63aa49",
     "semantic_hash": ""
   }
 }
