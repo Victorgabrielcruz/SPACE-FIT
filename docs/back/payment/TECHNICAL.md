@@ -289,7 +289,7 @@ cancelPending(paymentId, referenceId)
   -> PaymentView
 ```
 
-Repetição de create com mesma referência/amount retorna Payment existente. Valor diferente gera conflito; não altera amount silenciosamente. O provider é resolvido no servidor pela configuração disponível.
+Repetição de create com mesma referência/amount retorna o Payment existente, inclusive se ele já estiver terminal, sem recriá-lo ou trocar seu provider. Valor diferente gera conflito; não altera amount silenciosamente. O provider é resolvido no servidor apenas para um Payment novo: CounterSale usa FAKE; checkout online usa FAKE até o adapter Mercado Pago e a validação da sua configuração estarem prontos. Quando essa integração estiver ativa, o resolver poderá selecionar Mercado Pago para novas referências sem alterar pagamentos antigos.
 
 `PaymentAttemptAcceptedView` contém `paymentId`, `attemptId`, `QUEUED` e `statusUrl`. Nunca contém Access Token nem dados brutos de cartão.
 
@@ -332,7 +332,7 @@ O endpoint de webhook só é registrado quando a configuração Mercado Pago est
 - unique Payment por referência e unique `(payment_id, client_request_id)`; múltiplas tentativas são permitidas;
 - adapter JPA interno, com entidades separadas do domínio. A gravação do Payment e de suas tentativas ocorre na mesma transação pelo `PaymentRepository`; o repository de tentativa é apenas para consultas e locks.
 
-`findByIdForUpdate`, `findByReferenceForUpdate` e `findByIdForUpdate` da tentativa exigem uma transação do chamador. A raiz Payment é bloqueada antes da tentativa; isso serializa as mudanças de estado e evita que duas tentativas ativas concorram. O `@Version` da raiz detecta snapshots antigos. A coluna `version` da tentativa acompanha a revisão do domínio sob o lock da raiz, inclusive quando há múltiplas transições antes de um único save. O adapter grava uma tentativa antiga como terminal e faz flush antes de inserir a próxima tentativa ativa, respeitando o índice parcial do banco. Para criação simultânea da mesma referência, a constraint `uk_payment_reference` continua sendo a garantia definitiva.
+`findByIdForUpdate`, `findByReferenceForUpdate` e `findByIdForUpdate` da tentativa exigem uma transação do chamador. A raiz Payment é bloqueada antes da tentativa; isso serializa as mudanças de estado e evita que duas tentativas ativas concorram. O `@Version` da raiz detecta snapshots antigos. A coluna `version` da tentativa acompanha a revisão do domínio sob o lock da raiz, inclusive quando há múltiplas transições antes de um único save. O adapter grava uma tentativa antiga como terminal e faz flush antes de inserir a próxima tentativa ativa, respeitando o índice parcial do banco. Para criação simultânea da mesma referência, `createPending` adquire um advisory lock transacional antes da consulta; a constraint `uk_payment_reference` é a garantia final do banco.
 
 ## 13. Transações, concorrência e idempotência
 

@@ -10,6 +10,8 @@ import java.util.UUID;
 public interface PaymentRepository {
 	Optional<Payment> findById(UUID id);
 	Optional<Payment> findByReference(PaymentReferenceType type, UUID referenceId);
+	/** Serializes concurrent creation before the reference has a Payment row. Caller transaction required. */
+	void lockReferenceForCreate(PaymentReferenceType type, UUID referenceId);
 
 	/** Must run inside the caller's transaction; locks the root before changing attempts. */
 	Optional<Payment> findByIdForUpdate(UUID id);

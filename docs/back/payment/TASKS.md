@@ -13,13 +13,13 @@
 
 ## 2. Application
 
-- [ ] Implementar create pending idempotente por referência.
+- [x] Implementar create pending idempotente por referência.
 - [ ] Implementar criação idempotente de tentativa em estado QUEUED.
 - [ ] Persistir instrução efêmera de provider cifrada e com expiração.
 - [ ] Implementar consumer `payment-processing` que chama o provider fora da request/transaction longa.
 - [ ] Implementar approve/reject e publicação de eventos.
 - [ ] Implementar create-and-process Fake para CounterSale.
-- [ ] Implementar cancel pending.
+- [x] Implementar cancel pending.
 - [ ] Implementar consultas admin.
 - [ ] Manter refund apenas como contrato futuro não exposto.
 
@@ -85,7 +85,7 @@
 ## 9. Tests
 
 - [ ] Testar Payment/state machine unitariamente.
-- [ ] Testar create idempotente/conflito.
+- [x] Testar create idempotente/conflito.
 - [ ] Testar Fake approve/reject e replay.
 - [ ] Testar cliente não controla outcome.
 - [ ] Testar post-commit Event Registry/retry.

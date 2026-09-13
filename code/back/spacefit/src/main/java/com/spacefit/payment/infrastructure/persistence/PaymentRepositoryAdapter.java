@@ -47,6 +47,18 @@ class PaymentRepositoryAdapter implements PaymentRepository {
 
 	@Override
 	@Transactional(propagation = Propagation.MANDATORY)
+	public void lockReferenceForCreate(PaymentReferenceType type, UUID referenceId) {
+		Objects.requireNonNull(type, "Payment reference type is required");
+		Objects.requireNonNull(referenceId, "Payment reference id is required");
+		long key = 0x5041594d454e5400L ^ ((long) type.ordinal() << 56)
+				^ referenceId.getMostSignificantBits()
+				^ Long.rotateLeft(referenceId.getLeastSignificantBits(), 1);
+		entityManager.createNativeQuery("select pg_advisory_xact_lock(:key)")
+				.setParameter("key", key).getSingleResult();
+	}
+
+	@Override
+	@Transactional(propagation = Propagation.MANDATORY)
 	public Optional<Payment> findByIdForUpdate(UUID id) {
 		return payments.findByIdForUpdate(id).map(this::withAttempts);
 	}

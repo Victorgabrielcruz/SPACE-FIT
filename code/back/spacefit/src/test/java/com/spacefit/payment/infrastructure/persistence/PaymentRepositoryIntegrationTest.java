@@ -3,6 +3,13 @@ package com.spacefit.payment.infrastructure.persistence;
 import com.spacefit.payment.PaymentProviderType;
 import com.spacefit.payment.PaymentReferenceType;
 import com.spacefit.payment.PaymentStatus;
+import com.spacefit.payment.PaymentApi;
+import com.spacefit.payment.PaymentView;
+import com.spacefit.payment.CreatePendingPaymentCommand;
+import com.spacefit.payment.application.PaymentApplicationService;
+import com.spacefit.payment.application.PaymentReferenceConflictException;
+import com.spacefit.payment.domain.PaymentValidationException;
+import com.spacefit.payment.infrastructure.config.PaymentInfrastructureConfiguration;
 import com.spacefit.payment.application.port.PaymentAttemptRepository;
 import com.spacefit.payment.application.port.PaymentRepository;
 import com.spacefit.payment.domain.payment.Payment;
@@ -14,7 +21,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.context.annotation.Import;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
 import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -28,6 +38,8 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.Clock;
+import java.time.ZoneOffset;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
@@ -39,7 +51,9 @@ import static org.junit.jupiter.api.Assertions.*;
 @Testcontainers(disabledWithoutDocker = true)
 @DataJpaTest(properties = "spring.jpa.hibernate.ddl-auto=validate")
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({PaymentRepositoryAdapter.class, PaymentAttemptRepositoryAdapter.class})
+@Import({PaymentRepositoryAdapter.class, PaymentAttemptRepositoryAdapter.class,
+		PaymentApplicationService.class, PaymentInfrastructureConfiguration.class,
+		PaymentRepositoryIntegrationTest.FixedClockConfiguration.class})
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 class PaymentRepositoryIntegrationTest {
 	private static final Instant NOW = Instant.parse("2026-09-13T12:00:00Z");
@@ -59,7 +73,15 @@ class PaymentRepositoryIntegrationTest {
 
 	@Autowired PaymentRepository payments;
 	@Autowired PaymentAttemptRepository attempts;
+	@Autowired PaymentApi paymentApi;
+	@Autowired JdbcTemplate jdbc;
 	@Autowired PlatformTransactionManager transactionManager;
+
+	@TestConfiguration(proxyBeanMethods = false)
+	static class FixedClockConfiguration {
+		@Bean
+		Clock paymentTestClock() { return Clock.fixed(NOW, ZoneOffset.UTC); }
+	}
 
 	@Test
 	void roundTripsAggregateAndLooksUpAttempts() {
@@ -177,6 +199,96 @@ class PaymentRepositoryIntegrationTest {
 			return attempts.findByIdForUpdate(attemptId).orElseThrow().id();
 		});
 		assertEquals(attemptId, lockedId);
+	}
+
+	@Test
+	void createsOnceByReferenceAndRejectsDifferentAmount() {
+		UUID referenceId = UUID.randomUUID();
+		CreatePendingPaymentCommand first = new CreatePendingPaymentCommand(PaymentReferenceType.ORDER,
+				referenceId, new BigDecimal("10.0"), UUID.randomUUID());
+		PaymentView created = paymentApi.createPending(first);
+		PaymentView repeated = paymentApi.createPending(new CreatePendingPaymentCommand(
+				PaymentReferenceType.ORDER, referenceId, new BigDecimal("10.00"), UUID.randomUUID()));
+		assertEquals(created, repeated);
+		assertEquals(PaymentProviderType.FAKE, created.provider());
+		assertEquals(PaymentStatus.PENDING, created.status());
+		assertEquals(1, jdbc.queryForObject("""
+				select count(*) from payment.payment where reference_type = 'ORDER' and reference_id = ?
+				""", Integer.class, referenceId));
+		assertThrows(PaymentReferenceConflictException.class, () -> paymentApi.createPending(
+				new CreatePendingPaymentCommand(PaymentReferenceType.ORDER, referenceId,
+						new BigDecimal("11.00"), UUID.randomUUID())));
+	}
+
+	@Test
+	void concurrentRequestsForSameReferenceReturnOnePayment() throws Exception {
+		UUID referenceId = UUID.randomUUID();
+		CreatePendingPaymentCommand command = new CreatePendingPaymentCommand(PaymentReferenceType.ORDER,
+				referenceId, new BigDecimal("20.00"), UUID.randomUUID());
+		CountDownLatch start = new CountDownLatch(1);
+		try (var pool = Executors.newFixedThreadPool(2)) {
+			var first = pool.submit(() -> { start.await(); return paymentApi.createPending(command); });
+			var second = pool.submit(() -> { start.await(); return paymentApi.createPending(command); });
+			start.countDown();
+			PaymentView left = first.get(10, TimeUnit.SECONDS);
+			PaymentView right = second.get(10, TimeUnit.SECONDS);
+			assertEquals(left.paymentId(), right.paymentId());
+			assertEquals(1, jdbc.queryForObject("""
+					select count(*) from payment.payment where reference_type = 'ORDER' and reference_id = ?
+					""", Integer.class, referenceId));
+		}
+	}
+
+	@Test
+	void replayOfTerminalPaymentKeepsOriginalProviderAndStatus() {
+		UUID referenceId = UUID.randomUUID();
+		CreatePendingPaymentCommand command = new CreatePendingPaymentCommand(PaymentReferenceType.ORDER,
+				referenceId, new BigDecimal("30.00"), UUID.randomUUID());
+		PaymentView created = paymentApi.createPending(command);
+		PaymentView cancelled = paymentApi.cancelPending(created.paymentId(), referenceId);
+		assertEquals(PaymentStatus.CANCELLED, cancelled.status());
+		PaymentView replay = paymentApi.createPending(command);
+		assertEquals(cancelled, replay);
+		assertEquals(PaymentProviderType.FAKE, replay.provider());
+	}
+
+	@Test
+	void changingProviderConfigurationDoesNotChangeAnExistingPayment() {
+		UUID referenceId = UUID.randomUUID();
+		CreatePendingPaymentCommand command = new CreatePendingPaymentCommand(PaymentReferenceType.ORDER,
+				referenceId, new BigDecimal("40.00"), UUID.randomUUID());
+		PaymentView created = paymentApi.createPending(command);
+		PaymentApplicationService configured = new PaymentApplicationService(payments,
+				type -> PaymentProviderType.MERCADO_PAGO, UUID::randomUUID,
+				Clock.fixed(NOW.plusSeconds(1), ZoneOffset.UTC));
+		TransactionTemplate transaction = new TransactionTemplate(transactionManager);
+		PaymentView replay = transaction.execute(status -> configured.createPending(command));
+		assertEquals(created, replay);
+
+		PaymentView nextOnline = transaction.execute(status -> configured.createPending(
+				new CreatePendingPaymentCommand(PaymentReferenceType.ORDER, UUID.randomUUID(),
+						new BigDecimal("40.00"), UUID.randomUUID())));
+		assertEquals(PaymentProviderType.MERCADO_PAGO, nextOnline.provider());
+		PaymentView counterSale = transaction.execute(status -> configured.createPending(
+				new CreatePendingPaymentCommand(PaymentReferenceType.COUNTER_SALE, UUID.randomUUID(),
+						new BigDecimal("40.00"), UUID.randomUUID())));
+		assertEquals(PaymentProviderType.FAKE, counterSale.provider());
+	}
+
+	@Test
+	void creationJoinsCheckoutTransactionAndValidatesAmountBeforeLocking() {
+		UUID referenceId = UUID.randomUUID();
+		CreatePendingPaymentCommand command = new CreatePendingPaymentCommand(PaymentReferenceType.ORDER,
+				referenceId, new BigDecimal("50.00"), UUID.randomUUID());
+		TransactionTemplate checkout = new TransactionTemplate(transactionManager);
+		checkout.executeWithoutResult(status -> {
+			paymentApi.createPending(command);
+			status.setRollbackOnly();
+		});
+		assertTrue(payments.findByReference(PaymentReferenceType.ORDER, referenceId).isEmpty());
+		assertThrows(PaymentValidationException.class, () -> paymentApi.createPending(
+				new CreatePendingPaymentCommand(PaymentReferenceType.ORDER, referenceId,
+						new BigDecimal("0.00"), UUID.randomUUID())));
 	}
 
 	private static Payment newPayment(PaymentProviderType provider) {
