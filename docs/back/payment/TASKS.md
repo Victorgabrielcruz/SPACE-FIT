@@ -28,7 +28,7 @@
 - [ ] Definir porta interna `PaymentProvider`.
 - [ ] Implementar FakePaymentProvider idempotente e server-driven.
 - [ ] Configurar modo/outcome por profile/injeção, não request público.
-- [ ] Criar adapter JPA/repository/locks.
+- [x] Criar adapter JPA/repository/locks.
 - [ ] Criar adapter Checkout Transparente/Orders API condicional, sem contaminar domínio/API pública com tipos do SDK.
 - [ ] Enviar `attemptId` como `X-Idempotency-Key` e `external_reference`.
 - [ ] Persistir externalOrderId e IDs de transação antes do ACK da SQS.
@@ -54,7 +54,7 @@
 - [x] Criar unique `(payment_id, client_request_id)` e externalOrderId.
 - [x] Criar checks amount/currency/status/provider.
 - [x] Criar índices status/date/reference.
-- [ ] Validar Flyway/Hibernate/PostgreSQL.
+- [x] Validar Flyway/Hibernate/PostgreSQL.
 
 ## 6. Events
 

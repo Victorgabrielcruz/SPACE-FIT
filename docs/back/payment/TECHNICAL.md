@@ -327,10 +327,12 @@ O endpoint de webhook só é registrado quando a configuração Mercado Pago est
 
 ## 12. Repositories
 
-- `PaymentRepository`: by id/reference, lock pending e admin specs;
-- `PaymentAttemptRepository`: by id/clientRequestId/externalOrderId, lock e tentativa ativa;
+- `PaymentRepository`: by id/reference e lock pessimista da raiz para mutações do agregado; filtros/paginação administrativa serão adicionados com a API admin;
+- `PaymentAttemptRepository`: by id/clientRequestId/externalOrderId, tentativa ativa e lock por id;
 - unique Payment por referência e unique `(payment_id, client_request_id)`; múltiplas tentativas são permitidas;
-- adapter JPA interno.
+- adapter JPA interno, com entidades separadas do domínio. A gravação do Payment e de suas tentativas ocorre na mesma transação pelo `PaymentRepository`; o repository de tentativa é apenas para consultas e locks.
+
+`findByIdForUpdate`, `findByReferenceForUpdate` e `findByIdForUpdate` da tentativa exigem uma transação do chamador. A raiz Payment é bloqueada antes da tentativa; isso serializa as mudanças de estado e evita que duas tentativas ativas concorram. O `@Version` da raiz detecta snapshots antigos. A coluna `version` da tentativa acompanha a revisão do domínio sob o lock da raiz, inclusive quando há múltiplas transições antes de um único save. O adapter grava uma tentativa antiga como terminal e faz flush antes de inserir a próxima tentativa ativa, respeitando o índice parcial do banco. Para criação simultânea da mesma referência, a constraint `uk_payment_reference` continua sendo a garantia definitiva.
 
 ## 13. Transações, concorrência e idempotência
 

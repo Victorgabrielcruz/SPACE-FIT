@@ -5688,15 +5688,15 @@
     "semantic_hash": ""
   },
   "docs/back/payment/TASKS.md": {
-    "mtime": 1789314596.7973337,
-    "seen": 1789314629.3795683,
-    "ast_hash": "1f1ab44eb918d7bf232ae07e1e03e5d6",
+    "mtime": 1789315460.7651856,
+    "seen": 1789315588.1406991,
+    "ast_hash": "15d68e4680420c2aa91958b4aa4128bd",
     "semantic_hash": ""
   },
   "docs/back/payment/TECHNICAL.md": {
-    "mtime": 1789314597.6780188,
-    "seen": 1789314629.379571,
-    "ast_hash": "65161c8d46b61c8b592016269cc20729",
+    "mtime": 1789315461.7200446,
+    "seen": 1789315588.1407013,
+    "ast_hash": "147e67aeb6fb504b65d930888cea4d97",
     "semantic_hash": ""
   },
   "docs/back/reporting/TASKS.md": {
@@ -6069,6 +6069,60 @@
     "mtime": 1789314654.9076881,
     "seen": 1789314715.5384989,
     "ast_hash": "cd7b869942ea8ec07b7400420b63aa49",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/application/port/PaymentAttemptRepository.java": {
+    "mtime": 1789315031.4561958,
+    "seen": 1789315588.101445,
+    "ast_hash": "2289e337760878f65a7ba1645af36696",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/application/port/PaymentRepository.java": {
+    "mtime": 1789315030.5009544,
+    "seen": 1789315588.1014507,
+    "ast_hash": "f28b8c9989d186005322f5639a938678",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/persistence/PaymentAttemptEntity.java": {
+    "mtime": 1789315082.9109912,
+    "seen": 1789315588.102406,
+    "ast_hash": "86271b51371b91cdfa55ad06cb693619",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/persistence/PaymentAttemptRepositoryAdapter.java": {
+    "mtime": 1789315459.793496,
+    "seen": 1789315588.102408,
+    "ast_hash": "807df27afa3ce94444dec70025f8ef63",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/persistence/PaymentEntity.java": {
+    "mtime": 1789315081.9507248,
+    "seen": 1789315588.102409,
+    "ast_hash": "e43496dd6fb83760fd8685b5939c51f7",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/persistence/PaymentPersistenceMapper.java": {
+    "mtime": 1789315148.5780783,
+    "seen": 1789315588.10241,
+    "ast_hash": "6487d7f6ca04eda616d6ae5ab4a27e89",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/persistence/PaymentRepositoryAdapter.java": {
+    "mtime": 1789315378.9967728,
+    "seen": 1789315588.1024113,
+    "ast_hash": "134364ca6f369f620fe720e3f87092d3",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/persistence/SpringDataPaymentRepositories.java": {
+    "mtime": 1789315083.8957572,
+    "seen": 1789315588.1024122,
+    "ast_hash": "f19fa4a0fce239fc19d01826cdf9abfb",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/payment/infrastructure/persistence/PaymentRepositoryIntegrationTest.java": {
+    "mtime": 1789315439.2693677,
+    "seen": 1789315588.1229813,
+    "ast_hash": "e38d18de880f3054a2f61cf306dc0164",
     "semantic_hash": ""
   }
 }
