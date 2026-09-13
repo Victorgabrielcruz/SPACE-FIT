@@ -267,7 +267,7 @@ Order jamais importa SDK Mercado Pago.
 ### `PaymentApi`
 
 ```text
-createPending(referenceType, referenceId, provider, amount, correlationId)
+createPending(referenceType, referenceId, amount, correlationId)
   -> PaymentCreatedView
 
 queueAttempt(paymentId, clientRequestId, method, providerInput, correlationId)
@@ -280,7 +280,7 @@ cancelPending(paymentId, referenceId)
   -> PaymentView
 ```
 
-Repetição de create com mesma referência/provider/amount retorna Payment existente. Valor diferente gera conflito; não altera amount silenciosamente.
+Repetição de create com mesma referência/amount retorna Payment existente. Valor diferente gera conflito; não altera amount silenciosamente. O provider é resolvido no servidor pela configuração disponível.
 
 `PaymentAttemptAcceptedView` contém `paymentId`, `attemptId`, `QUEUED` e `statusUrl`. Nunca contém Access Token nem dados brutos de cartão.
 
