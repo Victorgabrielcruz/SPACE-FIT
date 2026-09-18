@@ -1,6 +1,6 @@
 # Mercado Pago — Checkout Transparente assíncrono
 
-Mercado Pago faz parte do módulo Payment via **Checkout Transparente pela Orders API**. A integração fica pré-configurada no código: enquanto as configurações necessárias não forem informadas, o checkout usa `FAKE`. Quando estiverem completas e válidas, o backend passa a usar Mercado Pago automaticamente; o cliente não escolhe o provider. O storefront tokeniza cartão com `MercadoPago.js`, solicita uma tentativa, recebe `202 Accepted` e acompanha o processamento por SNS/SQS.
+Mercado Pago faz parte do módulo Payment via **Checkout Transparente pela Orders API**. As propriedades ficam pré-configuradas no código. O checkout usa `FAKE` enquanto a configuração estiver ausente ou parcial. **Neste release, também permanece em FAKE com configuração completa**, pois `MercadoPagoCheckoutAvailability` ainda não é registrado. O [runbook de operação](OPERATIONS.md) define o gate para habilitar Mercado Pago e a reversão segura. O cliente não escolhe o provider.
 
 ## 1. Criar a aplicação de teste
 
@@ -47,7 +47,7 @@ SQS é at-least-once. Duplicidade é esperada e não pode criar nova cobrança. 
 2. Copie a chave secreta gerada para validação da assinatura.
 3. Repita a configuração para produção somente ao publicar a integração.
 
-O endpoint valida `x-signature` e `x-request-id`, responde `200`/`201` rapidamente e agenda/processa a reconciliação idempotente. O backend consulta `/v1/orders/{id}` e compara `external_reference`, valor e moeda antes de alterar Payment/PaymentAttempt. O payload recebido não é autoridade para aprovação.
+O endpoint valida `x-signature` e `x-request-id`, responde `200` após gravar um ponteiro idempotente da order e rejeita assinatura inválida com `401`. Sem o segredo configurado, responde `503`. Um worker consulta `GET /v1/orders/{id}` com o Access Token, verifica referência da tentativa, valor, país/moeda e transação, e só então atualiza Payment/PaymentAttempt. Falhas transitórias ficam na inbox com nova tentativa; o payload do webhook não é autoridade para aprovação.
 
 ## 5. Variáveis locais e AWS
 
@@ -58,28 +58,46 @@ MERCADO_PAGO_ACCESS_TOKEN=TEST-...
 MERCADO_PAGO_PUBLIC_KEY=TEST-...
 MERCADO_PAGO_WEBHOOK_SECRET=...
 MERCADO_PAGO_NOTIFICATION_URL=https://SEU_HOST/api/v1/payments/webhooks/mercado-pago
-SPACEFIT_PAYMENT_PROCESSING_QUEUE_URL=https://sqs.REGION.amazonaws.com/ACCOUNT/dev-spacefit-payment-processing-v1
+SPACEFIT_MESSAGING_QUEUE_URLS=<CustomerRegistrationQueueUrl>,<IdentityRegistrationQueueUrl>,<PaymentProcessingQueueUrl>
 ```
 
-O storefront consulta a configuração pública do backend para conhecer a disponibilidade do provider e receber a Public Key; não recebe Access Token nem segredo de webhook.
+O storefront recebe o provider pela Order. Para cartão, usa a Public Key informada no build como `VITE_MERCADO_PAGO_PUBLIC_KEY`; o backend não expõe hoje um endpoint público para essa chave. Access Token e segredo de webhook não chegam ao bundle.
 
-Antes de informar todas as configurações exigidas, o backend permanece em FAKE e o storefront não oferece cartão/Pix. Configuração parcial mantém esse fallback; valores preenchidos mas inválidos devem ser corrigidos antes de ativar Mercado Pago. Não há flag adicional para alternar providers.
+Antes de informar todas as configurações exigidas, o backend permanece em FAKE e o storefront não oferece cartão/Pix. Configuração parcial mantém esse fallback; valores preenchidos mas inválidos impedem a inicialização e devem ser corrigidos. O log informa apenas os nomes dos campos ausentes. A criação e reconciliação de orders de cartão e Pix pelo backend estão implementadas, mas a entrada do checkout ainda não: mesmo com os quatro valores presentes, FAKE permanece ativo até que o fluxo completo registre `MercadoPagoCheckoutAvailability`. Não há flag adicional para alternar providers.
 
 No profile local, o mesmo application handler pode ser acionado pelo transporte local após commit. No profile AWS, apenas o consumer SQS equivalente fica ativo, evitando processamento duplicado.
 
+### Teste isolado da Orders API sem webhook
+
+É possível validar a credencial de **teste** e a Orders API antes de concluir o checkout SPACE-FIT. Com o Access Token de `Testes > Credenciais de teste` no `.env`, execute no PowerShell a partir de `code/back/spacefit`:
+
+```powershell
+.\scripts\mercado-pago-pix-smoke.ps1 -TestCredentialsConfirmed
+```
+
+O script cria a order Pix simulada definida pela documentação oficial (R$ 50,00, comprador de teste `APRO`) e consulta seu status por até 30 segundos. Exibe somente a chave de idempotência, o ID e o status, sem imprimir credenciais, QR Code ou resposta bruta. Se uma tentativa perder a resposta de rede, execute novamente com `-IdempotencyKey <chave exibida>` para reutilizar a mesma order. Ele não passa pelo Payment do SPACE-FIT e não ativa Mercado Pago no checkout; serve somente para verificar a API externa. Execute apenas após confirmar que o Access Token é de teste.
+
 ## 6. Cartão
 
+- o worker aceita uma instrução efêmera JSON cifrada com `token`, `paymentMethodId`, `payerEmail` e `installments`; esses quatro campos são obrigatórios e não incluem PAN/CVV;
+- `POST /v1/orders` usa `processing_mode=automatic`, valor BRL calculado no servidor e `attemptId` em `external_reference` e `X-Idempotency-Key`;
+- um `201` com IDs e valores conferidos grava `externalOrderId`/`externalPaymentId` e deixa a tentativa `PENDING_PROVIDER`, mesmo se a resposta indicar `processed`; somente a futura consulta autenticada `GET /v1/orders/{id}` confirmará o resultado;
+- erro HTTP, timeout ou resposta inconsistente mantém o mesmo attempt para retry/reconciliação; `402` não é tratado como recusa comercial;
 - inicializar `MercadoPago.js` somente com Public Key;
 - nunca renderizar/armazenar PAN ou CVV em estado global, analytics, logs ou storage do navegador;
-- enviar ao SPACE-FIT somente token efêmero, payment method, issuer, parcelas e identificação mínima;
+- enviar ao SPACE-FIT somente token efêmero, payment method, parcelas e identificação mínima;
 - desabilitar duplo submit e reutilizar `clientRequestId` após timeout da mesma solicitação;
 - em recusa terminal, criar nova PaymentAttempt e novo token; nunca reutilizar token consumido/expirado.
 
 ## 7. Pix
 
 - a conta Mercado Pago precisa possuir chave Pix cadastrada;
-- o worker cria a Order com método Pix e PaymentAttempt fica `PENDING_PROVIDER` enquanto aguarda pagamento;
-- `OrderResponse` pode expor QR Code, copia-e-cola e expiração, mas nunca payload completo do provider;
+- a instrução efêmera cifrada contém apenas `payerEmail`; o worker cria a order com `id=pix`, `type=bank_transfer`, `processing_mode=automatic` e vencimento solicitado de 24 horas;
+- `attemptId` é usado como `X-Idempotency-Key` e `external_reference`; valor e moeda vêm do Payment, nunca da instrução do cliente;
+- `PaymentAttempt` fica `PENDING_PROVIDER` com IDs externos antes do ACK da fila, inclusive quando a resposta ainda não traz QR Code;
+- quando presentes, somente `qr_code` (copia e cola), `qr_code_base64` e `ticket_url` são guardados na tabela `payment.pix_instruction`; a URL é restrita ao domínio Mercado Pago e a consulta interna exige que a tentativa seja Pix, pendente e não expirada;
+- o vencimento exposto é conservador, calculado a partir da criação da tentativa e da duração `PT24H`; uma order que processar depois poderá ter prazo real maior;
+- `GET /api/v1/orders/{orderId}` expõe esses campos allowlisted apenas para o dono da Order e para Pix pendente, nunca o payload completo do provider;
 - o frontend usa polling até aprovação, rejeição ou expiração e permite copiar o código com feedback acessível.
 
 ## 8. Checklist antes de produção

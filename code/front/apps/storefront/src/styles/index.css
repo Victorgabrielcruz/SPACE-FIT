@@ -41,6 +41,21 @@
 /* Rodape (Footer.tsx) */
 @import './layout/footer.css';
 
+/* Sacola, checkout e acompanhamento do pagamento. */
+@import './pages/checkout.css';
+
+/* Catálogo responsivo, filtros e grade de produtos. */
+@import './pages/catalog.css';
+
+/* Detalhe do produto, galeria, variantes e compra. */
+@import './pages/product-detail.css';
+
+/* Acesso de clientes, login e cadastro expansível. */
+@import './pages/auth.css';
+
+/* Conta, favoritos, sacola e prévias comerciais do cabeçalho. */
+@import './pages/account.css';
+
 /* Estados de carregamento/erro (LoadingHome.tsx) */
 @import './pages/home/states.css';
 

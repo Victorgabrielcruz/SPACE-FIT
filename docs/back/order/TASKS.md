@@ -21,13 +21,13 @@
 - [ ] Cotar preços/custos/disponibilidade em batch somente para itens selecionados.
 - [ ] Reservar stock somente dos itens selecionados atomicamente.
 - [ ] Criar OrderItems somente para itens selecionados.
-- [ ] Criar Order/Payment pending e chamar `convertSelection` na mesma transação.
+- [x] Criar o núcleo de checkout Order/Payment pending e chamar `convertSelection` na mesma transação.
 - [ ] Preservar itens desmarcados no carrinho sucessor ACTIVE.
-- [ ] Criar endpoint idempotente `POST /orders/{orderId}/payment-attempts` com ownership e `202`.
-- [ ] Delegar tentativa ao PaymentApi sem enviar amount/status/outcome do frontend.
-- [ ] Implementar handler idempotente PaymentApproved.
-- [ ] Consumir reservation antes de confirmar Order.
-- [ ] Implementar handler idempotente PaymentRejected/release/cancel.
+- [x] Criar endpoint idempotente `POST /orders/{orderId}/payment-attempts` com ownership e `202`.
+- [x] Delegar tentativa ao PaymentApi sem enviar amount/status/outcome do frontend.
+- [x] Implementar handler idempotente PaymentApproved que consome a reserva e marca Order PAID.
+- [ ] Confirmar Order após gerar ticket e PickupCode.
+- [x] Implementar handler idempotente PaymentRejected/release/cancel.
 - [ ] Gerar ticket e PickupCode após confirmação.
 - [ ] Implementar consultas own/admin e todas transições explícitas.
 - [ ] Implementar validação PickupCode e manual completion auditada.
@@ -48,7 +48,7 @@
 - [ ] Criar CheckoutRequest com `cartItemIds` e sem variantes, quantidades, preços ou estados manipuláveis.
 - [ ] Criar Order/Item/Ticket/Pickup/Admin DTOs específicos.
 - [ ] Implementar POST `/api/v1/checkout`.
-- [ ] Incluir projeção mínima de PaymentAttempt e Pix em GET Order para polling.
+- [x] Incluir projeção mínima de PaymentAttempt e Pix em GET Order para polling.
 - [ ] Implementar GET próprios `/api/v1/orders` e detalhe/ticket/pickup-code.
 - [ ] Implementar GETs `/api/v1/admin/orders`.
 - [ ] Especificar `GET /api/v1/admin/orders` com `date`, `search`, `status`, `page` e `size`, filtros executados no servidor e resposta paginada tipada.
@@ -70,9 +70,9 @@
 ## 6. Events
 
 - [ ] Definir/publicar eventos Order conforme EVENTS.md.
-- [ ] Consumir PaymentApproved/Rejected via named interface Payment.
-- [ ] Registrar listeners críticos no Event Publication Registry.
-- [ ] Implementar idempotência de eventos duplicados.
+- [x] Consumir PaymentApproved/Rejected via named interface Payment.
+- [x] Registrar listeners críticos no Event Publication Registry.
+- [x] Implementar idempotência de eventos duplicados.
 - [ ] Externalizar somente eventos selecionados depois do commit.
 - [ ] Garantir que payloads não incluam PickupCode/address/PII desnecessária.
 
@@ -110,8 +110,8 @@
 - [ ] Testar tentativa QUEUED/PROCESSING/PENDING_PROVIDER sem bloquear request.
 - [ ] Testar mesmo clientRequestId retorna mesma tentativa e novo retry cria nova tentativa.
 - [ ] Testar falha técnica/DLQ mantém Order pendente até política de expiração.
-- [ ] Testar PaymentApproved duplicado/idempotente.
-- [ ] Testar registry retry após falha entre Payment e Order.
+- [x] Testar PaymentApproved duplicado/idempotente.
+- [x] Testar registry retry após falha entre Payment e Order.
 - [ ] Testar Customer A acessando Order B bloqueado.
 - [ ] Testar PickupCode wrong/correct/reused/rate limit/encryption/no logs.
 - [ ] Testar todas transições e permissions admin.
@@ -125,7 +125,7 @@
 - [ ] Integrar CartCheckoutApi com snapshot parcial, `convertSelection`, ownership e expected version.
 - [ ] Testar integração Cart/Order/Catalog/Payment do checkout parcial e rollback atômico.
 - [ ] Integrar Catalog query/reservation/consume/release.
-- [ ] Integrar PaymentApi sem Payment depender de Order.
+- [x] Integrar PaymentApi sem Payment depender de Order.
 - [ ] Expor OrderQueryApi somente se consumer real.
 - [ ] Integrar Notification/Reporting somente por eventos externos selecionados.
 

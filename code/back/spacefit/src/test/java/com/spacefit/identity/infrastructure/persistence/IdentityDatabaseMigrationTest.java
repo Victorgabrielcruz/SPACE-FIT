@@ -1,5 +1,6 @@
 package com.spacefit.identity.infrastructure.persistence;
 
+import com.spacefit.identity.domain.authorization.PermissionCode;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -57,7 +58,7 @@ class IdentityDatabaseMigrationTest {
 				where table_schema = 'identity'
 				""", String.class);
 
-		assertEquals(11, migrations);
+		assertEquals(13, migrations);
 		assertTrue(tables.containsAll(Set.of("app_user", "role", "permission", "user_role",
 				"role_permission", "audit_log", "spring_session", "spring_session_attributes")));
 	}
@@ -65,13 +66,15 @@ class IdentityDatabaseMigrationTest {
 	@Test
 	void seedsOnlyTheAuthorizationCatalogWithTheDocumentedMatrix() {
 		assertEquals(4, count("select count(*) from identity.role"));
-		assertEquals(43, count("select count(*) from identity.permission"));
-		assertEquals(43, count("""
+		assertEquals(44, count("select count(*) from identity.permission"));
+		jdbc.queryForList("select code from identity.permission", String.class)
+				.forEach(PermissionCode::valueOf);
+		assertEquals(44, count("""
 				select count(*) from identity.role_permission rp
 				join identity.role r on r.id = rp.role_id
 				where r.code = 'OWNER'
 				"""));
-		assertEquals(7, count("""
+		assertEquals(9, count("""
 				select count(*) from identity.role_permission rp
 				join identity.role r on r.id = rp.role_id
 				where r.code = 'CUSTOMER'

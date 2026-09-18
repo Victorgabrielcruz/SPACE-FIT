@@ -1,6 +1,7 @@
 package com.spacefit.catalog.application;
 
 import com.spacefit.catalog.application.model.CreateProductCommand;
+import com.spacefit.catalog.application.model.CatalogColorCount;
 import com.spacefit.catalog.application.model.VariantInput;
 import com.spacefit.catalog.application.port.CatalogIdGenerator;
 import com.spacefit.catalog.application.port.CatalogEventPublisher;
@@ -36,7 +37,7 @@ class ProductApplicationServiceTest {
 	private static final Instant NOW = Instant.parse("2026-09-03T10:00:00Z");
 
 	@Test
-	void createsProductVariantsAndZeroStocksAsOneUseCase() {
+	void createsProductVariantsAndTheirInitialStocksAsOneUseCase() {
 		ProductRepository products = mock(ProductRepository.class);
 		CategoryRepository categories = mock(CategoryRepository.class);
 		StockRepository stocks = mock(StockRepository.class);
@@ -54,7 +55,7 @@ class ProductApplicationServiceTest {
 
 		var view = service.create(new CreateProductCommand(category.id(), "Camiseta", null, null,
 				new BigDecimal("100"), new BigDecimal("80"), List.of(
-				new VariantInput("CAM-P-M", "Preto", "M", null, BigDecimal.TEN, null),
+				new VariantInput("CAM-P-M", "Preto", "M", null, BigDecimal.TEN, null, 12),
 				new VariantInput("CAM-B-G", "Branco", "G", null, BigDecimal.TEN, null))));
 
 		assertEquals(2, view.variants().size());
@@ -62,7 +63,21 @@ class ProductApplicationServiceTest {
 		verify(stocks).saveAll(stockCaptor.capture());
 		verify(events).productCreated(any(Product.class));
 		assertEquals(2, stockCaptor.getValue().size());
-		assertEquals(0, stockCaptor.getValue().getFirst().quantity());
+		assertEquals(12, stockCaptor.getValue().getFirst().quantity());
+		assertEquals(0, stockCaptor.getValue().getLast().quantity());
+	}
+
+	@Test
+	void publicColorFacetsDelegateOnlyThePublicCategoryScope() {
+		ProductRepository products = mock(ProductRepository.class);
+		UUID categoryId = UUID.randomUUID();
+		List<CatalogColorCount> colors = List.of(new CatalogColorCount("Preto", 3));
+		when(products.countActiveColorsByCategoryIds(List.of(categoryId))).thenReturn(colors);
+
+		assertEquals(colors, service(products, mock(CategoryRepository.class),
+				mock(StockRepository.class), mock(CatalogIdGenerator.class))
+				.getPublicColorFacets(List.of(categoryId)));
+		verify(products).countActiveColorsByCategoryIds(List.of(categoryId));
 	}
 
 	@Test

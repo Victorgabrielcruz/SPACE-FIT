@@ -201,9 +201,10 @@ export interface CreateVariantRequest {
   barcode: string | null;
   cost: Decimal;
   price: Decimal | null;
+  initialQuantity?: number;
 }
 
-export type UpdateVariantRequest = CreateVariantRequest;
+export type UpdateVariantRequest = Omit<CreateVariantRequest, 'initialQuantity'>;
 export interface VariantStatusRequest {
   active: boolean;
 }

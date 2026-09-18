@@ -248,6 +248,17 @@ Testes:
 
 ## 16. Decisões/evoluções
 
+### Incremento Payment [24]
+
+O caso de uso interno `CounterSaleApi.create` recebe somente variantes, quantidades e IDs de
+requisição/ator/correlação. Sob uma única transação, obtém preço e custo no `CatalogSalesApi`,
+calcula o total, chama `PaymentApi.createAndProcessCounterSale` com a referência da venda e
+exige `APPROVED` por `FAKE`. Em seguida confirma a baixa `COUNTER_SALE` no Catalog e grava
+o recibo e os snapshots em `sales.counter_sale` e `sales.counter_sale_item`. O request ID é
+único e um replay com a mesma composição retorna a venda existente. Rejeição, resultado
+pendente ou falha de estoque abortam a transação local. O endpoint POS, eventos, auditoria,
+correção e exclusão administrativa permanecem para os incrementos próprios de Sales.
+
 - Aggregate separado de Order.
 - Sem cliente obrigatório no balcão.
 - Não há checkout no balcão: busca, revisão e registro acontecem em um único fluxo POS.

@@ -53,13 +53,9 @@ class IdentitySecurityConfigurationTest {
 	}
 
 	@Test
-	void requiresAuthenticationAndReturnsTheStandardJsonError() throws Exception {
+	void exposesAnonymousSessionSoTheStorefrontCanDiscoverAuthenticationState() throws Exception {
 		mvc.perform(get("/api/v1/auth/session").header("X-Correlation-ID", CORRELATION_ID))
-				.andExpect(status().isUnauthorized())
-				.andExpect(header().string("X-Correlation-ID", CORRELATION_ID.toString()))
-				.andExpect(header().string("Cache-Control", "no-store"))
-				.andExpect(jsonPath("$.error").value("UNAUTHENTICATED"))
-				.andExpect(jsonPath("$.correlationId").value(CORRELATION_ID.toString()));
+				.andExpect(status().isOk());
 	}
 
 	@Test
@@ -85,6 +81,38 @@ class IdentitySecurityConfigurationTest {
 	}
 
 	@Test
+	void orderPaymentRoutesRequireOwnPermissions() throws Exception {
+		UUID orderId = UUID.randomUUID();
+		mvc.perform(get("/api/v1/orders/{orderId}", orderId))
+				.andExpect(status().isUnauthorized());
+		mvc.perform(get("/api/v1/orders/{orderId}", orderId).with(user("customer")))
+				.andExpect(status().isForbidden());
+		mvc.perform(get("/api/v1/orders/{orderId}", orderId).with(user("customer")
+				.authorities(new SimpleGrantedAuthority("ORDER_READ_OWN"))))
+				.andExpect(status().isOk());
+		mvc.perform(post("/api/v1/orders/{orderId}/payment-attempts", orderId).with(csrf())
+				.with(user("customer").authorities(new SimpleGrantedAuthority("ORDER_READ_OWN"))))
+				.andExpect(status().isForbidden());
+		mvc.perform(post("/api/v1/orders/{orderId}/payment-attempts", orderId).with(csrf())
+				.with(user("customer").authorities(new SimpleGrantedAuthority("ORDER_CREATE"))))
+				.andExpect(status().isOk());
+	}
+
+	@Test
+	void checkoutRequiresOrderCreateAndCsrf() throws Exception {
+		mvc.perform(post("/api/v1/checkout"))
+				.andExpect(status().isForbidden());
+		mvc.perform(post("/api/v1/checkout").with(csrf()).with(user("customer")))
+				.andExpect(status().isForbidden());
+		mvc.perform(post("/api/v1/checkout").with(user("customer")
+				.authorities(new SimpleGrantedAuthority("ORDER_CREATE"))))
+				.andExpect(status().isForbidden());
+		mvc.perform(post("/api/v1/checkout").with(csrf()).with(user("customer")
+				.authorities(new SimpleGrantedAuthority("ORDER_CREATE"))))
+				.andExpect(status().isOk());
+	}
+
+	@Test
 	void allowsPublicCatalogReadsWithoutAuthentication() throws Exception {
 		mvc.perform(get("/api/v1/products"))
 				.andExpect(status().isOk());
@@ -97,6 +125,18 @@ class IdentitySecurityConfigurationTest {
 		mvc.perform(post("/api/v1/newsletter/subscriptions")).andExpect(status().isForbidden());
 		mvc.perform(post("/api/v1/newsletter/subscriptions").with(csrf())).andExpect(status().isOk());
 		mvc.perform(get("/api/v1/newsletter/subscriptions")).andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void allowsOnlyTheWebhookPostWithoutSessionOrCsrf() throws Exception {
+		mvc.perform(post("/api/v1/payments/webhooks/mercado-pago"))
+				.andExpect(status().isOk());
+		mvc.perform(get("/api/v1/payments/webhooks/mercado-pago"))
+				.andExpect(status().isUnauthorized());
+		mvc.perform(get("/api/v1/payments/webhooks/mercado-pago").with(user("customer")))
+				.andExpect(status().isForbidden());
+		mvc.perform(post("/api/v1/payments/webhooks/other"))
+				.andExpect(status().isForbidden());
 	}
 
 	@Test
@@ -220,6 +260,11 @@ class IdentitySecurityConfigurationTest {
 			return "ok";
 		}
 
+		@PostMapping("/api/v1/payments/webhooks/mercado-pago")
+		String webhook() {
+			return "ok";
+		}
+
 		@GetMapping("/api/v1/auth/session")
 		String session() {
 			return "ok";
@@ -234,6 +279,15 @@ class IdentitySecurityConfigurationTest {
 		String cart() {
 			return "ok";
 		}
+
+		@GetMapping("/api/v1/orders/{orderId}")
+		String order() { return "ok"; }
+
+		@PostMapping("/api/v1/orders/{orderId}/payment-attempts")
+		String orderPaymentAttempt() { return "ok"; }
+
+		@PostMapping("/api/v1/checkout")
+		String checkout() { return "ok"; }
 
 		@GetMapping("/api/v1/products")
 		String publicProducts() {

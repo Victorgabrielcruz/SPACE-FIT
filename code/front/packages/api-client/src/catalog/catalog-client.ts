@@ -1,5 +1,6 @@
 import type {
   PageResponse,
+  PublicCatalogFacetsResponse,
   PublicCategoryResponse,
   PublicCategoryTreeResponse,
   PublicProductQuery,
@@ -22,6 +23,10 @@ export class CatalogClient {
 
   getCategory(categoryId: UUID, signal?: AbortSignal): Promise<PublicCategoryResponse> {
     return this.http.request(`/categories/${encodeURIComponent(categoryId)}`, { signal });
+  }
+
+  getFacets(signal?: AbortSignal): Promise<PublicCatalogFacetsResponse> {
+    return this.http.request('/products/facets', { signal });
   }
 
   listProducts(

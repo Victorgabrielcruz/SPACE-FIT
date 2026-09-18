@@ -6,7 +6,6 @@ import com.spacefit.catalog.application.CatalogResourceNotFoundException;
 import com.spacefit.catalog.application.CategoryApplicationService;
 import com.spacefit.catalog.application.ProductApplicationService;
 import com.spacefit.catalog.application.model.PageRequest;
-import com.spacefit.catalog.application.model.ProductSearchCriteria;
 import com.spacefit.catalog.application.model.ProductView;
 import com.spacefit.catalog.domain.DomainValidationException;
 import jakarta.validation.constraints.Max;
@@ -65,6 +64,22 @@ public class PublicCatalogController {
 	}
 
 	/**
+	 * Retorna categorias e cores que possuem produtos disponíveis na vitrine.
+	 *
+	 * @return facetas dinâmicas do catálogo público
+	 */
+	@GetMapping("/products/facets")
+	public ResponseEntity<PublicCatalogFacetsResponse> facets() {
+		var categoryViews = categories.list(true);
+		var categoryResponses = categoryViews.stream().map(PublicCategoryResponse::from).toList();
+		var categoryIds = categoryViews.stream().map(view -> view.id()).toList();
+		var colorResponses = products.getPublicColorFacets(categoryIds).stream()
+				.map(PublicCatalogFacetsResponse.PublicColorFacetResponse::from).toList();
+		return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+				.body(new PublicCatalogFacetsResponse(categoryResponses, colorResponses));
+	}
+
+	/**
 	 * Retorna a árvore hierárquica de categorias públicas (visíveis) do catálogo.
 	 *
 	 * @return lista de nós raiz da árvore de categorias públicas, com seus descendentes
@@ -112,8 +127,7 @@ public class PublicCatalogController {
 			@RequestParam(required = false) Boolean featured,
 			@RequestParam(defaultValue = "0") @Min(0) int page,
 			@RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
-		var result = products.search(new ProductSearchCriteria(query, categoryId, true, featured),
-				new PageRequest(page, size));
+		var result = products.searchPublic(query, categoryId, featured, new PageRequest(page, size));
 		return ResponseEntity.ok().cacheControl(CacheControl.noStore())
 				.body(PageResponse.from(result, PublicProductResponse::from));
 	}
@@ -149,10 +163,11 @@ public class PublicCatalogController {
 	 */
 	@GetMapping("/products/{productId}")
 	public ResponseEntity<PublicProductResponse> product(@PathVariable UUID productId) {
-		ProductView product = products.get(productId);
+		ProductView product = products.getPublic(productId);
 		if (!product.active()) {
 			throw new CatalogResourceNotFoundException("Product", productId);
 		}
-		return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(PublicProductResponse.from(product));
+		return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(
+				PublicProductResponse.from(product, products.getPublicAvailableQuantities(productId)));
 	}
 }

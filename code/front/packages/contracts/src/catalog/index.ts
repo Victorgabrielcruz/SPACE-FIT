@@ -7,6 +7,18 @@ export interface PublicCategoryResponse {
   imageUrl: string | null;
   imageAlt: string | null;
   parentId: UUID | null;
+  publicPath: string | null;
+  productCount: number;
+}
+
+export interface PublicCatalogColorFacetResponse {
+  value: string;
+  productCount: number;
+}
+
+export interface PublicCatalogFacetsResponse {
+  categories: PublicCategoryResponse[];
+  colors: PublicCatalogColorFacetResponse[];
 }
 
 export interface PublicCategoryTreeResponse {
@@ -29,6 +41,8 @@ export interface PublicVariantResponse {
   size: string;
   barcode: string | null;
   price: Decimal;
+  /** Quantidade que pode ser comprada agora, sem revelar reservas internas. */
+  availableQuantity: number;
 }
 
 export interface PublicProductResponse {

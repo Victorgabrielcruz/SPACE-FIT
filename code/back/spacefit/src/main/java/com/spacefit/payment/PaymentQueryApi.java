@@ -7,4 +7,9 @@ import java.util.UUID;
 public interface PaymentQueryApi {
 
 	Optional<PaymentView> findById(UUID paymentId);
+
+	Optional<PaymentAttemptView> findLatestAttempt(UUID paymentId);
+
+	/** Display-only Pix data for the owning Order while the attempt is payable. */
+	Optional<PixInstructionsView> findPixInstructions(UUID paymentId, UUID attemptId);
 }

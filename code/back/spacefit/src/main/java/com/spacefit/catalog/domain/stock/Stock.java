@@ -57,7 +57,20 @@ public final class Stock {
 	 * @return o novo estoque, com quantidade, reserva e mínimo iguais a zero
 	 */
 	public static Stock create(UUID id, UUID productVariantId, Instant now) {
-		return new Stock(id, productVariantId, 0, 0, 0, now);
+		return create(id, productVariantId, 0, now);
+	}
+
+	/**
+	 * Cria o registro de estoque com o saldo físico informado no cadastro da variante.
+	 *
+	 * @param id identificador do novo registro
+	 * @param productVariantId variante associada
+	 * @param initialQuantity quantidade física inicial, maior ou igual a zero
+	 * @param now instante de criação
+	 * @return estoque inicial sem reservas e sem mínimo configurado
+	 */
+	public static Stock create(UUID id, UUID productVariantId, long initialQuantity, Instant now) {
+		return new Stock(id, productVariantId, initialQuantity, 0, 0, now);
 	}
 
 	/**

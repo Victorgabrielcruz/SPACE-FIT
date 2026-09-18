@@ -6,4 +6,7 @@ public final class PaymentValidationException extends PaymentDomainException {
 	public PaymentValidationException(String message) {
 		super(message);
 	}
+
+	@Override
+	public boolean invalidInput() { return true; }
 }

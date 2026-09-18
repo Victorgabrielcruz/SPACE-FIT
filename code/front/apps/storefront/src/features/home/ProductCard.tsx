@@ -6,9 +6,10 @@
  * botao de favoritar (estado local) e preco com desconto quando aplicavel.
  */
 import type { PublicProductResponse } from '@space-fit/contracts';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Icon } from '../../components/Icon';
+import { currentReturnTo, isProductFavorite, loadProductFavorite, requireCustomer, setProductFavorite } from '../auth/customer-actions';
 import { money, productImage } from '../../utils/format';
 
 type ProductCardProps = {
@@ -17,10 +18,18 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ product, badgeLabel }: ProductCardProps) {
-  const [favorite, setFavorite] = useState(false);
+  const [favorite, setFavorite] = useState(() => isProductFavorite(product.id));
   const primary = productImage(product);
   const secondary = productImage(product, true);
   const currentPrice = product.promotionalPrice ?? product.price;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadProductFavorite(product.id, controller.signal).then((value) => {
+      if (!controller.signal.aborted) setFavorite(value);
+    });
+    return () => controller.abort();
+  }, [product.id]);
 
   return (
     <article className="sf-product-card">
@@ -43,7 +52,16 @@ export function ProductCard({ product, badgeLabel }: ProductCardProps) {
         <button
           type="button"
           className={`sf-favorite${favorite ? ' is-active' : ''}`}
-          onClick={() => setFavorite((value) => !value)}
+          onClick={() => void (async () => {
+            const nextFavorite = !favorite;
+            if (!await requireCustomer({ kind: 'favorite', productId: product.id, favorite: nextFavorite, returnTo: currentReturnTo() })) return;
+            try {
+              await setProductFavorite(product.id, nextFavorite);
+              setFavorite(nextFavorite);
+            } catch {
+              // Keep the last server-confirmed state.
+            }
+          })()}
           aria-label={
             favorite ? `Remover ${product.name} dos favoritos` : `Favoritar ${product.name}`
           }

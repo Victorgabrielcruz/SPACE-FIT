@@ -1,11 +1,26 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Space Fit business-event SNS topic and module-owned SQS queues.
+Description: Space Fit business-event SNS topic and module-owned SQS queues for durable, filtered event delivery.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@2
+  com.aws.cloudformation.Context:
+    ref:
+      - infra/aws/README.md
+      - docs/architecture/MESSAGING.md
 
 Parameters:
   Environment:
     Type: String
     AllowedValues: [dev, stg, prod]
     Default: dev
+  PaymentAlarmTopicArn:
+    Type: String
+    Default: ''
+    Description: Optional existing SNS topic ARN for payment DLQ alarm notifications.
+
+Conditions:
+  HasPaymentAlarmTopic: !Not [!Equals [!Ref PaymentAlarmTopicArn, '']]
 
 Resources:
   BusinessEventsTopic:
@@ -71,6 +86,48 @@ Resources:
         deadLetterTargetArn: !GetAtt ReportingDlq.Arn
         maxReceiveCount: 5
 
+  PaymentProcessingDlq:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${Environment}-spacefit-payment-processing-dlq-v1'
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+
+  PaymentProcessingDlqAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Detect payment messages that exhausted SQS retries and require review.
+        must:
+          - Monitor visible DLQ messages rather than NumberOfMessagesSent.
+          - Never automatically treat a DLQ message as a declined payment.
+    Properties:
+      AlarmDescription: Payment processing DLQ contains messages requiring investigation.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt PaymentProcessingDlq.QueueName
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasPaymentAlarmTopic, [!Ref PaymentAlarmTopicArn], !Ref 'AWS::NoValue']
+
+  PaymentProcessingQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub '${Environment}-spacefit-payment-processing-v1'
+      MessageRetentionPeriod: 345600
+      ReceiveMessageWaitTimeSeconds: 20
+      VisibilityTimeout: 60
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt PaymentProcessingDlq.Arn
+        maxReceiveCount: 5
+
   TopicToQueuesPolicy:
     Type: AWS::SQS::QueuePolicy
     Properties:
@@ -78,6 +135,7 @@ Resources:
         - !Ref CustomerRegistrationQueue
         - !Ref IdentityRegistrationQueue
         - !Ref ReportingQueue
+        - !Ref PaymentProcessingQueue
       PolicyDocument:
         Version: '2012-10-17'
         Statement:
@@ -90,9 +148,12 @@ Resources:
               - !GetAtt CustomerRegistrationQueue.Arn
               - !GetAtt IdentityRegistrationQueue.Arn
               - !GetAtt ReportingQueue.Arn
+              - !GetAtt PaymentProcessingQueue.Arn
             Condition:
               ArnEquals:
                 aws:SourceArn: !Ref BusinessEventsTopic
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
 
   CustomerRegistrationSubscription:
     Type: AWS::SNS::Subscription
@@ -134,6 +195,19 @@ Resources:
           - ProductActivated
           - ProductDeactivated
 
+  PaymentProcessingSubscription:
+    Type: AWS::SNS::Subscription
+    DependsOn: TopicToQueuesPolicy
+    Properties:
+      TopicArn: !Ref BusinessEventsTopic
+      Protocol: sqs
+      Endpoint: !GetAtt PaymentProcessingQueue.Arn
+      RawMessageDelivery: true
+      FilterPolicyScope: MessageAttributes
+      FilterPolicy:
+        eventType:
+          - payment.attempt-requested
+
 Outputs:
   TopicArn:
     Value: !Ref BusinessEventsTopic
@@ -149,3 +223,11 @@ Outputs:
     Value: !Ref ReportingQueue
   ReportingQueueArn:
     Value: !GetAtt ReportingQueue.Arn
+  PaymentProcessingQueueUrl:
+    Value: !Ref PaymentProcessingQueue
+  PaymentProcessingQueueArn:
+    Value: !GetAtt PaymentProcessingQueue.Arn
+  PaymentProcessingDlqUrl:
+    Value: !Ref PaymentProcessingDlq
+  PaymentProcessingDlqArn:
+    Value: !GetAtt PaymentProcessingDlq.Arn

@@ -14,9 +14,11 @@ import java.util.UUID;
  * @param imageUrl URL da imagem de destaque da categoria
  * @param imageAlt texto alternativo da imagem de destaque da categoria
  * @param parentId identificador da categoria pai, ou {@code null} quando é uma categoria raiz
+ * @param publicPath caminho público amigável da categoria
+ * @param productCount quantidade de produtos ativos disponíveis na categoria
  */
 public record PublicCategoryResponse(UUID id, String name, String description, String imageUrl,
-		String imageAlt, UUID parentId) {
+		String imageAlt, UUID parentId, String publicPath, long productCount) {
 
 	/**
 	 * Converte a visão de categoria da camada de aplicação para o formato de
@@ -27,6 +29,6 @@ public record PublicCategoryResponse(UUID id, String name, String description, S
 	 */
 	static PublicCategoryResponse from(CategoryView view) {
 		return new PublicCategoryResponse(view.id(), view.name(), view.description(), view.imageUrl(),
-				view.imageAlt(), view.parentId());
+				view.imageAlt(), view.parentId(), view.publicPath(), view.activeProductCount());
 	}
 }

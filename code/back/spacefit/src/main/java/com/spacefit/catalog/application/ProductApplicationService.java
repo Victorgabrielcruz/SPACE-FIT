@@ -5,6 +5,7 @@ import com.spacefit.catalog.application.model.CatalogSummaryView;
 import com.spacefit.catalog.application.model.ImageView;
 import com.spacefit.catalog.application.model.PageRequest;
 import com.spacefit.catalog.application.model.PageResult;
+import com.spacefit.catalog.application.model.CatalogColorCount;
 import com.spacefit.catalog.application.model.ProductSearchCriteria;
 import com.spacefit.catalog.application.model.ProductView;
 import com.spacefit.catalog.application.model.UpdateProductCommand;
@@ -30,10 +31,13 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -102,8 +106,10 @@ public class ProductApplicationService {
 		Product product = Product.create(productId, category, command.name(), command.description(),
 				command.brand(), command.price(), command.promotionalPrice(), command.tags(), variants, now);
 		Product saved = products.save(product);
-		stocks.saveAll(variants.stream()
-				.map(variant -> Stock.create(ids.generate(), variant.id(), now)).toList());
+		List<VariantInput> inputs = command.variants();
+		stocks.saveAll(java.util.stream.IntStream.range(0, variants.size())
+				.mapToObj(index -> Stock.create(ids.generate(), variants.get(index).id(),
+						inputs.get(index).initialQuantity(), now)).toList());
 		events.productCreated(saved);
 		return ProductView.from(saved);
 	}
@@ -186,7 +192,7 @@ public class ProductApplicationService {
 
 	/**
 	 * Adiciona uma nova variante a um produto existente, criando seu registro de estoque
-	 * inicial zerado. Executado em uma única transação, garantindo que a adição da variante e
+	 * inicial informado. Executado em uma única transação, garantindo que a adição da variante e
 	 * a criação do estoque sejam atômicas.
 	 *
 	 * @param productId identificador do produto
@@ -208,7 +214,7 @@ public class ProductApplicationService {
 		Instant now = clock.instant();
 		product.addVariant(variant, now);
 		products.save(product);
-		stocks.save(Stock.create(ids.generate(), variant.id(), now));
+		stocks.save(Stock.create(ids.generate(), variant.id(), input.initialQuantity(), now));
 		return VariantView.from(variant);
 	}
 
@@ -436,6 +442,34 @@ public class ProductApplicationService {
 	}
 
 	/**
+	 * Consulta pública usada pela storefront, sem exigir uma sessão administrativa.
+	 * Produtos inativos continuam ocultos e são tratados como inexistentes.
+	 *
+	 * @param productId identificador do produto
+	 * @return visão pública de um produto ativo
+	 */
+	@Transactional(readOnly = true)
+	public ProductView getPublic(UUID productId) {
+		ProductView view = ProductView.from(product(productId));
+		if (!view.active()) throw new CatalogResourceNotFoundException("Product", productId);
+		return view;
+	}
+
+	/** Retorna somente o saldo disponível das variantes públicas de um produto. */
+	@Transactional(readOnly = true)
+	public Map<UUID, Long> getPublicAvailableQuantities(UUID productId) {
+		Product product = product(productId);
+		if (!product.active()) throw new CatalogResourceNotFoundException("Product", productId);
+		List<UUID> variantIds = product.variants().stream().filter(ProductVariant::active)
+				.map(ProductVariant::id).toList();
+		Map<UUID, Long> available = new LinkedHashMap<>();
+		variantIds.forEach(id -> available.put(id, 0L));
+		stocks.findByVariantIds(variantIds).forEach(stock ->
+				available.put(stock.productVariantId(), Math.max(0, stock.availableQuantity())));
+		return Map.copyOf(available);
+	}
+
+	/**
 	 * Pesquisa produtos de acordo com os critérios e paginação informados.
 	 *
 	 * @param criteria critérios de busca de produtos
@@ -445,6 +479,37 @@ public class ProductApplicationService {
 	@Transactional(readOnly = true)
 	@PreAuthorize(CatalogPermissions.HAS_CATALOG_READ)
 	public PageResult<ProductView> search(ProductSearchCriteria criteria, PageRequest pageRequest) {
+		return searchProducts(criteria, pageRequest);
+	}
+
+	/**
+	 * Pesquisa a vitrine pública sem depender de permissões administrativas. O status ativo é
+	 * imposto internamente para impedir que produtos não publicados sejam expostos.
+	 *
+	 * @param query termo livre de busca
+	 * @param categoryId categoria opcional
+	 * @param featured filtro opcional de destaque
+	 * @param pageRequest parâmetros de paginação
+	 * @return página contendo somente produtos ativos
+	 */
+	@Transactional(readOnly = true)
+	public PageResult<ProductView> searchPublic(String query, UUID categoryId, Boolean featured,
+			PageRequest pageRequest) {
+		return searchProducts(new ProductSearchCriteria(query, categoryId, true, featured), pageRequest);
+	}
+
+	/**
+	 * Lista as cores realmente disponíveis na vitrine para as categorias públicas informadas.
+	 *
+	 * @param categoryIds identificadores das categorias públicas
+	 * @return cores com quantidade de produtos publicados
+	 */
+	@Transactional(readOnly = true)
+	public List<CatalogColorCount> getPublicColorFacets(Collection<UUID> categoryIds) {
+		return products.countActiveColorsByCategoryIds(categoryIds);
+	}
+
+	private PageResult<ProductView> searchProducts(ProductSearchCriteria criteria, PageRequest pageRequest) {
 		PageResult<Product> result = products.search(criteria, pageRequest);
 		return new PageResult<>(result.content().stream().map(ProductView::from).toList(),
 				result.page(), result.size(), result.totalElements());

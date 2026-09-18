@@ -179,6 +179,24 @@ interface SpringDataProductRepository extends JpaRepository<ProductEntity, UUID>
 			group by p.category.id
 			""")
 	List<CategoryProductCountProjection> countByCategoryIds(@Param("categoryIds") Collection<UUID> categoryIds);
+
+	/**
+	 * Agrega as cores das variantes ativas pertencentes a produtos ativos nas categorias
+	 * públicas informadas.
+	 *
+	 * @param categoryIds categorias consideradas na vitrine
+	 * @return cores e quantidade de produtos distintos que oferecem cada uma
+	 */
+	@Query("""
+			select v.color as value, count(distinct p.id) as productCount
+			from ProductEntity p join p.variants v
+			where p.active = true and v.active = true
+			  and p.category.id in :categoryIds
+			group by v.color
+			order by v.color
+			""")
+	List<CatalogColorCountProjection> countActiveColorsByCategoryIds(
+			@Param("categoryIds") Collection<UUID> categoryIds);
 	/** @return quantidade de produtos ativos */
 	long countByActiveTrue();
 	/** @return quantidade de produtos destacados */
@@ -248,6 +266,14 @@ interface CategoryProductCountProjection {
 	long getTotal();
 	/** @return quantidade de produtos ativos */
 	long getActive();
+}
+
+/** Projeção com uma cor disponível na vitrine e sua contagem de produtos. */
+interface CatalogColorCountProjection {
+	/** @return nome da cor cadastrada */
+	String getValue();
+	/** @return quantidade de produtos distintos disponíveis nessa cor */
+	long getProductCount();
 }
 
 /**

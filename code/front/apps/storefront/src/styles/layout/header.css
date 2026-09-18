@@ -2,15 +2,48 @@
  * Estilos do topo da loja: aviso de frete, navegacao, logo, acoes (busca, favoritos, sacola, conta)
  * e o formulario de busca expansivel (StorefrontHeader.tsx). */
 .sf-announcement {
-  display: grid;
+  display: block;
   height: 34px;
-  place-items: center;
+  overflow: hidden;
   color: var(--ink);
   background: var(--navy);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+}
+.sf-announcement-track,
+.sf-announcement-group {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  align-items: center;
+}
+.sf-announcement-track {
+  will-change: transform;
+  animation: sf-announcement-to-right 24s linear infinite;
+}
+.sf-announcement-group {
+  flex: none;
+}
+.sf-announcement-group span {
+  min-width: clamp(260px, 32vw, 460px);
+  padding-inline: 24px;
+  text-align: center;
+  white-space: nowrap;
+}
+.sf-announcement-group b {
+  margin-left: 24px;
+  color: var(--champagne);
+  font-size: 9px;
+}
+@keyframes sf-announcement-to-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 .sf-header {
   position: relative;

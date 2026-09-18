@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
@@ -21,6 +22,7 @@ import java.math.BigDecimal;
  * @param barcode código de barras da variante, limitado a 128 caracteres
  * @param cost    custo de aquisição/produção da variante, não negativo, com até 2 casas decimais
  * @param price   preço de venda específico da variante, não negativo, com até 2 casas decimais
+ * @param initialQuantity quantidade física inicial da variante, não negativa
  */
 public record CreateVariantRequest(
 		@NotBlank @Size(max = 64) @Pattern(regexp = "[A-Za-z0-9][A-Za-z0-9._-]*") String sku,
@@ -28,7 +30,14 @@ public record CreateVariantRequest(
 		@NotBlank @Size(max = 40) String size,
 		@Size(max = 128) @Pattern(regexp = "[A-Za-z0-9._-]*") String barcode,
 		@NotNull @DecimalMin("0.00") @Digits(integer = 17, fraction = 2) BigDecimal cost,
-		@DecimalMin("0.00") @Digits(integer = 17, fraction = 2) BigDecimal price) {
+		@DecimalMin("0.00") @Digits(integer = 17, fraction = 2) BigDecimal price,
+		@PositiveOrZero long initialQuantity) {
+
+	/** Mantém compatibilidade com clientes que omitem o saldo inicial. */
+	public CreateVariantRequest(String sku, String color, String size, String barcode,
+			BigDecimal cost, BigDecimal price) {
+		this(sku, color, size, barcode, cost, price, 0);
+	}
 
 	/**
 	 * Converte esta requisição no objeto de entrada de aplicação {@link VariantInput} usado
@@ -37,6 +46,6 @@ public record CreateVariantRequest(
 	 * @return objeto de entrada com os dados da variante a ser criada
 	 */
 	VariantInput toInput() {
-		return new VariantInput(sku, color, size, barcode, cost, price);
+		return new VariantInput(sku, color, size, barcode, cost, price, initialQuantity);
 	}
 }
