@@ -4,9 +4,16 @@
 
 Especificar a experiência e os contratos frontend do Checkout Transparente. O storefront cria o pedido, coleta/tokeniza o meio de pagamento, solicita uma PaymentAttempt assíncrona e acompanha o estado sem bloquear a aplicação.
 
-Esta é uma especificação; os contratos TypeScript serão derivados dos DTOs Java quando o backend for implementado.
+Os contratos TypeScript em `code/front/packages/contracts/src/checkout` refletem os DTOs Java.
+O storefront expõe `/sacola` (também `/checkout`) para revisar a seleção e criar o pedido,
+e `/pedidos/{orderId}` para acompanhar o pagamento. O cliente tipado fica em
+`code/front/packages/api-client/src/checkout`.
 
-Mercado Pago faz parte da implementação planejada. Sem configuração completa, o backend usa FAKE e o storefront não oferece cartão/Pix; com configuração válida, o backend seleciona Mercado Pago automaticamente. O request de checkout não escolhe o provider.
+O request de checkout não escolhe o provider. O frontend só monta MercadoPago.js quando a
+Order informa `MERCADO_PAGO` e a variável pública `VITE_MERCADO_PAGO_PUBLIC_KEY` está presente.
+O backend ainda seleciona FAKE enquanto `MercadoPagoCheckoutAvailability` não for implementado;
+este incremento prepara o fluxo de cartão para quando essa disponibilidade for habilitada.
+Na página do pedido, o Card Payment Brick tokeniza crédito ou débito, e Pix permanece separado.
 
 ## 2. Princípios
 
@@ -25,14 +32,19 @@ Mercado Pago faz parte da implementação planejada. Sem configuração completa
 ### 3.1 Checkout
 
 1. revisar itens, endereço e entrega;
-2. quando Mercado Pago estiver configurado, escolher `CREDIT_CARD` ou `PIX`; enquanto não estiver, seguir com FAKE;
-3. enviar `POST /api/v1/checkout`;
-4. guardar somente `orderId` e a rota retornada;
-5. cartão: tokenizar e enviar tentativa;
+2. enviar `POST /api/v1/checkout` sem escolher provider;
+3. guardar somente `orderId` e a rota retornada;
+4. no acompanhamento, usar FAKE ou escolher Pix/cartão quando a Order informar Mercado Pago;
+5. cartão: Card Payment Brick tokeniza e envia tentativa;
 6. Pix: enviar tentativa sem dados de cartão;
-7. receber `202` e navegar para o acompanhamento do pedido.
+7. receber `202` e continuar o polling do pedido.
 
 Não guardar token nem payload do pagamento em URL, history state persistente, localStorage ou sessionStorage.
+O Card Payment Brick é carregado sob demanda via `https://sdk.mercadopago.com/js/v2` e
+desmontado ao sair da opção de cartão. O callback só envia token, método, parcelas e e-mail
+ao endpoint allowlisted da Order; ignora PAN, CVV, documento e valor retornados pelo Brick.
+O valor é sempre o da Order. Falha HTTP reaproveita o mesmo `clientRequestId`, e uma tentativa
+terminal usa novo ID e novo token.
 
 ### 3.2 Processamento
 
@@ -54,42 +66,48 @@ O usuário pode fechar a página e retomar pelo detalhe do pedido. A UI nunca de
 ### Criar checkout
 
 ```ts
-type CheckoutRequest = {
+type CreateCheckoutRequest = {
+  requestId: string;
   cartVersion: number;
   cartItemIds: string[];
   fulfillmentType: 'DELIVERY' | 'PICKUP';
-  addressId?: string;
+  addressId: string | null;
 };
 
 type CheckoutResponse = {
   orderId: string;
   orderNumber: string;
+  customerId: string;
   paymentId: string;
-  orderStatus: 'PENDING_PAYMENT';
-  paymentStatus: 'PENDING';
+  reservationId: string;
+  subtotal: number;
+  deliveryFee: number;
   total: number;
-  currency: 'BRL';
+  fulfillmentType: 'DELIVERY' | 'PICKUP';
+  status: 'PENDING_PAYMENT';
 };
 ```
 
 `cartItemIds` deve ser não vazio e sem duplicatas. Não persistir checkbox no backend. O frontend
 não envia `customerId`, `productVariantId`, `quantity`, `unitPrice`, `cost`, `subtotal`,
 `discount`, `deliveryFee`, `total`, `orderStatus`, `paymentStatus` ou `availability`.
+O request de checkout (IDs, versão do carrinho e entrega, sem dados financeiros) é mantido em
+`sessionStorage` enquanto a resposta do POST estiver incerta. A tela oferece "Retomar pedido"
+após refresh e reutiliza o mesmo `requestId`. Após a resposta confirmada, só o
+`orderId` entra na rota de acompanhamento. O subtotal exibido antes do POST é uma
+estimativa, e o frontend não inventa taxa de entrega.
 
 ### Criar tentativa
 
 ```ts
 type CardAttemptRequest = {
   clientRequestId: string;
-  method: 'CREDIT_CARD';
+  method: 'CREDIT_CARD' | 'DEBIT_CARD';
   cardToken: string;
   paymentMethodId: string;
-  issuerId?: string;
   installments: number;
   payer: {
     email: string;
-    identificationType: 'CPF';
-    identificationNumber: string;
   };
 };
 
@@ -98,9 +116,12 @@ type PixAttemptRequest = {
   method: 'PIX';
   payer: {
     email: string;
-    identificationType: 'CPF';
-    identificationNumber: string;
   };
+};
+
+type FakeAttemptRequest = {
+  clientRequestId: string;
+  method: 'FAKE';
 };
 
 type PaymentAttemptAcceptedResponse = {
@@ -113,13 +134,15 @@ type PaymentAttemptAcceptedResponse = {
 ```
 
 `POST /api/v1/orders/{orderId}/payment-attempts` devolve a mesma tentativa quando o mesmo `clientRequestId` é reenviado.
+O backend rejeita campos extras, inclusive amount, status, issuerId e identificação do pagador.
+O método deve corresponder ao provider escolhido pelo backend para o Payment do pedido.
 
 ### Consultar pedido/pagamento
 
 ```ts
 type PaymentAttemptView = {
   attemptId: string;
-  method: 'CREDIT_CARD' | 'PIX' | 'FAKE';
+  method: 'CREDIT_CARD' | 'DEBIT_CARD' | 'PIX' | 'FAKE';
   status:
     | 'QUEUED'
     | 'PROCESSING'
@@ -137,6 +160,12 @@ type PaymentAttemptView = {
   lastUpdatedAt: string;
 };
 ```
+
+`GET /api/v1/orders/{orderId}` devolve `orderId`, `orderNumber`, `orderStatus`,
+`total`, `currency`, `paymentId`, `paymentStatus` e `attempt` (nulo antes da primeira
+tentativa). A projeção Pix só aparece para a tentativa Pix pendente e válida.
+Ambas as rotas exigem sessão e permissão própria; o pedido é buscado por `orderId`
+e pelo customer da sessão. Respostas usam `Cache-Control: no-store`.
 
 `failureCode` é allowlisted e convertido em mensagem amigável por view model. Nunca renderizar mensagem crua do provider.
 
@@ -165,6 +194,14 @@ Erro do SDK antes da criação do token permanece no frontend e não cria Paymen
 
 Polling duplicado em duas abas é somente leitura e não pode gerar nova tentativa.
 
+Na implementação da página `/pedidos/{orderId}`, o `statusUrl` corresponde ao GET tipado
+do próprio pedido. As consultas são sequenciais, com intervalos de 1, 2, 3 e depois 5
+segundos (5 segundos para Pix pendente). A aba oculta cancela a consulta atual e pausa o
+agendamento; ao voltar, consulta imediatamente. O polling para quando a Order chega a
+`PAID` ou `CANCELLED`. Se o Pix ultrapassar o prazo mostrado, a página oculta o código
+e aguarda o estado definitivo do servidor, sem inferir aprovação ou recusa pelo relógio.
+Falhas de consulta preservam o último estado e oferecem atualização manual.
+
 ## 7. Retry comercial
 
 Nova tentativa só aparece quando a anterior estiver terminal ou o backend autorizar retry. Ao tentar novamente:
@@ -174,6 +211,18 @@ Nova tentativa só aparece quando a anterior estiver terminal ou o backend autor
 - Pix: solicitar nova tentativa apenas quando a anterior expirar/cancelar ou a política permitir;
 - nunca reutilizar QR/token vencido;
 - preservar Order e Payment; somente PaymentAttempt muda.
+
+O storefront oferece nova tentativa quando a última tentativa está `REJECTED` ou
+`CANCELLED`, com Order `PENDING_PAYMENT` e Payment `PENDING`. O `clientRequestId`
+fica associado no `sessionStorage` ao ID da tentativa anterior observada. Se o POST
+tiver resposta incerta e a Order ainda mostrar essa tentativa anterior, o mesmo ID é
+reutilizado; após a nova tentativa aparecer e terminar, outro ID é gerado. O polling
+não apaga IDs de requisições em andamento. Uma nova tentativa de cartão remonta o
+Brick e exige tokenização nova. Expiração local do Pix não habilita retry até a
+tentativa ser encerrada pelo backend. Antes de cada POST, o storefront consulta a
+Order novamente e não envia se outra aba já iniciou uma tentativa ou se o pedido
+deixou de estar pendente. O backend continua sendo a autoridade final para aceitar
+ou rejeitar a transição.
 
 ## 8. Segurança, privacidade e acessibilidade
 

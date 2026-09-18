@@ -5,6 +5,7 @@ import com.spacefit.catalog.application.model.ProductView;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -48,6 +49,18 @@ public record PublicProductResponse(UUID id, UUID categoryId, String name, Strin
 				view.price(), view.promotionalPrice(), view.featured(), view.tags(),
 				view.variants().stream().filter(variant -> variant.active())
 						.map(variant -> PublicVariantResponse.from(variant, effectiveProductPrice)).toList(),
+				view.images().stream().map(PublicImageResponse::from).toList());
+	}
+
+	/** Converte o detalhe do produto com o saldo público de cada variante. */
+	static PublicProductResponse from(ProductView view, Map<UUID, Long> availableQuantities) {
+		BigDecimal effectiveProductPrice = view.promotionalPrice() == null ? view.price() : view.promotionalPrice();
+		Map<UUID, Long> quantities = availableQuantities == null ? Map.of() : availableQuantities;
+		return new PublicProductResponse(view.id(), view.categoryId(), view.name(), view.description(), view.brand(),
+				view.price(), view.promotionalPrice(), view.featured(), view.tags(),
+				view.variants().stream().filter(variant -> variant.active())
+						.map(variant -> PublicVariantResponse.from(variant, effectiveProductPrice,
+								quantities.getOrDefault(variant.id(), 0L))).toList(),
 				view.images().stream().map(PublicImageResponse::from).toList());
 	}
 

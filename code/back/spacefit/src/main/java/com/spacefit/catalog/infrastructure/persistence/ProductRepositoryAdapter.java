@@ -5,6 +5,7 @@ import com.spacefit.catalog.application.model.PageResult;
 import com.spacefit.catalog.application.model.ProductSearchCriteria;
 import com.spacefit.catalog.application.model.CatalogSummaryView;
 import com.spacefit.catalog.application.model.CategoryProductCount;
+import com.spacefit.catalog.application.model.CatalogColorCount;
 import com.spacefit.catalog.application.model.SortDirection;
 import com.spacefit.catalog.application.port.ProductRepository;
 import com.spacefit.catalog.domain.product.Product;
@@ -132,6 +133,14 @@ class ProductRepositoryAdapter implements ProductRepository {
 		return products.countByCategoryIds(categoryIds).stream().collect(Collectors.toUnmodifiableMap(
 				CategoryProductCountProjection::getCategoryId,
 				row -> new CategoryProductCount(row.getTotal(), row.getActive())));
+	}
+
+	@Override @Transactional(readOnly = true)
+	public List<CatalogColorCount> countActiveColorsByCategoryIds(Collection<UUID> categoryIds) {
+		if (categoryIds == null || categoryIds.isEmpty()) return List.of();
+		return products.countActiveColorsByCategoryIds(categoryIds).stream()
+				.map(row -> new CatalogColorCount(row.getValue(), row.getProductCount()))
+				.toList();
 	}
 	/**
 	 * Implementa {@link ProductRepository#existsSku(String, UUID)}, verificando a existência de

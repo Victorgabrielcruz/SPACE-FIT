@@ -58,6 +58,8 @@ public enum PermissionCode {
 	CUSTOMER_READ_ALL,
 	/** Permite ao cliente gerenciar seu próprio carrinho de compras. */
 	CART_MANAGE_OWN,
+	/** Permite ao cliente gerenciar sua própria lista de favoritos. */
+	FAVORITE_MANAGE_OWN,
 	/** Permite criar pedidos. */
 	ORDER_CREATE,
 	/** Permite ao cliente ler seus próprios pedidos. */

@@ -6,11 +6,19 @@ import com.spacefit.payment.PaymentStatus;
 import com.spacefit.payment.PaymentApi;
 import com.spacefit.payment.PaymentView;
 import com.spacefit.payment.CreatePendingPaymentCommand;
+import com.spacefit.payment.CreateCounterSalePaymentCommand;
 import com.spacefit.payment.application.PaymentApplicationService;
+import com.spacefit.payment.application.PaymentAdminFilter;
+import com.spacefit.payment.application.PaymentAdminQueryService;
 import com.spacefit.payment.application.PaymentReferenceConflictException;
 import com.spacefit.payment.domain.PaymentValidationException;
 import com.spacefit.payment.infrastructure.config.PaymentInfrastructureConfiguration;
+import com.spacefit.payment.infrastructure.event.SpringPaymentEventPublisher;
 import com.spacefit.payment.application.port.PaymentAttemptRepository;
+import com.spacefit.payment.application.port.AttemptInstructionStore;
+import com.spacefit.messaging.BusinessMessagePublisher;
+import com.spacefit.payment.application.port.PaymentEventPublisher;
+import com.spacefit.payment.application.port.PaymentProvider;
 import com.spacefit.payment.application.port.PaymentRepository;
 import com.spacefit.payment.domain.payment.Payment;
 import com.spacefit.payment.domain.payment.PaymentAttemptStatus;
@@ -32,6 +40,7 @@ import org.springframework.transaction.TransactionException;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -52,7 +61,9 @@ import static org.junit.jupiter.api.Assertions.*;
 @DataJpaTest(properties = "spring.jpa.hibernate.ddl-auto=validate")
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @Import({PaymentRepositoryAdapter.class, PaymentAttemptRepositoryAdapter.class,
-		PaymentApplicationService.class, PaymentInfrastructureConfiguration.class,
+		JdbcAttemptInstructionStore.class, JdbcPixInstructionStore.class,
+		PaymentApplicationService.class, PaymentAdminQueryService.class, PaymentInfrastructureConfiguration.class,
+		SpringPaymentEventPublisher.class,
 		PaymentRepositoryIntegrationTest.FixedClockConfiguration.class})
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 class PaymentRepositoryIntegrationTest {
@@ -69,18 +80,54 @@ class PaymentRepositoryIntegrationTest {
 		registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
 		registry.add("spring.datasource.username", POSTGRES::getUsername);
 		registry.add("spring.datasource.password", POSTGRES::getPassword);
+		registry.add("spacefit.payment.instruction.key-id", () -> "integration-test-key");
+		registry.add("spacefit.payment.instruction.key-base64",
+				() -> java.util.Base64.getEncoder().encodeToString(new byte[32]));
 	}
 
 	@Autowired PaymentRepository payments;
+	@Autowired PaymentAdminQueryService adminQueries;
 	@Autowired PaymentAttemptRepository attempts;
+	@Autowired AttemptInstructionStore instructions;
 	@Autowired PaymentApi paymentApi;
+	@Autowired PaymentEventPublisher paymentEvents;
+	@MockitoBean BusinessMessagePublisher messages;
+	@Autowired PaymentProvider fakePaymentProvider;
 	@Autowired JdbcTemplate jdbc;
 	@Autowired PlatformTransactionManager transactionManager;
+
+	@Test
+	void administrativeSearchFiltersByReferenceAndDetailShowsSafeAttemptState() {
+		UUID referenceId = UUID.randomUUID();
+		Payment payment = Payment.create(UUID.randomUUID(), PaymentReferenceType.ORDER, referenceId,
+				PaymentProviderType.FAKE, new BigDecimal("21.00"), NOW);
+		UUID attemptId = UUID.randomUUID();
+		payment.queueAttempt(attemptId, UUID.randomUUID(), PaymentMethod.FAKE, NOW.plusSeconds(1));
+		payments.save(payment);
+
+		var page = adminQueries.search(new PaymentAdminFilter(PaymentStatus.PENDING,
+				PaymentProviderType.FAKE, PaymentReferenceType.ORDER, referenceId,
+				NOW.minusSeconds(1), NOW.plusSeconds(1)), 0, 20);
+		assertEquals(1, page.totalElements());
+		assertEquals(payment.id(), page.content().getFirst().paymentId());
+		assertEquals(1, adminQueries.detail(payment.id()).orElseThrow().attempts().size());
+		assertEquals(attemptId, adminQueries.detail(payment.id()).orElseThrow()
+				.attempts().getFirst().attemptId());
+		assertEquals(payment.id(), adminQueries.findById(payment.id()).orElseThrow().paymentId());
+
+		var outsidePeriod = adminQueries.search(new PaymentAdminFilter(null, null, null,
+				referenceId, NOW.plusSeconds(2), null), 0, 20);
+		assertEquals(0, outsidePeriod.totalElements());
+	}
 
 	@TestConfiguration(proxyBeanMethods = false)
 	static class FixedClockConfiguration {
 		@Bean
 		Clock paymentTestClock() { return Clock.fixed(NOW, ZoneOffset.UTC); }
+		@Bean
+		tools.jackson.databind.ObjectMapper paymentTestObjectMapper() {
+			return new tools.jackson.databind.ObjectMapper();
+		}
 	}
 
 	@Test
@@ -105,6 +152,88 @@ class PaymentRepositoryIntegrationTest {
 		assertEquals(attemptId, attempts.findByClientRequestId(payment.id(), requestId).orElseThrow().id());
 		assertEquals(approved.attempts().getFirst().version(), attempts.findById(attemptId).orElseThrow().version());
 		assertTrue(attempts.findActiveByPaymentId(payment.id()).isEmpty());
+	}
+
+	@Test
+	void storesOnlyCiphertextAndKeepsFirstInstructionOnIdempotentReplay() {
+		Payment payment = payments.save(newPayment(PaymentProviderType.MERCADO_PAGO));
+		UUID attemptId = UUID.randomUUID();
+		byte[] token = "temporary-card-token".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+		TransactionTemplate transaction = new TransactionTemplate(transactionManager);
+		transaction.executeWithoutResult(status -> {
+			Payment locked = payments.findByIdForUpdate(payment.id()).orElseThrow();
+			locked.queueAttempt(attemptId, UUID.randomUUID(), PaymentMethod.DEBIT_CARD, NOW);
+			payments.save(locked);
+			instructions.store(attemptId, token, NOW.plusSeconds(300));
+		});
+		byte[] stored = jdbc.queryForObject("""
+				select encrypted_payload from payment.attempt_instruction where attempt_id = ?
+				""", byte[].class, attemptId);
+		assertNotNull(stored);
+		assertFalse(java.util.Arrays.equals(token, stored));
+		assertFalse(new String(stored, java.nio.charset.StandardCharsets.UTF_8).contains("temporary-card-token"));
+		assertEquals(12, jdbc.queryForObject("""
+				select octet_length(nonce) from payment.attempt_instruction where attempt_id = ?
+				""", Integer.class, attemptId));
+		assertArrayEquals(token, instructions.read(attemptId).orElseThrow());
+
+		transaction.executeWithoutResult(status -> instructions.store(attemptId, token, NOW.plusSeconds(600)));
+		assertEquals(NOW.plusSeconds(300), jdbc.queryForObject("""
+				select expires_at from payment.attempt_instruction where attempt_id = ?
+				""", (rs, row) -> rs.getTimestamp(1).toInstant(), attemptId));
+		assertThrows(com.spacefit.payment.domain.PaymentTransitionException.class, () ->
+				transaction.executeWithoutResult(status -> instructions.store(attemptId,
+						"different-token".getBytes(java.nio.charset.StandardCharsets.UTF_8), NOW.plusSeconds(300))));
+		instructions.delete(attemptId);
+		assertTrue(instructions.read(attemptId).isEmpty());
+	}
+
+	@Test
+	void expiresInstructionsAndNeverReturnsExpiredPlaintext() {
+		Payment payment = payments.save(newPayment(PaymentProviderType.MERCADO_PAGO));
+		UUID attemptId = UUID.randomUUID();
+		TransactionTemplate transaction = new TransactionTemplate(transactionManager);
+		transaction.executeWithoutResult(status -> {
+			Payment locked = payments.findByIdForUpdate(payment.id()).orElseThrow();
+			locked.queueAttempt(attemptId, UUID.randomUUID(), PaymentMethod.PIX, NOW);
+			payments.save(locked);
+			instructions.store(attemptId, new byte[] {1, 2, 3}, NOW.plusSeconds(30));
+		});
+		jdbc.update("""
+				update payment.attempt_instruction set created_at = ?, expires_at = ? where attempt_id = ?
+				""", java.sql.Timestamp.from(NOW.minusSeconds(60)),
+				java.sql.Timestamp.from(NOW.minusSeconds(1)), attemptId);
+		assertTrue(instructions.read(attemptId).isEmpty());
+		assertEquals(0, jdbc.queryForObject("""
+				select count(*) from payment.attempt_instruction where attempt_id = ?
+				""", Integer.class, attemptId));
+	}
+
+	@Test
+	void instructionWriteRollsBackWithAttemptAndFakeCannotStoreProviderInput() {
+		Payment remote = payments.save(newPayment(PaymentProviderType.MERCADO_PAGO));
+		UUID remoteAttemptId = UUID.randomUUID();
+		TransactionTemplate transaction = new TransactionTemplate(transactionManager);
+		transaction.executeWithoutResult(status -> {
+			Payment locked = payments.findByIdForUpdate(remote.id()).orElseThrow();
+			locked.queueAttempt(remoteAttemptId, UUID.randomUUID(), PaymentMethod.CREDIT_CARD, NOW);
+			payments.save(locked);
+			instructions.store(remoteAttemptId, new byte[] {1, 2, 3}, NOW.plusSeconds(30));
+			status.setRollbackOnly();
+		});
+		assertTrue(attempts.findById(remoteAttemptId).isEmpty());
+		assertTrue(instructions.read(remoteAttemptId).isEmpty());
+
+		Payment fake = payments.save(newPayment(PaymentProviderType.FAKE));
+		UUID fakeAttemptId = UUID.randomUUID();
+		transaction.executeWithoutResult(status -> {
+			Payment locked = payments.findByIdForUpdate(fake.id()).orElseThrow();
+			locked.queueAttempt(fakeAttemptId, UUID.randomUUID(), PaymentMethod.FAKE, NOW);
+			payments.save(locked);
+		});
+		assertThrows(com.spacefit.payment.domain.PaymentTransitionException.class,
+				() -> transaction.executeWithoutResult(status -> instructions.store(fakeAttemptId,
+						new byte[] {1}, NOW.plusSeconds(30))));
 	}
 
 	@Test
@@ -221,6 +350,38 @@ class PaymentRepositoryIntegrationTest {
 	}
 
 	@Test
+	void processesCounterSaleWithFakeAndReplaysTheApprovedPayment() {
+		UUID saleId = UUID.randomUUID();
+		CreateCounterSalePaymentCommand command = new CreateCounterSalePaymentCommand(
+				saleId, new BigDecimal("35.00"), UUID.randomUUID());
+		PaymentView approved = paymentApi.createAndProcessCounterSale(command);
+		PaymentView replay = paymentApi.createAndProcessCounterSale(command);
+
+		assertEquals(PaymentStatus.APPROVED, approved.status());
+		assertEquals(PaymentProviderType.FAKE, approved.provider());
+		assertEquals(replay, approved);
+		assertEquals(1, jdbc.queryForObject("""
+				select count(*) from payment.payment where reference_type = 'COUNTER_SALE'
+				and reference_id = ? and status = 'APPROVED'
+				""", Integer.class, saleId));
+	}
+
+	@Test
+	void counterSalePaymentRollsBackWithTheCallingTransaction() {
+		UUID saleId = UUID.randomUUID();
+		TransactionTemplate transaction = new TransactionTemplate(transactionManager);
+		transaction.execute(status -> {
+			PaymentView approved = paymentApi.createAndProcessCounterSale(
+					new CreateCounterSalePaymentCommand(saleId, new BigDecimal("36.00"), UUID.randomUUID()));
+			assertEquals(PaymentStatus.APPROVED, approved.status());
+			status.setRollbackOnly();
+			return null;
+		});
+
+		assertTrue(payments.findByReference(PaymentReferenceType.COUNTER_SALE, saleId).isEmpty());
+	}
+
+	@Test
 	void concurrentRequestsForSameReferenceReturnOnePayment() throws Exception {
 		UUID referenceId = UUID.randomUUID();
 		CreatePendingPaymentCommand command = new CreatePendingPaymentCommand(PaymentReferenceType.ORDER,
@@ -253,13 +414,38 @@ class PaymentRepositoryIntegrationTest {
 	}
 
 	@Test
+	void cancelsQueuedAttemptAtomicallyAndRejectsNewRetryForTerminalPayment() {
+		UUID referenceId = UUID.randomUUID();
+		PaymentView created = paymentApi.createPending(new CreatePendingPaymentCommand(
+				PaymentReferenceType.ORDER, referenceId, new BigDecimal("30.00"), UUID.randomUUID()));
+		UUID attemptId = UUID.randomUUID();
+		UUID requestId = UUID.randomUUID();
+		TransactionTemplate transaction = new TransactionTemplate(transactionManager);
+		transaction.executeWithoutResult(status -> {
+			Payment payment = payments.findByIdForUpdate(created.paymentId()).orElseThrow();
+			payment.queueAttempt(attemptId, requestId, PaymentMethod.FAKE, NOW);
+			payments.save(payment);
+		});
+
+		PaymentView cancelled = paymentApi.cancelPending(created.paymentId(), referenceId, UUID.randomUUID());
+		assertEquals(PaymentStatus.CANCELLED, cancelled.status());
+		assertEquals(PaymentAttemptStatus.CANCELLED, attempts.findById(attemptId).orElseThrow().status());
+		assertTrue(attempts.findActiveByPaymentId(created.paymentId()).isEmpty());
+		assertEquals(cancelled, paymentApi.cancelPending(created.paymentId(), referenceId));
+		assertThrows(com.spacefit.payment.domain.PaymentTransitionException.class, () ->
+				transaction.executeWithoutResult(status -> payments.findByIdForUpdate(created.paymentId())
+						.orElseThrow().queueAttempt(UUID.randomUUID(), UUID.randomUUID(), PaymentMethod.FAKE, NOW)));
+	}
+
+	@Test
 	void changingProviderConfigurationDoesNotChangeAnExistingPayment() {
 		UUID referenceId = UUID.randomUUID();
 		CreatePendingPaymentCommand command = new CreatePendingPaymentCommand(PaymentReferenceType.ORDER,
 				referenceId, new BigDecimal("40.00"), UUID.randomUUID());
 		PaymentView created = paymentApi.createPending(command);
 		PaymentApplicationService configured = new PaymentApplicationService(payments,
-				type -> PaymentProviderType.MERCADO_PAGO, UUID::randomUUID,
+				type -> PaymentProviderType.MERCADO_PAGO, UUID::randomUUID, paymentEvents,
+				fakePaymentProvider, instructions, messages,
 				Clock.fixed(NOW.plusSeconds(1), ZoneOffset.UTC));
 		TransactionTemplate transaction = new TransactionTemplate(transactionManager);
 		PaymentView replay = transaction.execute(status -> configured.createPending(command));

@@ -8,6 +8,35 @@
     transform: translateY(0);
   }
 }
+@keyframes sf-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sf-page-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes sf-item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes sf-header-enter {
   from {
     opacity: 0;
@@ -55,6 +84,148 @@
 .sf-header {
   animation: sf-header-enter 0.6s both;
 }
+.sf-page-transition {
+  min-height: 1px;
+  animation: sf-page-enter 0.55s cubic-bezier(0.22, 0.75, 0.22, 1) both;
+}
+
+/* Cross-document enhancement for browsers with the View Transitions API. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: sf-page-leave 0.18s ease-in both;
+}
+::view-transition-new(root) {
+  animation: sf-page-enter 0.5s cubic-bezier(0.22, 0.75, 0.22, 1) both;
+}
+
+/* Content fetched after the page shell arrives enters progressively. */
+.sf-category-grid > .sf-category,
+.sf-product-grid > .sf-product-card,
+.sf-catalog-grid > .sf-catalog-card,
+.sf-product-related-grid > .sf-catalog-card,
+.sf-social-grid > *,
+.sf-benefits > *,
+.sf-checkout-items > *,
+.sf-catalog-skeleton > span,
+.sf-product-loading > div > i {
+  animation: sf-item-enter 0.62s cubic-bezier(0.22, 0.75, 0.22, 1) both;
+  animation-delay: var(--sf-stagger-delay, 80ms);
+}
+:is(
+    .sf-category-grid,
+    .sf-product-grid,
+    .sf-catalog-grid,
+    .sf-product-related-grid,
+    .sf-social-grid,
+    .sf-benefits,
+    .sf-checkout-items,
+    .sf-product-loading > div
+  )
+  > :nth-child(2) {
+  --sf-stagger-delay: 145ms;
+}
+:is(
+    .sf-category-grid,
+    .sf-product-grid,
+    .sf-catalog-grid,
+    .sf-product-related-grid,
+    .sf-social-grid,
+    .sf-benefits,
+    .sf-checkout-items,
+    .sf-product-loading > div
+  )
+  > :nth-child(3) {
+  --sf-stagger-delay: 210ms;
+}
+:is(
+    .sf-category-grid,
+    .sf-product-grid,
+    .sf-catalog-grid,
+    .sf-product-related-grid,
+    .sf-social-grid,
+    .sf-benefits,
+    .sf-checkout-items,
+    .sf-product-loading > div
+  )
+  > :nth-child(4) {
+  --sf-stagger-delay: 275ms;
+}
+:is(
+    .sf-category-grid,
+    .sf-product-grid,
+    .sf-catalog-grid,
+    .sf-product-related-grid,
+    .sf-social-grid,
+    .sf-benefits,
+    .sf-checkout-items,
+    .sf-product-loading > div
+  )
+  > :nth-child(5) {
+  --sf-stagger-delay: 340ms;
+}
+:is(
+    .sf-category-grid,
+    .sf-product-grid,
+    .sf-catalog-grid,
+    .sf-product-related-grid,
+    .sf-social-grid,
+    .sf-benefits,
+    .sf-checkout-items,
+    .sf-product-loading > div
+  )
+  > :nth-child(6) {
+  --sf-stagger-delay: 405ms;
+}
+:is(
+    .sf-category-grid,
+    .sf-product-grid,
+    .sf-catalog-grid,
+    .sf-product-related-grid,
+    .sf-social-grid,
+    .sf-benefits,
+    .sf-checkout-items,
+    .sf-product-loading > div
+  )
+  > :nth-child(n + 7) {
+  --sf-stagger-delay: 470ms;
+}
+
+.sf-catalog-skeleton > span:nth-child(2) {
+  --sf-stagger-delay: 145ms;
+}
+.sf-catalog-skeleton > span:nth-child(3) {
+  --sf-stagger-delay: 210ms;
+}
+.sf-catalog-skeleton > span:nth-child(4) {
+  --sf-stagger-delay: 275ms;
+}
+.sf-catalog-skeleton > span:nth-child(5) {
+  --sf-stagger-delay: 340ms;
+}
+.sf-catalog-skeleton > span:nth-child(6) {
+  --sf-stagger-delay: 405ms;
+}
+.sf-catalog-skeleton > span:nth-child(n + 7) {
+  --sf-stagger-delay: 470ms;
+}
+.sf-catalog-skeleton > span {
+  animation:
+    sf-catalog-shimmer 1.2s linear infinite,
+    sf-item-enter 0.62s cubic-bezier(0.22, 0.75, 0.22, 1) both;
+  animation-delay: 0ms, var(--sf-stagger-delay, 80ms);
+}
+.sf-product-loading > span,
+.sf-product-loading > div > i {
+  animation:
+    sf-item-enter 0.62s cubic-bezier(0.22, 0.75, 0.22, 1) both,
+    sf-product-pulse 1.4s ease infinite alternate;
+  animation-delay: var(--sf-stagger-delay, 80ms), calc(var(--sf-stagger-delay, 80ms) + 620ms);
+}
+.sf-product-loading > span {
+  --sf-stagger-delay: 80ms;
+}
 .sf-search {
   animation: sf-enter 0.25s both;
 }
@@ -86,5 +257,9 @@
   .sf-reveal[data-reveal] {
     opacity: 1;
     transform: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

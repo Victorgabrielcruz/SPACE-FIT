@@ -316,6 +316,14 @@ nunca StockRepository. Preço e quantidade não vêm do request. `CartCheckoutAp
 da mesma transação local do checkout; o processamento externo do pagamento permanece fora
 da transação longa e só começa após o commit.
 
+O núcleo implementado em `OrderCheckoutApi` recebe um `requestId` para replay idempotente,
+valida a seleção e a cotação oficiais, reserva por `orderId`, cria `Payment PENDING` com
+`PaymentReferenceType.ORDER` e o total calculado no servidor, persiste snapshots do pedido
+e converte a seleção do carrinho no mesmo commit. Uma falha em qualquer etapa reverte Order,
+Payment e reserva. O número do pedido vem de sequência PostgreSQL; a taxa fixa de entrega
+usa `spacefit.order.delivery-fee` (padrão `0.00`). A superfície HTTP, eventos de resultado
+e demais transições do ciclo de vida de Order seguem como tarefas próprias do módulo.
+
 ### Tentativa de pagamento assíncrona
 
 Depois do `201` do checkout, o storefront envia:
@@ -330,17 +338,17 @@ POST /api/v1/orders/{orderId}/payment-attempts
   "method": "CREDIT_CARD",
   "cardToken": "token-efemero",
   "paymentMethodId": "master",
-  "issuerId": "123",
   "installments": 3,
   "payer": {
-    "email": "cliente@example.com",
-    "identificationType": "CPF",
-    "identificationNumber": "somente-quando-exigido"
+    "email": "cliente@example.com"
   }
 }
 ```
 
-Para Pix, `method=PIX` não contém cardToken/issuer/installments. Order valida ownership, estado `PENDING_PAYMENT` e compatibilidade do paymentId; Payment valida o método, persiste PaymentAttempt/Outbox e retorna:
+Para Pix, `method=PIX` contém apenas `clientRequestId` e `payer.email`. Para Fake,
+`method=FAKE` contém apenas `clientRequestId`. `DEBIT_CARD` usa os mesmos campos de
+cartão. Order rejeita campos extras, valida ownership, estado `PENDING_PAYMENT` e
+compatibilidade do paymentId; Payment valida o método, persiste PaymentAttempt/Outbox e retorna:
 
 ```http
 HTTP/1.1 202 Accepted
@@ -362,6 +370,10 @@ Repetir o request com o mesmo `clientRequestId` retorna a mesma tentativa. Um no
 
 `GET /api/v1/orders/{orderId}` inclui uma projeção mínima do pagamento: `paymentId`, status do Payment, tentativa ativa, método, status da tentativa, `lastUpdatedAt`, expiração e, para Pix pendente, QR Code/copia-e-cola allowlisted. Nunca inclui token, IDs internos desnecessários ou payload bruto do provider.
 
+As rotas usam `ORDER_CREATE` para POST e `ORDER_READ_OWN` para GET, customerId da
+sessão, busca por `orderId` e `customerId` e `Cache-Control: no-store`. O GET é
+somente leitura e não processa tentativa nem infere aprovação a partir do QR.
+
 O storefront faz polling enquanto a tentativa estiver `QUEUED`, `PROCESSING`, `RETRYABLE_ERROR` ou `PENDING_PROVIDER`. `APPROVED` conduz à confirmação; `REJECTED` permite nova tentativa conforme a política. Falha técnica/DLQ não cancela a Order automaticamente.
 
 ### Delivery fee
@@ -375,28 +387,37 @@ O storefront faz polling enquanto a tentativa estiver `QUEUED`, `PROCESSING`, `R
 
 ### PaymentApproved
 
-Handler transacional/idempotente:
+Handler transacional/idempotente implementado nesta etapa:
 
 1. localizar Order por referenceId e lock;
 2. validar paymentId/amount/status;
 3. se já CONFIRMED/posterior, concluir sem repetir;
-4. PENDING_PAYMENT → PAID;
-5. Catalog `consumeReservation(ORDER,orderId)`;
-6. PAID → CONFIRMED;
-7. criar OrderTicket;
-8. se PICKUP, gerar/criptografar PickupCode;
-9. publicar OrderConfirmed;
-10. commit.
+4. Catalog `consumeReservation(ORDER,orderId)`;
+5. PENDING_PAYMENT → PAID com `paymentStatus=APPROVED` no mesmo commit;
+6. conclusão do listener marca a publicação como completa.
+
+`PAID → CONFIRMED`, criação de OrderTicket/PickupCode e OrderConfirmed ficam para a
+etapa de confirmação. Assim o pedido não anuncia confirmação antes de possuir os
+artefatos exigidos pelo fulfillment.
 
 ### PaymentRejected
 
-Se PENDING_PAYMENT: liberar reserva idempotente, marcar paymentStatus REJECTED, status CANCELLED, publicar OrderCancelled. Duplicata não libera duas vezes.
+Se PENDING_PAYMENT: liberar reserva idempotente, marcar paymentStatus REJECTED e
+status CANCELLED na mesma transação. Duplicata não libera duas vezes. A publicação
+de OrderCancelled para consumidores externos permanece na etapa de eventos Order.
 
 Uma tentativa individual rejeitada só produz `PaymentRejected` quando a política encerrar o Payment. Se retries comerciais forem permitidos, a Order permanece `PENDING_PAYMENT` e o storefront pode criar nova tentativa antes da expiração da reserva.
 
 ### Amount mismatch
 
 PaymentApproved com amount diferente do Order é falha de integridade `PAYMENT_AMOUNT_MISMATCH`; não confirma, mantém publicação incompleta/alerta e exige investigação.
+
+Os listeners `@ApplicationModuleListener` recebem os eventos após o commit de Payment.
+O Event Publication Registry JDBC persiste cada entrega com o evento de origem;
+falhas ficam incompletas para replay no reinício. Order bloqueia a linha antes de
+verificar status, ID de Payment e valor; o Catalog e a atualização de Order usam a
+mesma transação local. O `actorId` técnico de Catalog é um UUID estável do consumidor
+de eventos Order.
 
 ## 10. Fulfillment
 

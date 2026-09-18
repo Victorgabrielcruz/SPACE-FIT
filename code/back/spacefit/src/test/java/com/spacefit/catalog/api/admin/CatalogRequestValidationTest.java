@@ -41,6 +41,14 @@ class CatalogRequestValidationTest {
 				StockMovementType.ENTRY, 10, null, null, null)).isEmpty());
 	}
 
+	@Test
+	void rejectsNegativeInitialVariantQuantity() {
+		var request = new CreateVariantRequest("TOP-P-PRE", "Preto", "P", null,
+				BigDecimal.TEN, null, -1);
+
+		assertFields(request, "initialQuantity");
+	}
+
 	private void assertFields(Object request, String... expectedFields) {
 		Set<String> fields = validator.validate(request).stream()
 				.map(violation -> violation.getPropertyPath().toString()).collect(Collectors.toSet());

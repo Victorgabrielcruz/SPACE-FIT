@@ -46,7 +46,7 @@ Usar quando:
 - duplicidade pode ser tratada;
 - falha do consumer não pode bloquear o produtor.
 
-No fluxo implementado, SQS atende também a coordenação assíncrona entre Identity e Customer. A topologia alvo adiciona `payment-processing` para tirar a chamada ao Mercado Pago da request HTTP. Reporting e Notification permanecem consumidores previstos para os respectivos módulos.
+No fluxo implementado, SQS atende também a coordenação assíncrona entre Identity e Customer. O template de mensageria inclui `payment-processing` para tirar o processamento de Payment da request HTTP quando a stack for aplicada e sua URL configurada. Reporting e Notification permanecem consumidores previstos para os respectivos módulos.
 
 ### 2.4 SNS + SQS
 
@@ -93,14 +93,14 @@ Não criar uma queue por evento. Uma queue representa ownership/ritmo de um cons
 
 `{env}` é `dev`, `stg` ou `prod`. Nomes nunca misturam ambientes.
 
-### 3.2 Recurso de Payment a provisionar
+### 3.2 Recursos de Payment no template
 
 ```text
 {env}-spacefit-payment-processing-v1
 {env}-spacefit-payment-processing-dlq-v1
 ```
 
-Essa fila faz parte do Checkout Transparente. A tentativa e a Outbox são persistidas antes da publicação; o worker chama a Orders API usando `attemptId` como idempotency key. O template AWS deve provisioná-la antes de habilitar Mercado Pago no profile `aws`. FakePaymentProvider pode continuar usando o mesmo handler por transporte local.
+Essa fila faz parte do Checkout Transparente. A tentativa e a Outbox são persistidas antes da publicação; o worker chama a Orders API usando `attemptId` como idempotency key. `infra/aws/spacefit-messaging.yaml` define os recursos; aplique a stack e inclua o output `PaymentProcessingQueueUrl` em `SPACEFIT_MESSAGING_QUEUE_URLS` antes de ativar o processamento pelo profile `aws`. FakePaymentProvider pode continuar usando o mesmo handler por transporte local.
 
 ### 3.3 Standard versus FIFO
 
@@ -132,7 +132,7 @@ Visibility timeout deve ser maior que o percentil alto de processamento. O consu
 Classificação:
 
 - **transitório:** timeout PostgreSQL, conexão temporária; retry;
-- **provider ambíguo:** timeout/5xx do Mercado Pago; reconciliar pelo attemptId/externalOrderId antes de reenviar;
+- **provider ambíguo:** timeout/5xx do Mercado Pago; consultar a Orders API pelo `attemptId` ou `externalOrderId`; não reenviar POST automaticamente;
 - **concorrência:** retry com backoff se seguro;
 - **permanente:** schema version desconhecida, payload inválido, referência incompatível; não repetir indefinidamente;
 - **duplicata:** ACK como sucesso sem repetir efeito.
@@ -557,8 +557,8 @@ Edição e exclusão são exclusivas de CounterSale. `PUT /api/v1/admin/sales/{i
 | Falha | Estado esperado | Recuperação |
 |---|---|---|
 | Estoque insuficiente no checkout | transação revertida, sem Order/Payment | `409`, cliente ajusta carrinho |
-| Provider falha temporariamente | Payment PENDING, Attempt RETRYABLE_ERROR, reserva mantida | SQS retry/backoff e reconciliação antes de reenviar |
-| Mensagem Payment vai para DLQ | Payment PENDING, Order PENDING_PAYMENT | alerta e redrive; DLQ não equivale a recusa |
+| Provider falha temporariamente | Payment PENDING, Attempt RETRYABLE_ERROR, reserva mantida | worker consulta Orders API com lease/backoff; não reenvia POST automaticamente |
+| Mensagem Payment vai para DLQ | Payment PENDING, Order PENDING_PAYMENT | alarme, recuperação independente da SQS e redrive controlado; DLQ não equivale a recusa |
 | Webhook chega antes da resposta do worker | estado remoto reconciliado primeiro | lock/versão impedem regressão quando worker concluir |
 | Payment rejeita | Payment REJECTED, Order CANCELLED, reserva RELEASED | fluxo idempotente |
 | Payment aprovado, handler Order falha | Payment APPROVED, Order ainda pendente, reserva mantida | registry reenvia PaymentApproved |

@@ -280,9 +280,9 @@ Esse evento registra a criação do aggregate e não carrega instrução de paga
 
 | Item | Definição |
 |---|---|
-| Publisher | Payment, na mesma transação que cria/reutiliza PaymentAttempt QUEUED |
+| Publisher | Payment, na mesma transação que cria PaymentAttempt QUEUED; replay não grava outro evento |
 | Aggregate | PaymentAttempt |
-| Consumer | Payment worker |
+| Consumer | handler Payment local para Fake; worker Mercado Pago em task posterior |
 | Transporte | EXTERNAL via Outbox → SNS → SQS; transporte local equivalente no profile local |
 | Topic/queue | business topic → `{env}-spacefit-payment-processing-v1` |
 | Payload | `attemptId`, `paymentId`, `provider`, `method`, `requestedAt` |

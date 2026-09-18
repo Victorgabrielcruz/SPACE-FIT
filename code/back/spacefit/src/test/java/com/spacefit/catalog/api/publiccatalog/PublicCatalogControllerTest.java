@@ -10,6 +10,7 @@ import com.spacefit.catalog.api.common.CatalogExceptionHandler;
 import com.spacefit.catalog.application.CategoryApplicationService;
 import com.spacefit.catalog.application.ProductApplicationService;
 import com.spacefit.catalog.application.model.CategoryView;
+import com.spacefit.catalog.application.model.CatalogColorCount;
 import com.spacefit.catalog.application.model.ImageView;
 import com.spacefit.catalog.application.model.PageResult;
 import com.spacefit.catalog.application.model.ProductView;
@@ -23,6 +24,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -43,10 +45,25 @@ class PublicCatalogControllerTest {
 	private static final UUID INACTIVE_VARIANT_ID = UUID.fromString("dddddddd-dddd-dddd-dddd-dddddddddddd");
 
 	@Test
+	void publicDetailIncludesOnlyTheAvailableQuantityForEachVariant() throws Exception {
+		ProductApplicationService products = mock(ProductApplicationService.class);
+		when(products.getPublic(PRODUCT_ID)).thenReturn(product(true));
+		when(products.getPublicAvailableQuantities(PRODUCT_ID)).thenReturn(Map.of(ACTIVE_VARIANT_ID, 4L));
+
+		mvc(mock(CategoryApplicationService.class), products, mock(CatalogStorefrontApi.class))
+				.perform(get("/api/v1/products/{id}", PRODUCT_ID))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.variants.length()").value(1))
+				.andExpect(jsonPath("$.variants[0].availableQuantity").value(4))
+				.andExpect(jsonPath("$.variants[0].reservedQuantity").doesNotExist());
+	}
+
+	@Test
 	void publicProductNeverExposesCostInactiveVariantsOrInternalMetadata() throws Exception {
 		ProductApplicationService products = mock(ProductApplicationService.class);
 		CategoryApplicationService categories = mock(CategoryApplicationService.class);
-		when(products.search(any(), any())).thenReturn(new PageResult<>(List.of(product(true)), 0, 20, 1));
+		when(products.searchPublic(any(), any(), any(), any()))
+				.thenReturn(new PageResult<>(List.of(product(true)), 0, 20, 1));
 		MockMvc mvc = mvc(categories, products, mock(CatalogStorefrontApi.class));
 
 		mvc.perform(get("/api/v1/products"))
@@ -62,10 +79,30 @@ class PublicCatalogControllerTest {
 	}
 
 	@Test
+	void facetsReturnPublishedCategoriesAndColorsWithProductCounts() throws Exception {
+		ProductApplicationService products = mock(ProductApplicationService.class);
+		CategoryApplicationService categories = mock(CategoryApplicationService.class);
+		CategoryView category = new CategoryView(CATEGORY_ID, "Leggings", null, null, null, null,
+				0, "/categoria/leggings", 7, 5, true, true, NOW, NOW);
+		when(categories.list(true)).thenReturn(List.of(category));
+		when(products.getPublicColorFacets(List.of(CATEGORY_ID)))
+				.thenReturn(List.of(new CatalogColorCount("Preto", 4)));
+
+		mvc(categories, products, mock(CatalogStorefrontApi.class))
+				.perform(get("/api/v1/products/facets"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.categories[0].name").value("Leggings"))
+				.andExpect(jsonPath("$.categories[0].publicPath").value("/categoria/leggings"))
+				.andExpect(jsonPath("$.categories[0].productCount").value(5))
+				.andExpect(jsonPath("$.colors[0].value").value("Preto"))
+				.andExpect(jsonPath("$.colors[0].productCount").value(4));
+	}
+
+	@Test
 	void publicDetailReturnsNotFoundForInactiveResources() throws Exception {
 		ProductApplicationService products = mock(ProductApplicationService.class);
 		CategoryApplicationService categories = mock(CategoryApplicationService.class);
-		when(products.get(PRODUCT_ID)).thenReturn(product(false));
+		when(products.getPublic(PRODUCT_ID)).thenReturn(product(false));
 		when(categories.get(CATEGORY_ID)).thenReturn(
 				new CategoryView(CATEGORY_ID, "Hidden", null, null, false, false, NOW, NOW));
 		MockMvc mvc = mvc(categories, products, mock(CatalogStorefrontApi.class));

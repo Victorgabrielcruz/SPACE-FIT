@@ -197,7 +197,7 @@ REJECTED, CANCELLED e REFUNDED são terminais. Duplicata do mesmo resultado é n
 2. Amount/currency são imutáveis depois da criação.
 3. Somente provider ativo processa.
 4. Cliente não controla outcome.
-5. Apenas Payment PENDING aceita novas tentativas; apenas resultado remoto reconciliado encerra o Payment.
+5. Apenas Payment PENDING aceita novas tentativas; resultado remoto reconciliado, Fake síncrono ou cancelamento seguro podem encerrá-lo.
 6. Resultado repetido igual é idempotente; resultado diferente é conflito.
 7. Evento de resultado só existe depois da transição persistida.
 8. Tentativa APPROVED aprova o Payment; tentativa REJECTED não encerra automaticamente o Payment quando a política permitir novo meio/tentativa.
@@ -208,6 +208,8 @@ REJECTED, CANCELLED e REFUNDED são terminais. Duplicata do mesmo resultado é n
 - `(paymentId, clientRequestId)` identifica a solicitação do cliente. Repetir o mesmo ID e método devolve a tentativa existente, inclusive após resultado terminal, mesmo que o servidor tenha gerado outro `attemptId` provisório no replay; trocar o método gera conflito.
 - Uma nova solicitação exige `Payment` PENDING e nenhuma tentativa ativa (`QUEUED`, `PROCESSING`, `PENDING_PROVIDER` ou `RETRYABLE_ERROR`). `RETRYABLE_ERROR` volta a `QUEUED` com o **mesmo** `attemptId`, preservando a chave de idempotência do provider; não libera outra tentativa.
 - `REJECTED` e `CANCELLED` encerram apenas a tentativa. `REJECTED` comercial não rejeita automaticamente o `Payment`; uma nova tentativa pode usar outro método. `APPROVED` aprova o `Payment` e impede novas tentativas.
+- `Payment` terminal (`APPROVED`, `REJECTED` ou `CANCELLED`) nunca aceita novo `clientRequestId`. O mesmo ID ainda retorna a tentativa existente para replay de leitura, sem nova cobrança. A referência comercial mantém o mesmo Payment terminal; retry após `Payment` terminal exige uma nova referência comercial, decidida pelo módulo dono.
+- `cancelPending` encerra um Payment sem tentativa ativa ou cancela atomicamente uma tentativa `QUEUED` que nunca iniciou processamento. `PROCESSING`, `PENDING_PROVIDER`, `RETRYABLE_ERROR` e uma tentativa reenfileirada após erro técnico bloqueiam o cancelamento local até reconciliação segura; expiração de reserva ou DLQ não prova que o provider deixou de cobrar. `RETRYABLE_ERROR` só pode ser reenfileirado com o mesmo `attemptId`. Uma tentativa `REJECTED` já resolvida permite cancelar o Payment pendente.
 - O método é compatível com o provider selecionado pelo servidor: `FAKE` usa somente `FAKE`; Mercado Pago usa `CREDIT_CARD`, `DEBIT_CARD` ou `PIX`. CounterSale usa `FAKE` neste MVP. A ausência de configuração do Mercado Pago continua selecionando `FAKE` no servidor.
 - Resultado duplicado idêntico é no-op; resultado terminal divergente é conflito. IDs externos conhecidos não podem ser trocados numa tentativa. Somente códigos de falha allowlisted são mantidos; token de cartão e payload bruto não entram no domínio.
 - O agregado verifica ownership, IDs de tentativa e solicitação únicos, no máximo uma tentativa ativa e coerência de aprovação ao restaurar. A unicidade concorrente entre transações e entre pagamentos depende das constraints da migration futura.
@@ -230,7 +232,7 @@ Retorna resultado tipado. `PENDING` pode carregar instruções Pix allowlisted e
 - `spacefit.payment.fake.mode` (ou `SPACEFIT_PAYMENT_FAKE_MODE`) controla o resultado no servidor. O padrão é `ALWAYS_APPROVE`; os demais modos são `ALWAYS_REJECT`, `ALWAYS_RETRYABLE_ERROR` e `FAIL_ONCE_THEN_APPROVE`.
 - O contrato recebe uma chave idempotente: `attemptId` no processamento assíncrono ou `paymentId` no CounterSale síncrono. O `externalPaymentId` é `fake-` seguido dessa chave. Mesmo comando e chave retornam o mesmo resultado em um processo; a mesma chave com outro Payment, referência, valor, moeda ou método gera conflito.
 - `ALWAYS_REJECT` retorna `REJECTED` com `DECLINED`. Os modos de erro lançam exceção transitória, sem transformar falha técnica em recusa comercial. `FAIL_ONCE_THEN_APPROVE` conta a primeira chamada por chave na instância em memória, portanto reiniciar a aplicação reinicia essa simulação.
-- Não há chamada de rede, dado de cartão ou campo público para escolher aprovação/recusa. O consumer `payment-processing` e o fluxo síncrono de CounterSale ainda serão implementados em suas tasks.
+- Não há chamada de rede, dado de cartão ou campo público para escolher aprovação/recusa. O handler local `payment.attempt-requested` processa tentativas Fake; o adapter Mercado Pago e o transporte SQS continuam em suas tasks.
 
 Cliente não escolhe “aprovar” no request.
 
@@ -279,16 +281,20 @@ createPending(referenceType, referenceId, amount, correlationId)
 queueAttempt(paymentId, clientRequestId, method, providerInput, correlationId)
   -> PaymentAttemptAcceptedView
 
-createAndProcess(referenceType=COUNTER_SALE, referenceId, provider=FAKE, amount, correlationId)
-  -> PaymentResultView
+createAndProcessCounterSale(referenceId, amount, correlationId)
+  -> PaymentView (APPROVED, REJECTED ou PENDING para retry técnico)
 
-cancelPending(paymentId, referenceId)
+cancelPending(paymentId, referenceId, correlationId)
   -> PaymentView
 ```
 
 Repetição de create com mesma referência/amount retorna o Payment existente, inclusive se ele já estiver terminal, sem recriá-lo ou trocar seu provider. Valor diferente gera conflito; não altera amount silenciosamente. O provider é resolvido no servidor apenas para um Payment novo: CounterSale usa FAKE; checkout online usa FAKE até o adapter Mercado Pago e a validação da sua configuração estarem prontos. Quando essa integração estiver ativa, o resolver poderá selecionar Mercado Pago para novas referências sem alterar pagamentos antigos.
 
-`PaymentAttemptAcceptedView` contém `paymentId`, `attemptId`, `QUEUED` e `statusUrl`. Nunca contém Access Token nem dados brutos de cartão.
+`createAndProcessCounterSale` bloqueia a referência, cria um Payment FAKE quando necessário e chama o Fake de forma síncrona com `paymentId` como chave idempotente. Aprovação ou recusa terminal é persistida e publica o evento na mesma transação. Replay terminal retorna o Payment existente sem chamar o provider. Erro técnico transitório mantém PENDING para que a próxima chamada use o mesmo `paymentId`; Sales só deve concluir/baixar estoque quando a view vier APPROVED. A futura operação Sales envolve Payment e estoque na mesma transação para rollback conjunto.
+
+`queueAttempt` bloqueia o Payment da referência Order, cria uma tentativa `QUEUED` por `(paymentId, clientRequestId)` e grava `payment.attempt-requested v1` na Outbox na mesma transação. Para Mercado Pago, a instrução efêmera é cifrada antes da linha da Outbox; para Fake, não há instrução. O serviço apaga sua cópia em memória e a cópia do comando após a chamada; o módulo chamador deve apagar seu buffer original. Replay do mesmo ID/método retorna a tentativa existente sem nova mensagem, inclusive se o status mudou. ID repetido com outro método e uma segunda tentativa enquanto a primeira estiver ativa geram conflito. O evento usa `attemptId` como aggregateId e carrega apenas `attemptId`, `paymentId`, `provider`, `method` e `requestedAt`; nem token nem referência comercial entram no payload.
+
+`PaymentAttemptAcceptedView` contém `paymentId`, `attemptId`, método, status atual e `statusUrl` do Order. Nunca contém Access Token nem dados brutos de cartão. O endpoint REST de Order e o worker da fila permanecem em suas respectivas tasks.
 
 ### `PaymentQueryApi`
 
@@ -309,11 +315,11 @@ Pagamento é criado pelo checkout/venda, não por endpoint CUSTOMER genérico. O
 
 | Método/URL | Permission | Objetivo |
 |---|---|---|
-| `GET /api/v1/admin/payments` | PAYMENT_READ | listar por status/provider/reference/data |
+| `GET /api/v1/admin/payments` | PAYMENT_READ | listar por status/provider/referenceType/referenceId/createdFrom/createdTo, com page e size |
 | `GET /api/v1/admin/payments/{paymentId}` | PAYMENT_READ | detalhe operacional seguro |
-| `POST /api/v1/payments/webhooks/mercado-pago` | assinatura Mercado Pago | receber notificação `order` e reconciliar |
+| `POST /api/v1/payments/webhooks/mercado-pago` | assinatura Mercado Pago | validar notificação `order` e guardar ponteiro idempotente para reconciliação |
 
-O endpoint de webhook só é registrado quando a configuração Mercado Pago está completa e válida. Não há refund endpoint no MVP. `OrderResponse` expõe somente status, attemptId, método, instruções Pix necessárias e expiração.
+Sem `webhook-secret`, o endpoint responde `503` e não aceita notificações. Com o segredo configurado, requer `x-signature` HMAC-SHA256 e `x-request-id`, confere `data.id` e `type=order`, e persiste apenas request ID, order ID e timestamp da assinatura. Um worker reivindica registros da inbox com lease, consulta `GET /v1/orders/{id}` fora da transação, valida ID, `external_reference`, valor e país/moeda, e aplica a transição sob lock do Payment. `processed/accredited` aprova uma vez; `failed`/`expired` encerram a tentativa sem rejeitar automaticamente o Payment; `canceled` cancela a tentativa. Estados pendentes aguardam nova notificação e falhas de consulta recebem backoff. Estados fora do MVP, como refund e chargeback, não alteram Payment automaticamente. Não há refund endpoint no MVP. `OrderResponse` expõe somente status, attemptId, método, instruções Pix necessárias e expiração.
 
 ## 11. DTOs
 
@@ -324,7 +330,7 @@ O endpoint de webhook só é registrado quando a configuração Mercado Pago est
 
 ## 12. Repositories
 
-- `PaymentRepository`: by id/reference e lock pessimista da raiz para mutações do agregado; filtros/paginação administrativa serão adicionados com a API admin;
+- `PaymentRepository`: by id/reference e lock pessimista da raiz para mutações do agregado; a busca administrativa usa Criteria JPA com filtros opcionais e paginação ordenada por createdAt/id decrescentes;
 - `PaymentAttemptRepository`: by id/clientRequestId/externalOrderId, tentativa ativa e lock por id;
 - unique Payment por referência e unique `(payment_id, client_request_id)`; múltiplas tentativas são permitidas;
 - adapter JPA interno, com entidades separadas do domínio. A gravação do Payment e de suas tentativas ocorre na mesma transação pelo `PaymentRepository`; o repository de tentativa é apenas para consultas e locks.
@@ -342,19 +348,22 @@ O endpoint de webhook só é registrado quando a configuração Mercado Pago est
 - provider Fake é idempotente por paymentId;
 - update + evento resultado na mesma transação;
 - duplicata de provider/event não republica transição já aplicada;
+- o handler local valida `aggregateId`, provider e método contra o Payment persistido. Em transações curtas separadas, passa a tentativa para PROCESSING, chama Fake sem transação e grava o resultado. `PaymentApproved` só sai na primeira aprovação; recusa comercial encerra apenas a tentativa. Erro transitório grava `RETRYABLE_ERROR`, falha a entrega e permite redelivery com o mesmo `attemptId`; o ledger `(consumerName,eventId)` é gravado somente após sucesso. Mensagem Mercado Pago permanece em retry até seu adapter estar disponível;
 - timeout externo não vira REJECTED sem reconciliação;
 - falha transitória usa visibility/backoff e pode retornar a QUEUED; DLQ representa falha técnica, nunca rejeição comercial;
 - CounterSale processa Fake local dentro de transação curta; Mercado Pago é exclusivo do checkout online e assíncrono via SQS.
 
 ## 14. Eventos
 
-- `PaymentCreated v1`: fato interno da criação do aggregate;
+- `PaymentCreated v1`: publicado na transação de criação do aggregate; repetir a mesma referência não publica outro evento;
 - `payment.attempt-requested v1`: comando assíncrono externalizado via Outbox/SNS/SQS para o worker Payment;
-- `PaymentApproved v1`: Order reage quando referenceType ORDER;
-- `PaymentRejected v1`: Order reage;
+- `PaymentApproved v1`: publicado uma vez por transição terminal de aprovação, incluindo `externalPaymentId` quando há tentativa; Order reagirá quando `referenceType=ORDER`;
+- `PaymentRejected v1`: publicado uma vez por rejeição terminal do Payment, com `reasonCode` allowlisted; rejeitar apenas uma tentativa não emite este evento; Order reagirá;
+- `PaymentCancelled v1`: publicado uma vez por cancelamento terminal do Payment, com referência e correlação; Order poderá liberar a reserva quando consumir esse fato;
 - `PaymentRefunded v1`: contrato futuro.
 
 Payloads e retries em `architecture/EVENTS.md`. Eventos não carregam Order entity.
+Os quatro fatos são eventos internos com `eventId`, `correlationId`, tipo e versão 1 explícitos. O publisher exige transação ativa e entrega ao Spring antes do commit para registro por listeners transacionais. O listener de Order e a persistência do Event Publication Registry permanecem na task de integração correspondente.
 
 ## 15. Segurança
 
@@ -385,7 +394,9 @@ Payloads e retries em `architecture/EVENTS.md`. Eventos não carregam Order enti
 
 As migrations Flyway em `db/migration/payment` criam o schema `payment`, as tabelas `payment`, `payment_attempt` e `attempt_instruction`, constraints, checks, índices e colunas de versionamento. A referência de Order/CounterSale é um UUID externo sem FK entre módulos. A referência comercial é única, assim como `(payment_id, client_request_id)` e `external_order_id` quando presente. Um índice parcial permite somente uma tentativa ativa por Payment, inclusive sob concorrência.
 
-`attempt_instruction` guarda apenas ciphertext de curta duração, nonce AES-GCM de 12 bytes, identificador não secreto da chave e expiração. O worker deverá apagar a linha após consumo ou vencimento; a migration não faz criptografia nem limpeza por conta própria. O adapter JPA e sua validação Hibernate pertencem à implementação de persistência posterior.
+`attempt_instruction` guarda apenas ciphertext de curta duração, nonce AES-GCM de 12 bytes, identificador não secreto da chave e expiração. O `AttemptInstructionStore` grava instruções somente para tentativas QUEUED de Payments Mercado Pago pendentes, no mesmo commit da tentativa já persistida, com no máximo 4096 bytes e 15 minutos de validade. O adapter JDBC usa AES-256-GCM com nonce aleatório e `attemptId` como dado autenticado; repetição com os mesmos bytes mantém a expiração original, enquanto bytes diferentes geram conflito. `read` nunca devolve dados vencidos e os apaga; uma limpeza agendada remove os demais vencidos a cada minuto. Após uso pelo futuro worker, ele deve chamar `delete`, sem colocar plaintext em eventos, SQS, Payment ou PaymentAttempt.
+
+A chave é fornecida somente em runtime por `spacefit.payment.instruction.key-id` (identificador público) e `spacefit.payment.instruction.key-base64` (32 bytes em Base64, por exemplo via variáveis de ambiente `SPACEFIT_PAYMENT_INSTRUCTION_KEY_ID` e `SPACEFIT_PAYMENT_INSTRUCTION_KEY_BASE64`). Ausência de ambas mantém o Fake operacional, mas a gravação da instrução falha de forma explícita. Configuração parcial ou inválida falha na inicialização. A troca da chave ativa exige aguardar a expiração e limpeza das instruções antigas; suporte simultâneo a múltiplas chaves fica para a integração operacional.
 
 Testes:
 
@@ -410,12 +421,14 @@ spacefit.payment.mercado-pago.access-token=${MERCADO_PAGO_ACCESS_TOKEN:}
 spacefit.payment.mercado-pago.public-key=${MERCADO_PAGO_PUBLIC_KEY:}
 spacefit.payment.mercado-pago.webhook-secret=${MERCADO_PAGO_WEBHOOK_SECRET:}
 spacefit.payment.mercado-pago.notification-url=${MERCADO_PAGO_NOTIFICATION_URL:}
-spacefit.payment.processing.queue-url=${SPACEFIT_PAYMENT_PROCESSING_QUEUE_URL:}
+spacefit.messaging.aws.queue-urls=${SPACEFIT_MESSAGING_QUEUE_URLS:}
 ```
+
+No profile AWS, `SPACEFIT_MESSAGING_QUEUE_URLS` inclui o output `PaymentProcessingQueueUrl` da stack de mensageria; o poller existente consome essa lista.
 
 O backend expõe ao storefront somente disponibilidade do Mercado Pago e a Public Key, que é pública. Access Token e webhook secret nunca integram a configuração pública.
 
-Sem configuração completa, nenhuma credencial é exigida para operar com FAKE; o checkout não oferece métodos Mercado Pago nem registra o webhook ativo. O provider é resolvido no servidor, nunca pelo request do cliente. Quando todos os dados exigidos estiverem presentes e válidos, o checkout online usa Mercado Pago automaticamente. Configuração parcial mantém FAKE e informa quais campos faltam sem revelar valores; valores fornecidos mas inválidos não ativam a integração. O passo a passo operacional está em `docs/back/payment/MERCADO_PAGO_SETUP.md`.
+Sem configuração completa, nenhuma credencial é exigida para operar com FAKE; o checkout não oferece métodos Mercado Pago. O webhook só aceita notificações com segredo configurado e assinatura válida. O provider é resolvido no servidor, nunca pelo request do cliente. Quando todos os dados exigidos estiverem presentes e válidos, o checkout online usa Mercado Pago automaticamente. Configuração parcial mantém FAKE e informa quais campos faltam sem revelar valores; valores fornecidos mas inválidos não ativam a integração. O passo a passo operacional está em `docs/back/payment/MERCADO_PAGO_SETUP.md`.
 
 ## 19. Decisões/evoluções
 

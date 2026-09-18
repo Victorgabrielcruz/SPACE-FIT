@@ -150,20 +150,72 @@ class PaymentAttemptTest {
 	}
 
 	@Test
-	void preservesKnownProviderIdsAndBlocksClosingPaymentWithActiveAttempt() {
+	void preservesKnownProviderIdsAndBlocksClosingPaymentAfterProcessingStarts() {
 		Payment payment = payment(PaymentProviderType.MERCADO_PAGO);
 		UUID attemptId = UUID.randomUUID();
 		payment.queueAttempt(attemptId, UUID.randomUUID(), PaymentMethod.PIX, NOW);
 		assertThrows(PaymentTransitionException.class,
-				() -> payment.cancelPending(NOW.plusSeconds(1)));
-		assertThrows(PaymentTransitionException.class,
 				() -> payment.reject(PaymentFailureCode.EXPIRED, NOW.plusSeconds(1)));
 		payment.startAttemptProcessing(attemptId, NOW.plusSeconds(1));
+		assertThrows(PaymentTransitionException.class,
+				() -> payment.cancelPending(NOW.plusSeconds(2)));
 		payment.markAttemptPendingProvider(attemptId, "order-original", null, null, NOW.plusSeconds(2));
 		assertThrows(PaymentTransitionException.class, () -> payment.approveAttempt(attemptId,
 				"order-different", "payment-1", NOW.plusSeconds(3)));
 		assertEquals(PaymentStatus.PENDING, payment.status());
 		assertEquals(PaymentAttemptStatus.PENDING_PROVIDER, payment.attempts().getFirst().status());
+	}
+
+	@Test
+	void cancelsQueuedAttemptWithPaymentButNeverCancelsAmbiguousTechnicalError() {
+		Payment queued = payment(PaymentProviderType.MERCADO_PAGO);
+		UUID requestId = UUID.randomUUID();
+		UUID attemptId = UUID.randomUUID();
+		queued.queueAttempt(attemptId, requestId, PaymentMethod.PIX, NOW);
+		assertTrue(queued.cancelPending(NOW.plusSeconds(1)));
+		assertEquals(PaymentAttemptStatus.CANCELLED, queued.attempts().getFirst().status());
+		assertFalse(queued.cancelPending(NOW.plusSeconds(2)));
+		assertSame(queued.attempts().getFirst(), queued.queueAttempt(UUID.randomUUID(), requestId,
+				PaymentMethod.PIX, NOW.plusSeconds(2)));
+		assertThrows(PaymentTransitionException.class, () -> queued.queueAttempt(UUID.randomUUID(),
+				UUID.randomUUID(), PaymentMethod.PIX, NOW.plusSeconds(2)));
+
+		Payment uncertain = payment(PaymentProviderType.MERCADO_PAGO);
+		UUID uncertainAttemptId = UUID.randomUUID();
+		uncertain.queueAttempt(uncertainAttemptId, UUID.randomUUID(), PaymentMethod.PIX, NOW);
+		uncertain.startAttemptProcessing(uncertainAttemptId, NOW.plusSeconds(1));
+		uncertain.markAttemptRetryableError(uncertainAttemptId, NOW.plusSeconds(2));
+		assertThrows(PaymentTransitionException.class,
+				() -> uncertain.cancelAttempt(uncertainAttemptId, NOW.plusSeconds(3)));
+		assertThrows(PaymentTransitionException.class,
+				() -> uncertain.cancelPending(NOW.plusSeconds(3)));
+		assertEquals(PaymentStatus.PENDING, uncertain.status());
+		assertEquals(PaymentAttemptStatus.RETRYABLE_ERROR, uncertain.attempts().getFirst().status());
+		uncertain.requeueAttempt(uncertainAttemptId, NOW.plusSeconds(4));
+		assertEquals(PaymentAttemptStatus.QUEUED, uncertain.attempts().getFirst().status());
+		assertThrows(PaymentTransitionException.class,
+				() -> uncertain.cancelAttempt(uncertainAttemptId, NOW.plusSeconds(5)));
+		assertThrows(PaymentTransitionException.class,
+				() -> uncertain.cancelPending(NOW.plusSeconds(5)));
+	}
+
+	@Test
+	void terminalPaymentNeverReopensButRejectedAttemptCanBeRetried() {
+		Payment payment = payment(PaymentProviderType.MERCADO_PAGO);
+		UUID firstId = UUID.randomUUID();
+		UUID firstRequestId = UUID.randomUUID();
+		payment.queueAttempt(firstId, firstRequestId, PaymentMethod.CREDIT_CARD, NOW);
+		payment.startAttemptProcessing(firstId, NOW.plusSeconds(1));
+		payment.rejectAttempt(firstId, PaymentFailureCode.DECLINED, null, null, NOW.plusSeconds(2));
+		assertEquals(PaymentAttemptStatus.QUEUED, payment.queueAttempt(UUID.randomUUID(),
+				UUID.randomUUID(), PaymentMethod.DEBIT_CARD, NOW.plusSeconds(3)).status());
+		UUID secondId = payment.attempts().getLast().id();
+		payment.cancelAttempt(secondId, NOW.plusSeconds(4));
+		payment.reject(PaymentFailureCode.EXPIRED, NOW.plusSeconds(5));
+		assertSame(payment.attempts().getFirst(), payment.queueAttempt(UUID.randomUUID(),
+				firstRequestId, PaymentMethod.CREDIT_CARD, NOW.plusSeconds(6)));
+		assertThrows(PaymentTransitionException.class, () -> payment.queueAttempt(UUID.randomUUID(),
+				UUID.randomUUID(), PaymentMethod.PIX, NOW.plusSeconds(6)));
 	}
 
 	private static Payment payment(PaymentProviderType provider) {

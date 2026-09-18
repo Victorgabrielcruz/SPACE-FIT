@@ -46,15 +46,43 @@ class PaymentDatabaseMigrationTest {
 	}
 
 	@Test
-	void createsPaymentOwnedSchemaAndThreeTables() {
-		assertEquals(2, jdbc.queryForObject("""
+	void createsPaymentOwnedSchemaAndWebhookInbox() {
+		assertEquals(6, jdbc.queryForObject("""
 				select count(*) from public.flyway_schema_history
 				where success = true and description like 'payment %'
 				""", Integer.class));
-		assertEquals(3, jdbc.queryForObject("""
+		assertEquals(5, jdbc.queryForObject("""
 				select count(*) from information_schema.tables
-				where table_schema = 'payment' and table_name in ('payment', 'payment_attempt', 'attempt_instruction')
+				where table_schema = 'payment' and table_name in
+					('payment', 'payment_attempt', 'attempt_instruction', 'pix_instruction', 'order_webhook_inbox')
 				""", Integer.class));
+	}
+
+	@Test
+	void deduplicatesWebhookRequestsWithoutStoringProviderPayload() {
+		JdbcOrderWebhookInbox inbox = new JdbcOrderWebhookInbox(jdbc);
+		inbox.receive("request-1", "ORD123", "1742505638683");
+		inbox.receive("request-1", "ORD123", "1742505638683");
+		assertEquals(1, jdbc.queryForObject("""
+				select count(*) from payment.order_webhook_inbox where request_id = 'request-1'
+				""", Integer.class));
+		var claimed = inbox.claim(10);
+		assertEquals(1, claimed.size());
+		assertEquals("ORD123", claimed.getFirst().externalOrderId());
+		assertEquals(1, claimed.getFirst().attempts());
+		assertEquals(0, inbox.claim(10).size());
+		inbox.retry(claimed.getFirst(), 60);
+		assertEquals(0, inbox.claim(10).size());
+		jdbc.update("update payment.order_webhook_inbox set next_attempt_at = now() where request_id = 'request-1'");
+		var retried = inbox.claim(10);
+		assertEquals(2, retried.getFirst().attempts());
+		inbox.complete(claimed.getFirst());
+		assertEquals(1, jdbc.queryForObject("""
+				select count(*) from payment.order_webhook_inbox
+				where request_id = 'request-1' and processed_at is null
+				""", Integer.class));
+		inbox.complete(retried.getFirst());
+		assertEquals(0, inbox.claim(10).size());
 	}
 
 	@Test

@@ -7,7 +7,7 @@ Base técnica do frontend da SPACE FIT. Este workspace contém somente configura
 - `apps/storefront`: aplicação pública, porta local `5173`.
 - `apps/admin`: aplicação administrativa, porta local `5174`.
 
-As duas aplicações montam um componente raiz que retorna `null`. Elas não possuem telas, estilos, rotas, placeholders nem requisições automáticas.
+A storefront oferece `/sacola` e `/pedidos/{orderId}` para checkout e acompanhamento.
 
 ## Pacotes
 
@@ -30,6 +30,8 @@ VITE_MERCADO_PAGO_PUBLIC_KEY=
 O navegador utiliza `/api/v1` por padrão. Durante o desenvolvimento, os dois servidores Vite encaminham `/api` ao backend configurado.
 
 `VITE_MERCADO_PAGO_PUBLIC_KEY` é uma credencial pública usada apenas pelo `MercadoPago.js` no storefront. Access Token e webhook secret nunca podem usar prefixo `VITE_` ou entrar no bundle.
+O Card Payment Brick é carregado somente para Orders com provider `MERCADO_PAGO`; a chave
+pública sozinha não ativa esse provider no backend.
 
 ## HTTP, sessão e CSRF
 

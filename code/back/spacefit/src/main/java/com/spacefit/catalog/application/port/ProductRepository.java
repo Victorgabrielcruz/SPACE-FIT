@@ -5,6 +5,7 @@ import com.spacefit.catalog.application.model.PageResult;
 import com.spacefit.catalog.application.model.ProductSearchCriteria;
 import com.spacefit.catalog.application.model.CatalogSummaryView;
 import com.spacefit.catalog.application.model.CategoryProductCount;
+import com.spacefit.catalog.application.model.CatalogColorCount;
 import com.spacefit.catalog.domain.product.Product;
 
 import java.util.Collection;
@@ -100,6 +101,14 @@ public interface ProductRepository {
 	 * @return mapa de identificador de categoria para sua respectiva contagem de produtos
 	 */
 	Map<UUID, CategoryProductCount> countByCategoryIds(Collection<UUID> categoryIds);
+
+	/**
+	 * Agrega as cores disponíveis em produtos e variantes ativos das categorias informadas.
+	 *
+	 * @param categoryIds categorias públicas consideradas na consulta
+	 * @return cores disponíveis com a quantidade de produtos distintos
+	 */
+	List<CatalogColorCount> countActiveColorsByCategoryIds(Collection<UUID> categoryIds);
 
 	/**
 	 * Verifica se já existe uma variante cadastrada com o SKU normalizado informado, excluindo

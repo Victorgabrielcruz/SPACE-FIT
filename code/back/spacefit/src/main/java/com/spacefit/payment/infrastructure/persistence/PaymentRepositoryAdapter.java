@@ -1,11 +1,18 @@
 package com.spacefit.payment.infrastructure.persistence;
 
 import com.spacefit.payment.PaymentReferenceType;
+import com.spacefit.payment.PaymentView;
+import com.spacefit.payment.application.PaymentAdminFilter;
+import com.spacefit.payment.application.PaymentAdminPage;
+import com.spacefit.payment.application.port.PaymentAdminReadRepository;
 import com.spacefit.payment.application.port.PaymentRepository;
 import com.spacefit.payment.domain.payment.Payment;
 import com.spacefit.payment.domain.payment.PaymentAttempt;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Propagation;
@@ -21,7 +28,7 @@ import java.util.UUID;
 
 /** JPA adapter. The Payment row is the serialization point for all attempt writes. */
 @Repository
-class PaymentRepositoryAdapter implements PaymentRepository {
+class PaymentRepositoryAdapter implements PaymentRepository, PaymentAdminReadRepository {
 	private final SpringDataPaymentRepository payments;
 	private final SpringDataPaymentAttemptRepository attempts;
 	private final EntityManager entityManager;
@@ -43,6 +50,54 @@ class PaymentRepositoryAdapter implements PaymentRepository {
 	@Transactional(readOnly = true)
 	public Optional<Payment> findByReference(PaymentReferenceType type, UUID referenceId) {
 		return payments.findByReferenceTypeAndReferenceId(type, referenceId).map(this::withAttempts);
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public PaymentAdminPage search(PaymentAdminFilter filter, int page, int size) {
+		CriteriaBuilder builder = entityManager.getCriteriaBuilder();
+		var query = builder.createQuery(PaymentEntity.class);
+		Root<PaymentEntity> root = query.from(PaymentEntity.class);
+		query.where(predicates(builder, root, filter));
+		query.orderBy(builder.desc(root.get("createdAt")), builder.desc(root.get("id")));
+		List<PaymentView> content = entityManager.createQuery(query)
+				.setFirstResult(Math.multiplyExact(page, size)).setMaxResults(size)
+				.getResultList().stream().map(PaymentRepositoryAdapter::view).toList();
+
+		var countQuery = builder.createQuery(Long.class);
+		Root<PaymentEntity> countRoot = countQuery.from(PaymentEntity.class);
+		countQuery.select(builder.count(countRoot));
+		countQuery.where(predicates(builder, countRoot, filter));
+		long total = entityManager.createQuery(countQuery).getSingleResult();
+		int totalPages = Math.toIntExact(total / size + (total % size == 0 ? 0 : 1));
+		return new PaymentAdminPage(content, page, size, total, totalPages);
+	}
+
+	private static Predicate[] predicates(CriteriaBuilder builder, Root<PaymentEntity> root,
+			PaymentAdminFilter filter) {
+		List<Predicate> conditions = new ArrayList<>();
+		if (filter.status() != null) conditions.add(builder.equal(root.get("status"), filter.status()));
+		if (filter.provider() != null) conditions.add(builder.equal(root.get("provider"), filter.provider()));
+		if (filter.referenceType() != null) {
+			conditions.add(builder.equal(root.get("referenceType"), filter.referenceType()));
+		}
+		if (filter.referenceId() != null) {
+			conditions.add(builder.equal(root.get("referenceId"), filter.referenceId()));
+		}
+		if (filter.createdFrom() != null) {
+			conditions.add(builder.greaterThanOrEqualTo(root.get("createdAt"), filter.createdFrom()));
+		}
+		if (filter.createdTo() != null) {
+			conditions.add(builder.lessThanOrEqualTo(root.get("createdAt"), filter.createdTo()));
+		}
+		return conditions.toArray(Predicate[]::new);
+	}
+
+	private static PaymentView view(PaymentEntity entity) {
+		return new PaymentView(entity.id(), entity.referenceType(), entity.referenceId(),
+				entity.provider(), entity.status(), entity.amount(), entity.currency(),
+				entity.failureCode() == null ? null : entity.failureCode().name(),
+				entity.createdAt(), entity.updatedAt(), entity.version());
 	}
 
 	@Override

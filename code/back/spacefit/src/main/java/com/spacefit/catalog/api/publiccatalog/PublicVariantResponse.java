@@ -19,7 +19,7 @@ import java.util.UUID;
  * @param price preço efetivo da variante, resolvido a partir do preço próprio ou do produto
  */
 public record PublicVariantResponse(UUID id, String sku, String color, String size,
-		String barcode, BigDecimal price) {
+		String barcode, BigDecimal price, long availableQuantity) {
 
 	/**
 	 * Converte a visão de variante da camada de aplicação para o formato de
@@ -32,7 +32,7 @@ public record PublicVariantResponse(UUID id, String sku, String color, String si
 	 */
 	static PublicVariantResponse from(VariantView view, BigDecimal productPrice) {
 		return new PublicVariantResponse(view.id(), view.sku(), view.color(), view.size(),
-				view.barcode(), view.price() == null ? productPrice : view.price());
+				view.barcode(), view.price() == null ? productPrice : view.price(), 0);
 	}
 
 	/**
@@ -44,6 +44,12 @@ public record PublicVariantResponse(UUID id, String sku, String color, String si
 	 */
 	static PublicVariantResponse from(StorefrontVariantView view) {
 		return new PublicVariantResponse(view.id(), view.sku(), view.color(), view.size(),
-				view.barcode(), view.price());
+				view.barcode(), view.price(), 0);
+	}
+
+	/** Converte uma variante do detalhe público incluindo somente o saldo vendável. */
+	static PublicVariantResponse from(VariantView view, BigDecimal productPrice, long availableQuantity) {
+		return new PublicVariantResponse(view.id(), view.sku(), view.color(), view.size(), view.barcode(),
+				view.price() == null ? productPrice : view.price(), Math.max(0, availableQuantity));
 	}
 }

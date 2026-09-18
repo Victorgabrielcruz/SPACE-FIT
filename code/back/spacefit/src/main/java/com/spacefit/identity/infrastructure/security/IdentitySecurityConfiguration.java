@@ -72,7 +72,8 @@ public class IdentitySecurityConfiguration {
 				.cors(cors -> cors.configurationSource(identityCorsConfigurationSource))
 				.csrf(csrf -> csrf
 						.csrfTokenRepository(csrfRepository)
-						.csrfTokenRequestHandler(csrfHandler))
+						.csrfTokenRequestHandler(csrfHandler)
+						.ignoringRequestMatchers("/api/v1/payments/webhooks/mercado-pago"))
 				// Defense-in-depth HTTP response headers: the API never renders HTML itself,
 				// but these headers protect the browser context of the front-end apps that
 				// consume it (clickjacking, MIME-sniffing, referrer leakage and, in case a
@@ -100,16 +101,24 @@ public class IdentitySecurityConfiguration {
 						.accessDeniedHandler(accessDeniedHandler))
 				.authorizeHttpRequests(authorize -> authorize
 						.requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/auth/session").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/auth/registrations/*").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/v1/newsletter/subscriptions").permitAll()
+						.requestMatchers(HttpMethod.POST, "/api/v1/payments/webhooks/mercado-pago").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/catalog/**", "/api/v1/categories/**",
 								"/api/v1/products/**", "/api/v1/storefront/home",
 								"/api/v1/storefront-content/media/*/content").permitAll()
-						.requestMatchers("/api/v1/auth/session", "/api/v1/auth/logout").authenticated()
+						.requestMatchers("/api/v1/auth/logout").authenticated()
 						.requestMatchers("/api/v1/customers/**").authenticated()
 						.requestMatchers("/api/v1/cart/**", "/api/v1/cart")
 								.hasAuthority("CART_MANAGE_OWN")
+						.requestMatchers(HttpMethod.POST, "/api/v1/checkout")
+								.hasAuthority("ORDER_CREATE")
+						.requestMatchers(HttpMethod.POST, "/api/v1/orders/*/payment-attempts")
+								.hasAuthority("ORDER_CREATE")
+						.requestMatchers(HttpMethod.GET, "/api/v1/orders/*")
+								.hasAuthority("ORDER_READ_OWN")
 						.requestMatchers("/api/v1/admin/audit-logs/**").hasAuthority("AUDIT_READ")
 						.requestMatchers("/api/v1/admin/users/**", "/api/v1/admin/roles/**")
 								.hasAuthority("USER_MANAGE")

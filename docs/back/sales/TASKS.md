@@ -86,7 +86,7 @@
 ## 10. Integration
 
 - [ ] Consumir CatalogSalesApi sem repository.
-- [ ] Consumir PaymentApi sem provider direto.
+- [x] Consumir PaymentApi sem provider direto na criação interna de CounterSale (Fake síncrono).
 - [ ] Garantir que Reporting só consuma evento.
 - [ ] Garantir que Notification receba SaleCompleted pela fila própria.
 - [ ] Verificar rollback cross-module no banco único.

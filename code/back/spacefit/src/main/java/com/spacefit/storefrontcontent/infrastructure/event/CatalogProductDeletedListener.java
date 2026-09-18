@@ -6,7 +6,7 @@ import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
 /** Reage ao evento correspondente e mantém as referências ou o cache da vitrine consistentes. */
-public final class CatalogProductDeletedListener {
+public class CatalogProductDeletedListener {
 	private final StorefrontProductRemovalService removals;
 
 	/** Inicializa o adapter com as dependências técnicas necessárias. */

@@ -82,7 +82,11 @@ public class CatalogModuleApi implements CatalogQueryApi, CatalogInventoryApi, C
 	 */
 	@Override
 	public CatalogProductSnapshot getProduct(UUID productId) {
-		return product(queries.getProduct(productId));
+		try {
+			return product(queries.getProduct(productId));
+		} catch (CatalogResourceNotFoundException exception) {
+			throw new CatalogItemNotFoundException(exception.getMessage());
+		}
 	}
 
 	/**

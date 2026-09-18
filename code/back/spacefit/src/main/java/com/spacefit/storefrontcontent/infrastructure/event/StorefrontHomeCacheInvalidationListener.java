@@ -8,7 +8,7 @@ import org.springframework.transaction.event.TransactionalEventListener;
 import java.util.Objects;
 
 /** Reage ao evento correspondente e mantém as referências ou o cache da vitrine consistentes. */
-public final class StorefrontHomeCacheInvalidationListener {
+public class StorefrontHomeCacheInvalidationListener {
 
 	private final StorefrontHomeCache cache;
 

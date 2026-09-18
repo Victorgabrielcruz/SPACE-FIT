@@ -27,6 +27,7 @@ export type PermissionCode =
   | 'ADDRESS_MANAGE_OWN'
   | 'CUSTOMER_READ_ALL'
   | 'CART_MANAGE_OWN'
+  | 'FAVORITE_MANAGE_OWN'
   | 'ORDER_CREATE'
   | 'ORDER_READ_OWN'
   | 'ORDER_READ_ALL'

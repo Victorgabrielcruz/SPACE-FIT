@@ -28,7 +28,7 @@ export class HttpClient {
   constructor(options: HttpClientOptions = {}) {
     this.baseUrl = options.baseUrl ?? '/api/v1';
     this.defaultTimeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-    this.fetchFn = options.fetchFn ?? fetch;
+    this.fetchFn = options.fetchFn ?? ((input, init) => fetch(input, init));
   }
 
   setCsrfProvider(provider: CsrfTokenProvider): void {

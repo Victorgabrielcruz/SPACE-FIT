@@ -157,6 +157,12 @@ public final class Payment {
 		return changeAttempt(attemptId, attempt -> attempt.cancel(now));
 	}
 
+	public PaymentAttempt cancelAttemptAtProvider(UUID attemptId, String externalOrderId,
+			String externalPaymentId, Instant now) {
+		return changeAttempt(attemptId,
+				attempt -> attempt.cancelAtProvider(externalOrderId, externalPaymentId, now));
+	}
+
 	private PaymentAttempt changeAttempt(UUID attemptId, UnaryOperator<PaymentAttempt> change) {
 		PaymentAttempt current = findAttempt(attemptId);
 		PaymentAttempt changed = change.apply(current);
@@ -252,14 +258,22 @@ public final class Payment {
 		return true;
 	}
 
-	/** Cancellation is allowed only before a terminal result. */
+	/** A queued request can be stopped locally; a request that may have reached a provider must be reconciled first. */
 	public boolean cancelPending(Instant now) {
 		if (status == PaymentStatus.CANCELLED) {
 			return false;
 		}
 		requirePending("cancelled");
-		requireNoActiveAttempts();
+		if (attempts.stream().anyMatch(a -> a.status().isActive() && !a.canCancelLocally())) {
+			throw new PaymentTransitionException("An attempt that may have reached the provider must be reconciled before cancellation");
+		}
 		transitionAt(now);
+		for (int index = 0; index < attempts.size(); index++) {
+			PaymentAttempt attempt = attempts.get(index);
+			if (attempt.status() == PaymentAttemptStatus.QUEUED) {
+				attempts.set(index, attempt.cancel(now));
+			}
+		}
 		status = PaymentStatus.CANCELLED;
 		return true;
 	}

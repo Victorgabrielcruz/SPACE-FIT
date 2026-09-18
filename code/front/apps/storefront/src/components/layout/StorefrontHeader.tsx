@@ -2,6 +2,7 @@ import type { StorefrontFeaturedCategoryResponse } from '@space-fit/contracts';
 import { type FormEvent, useRef, useState } from 'react';
 import logo from '../../assets/images/ouse-flow-logo.png';
 import { Icon } from '../Icon';
+import { CommerceHeaderActions } from './CommerceHeaderActions';
 
 type StorefrontHeaderProps = {
   categories?: StorefrontFeaturedCategoryResponse[];
@@ -20,7 +21,20 @@ export function StorefrontHeader({ categories = [] }: StorefrontHeaderProps) {
 
   return (
     <>
-      <div className="sf-announcement">Enviamos para todo o Brasil</div>
+      <div className="sf-announcement">
+        <span className="sf-visually-hidden">Enviamos para todo o Brasil</span>
+        <div className="sf-announcement-track" aria-hidden="true">
+          {[0, 1].map((group) => (
+            <div className="sf-announcement-group" key={group}>
+              {Array.from({ length: 4 }, (_, index) => (
+                <span key={index}>
+                  Enviamos para todo o Brasil <b>✦</b>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
       <header className="sf-header">
         <nav className="sf-navigation" aria-label="Navegação principal">
           <div className="sf-nav-links">
@@ -63,22 +77,7 @@ export function StorefrontHeader({ categories = [] }: StorefrontHeaderProps) {
             >
               <Icon>{searchOpen ? 'close' : 'search'}</Icon>
             </button>
-            <a
-              className="sf-icon-button"
-              href="/favoritos"
-              aria-label="Favoritos"
-              title="Meus favoritos"
-            >
-              <Icon>favorite</Icon>
-            </a>
-            <a
-              className="sf-icon-button"
-              href="/sacola"
-              aria-label="Sacola de compras"
-              title="Minha sacola"
-            >
-              <Icon>shopping_bag</Icon>
-            </a>
+            <CommerceHeaderActions />
             <a
               className="sf-icon-button sf-account-action"
               href="/minha-conta"

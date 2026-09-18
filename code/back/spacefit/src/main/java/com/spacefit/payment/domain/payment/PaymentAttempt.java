@@ -76,8 +76,16 @@ public final class PaymentAttempt {
 		if (status == PaymentAttemptStatus.PENDING_PROVIDER) {
 			return sameResult(orderId, paymentId, null, expiresAt);
 		}
-		requireStatus(PaymentAttemptStatus.PROCESSING, "marked pending at provider");
+		if (status != PaymentAttemptStatus.PROCESSING && status != PaymentAttemptStatus.RETRYABLE_ERROR) {
+			throw new PaymentTransitionException("Attempt in state " + status + " cannot be marked pending at provider");
+		}
 		return next(PaymentAttemptStatus.PENDING_PROVIDER, orderId, paymentId, null, expiresAt, now);
+	}
+
+	public PaymentAttempt cancelAtProvider(String orderId, String paymentId, Instant now) {
+		if (status == PaymentAttemptStatus.CANCELLED) return sameResult(orderId, paymentId, null, null);
+		requireResultState("cancelled at provider");
+		return next(PaymentAttemptStatus.CANCELLED, orderId, paymentId, null, null, now);
 	}
 
 	public PaymentAttempt approve(String orderId, String paymentId, Instant now) {
@@ -106,10 +114,15 @@ public final class PaymentAttempt {
 
 	public PaymentAttempt cancel(Instant now) {
 		if (status == PaymentAttemptStatus.CANCELLED) return this;
-		if (status != PaymentAttemptStatus.QUEUED && status != PaymentAttemptStatus.RETRYABLE_ERROR) {
+		if (!canCancelLocally()) {
 			throw new PaymentTransitionException("Attempt in state " + status + " cannot be cancelled locally");
 		}
 		return next(PaymentAttemptStatus.CANCELLED, externalOrderId, externalPaymentId, null, null, now);
+	}
+
+	/** A requeued technical retry is QUEUED again but may already have reached the provider. */
+	public boolean canCancelLocally() {
+		return status == PaymentAttemptStatus.QUEUED && version == 0;
 	}
 
 	private void requireResultState(String action) {
