@@ -1,0 +1,37 @@
+# Mapa da documentação de suporte
+
+`support/` preserva material útil que não representa, por si só, o estado oficial atual do projeto. A fonte canônica deve ser procurada primeiro em [`docs/`](../docs/README.md).
+
+## Classificações aplicadas
+
+| Local | Classificação | Uso permitido |
+|---|---|---|
+| `assessments/audit/` | ASSESSMENT / HISTORICAL | Relatórios das fases concluídas e suas conclusões no momento da execução. |
+| `assessments/product/` | ASSESSMENT / LEGACY | Inventários pontuais de produto preservados para comparação histórica. |
+| `drafts/` | DRAFT / NOT IMPLEMENTED | Propostas que não comprovam comportamento existente nem decisão aceita. |
+| `evidence/` | EVIDENCE / HISTORICAL ou GENERATED | Resultados datados, artefatos de validação e índices gerados. |
+| `legacy-docs/` | LEGACY, OBSOLETE, SUPERSEDED ou CONFLICTING | Documentos substituídos ou incompatíveis com a baseline atual. |
+| `references/` | SUPPORT / REFERENCE / NEEDS REVIEW | Material explicativo ou operacional útil, mas não canônico. |
+
+## Inventário resumido
+
+- `assessments/audit/phase-7-consolidation-report.md`: avaliação histórica da Phase 7;
+- `assessments/audit/phase-8-documentation-organization-report.md`: relatório desta organização;
+- `assessments/audit/phase-9-missing-documentation-report.md`: avaliação do fechamento das lacunas documentais comprovadas;
+- `assessments/product/ouse-flow-functional-inventory-2026-09-12.docx`: inventário funcional anterior à baseline atual;
+- `drafts/backend/modules/`: propostas de Notification e Reporting não encontradas na implementação;
+- `drafts/infrastructure/local-development.md`: desenho de Docker cujos arquivos-alvo não existem integralmente;
+- `evidence/testing/payment-validation-2026-09-13.md`: evidência de execução datada;
+- `evidence/generated/legacy-doc-stat-index.json`: índice gerado e obsoleto, removido da árvore canônica;
+- `legacy-docs/backend/modules/`: desenhos anteriores e conflitantes de Identity e Order;
+- `legacy-docs/frontend/payment-checkout.md`: contrato anterior do checkout, conflitante com a baseline atual;
+- `legacy-docs/implementation-plans/`: checklists anteriores, que não constituem o backlog canônico das futuras Phases 12–18;
+- `references/backend/modules/`: documentação técnica explicativa mantida como suporte; o estado canônico dos módulos está em `docs/03-architecture/module-status.md`;
+- `references/design-tools/stitch/`: prompts e instruções de ferramenta de design.
+
+## Regras de uso
+
+- Não converter um item de suporte em decisão aceita.
+- Não usar checkbox antigo como estado oficial de execução.
+- Não usar proposta não implementada como contrato atual.
+- Quando houver conflito, consultar `docs/09-management/conflicts.md` e as fontes canônicas relacionadas.
