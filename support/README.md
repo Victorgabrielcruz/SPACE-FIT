@@ -18,6 +18,10 @@
 - `assessments/audit/phase-7-consolidation-report.md`: avaliação histórica da Phase 7;
 - `assessments/audit/phase-8-documentation-organization-report.md`: relatório desta organização;
 - `assessments/audit/phase-9-missing-documentation-report.md`: avaliação do fechamento das lacunas documentais comprovadas;
+- `assessments/audit/phase-10-cross-validation-report.md`: cross-validation entre baseline, implementação, dados, configuração, infraestrutura, testes e segurança;
+- `assessments/audit/phase-11-final-audit-report.md`: encerramento da auditoria e baseline oficial para planejamento;
+- `assessments/audit/phase-12-implementation-epics-report.md`: registro histórico da decomposição em Implementation Epics;
+- `assessments/audit/phase-13-task-breakdown-report.md`: fechamento histórico da decomposição dos 15 Epics em 74 especificações canônicas de Tasks;
 - `assessments/product/ouse-flow-functional-inventory-2026-09-12.docx`: inventário funcional anterior à baseline atual;
 - `drafts/backend/modules/`: propostas de Notification e Reporting não encontradas na implementação;
 - `drafts/infrastructure/local-development.md`: desenho de Docker cujos arquivos-alvo não existem integralmente;

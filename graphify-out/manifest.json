@@ -7230,10 +7230,10 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1789963033.5206668,
-    "seen": 1789987542.769651,
-    "ast_hash": "3d82c093b93e149d1401a62067ad2cf9",
-    "semantic_hash": "3d82c093b93e149d1401a62067ad2cf9"
+    "mtime": 1790008864.5448794,
+    "seen": 1790008932.5910685,
+    "ast_hash": "9450fbf8e073c0d3182645d550cc729d",
+    "semantic_hash": ""
   },
   "graphify-out/memory/query_20260915_041057_25a7011e_why_does_storefront_login_show_you_do_not_have_per.md": {
     "mtime": 1789445457.3751383,
@@ -7260,10 +7260,10 @@
     "semantic_hash": ""
   },
   "support/README.md": {
-    "mtime": 1789963896.090249,
-    "seen": 1789987542.769652,
-    "ast_hash": "5e31345f56810210f5a9c9ab419e4d0f",
-    "semantic_hash": "5e31345f56810210f5a9c9ab419e4d0f"
+    "mtime": 1790008865.9552388,
+    "seen": 1790008932.59437,
+    "ast_hash": "9a1f5a5c3c343bb5598335273054130c",
+    "semantic_hash": ""
   },
   "support/assessments/audit/phase-7-consolidation-report.md": {
     "mtime": 1789959939.7332165,
@@ -7689,6 +7689,576 @@
     "mtime": 1789987628.1327302,
     "seen": 1789992335.6729212,
     "ast_hash": "44992cf75887aed79abbf789212f8f8b",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epic-roadmap.md": {
+    "mtime": 1790008867.3125668,
+    "seen": 1790008932.5904775,
+    "ast_hash": "1cf02fd807d8b4cbaa3d5830917fc60d",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-CANCELLATION/overview.md": {
+    "mtime": 1790006989.6211874,
+    "seen": 1790008932.590481,
+    "ast_hash": "7cedeee40da7ca428d4a5ef1f096e771",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-COMPLETION/overview.md": {
+    "mtime": 1790006990.8980312,
+    "seen": 1790008932.5904903,
+    "ast_hash": "ba011344486c2ad4e181b5e7b9dc1168",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-EXCHANGE/overview.md": {
+    "mtime": 1790006992.112966,
+    "seen": 1790008932.5904965,
+    "ast_hash": "381394e2e1743fed4b52a830ad0af0fa",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/overview.md": {
+    "mtime": 1790006993.402284,
+    "seen": 1790008932.590504,
+    "ast_hash": "891404e6e7b10fc6768ce98444d51234",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/overview.md": {
+    "mtime": 1790006994.6039102,
+    "seen": 1790008932.5905135,
+    "ast_hash": "548eb5f086f0aad66929590330c9f42c",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/overview.md": {
+    "mtime": 1790006995.859468,
+    "seen": 1790008932.5905228,
+    "ast_hash": "650a2c56242d9966fd0525ac65907a99",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-NOTIFICATION/overview.md": {
+    "mtime": 1790006997.118325,
+    "seen": 1790008932.5905306,
+    "ast_hash": "0ceb683e928560c4e115e28a3f825b1c",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/overview.md": {
+    "mtime": 1790006998.4059048,
+    "seen": 1790008932.5905392,
+    "ast_hash": "0874cc53de9415a5483b81d63f923e49",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/overview.md": {
+    "mtime": 1790006999.6037607,
+    "seen": 1790008932.5905466,
+    "ast_hash": "9a15f091582edfe601eab1395b851b83",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/overview.md": {
+    "mtime": 1790007000.8632195,
+    "seen": 1790008932.5905535,
+    "ast_hash": "1d1aa8ccc34b88f72d24964dc21196c3",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/overview.md": {
+    "mtime": 1790007002.1694872,
+    "seen": 1790008932.5905619,
+    "ast_hash": "667bcae007b15d389270242a3bfb113c",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-REFUND/overview.md": {
+    "mtime": 1790007003.4810865,
+    "seen": 1790008932.5905678,
+    "ast_hash": "3762b5619e080f6469c26be26e283902",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-RETURN/overview.md": {
+    "mtime": 1790007004.7465086,
+    "seen": 1790008932.590577,
+    "ast_hash": "c14bb655a6f6d0a06577e2841d19d1e6",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/overview.md": {
+    "mtime": 1790007006.0627995,
+    "seen": 1790008932.5905838,
+    "ast_hash": "254811db025a60c5d2c73b462f70a7a7",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/overview.md": {
+    "mtime": 1790007007.2535882,
+    "seen": 1790008932.590625,
+    "ast_hash": "eab8d753444ab1c06188240fe827b5fc",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-10-cross-validation-report.md": {
+    "mtime": 1789994642.1205897,
+    "seen": 1789999685.9609478,
+    "ast_hash": "e67157e3f82f3c55f0f3cb2f80283776",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-11-final-audit-report.md": {
+    "mtime": 1789997836.0274453,
+    "seen": 1789999685.960949,
+    "ast_hash": "881127a46a55629693f7a1fe5a8e519c",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-12-implementation-epics-report.md": {
+    "mtime": 1789999737.8763268,
+    "seen": 1790008932.59469,
+    "ast_hash": "99521f5b637fe5d88e0cbe9c28619005",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md": {
+    "mtime": 1790006660.5728295,
+    "seen": 1790008932.590484,
+    "ast_hash": "6c5127e1fbfdbda38d2ab23605c1e244",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md": {
+    "mtime": 1790006661.8410628,
+    "seen": 1790008932.5904858,
+    "ast_hash": "70bf0ef4815d84531c199ebf343a8f14",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md": {
+    "mtime": 1790006663.1306605,
+    "seen": 1790008932.590487,
+    "ast_hash": "1b535505e8d204f4c3ce8af564786e98",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md": {
+    "mtime": 1790006664.5075748,
+    "seen": 1790008932.5904887,
+    "ast_hash": "f0c203c47022db5af4ad2439b79209ea",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-001-resolve-completion-checklists.md": {
+    "mtime": 1790006679.6331968,
+    "seen": 1790008932.590492,
+    "ast_hash": "58a450e133a7cfb61d4411c795b836ee",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-002-persist-causal-completion-view.md": {
+    "mtime": 1790006680.9019945,
+    "seen": 1790008932.5904937,
+    "ast_hash": "40dc8d11afaa7bbcd66e3b2ed37fc4ef",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-003-enforce-idempotent-completion.md": {
+    "mtime": 1790006682.2057703,
+    "seen": 1790008932.5904949,
+    "ast_hash": "1d6f675c55572c94f94635f00ecce1ba",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-001-persist-authorized-exchange.md": {
+    "mtime": 1790006673.8540037,
+    "seen": 1790008932.5904977,
+    "ast_hash": "b392f7a8da62cfd6ba6aec06b14a392d",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-002-reserve-replacement-stock.md": {
+    "mtime": 1790006675.1098843,
+    "seen": 1790008932.5904996,
+    "ast_hash": "ad3d2cfe56b7184ac3f97c5b01d8b6f9",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-003-fulfill-exchange-exactly-once.md": {
+    "mtime": 1790006676.3084102,
+    "seen": 1790008932.590501,
+    "ast_hash": "020bef5ed04925d620bbef8828025d36",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-004-publish-exchange-outcomes.md": {
+    "mtime": 1790006677.5203948,
+    "seen": 1790008932.5905027,
+    "ast_hash": "b13053e2e30b03e6dae4b096d6a6ac9a",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md": {
+    "mtime": 1790002089.8872352,
+    "seen": 1790008932.5905054,
+    "ast_hash": "eae5780a4b8a7b617414895821b95ef7",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md": {
+    "mtime": 1790002091.2256403,
+    "seen": 1790008932.5905075,
+    "ast_hash": "a188dc3b535e075c6fcf2c60b917e1a7",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md": {
+    "mtime": 1790002092.4629238,
+    "seen": 1790008932.590509,
+    "ast_hash": "285439053cd7dc327996a60adbdb3a59",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md": {
+    "mtime": 1790002093.7516344,
+    "seen": 1790008932.5905106,
+    "ast_hash": "00790cbc4b1e5de9135a7d31de9a5c34",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md": {
+    "mtime": 1790002095.166808,
+    "seen": 1790008932.5905116,
+    "ast_hash": "d2a92c321cb71beab6526ece22437b2f",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md": {
+    "mtime": 1790006893.0203643,
+    "seen": 1790008932.5905156,
+    "ast_hash": "93bd5bb5bacd45e37251e683b8f38e03",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md": {
+    "mtime": 1790006894.27469,
+    "seen": 1790008932.5905175,
+    "ast_hash": "dbc6a81f9dc25c644a192d770bced671",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit.md": {
+    "mtime": 1790006895.545879,
+    "seen": 1790008932.5905185,
+    "ast_hash": "3cc834818d5a37bfaa0258f49ebb601d",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md": {
+    "mtime": 1790006896.7417974,
+    "seen": 1790008932.5905197,
+    "ast_hash": "b2fb647f7b79aed5366e1cd347073070",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment.md": {
+    "mtime": 1790006898.0137973,
+    "seen": 1790008932.590521,
+    "ast_hash": "318836a65e8bcafc91415fc7d4e7afa7",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md": {
+    "mtime": 1790002470.4128544,
+    "seen": 1790008932.5905244,
+    "ast_hash": "f05f8e20b7892d9cc83a052abd77c2ea",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md": {
+    "mtime": 1790002471.6468494,
+    "seen": 1790008932.5905254,
+    "ast_hash": "121b1a4022af9831290ef7d6a9e72e49",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md": {
+    "mtime": 1790002472.8379161,
+    "seen": 1790008932.5905268,
+    "ast_hash": "5f24f8832371bb458047f7c995b2f8c0",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md": {
+    "mtime": 1790009132.5474467,
+    "seen": 1790009175.3008466,
+    "ast_hash": "2f51392d8c5525efe98001e6f0aa0c85",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md": {
+    "mtime": 1790002475.3172257,
+    "seen": 1790008932.590529,
+    "ast_hash": "531cf4bf5af42058ec97ec3187df32d3",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md": {
+    "mtime": 1790002477.5554206,
+    "seen": 1790008932.5905316,
+    "ast_hash": "ebd68e70c93cd7e324caa51b9ac7c3e8",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-002-process-post-sale-notifications.md": {
+    "mtime": 1790002478.9308164,
+    "seen": 1790008932.590533,
+    "ast_hash": "3393657aed3a8486e815b26e00b0ad3c",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-003-integrate-recovery-email-provider.md": {
+    "mtime": 1790002480.161055,
+    "seen": 1790008932.5905347,
+    "ast_hash": "e1c470563b352f9392896e4749dc6c3f",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-004-expose-authorized-operational-contact.md": {
+    "mtime": 1790002481.3304229,
+    "seen": 1790008932.5905364,
+    "ast_hash": "ea759b72980b1f41bc2d4b009b3aff43",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-005-validate-notification-reliability.md": {
+    "mtime": 1790002482.5179052,
+    "seen": 1790008932.5905378,
+    "ast_hash": "d85e80d023e3889bdb2a1eb00edaf1a3",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-001-define-operational-signals-and-ownership.md": {
+    "mtime": 1790006900.2140336,
+    "seen": 1790008932.5905406,
+    "ast_hash": "025d3c9d75c9f32376fa377f798ff255",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-002-implement-actionable-observability.md": {
+    "mtime": 1790006901.585431,
+    "seen": 1790008932.5905414,
+    "ast_hash": "1b7000c884b5afe8b5eda8eef6ca6281",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives.md": {
+    "mtime": 1790006902.9710834,
+    "seen": 1790008932.5905423,
+    "ast_hash": "53b5230b391233f20d575621dcc0a884",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation.md": {
+    "mtime": 1790006904.2086644,
+    "seen": 1790008932.590544,
+    "ast_hash": "953c37fc67b4b83df676cfe6b7f7152a",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents.md": {
+    "mtime": 1790006905.5467951,
+    "seen": 1790008932.590545,
+    "ast_hash": "6db90c7d8bd7044e547706d98c11510e",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md": {
+    "mtime": 1790002195.9480908,
+    "seen": 1790008932.5905478,
+    "ast_hash": "4eb31963ef0e7eb462479f26dc5f814c",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md": {
+    "mtime": 1790002197.2000232,
+    "seen": 1790008932.5905488,
+    "ast_hash": "7bf6c25064111e676ed22e3087e70edd",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md": {
+    "mtime": 1790002198.414881,
+    "seen": 1790008932.5905497,
+    "ast_hash": "d9b8d68efe86549033fb1538e037e79f",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md": {
+    "mtime": 1790002199.6840496,
+    "seen": 1790008932.590551,
+    "ast_hash": "126acf6e79d5bbd40b2aa0e782c72d3c",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md": {
+    "mtime": 1790002200.9207633,
+    "seen": 1790008932.5905519,
+    "ast_hash": "12b87d13722b0cdad0a138a5c8bad379",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions.md": {
+    "mtime": 1790002187.2950659,
+    "seen": 1790008932.590555,
+    "ast_hash": "80c3114c239df18a84c840dd73995cd4",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle.md": {
+    "mtime": 1790002188.5898747,
+    "seen": 1790008932.5905554,
+    "ast_hash": "9147c5900d39106cd8b4dbd0ddf33f09",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request.md": {
+    "mtime": 1790002189.916128,
+    "seen": 1790008932.5905566,
+    "ast_hash": "b474bd6bbaf7743f63f5bd05519906ce",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md": {
+    "mtime": 1790002191.1693366,
+    "seen": 1790008932.5905583,
+    "ast_hash": "e79cfc5156d6eb0690e26c752703729e",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md": {
+    "mtime": 1790002192.4318008,
+    "seen": 1790008932.5905595,
+    "ast_hash": "67baf9c28d066600ea06573e956f5c36",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md": {
+    "mtime": 1790002193.7063334,
+    "seen": 1790008932.5905604,
+    "ast_hash": "90d4d2f860738e40434a6b190c4d15fe",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md": {
+    "mtime": 1790002083.7749531,
+    "seen": 1790008932.590563,
+    "ast_hash": "56da2f945479d6d06cf5316879455d8d",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md": {
+    "mtime": 1790002085.2212884,
+    "seen": 1790008932.590564,
+    "ast_hash": "defbe3138cdc0291dabfea4eaf0597da",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md": {
+    "mtime": 1790002086.4879775,
+    "seen": 1790008932.5905654,
+    "ast_hash": "67be3c13c7be8d5fdda4d94690475cd6",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md": {
+    "mtime": 1790002087.7169144,
+    "seen": 1790008932.5905664,
+    "ast_hash": "b24d59a3f43639200bb4e7c80cd63a14",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-001-validate-mercado-pago-refund-contract.md": {
+    "mtime": 1790002490.4018817,
+    "seen": 1790008932.590569,
+    "ast_hash": "9b62618d138137d71847efae412b517a",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-002-resolve-refund-model-decisions.md": {
+    "mtime": 1790002491.61013,
+    "seen": 1790008932.5905697,
+    "ast_hash": "fc07ec043dae042b7f3568b1b01f5a4e",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-003-persist-refund-ledger.md": {
+    "mtime": 1790002492.8694634,
+    "seen": 1790008932.5905712,
+    "ast_hash": "e2590d20b715846dad159ffb4702b878",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-004-create-authorized-refund-obligation.md": {
+    "mtime": 1790002494.074662,
+    "seen": 1790008932.5905726,
+    "ast_hash": "cbe560fa7ae0c2c8a05ec0ff99d86b94",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-005-execute-refund-provider-attempts.md": {
+    "mtime": 1790002495.414749,
+    "seen": 1790008932.5905735,
+    "ast_hash": "66a581d3d56c1a7215a6fb911394409b",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-006-reconcile-refund-webhooks-and-recovery.md": {
+    "mtime": 1790002496.6397612,
+    "seen": 1790008932.5905747,
+    "ast_hash": "2cef2de6725bdeb75ebc578a9f20f766",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-007-align-refund-projections-and-legacy-status.md": {
+    "mtime": 1790002497.9204729,
+    "seen": 1790008932.5905757,
+    "ast_hash": "50215b70318ef925dbe72c023900777d",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-001-resolve-return-state-contract.md": {
+    "mtime": 1790006666.6784766,
+    "seen": 1790008932.5905778,
+    "ast_hash": "20b7ecd821bd0526ee85481b9430d21d",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-002-persist-return-items-and-quantities.md": {
+    "mtime": 1790006667.9397354,
+    "seen": 1790008932.590579,
+    "ast_hash": "76eb5c162c9b7abf9b628c1602ba69f6",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-003-expose-customer-return-request.md": {
+    "mtime": 1790006669.1814961,
+    "seen": 1790008932.59058,
+    "ast_hash": "6fa808090f100cdd2708241e70278a32",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md": {
+    "mtime": 1790006670.4537635,
+    "seen": 1790008932.590581,
+    "ast_hash": "df3f0a0d736b987b2a1abe1c15ad5b44",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md": {
+    "mtime": 1790006671.7420483,
+    "seen": 1790008932.5905824,
+    "ast_hash": "f6d191aed3a66b8ef05f83495479e8da",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md": {
+    "mtime": 1790006883.3520212,
+    "seen": 1790008932.5905845,
+    "ast_hash": "ec614f6e88dd31969361aca435c078ff",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls.md": {
+    "mtime": 1790006884.6202626,
+    "seen": 1790008932.5905862,
+    "ast_hash": "a819f3398fd9cc0296bbd907cc6108a9",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-003-validate-authorization-boundaries.md": {
+    "mtime": 1790006885.8979168,
+    "seen": 1790008932.5906184,
+    "ast_hash": "c51e2576da594bd32d8bac06a78f9689",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-004-validate-financial-authority-and-replay.md": {
+    "mtime": 1790006887.1540523,
+    "seen": 1790008932.5906196,
+    "ast_hash": "670c0d5e598eb9d6d3ea5c8a0077d273",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-005-validate-webhook-trust-boundary.md": {
+    "mtime": 1790006888.5034254,
+    "seen": 1790008932.5906205,
+    "ast_hash": "0098fe358dae4ff20ee59c4b0dbc5757",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-006-validate-concurrency-fault-reconciliation.md": {
+    "mtime": 1790006889.7208202,
+    "seen": 1790008932.590622,
+    "ast_hash": "c32d40ec6b5fd18e7bd02b8c9374b29e",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-007-assess-security-release-evidence.md": {
+    "mtime": 1790006890.9245396,
+    "seen": 1790008932.5906239,
+    "ast_hash": "b49b22ac862cbf10e1b068f8bc4d88e1",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md": {
+    "mtime": 1790002484.5149732,
+    "seen": 1790008932.5906262,
+    "ast_hash": "b834cb448b04c6482e0e30c411adf9f7",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md": {
+    "mtime": 1790002485.9006941,
+    "seen": 1790008932.5906274,
+    "ast_hash": "f3a03dd8d6f0301ebc05a0826755b590",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md": {
+    "mtime": 1790002487.1122293,
+    "seen": 1790008932.5906284,
+    "ast_hash": "c9bf952edad22670bc89e5e58946f51a",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md": {
+    "mtime": 1790002488.3388875,
+    "seen": 1790008932.5906296,
+    "ast_hash": "340998e0849f91ecbf99948056ee88a6",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/task-index.md": {
+    "mtime": 1790007067.9646862,
+    "seen": 1790008932.5906303,
+    "ast_hash": "11165027d66df76901a5b45a79ec5128",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-13-task-breakdown-report.md": {
+    "mtime": 1790009133.8508208,
+    "seen": 1790009175.311238,
+    "ast_hash": "f9b51aa20bf96cfc2c8fd7146e8c1d3e",
     "semantic_hash": ""
   }
 }

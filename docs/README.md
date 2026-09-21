@@ -68,6 +68,14 @@ Os documentos arquiteturais anteriores foram mantidos como canônicos apenas no 
 - [Riscos](09-management/risks.md)
 - [Dívida técnica](09-management/technical-debt.md)
 
+## Planejamento de implementação
+
+- [Roadmap de Implementation Epics](09-management/implementation/epic-roadmap.md)
+- [Índice global de Tasks](09-management/implementation/task-index.md)
+- [Epics e especificações canônicas de Tasks](09-management/implementation/epics/)
+
+As Phases 12 e 13 estão `COMPLETE` como planejamento local: os 15 Epics estão no roadmap e as 74 especificações canônicas de Tasks estão indexadas pelo `task-index.md`. O roadmap e as Tasks referenciam requisitos, ADRs, pendências, conflitos, riscos e gates canônicos sem substituí-los. GitHub Issues futuros representam execução e devem apontar para os arquivos locais, sem duplicar ou substituir silenciosamente seu escopo.
+
 O relatório da Phase 7 é histórico e está preservado em [`support/assessments/audit/`](../support/assessments/audit/phase-7-consolidation-report.md). O relatório da Phase 8 fica no mesmo conjunto de avaliações.
 
 ## Cliente e experiência
@@ -78,4 +86,4 @@ O relatório da Phase 7 é histórico e está preservado em [`support/assessment
 
 ## Relatórios de auditoria
 
-Os relatórios das Phases 7–9 são avaliações históricas preservadas em [`support/assessments/audit/`](../support/assessments/audit/). Eles explicam a consolidação, a organização e o fechamento das lacunas documentais, mas não substituem as fontes canônicas acima.
+Os relatórios das Phases 7–13 são avaliações históricas preservadas em [`support/assessments/audit/`](../support/assessments/audit/), incluindo os fechamentos da [Phase 12](../support/assessments/audit/phase-12-implementation-epics-report.md) e da [Phase 13](../support/assessments/audit/phase-13-task-breakdown-report.md). Eles explicam a consolidação, a auditoria e o planejamento, mas não substituem as fontes canônicas acima.
