@@ -76,6 +76,8 @@ Os documentos arquiteturais anteriores foram mantidos como canônicos apenas no 
 
 As Phases 12 e 13 estão `COMPLETE` como planejamento local: os 15 Epics estão no roadmap e as 74 especificações canônicas de Tasks estão indexadas pelo `task-index.md`. O roadmap e as Tasks referenciam requisitos, ADRs, pendências, conflitos, riscos e gates canônicos sem substituí-los. GitHub Issues futuros representam execução e devem apontar para os arquivos locais, sem duplicar ou substituir silenciosamente seu escopo.
 
+A Phase 14 também está `COMPLETE`: o [GitHub Project Spacefit — Implementation Control](https://github.com/users/Victorgabrielcruz/projects/5) projeta os 15 Epics e as 74 Tasks como camada de controle de execução. Os arquivos Markdown locais continuam canônicos; Issues, campos, views, labels e relações remotas não substituem escopo, dependências, acceptance criteria, Definition of Done ou evidências exigidas. O [relatório da Phase 14](../support/assessments/audit/phase-14-github-project-setup-report.md) registra a publicação e a validação remota. A próxima fase permitida é a Phase 15 — Sprint Planning, ainda não executada.
+
 O relatório da Phase 7 é histórico e está preservado em [`support/assessments/audit/`](../support/assessments/audit/phase-7-consolidation-report.md). O relatório da Phase 8 fica no mesmo conjunto de avaliações.
 
 ## Cliente e experiência
@@ -86,4 +88,4 @@ O relatório da Phase 7 é histórico e está preservado em [`support/assessment
 
 ## Relatórios de auditoria
 
-Os relatórios das Phases 7–13 são avaliações históricas preservadas em [`support/assessments/audit/`](../support/assessments/audit/), incluindo os fechamentos da [Phase 12](../support/assessments/audit/phase-12-implementation-epics-report.md) e da [Phase 13](../support/assessments/audit/phase-13-task-breakdown-report.md). Eles explicam a consolidação, a auditoria e o planejamento, mas não substituem as fontes canônicas acima.
+Os relatórios das Phases 7–14 são avaliações e registros históricos preservados em [`support/assessments/audit/`](../support/assessments/audit/), incluindo os fechamentos da [Phase 12](../support/assessments/audit/phase-12-implementation-epics-report.md), [Phase 13](../support/assessments/audit/phase-13-task-breakdown-report.md) e [Phase 14](../support/assessments/audit/phase-14-github-project-setup-report.md). Eles explicam a consolidação, a auditoria, o planejamento e sua projeção operacional, mas não substituem as fontes canônicas acima.

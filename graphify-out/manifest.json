@@ -7230,9 +7230,9 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1790008864.5448794,
-    "seen": 1790008932.5910685,
-    "ast_hash": "9450fbf8e073c0d3182645d550cc729d",
+    "mtime": 1790070703.4801676,
+    "seen": 1790070770.8720953,
+    "ast_hash": "24d1110930f0aedee608ede99885aeed",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20260915_041057_25a7011e_why_does_storefront_login_show_you_do_not_have_per.md": {
@@ -7260,9 +7260,9 @@
     "semantic_hash": ""
   },
   "support/README.md": {
-    "mtime": 1790008865.9552388,
-    "seen": 1790008932.59437,
-    "ast_hash": "9a1f5a5c3c343bb5598335273054130c",
+    "mtime": 1790070704.8546479,
+    "seen": 1790070770.8759456,
+    "ast_hash": "ac2c6c43c0400045bbb7963ae2b3d418",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-7-consolidation-report.md": {
@@ -8259,6 +8259,30 @@
     "mtime": 1790009133.8508208,
     "seen": 1790009175.311238,
     "ast_hash": "f9b51aa20bf96cfc2c8fd7146e8c1d3e",
+    "semantic_hash": ""
+  },
+  "support/evidence/generated/phase-14-github-publication.ps1": {
+    "mtime": 1790045185.5749009,
+    "seen": 1790070770.8563576,
+    "ast_hash": "823c885ffcd4310ff87ce51795d6e7a0",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-14-github-issue-manifest.md": {
+    "mtime": 1790070668.858164,
+    "seen": 1790070770.8764467,
+    "ast_hash": "d919ef8735440412be3b33229c13d579",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-14-github-project-setup-preparation.md": {
+    "mtime": 1790070667.5935512,
+    "seen": 1790070770.8764489,
+    "ast_hash": "7b5ad448dcc3e731366d8c1abdb19400",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-14-github-project-setup-report.md": {
+    "mtime": 1790070972.9426146,
+    "seen": 1790071006.0879216,
+    "ast_hash": "5c55a904982bb3a95340c28ac4f88aa1",
     "semantic_hash": ""
   }
 }
