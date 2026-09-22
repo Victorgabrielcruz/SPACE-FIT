@@ -73,10 +73,13 @@ Os documentos arquiteturais anteriores foram mantidos como canônicos apenas no 
 - [Roadmap de Implementation Epics](09-management/implementation/epic-roadmap.md)
 - [Índice global de Tasks](09-management/implementation/task-index.md)
 - [Epics e especificações canônicas de Tasks](09-management/implementation/epics/)
+- [Sprint 01 — Quality Gate e fundações imediatas de segurança](09-management/sprints/sprint-01.md)
 
 As Phases 12 e 13 estão `COMPLETE` como planejamento local: os 15 Epics estão no roadmap e as 74 especificações canônicas de Tasks estão indexadas pelo `task-index.md`. O roadmap e as Tasks referenciam requisitos, ADRs, pendências, conflitos, riscos e gates canônicos sem substituí-los. GitHub Issues futuros representam execução e devem apontar para os arquivos locais, sem duplicar ou substituir silenciosamente seu escopo.
 
-A Phase 14 também está `COMPLETE`: o [GitHub Project Spacefit — Implementation Control](https://github.com/users/Victorgabrielcruz/projects/5) projeta os 15 Epics e as 74 Tasks como camada de controle de execução. Os arquivos Markdown locais continuam canônicos; Issues, campos, views, labels e relações remotas não substituem escopo, dependências, acceptance criteria, Definition of Done ou evidências exigidas. O [relatório da Phase 14](../support/assessments/audit/phase-14-github-project-setup-report.md) registra a publicação e a validação remota. A próxima fase permitida é a Phase 15 — Sprint Planning, ainda não executada.
+A Phase 14 também está `COMPLETE`: o [GitHub Project Spacefit — Implementation Control](https://github.com/users/Victorgabrielcruz/projects/5) projeta os 15 Epics e as 74 Tasks como camada de controle de execução. Os arquivos Markdown locais continuam canônicos; Issues, campos, views, labels e relações remotas não substituem escopo, dependências, acceptance criteria, Definition of Done ou evidências exigidas. O [relatório da Phase 14](../support/assessments/audit/phase-14-github-project-setup-report.md) registra a publicação e a validação remota.
+
+A Phase 15 está `COMPLETE`: o [Sprint Plan 01](09-management/sprints/sprint-01.md) contém cinco Tasks comprometidas, uma candidata condicional e preserva 68 Tasks adiadas. O [relatório da Phase 15](../support/assessments/audit/phase-15-sprint-planning-report.md) registra método, seleção, dependências e publicação. A [view Sprint 1 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/11) projeta exatamente as cinco Tasks comprometidas; a Phase 16 não está autorizada.
 
 O relatório da Phase 7 é histórico e está preservado em [`support/assessments/audit/`](../support/assessments/audit/phase-7-consolidation-report.md). O relatório da Phase 8 fica no mesmo conjunto de avaliações.
 
@@ -88,4 +91,4 @@ O relatório da Phase 7 é histórico e está preservado em [`support/assessment
 
 ## Relatórios de auditoria
 
-Os relatórios das Phases 7–14 são avaliações e registros históricos preservados em [`support/assessments/audit/`](../support/assessments/audit/), incluindo os fechamentos da [Phase 12](../support/assessments/audit/phase-12-implementation-epics-report.md), [Phase 13](../support/assessments/audit/phase-13-task-breakdown-report.md) e [Phase 14](../support/assessments/audit/phase-14-github-project-setup-report.md). Eles explicam a consolidação, a auditoria, o planejamento e sua projeção operacional, mas não substituem as fontes canônicas acima.
+Os relatórios das Phases 7–15 são avaliações e registros históricos preservados em [`support/assessments/audit/`](../support/assessments/audit/), incluindo os fechamentos da [Phase 12](../support/assessments/audit/phase-12-implementation-epics-report.md), [Phase 13](../support/assessments/audit/phase-13-task-breakdown-report.md), [Phase 14](../support/assessments/audit/phase-14-github-project-setup-report.md) e a preparação local da [Phase 15](../support/assessments/audit/phase-15-sprint-planning-report.md). Eles explicam a consolidação, a auditoria, o planejamento e sua projeção operacional, mas não substituem as fontes canônicas acima.

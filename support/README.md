@@ -25,6 +25,7 @@
 - `assessments/audit/phase-14-github-project-setup-preparation.md`: plano de pré-publicação aprovado, preservado como evidência da autorização e do desenho remoto;
 - `assessments/audit/phase-14-github-issue-manifest.md`: manifesto das 74 Issues de Tasks publicadas, derivado das especificações canônicas;
 - `assessments/audit/phase-14-github-project-setup-report.md`: fechamento da Phase 14, com Project, Issues, campos, views, labels, relações e validação remota;
+- `assessments/audit/phase-15-sprint-planning-report.md`: fechamento da Sprint Planning, com análise de candidatas, dependências, lanes, publicação restrita e validação remota da Sprint 01;
 - `assessments/product/ouse-flow-functional-inventory-2026-09-12.docx`: inventário funcional anterior à baseline atual;
 - `drafts/backend/modules/`: propostas de Notification e Reporting não encontradas na implementação;
 - `drafts/infrastructure/local-development.md`: desenho de Docker cujos arquivos-alvo não existem integralmente;
