@@ -8,9 +8,10 @@ This index provides the Phase 13 execution inventory. Each linked local Task Mar
 
 | Status | Count |
 | --- | ---: |
-| READY | 7 |
+| READY | 6 |
 | READY WITH OPEN DEPENDENCIES | 17 |
 | BLOCKED | 50 |
+| REVIEW | 1 |
 | **Total** | **74** |
 
 READY WITH OPEN DEPENDENCIES means work can start only within the boundary stated by the Task; its completion, validation, or release may still depend on an explicit PEND, external validation, another Task, or an environment.
@@ -66,7 +67,7 @@ READY WITH OPEN DEPENDENCIES means work can start only within the boundary state
 | [TASK-PASSWORD-RECOVERY-004](epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md) | [EPIC-PASSWORD-RECOVERY](epics/EPIC-PASSWORD-RECOVERY/overview.md) | Validar e consumir código de recovery atomicamente | BLOCKED | CRITICAL | HARD: PASSWORD-RECOVERY-001/002 e IDENTITY-HARDENING-002. | Bloqueada por PEND-TECH-001. | Identity exposure / security / production |
 | [TASK-PASSWORD-RECOVERY-005](epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md) | [EPIC-PASSWORD-RECOVERY](epics/EPIC-PASSWORD-RECOVERY/overview.md) | Redefinir senha e tratar sessões em uma unidade segura | BLOCKED | CRITICAL | HARD: PASSWORD-RECOVERY-004; DECISION: PEND-TECH-002. | Bloqueada até política e failure atomicity aprovadas. | Identity exposure / security / production |
 | [TASK-PASSWORD-RECOVERY-006](epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md) | [EPIC-PASSWORD-RECOVERY](epics/EPIC-PASSWORD-RECOVERY/overview.md) | Entregar e observar e-mail de recovery com segurança | BLOCKED | HIGH | HARD: NOTIFICATION-001/003 e MESSAGING-RELIABILITY-001; DECISION: PEND-… | Provider real bloqueado por PEND-TECH-003; contract/mock após publicati… | Identity exposure / security / production |
-| [TASK-QUALITY-GATE-001](epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) | [EPIC-QUALITY-GATE](epics/EPIC-QUALITY-GATE/overview.md) | Alinhar bootstrap de Payment nos JPA test slices | READY | CRITICAL | ENVIRONMENT: Docker/Testcontainers. | Nenhum blocker decisório; a solução não pode ocultar mappings. | Development / staging / all release evidence |
+| [TASK-QUALITY-GATE-001](epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) | [EPIC-QUALITY-GATE](epics/EPIC-QUALITY-GATE/overview.md) | Alinhar bootstrap de Payment nos JPA test slices | REVIEW | CRITICAL | ENVIRONMENT: Docker/Testcontainers. | Nenhum blocker decisório; a solução não pode ocultar mappings. | Development / staging / all release evidence |
 | [TASK-QUALITY-GATE-002](epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) | [EPIC-QUALITY-GATE](epics/EPIC-QUALITY-GATE/overview.md) | Alinhar event registry nos contextos modulares | READY | CRITICAL | SOFT: TASK-MESSAGING-RELIABILITY-001 para boundary futura. | Nenhum blocker para reparar o bootstrap atual. | Development / staging / all release evidence |
 | [TASK-QUALITY-GATE-003](epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md) | [EPIC-QUALITY-GATE](epics/EPIC-QUALITY-GATE/overview.md) | Estabelecer e alinhar o contrato Catalog 403 versus 400 | READY WITH OPEN DEPENDENCIES | CRITICAL | DECISION: se fontes não determinarem o contrato, registrar pendência an… | Conclusão bloqueada se a precedência normativa continuar indeterminada;… | Development / staging / all release evidence |
 | [TASK-QUALITY-GATE-004](epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md) | [EPIC-QUALITY-GATE](epics/EPIC-QUALITY-GATE/overview.md) | Executar e preservar o gate backend completo | BLOCKED | CRITICAL | HARD: TASK-QUALITY-GATE-001/002/003. | Bloqueada até as três causas conhecidas estarem tratadas ou explicitame… | Development / staging / all release evidence |
@@ -102,4 +103,3 @@ READY WITH OPEN DEPENDENCIES means work can start only within the boundary state
 - Preserve task IDs when publishing GitHub Issues; the local file remains canonical.
 - Status changes must be reflected locally and, after Phase 14 publication, synchronized to the external tracker.
 - No Sprint assignment, estimate, deadline, Issue, Project, or implementation was created in Phase 13.
-

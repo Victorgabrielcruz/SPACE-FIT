@@ -36,6 +36,12 @@ Contagem de arquivos não é cobertura. A ausência de ferramenta/relatório de 
 | Provedor | mock determinístico e sandbox oficial somente em ambiente autorizado; nunca produção para teste adversarial |
 | End-to-end | jornada com serviços reais do ambiente de teste, migrations, workers e observabilidade |
 
+### Bootstrap dos JPA test slices
+
+Os `@DataJpaTest` do backend usam o scan JPA da aplicação, não um conjunto de entidades restrito ao pacote da suíte. Quando `spring.jpa.hibernate.ddl-auto=validate` está ativo, as locations Flyway do slice devem portanto criar o schema de toda entidade JPA carregada. Em particular, os slices de migration de Cart, Catalog, Customer e Identity e o teste transacional de Identity incluem `classpath:db/migration/payment`, pois `PaymentEntity` e `PaymentAttemptEntity` participam do persistence unit global.
+
+Esse bootstrap reutiliza as migrations reais de produção e preserva a validação de mappings. Não é permitido obter um context verde excluindo entidades do scan, criando tabelas artificiais divergentes ou alterando migrations já aplicadas. Por `TD-003`, qualquer mudança futura na lista deve ser confirmada diretamente contra os arquivos SQL, e não apenas pelo Graphify.
+
 ## Gates obrigatórios ainda sem evidência suficiente
 
 NFR-013 e SEC-WO-001 exigem testes e resultados preservados para Cancellation, Return, Refund, over-refund, duplicidade, autoridade financeira, IDOR/BOLA, webhook, reconciliação, crash/restart, estoque e conclusão. Como esses fluxos não estão implementados, os testes correspondentes são **REQUIRED / NOT IMPLEMENTED**.

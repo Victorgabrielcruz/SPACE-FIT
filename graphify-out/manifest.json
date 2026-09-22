@@ -2550,10 +2550,10 @@
     "semantic_hash": "4e328cebbe2a792fa79e64f829ac5d23"
   },
   "code/back/spacefit/src/test/java/com/spacefit/catalog/infrastructure/persistence/CatalogDatabaseMigrationTest.java": {
-    "mtime": 1788973722.0,
-    "seen": 1789987542.7651172,
-    "ast_hash": "4242921afc7c9d90a344c7134fa30ccb",
-    "semantic_hash": "4242921afc7c9d90a344c7134fa30ccb"
+    "mtime": 1790096432.6781206,
+    "seen": 1790097324.149313,
+    "ast_hash": "a17317ec94c2dd74caba6957404f1374",
+    "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/catalog/infrastructure/persistence/CatalogPersistenceAdaptersTest.java": {
     "mtime": 1788973722.0,
@@ -2682,10 +2682,10 @@
     "semantic_hash": "b88e3a913ee92a6935d82ee4329c4bff"
   },
   "code/back/spacefit/src/test/java/com/spacefit/customer/infrastructure/persistence/CustomerDatabaseMigrationTest.java": {
-    "mtime": 1788973722.0,
-    "seen": 1789987542.766995,
-    "ast_hash": "09221d653b172830cb7096e20fd58252",
-    "semantic_hash": "09221d653b172830cb7096e20fd58252"
+    "mtime": 1790096433.9747872,
+    "seen": 1790097324.1514778,
+    "ast_hash": "39f5e5860eb8d88e688df006afcdc7ba",
+    "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/customer/infrastructure/persistence/CustomerPersistenceAdaptersTest.java": {
     "mtime": 1788973722.0,
@@ -2796,16 +2796,16 @@
     "semantic_hash": "3cb038c10534ee3e1308cbd0bbd627ac"
   },
   "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/IdentityDatabaseMigrationTest.java": {
-    "mtime": 1789445257.7440119,
-    "seen": 1789987542.7684326,
-    "ast_hash": "170a45872f23ac1405d4bc2f962452dd",
-    "semantic_hash": "170a45872f23ac1405d4bc2f962452dd"
+    "mtime": 1790096435.423356,
+    "seen": 1790097324.153325,
+    "ast_hash": "065b4a0339a3eed42cd3ca4e2518e879",
+    "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/IdentityTransactionalIntegrationTest.java": {
-    "mtime": 1788973722.0,
-    "seen": 1789987542.768436,
-    "ast_hash": "4168dcff72c62422c399d6e95c008efd",
-    "semantic_hash": "4168dcff72c62422c399d6e95c008efd"
+    "mtime": 1790096436.6661584,
+    "seen": 1790097324.1533275,
+    "ast_hash": "a71b7efdd3e422fc0c2aab1393e7a53b",
+    "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/security/AuthenticationInfrastructureTest.java": {
     "mtime": 1788973722.0,
@@ -3882,10 +3882,10 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/cart/infrastructure/persistence/CartDatabaseMigrationTest.java": {
-    "mtime": 1788973722.0,
-    "seen": 1789987542.764549,
-    "ast_hash": "0f99b4a353ce399a777d6f0eb47100a9",
-    "semantic_hash": "0f99b4a353ce399a777d6f0eb47100a9"
+    "mtime": 1790096431.4219434,
+    "seen": 1790097324.1465337,
+    "ast_hash": "bb55c91f0d51bcdb94fc4622abfd0c88",
+    "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/cart/event/package-info.java": {
     "mtime": 1788973722.0,
@@ -7230,9 +7230,9 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1790070703.4801676,
-    "seen": 1790070770.8720953,
-    "ast_hash": "24d1110930f0aedee608ede99885aeed",
+    "mtime": 1790088668.7997265,
+    "seen": 1790097324.1933172,
+    "ast_hash": "54db16529fb2b7af4b6da54c81c3e9a1",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20260915_041057_25a7011e_why_does_storefront_login_show_you_do_not_have_per.md": {
@@ -7260,9 +7260,9 @@
     "semantic_hash": ""
   },
   "support/README.md": {
-    "mtime": 1790070704.8546479,
-    "seen": 1790070770.8759456,
-    "ast_hash": "ac2c6c43c0400045bbb7963ae2b3d418",
+    "mtime": 1790088670.1432967,
+    "seen": 1790097324.1968396,
+    "ast_hash": "ea7f270ce9e109d94d4cbdbd8faddcc3",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-7-consolidation-report.md": {
@@ -7518,10 +7518,10 @@
     "semantic_hash": ""
   },
   "docs/06-quality/testing-strategy.md": {
-    "mtime": 1789962772.364257,
-    "seen": 1789987542.7696424,
-    "ast_hash": "ea817869f4e606a80c2e318cbecb5d93",
-    "semantic_hash": "ea817869f4e606a80c2e318cbecb5d93"
+    "mtime": 1790096437.996358,
+    "seen": 1790097324.1824272,
+    "ast_hash": "05ed0c6d6ab75b79ad400d605b0b32ae",
+    "semantic_hash": ""
   },
   "docs/08-operations/backup-restore.md": {
     "mtime": 1789962900.790591,
@@ -8283,6 +8283,18 @@
     "mtime": 1790070972.9426146,
     "seen": 1790071006.0879216,
     "ast_hash": "5c55a904982bb3a95340c28ac4f88aa1",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-01.md": {
+    "mtime": 1790088833.0947025,
+    "seen": 1790097324.192817,
+    "ast_hash": "418c33e1f782c1f9c93c3c493d021f61",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-15-sprint-planning-report.md": {
+    "mtime": 1790088834.3733237,
+    "seen": 1790097324.1975975,
+    "ast_hash": "f5c44fb03b0b65e425c8f0e462154fa0",
     "semantic_hash": ""
   }
 }

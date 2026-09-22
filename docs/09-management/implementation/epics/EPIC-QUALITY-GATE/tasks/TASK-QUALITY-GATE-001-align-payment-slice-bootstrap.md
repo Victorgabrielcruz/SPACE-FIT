@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+REVIEW
 
 ## Priority
 
@@ -82,23 +82,28 @@ Executar grupos afetados e suíte backend completa.
 
 ## Acceptance Criteria
 
-- [ ] Os 33 errors deixam de ocorrer pela causa conhecida
-- [ ] Migrations de produção permanecem inalteradas
-- [ ] Slices continuam validando os mappings pretendidos.
+- [x] Os 33 errors deixam de ocorrer pela causa conhecida
+- [x] Migrations de produção permanecem inalteradas
+- [x] Slices continuam validando os mappings pretendidos.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
 Relatórios Surefire, comando/ambiente e diff de configuração.
 
+## Execution Evidence
+
+- [TASK-QUALITY-GATE-001 execution evidence (2026-09-22)](../../../../../../support/evidence/testing/task-quality-gate-001-2026-09-22.md)
+- GitHub Issue: [#147](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/147)
+- Estado operacional ao encerrar a execução: `In review`; a Task não foi marcada `DONE`.
+
 ## Handoff Notes
 
 Começar pelo grupo A da Phase 11 e pelas migrations payment.
-
