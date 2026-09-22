@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+REVIEW
 
 ## Priority
 
@@ -82,17 +82,17 @@ Executar cinco suites e regressão de publicação.
 
 ## Acceptance Criteria
 
-- [ ] event_publication existe onde é usada
-- [ ] Cinco errors deixam de ocorrer sem desabilitar infraestrutura
-- [ ] CONF-011 não é resolvido silenciosamente.
+- [x] event_publication existe onde é usada
+- [x] Cinco errors deixam de ocorrer sem desabilitar infraestrutura
+- [x] CONF-011 não é resolvido silenciosamente.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
@@ -102,3 +102,12 @@ Surefire e lista de migrations aplicada por suite.
 
 Usar grupo B da Phase 11 e a migration Order correspondente.
 
+## Evidence
+
+- GitHub Issue: [#148](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/148), movida de `Ready` para `In progress` após o readiness gate e para `In review` somente após o completion gate.
+- Implementação: as cinco suites acrescentam `classpath:db/migration/order` às locations Flyway, reutilizando as migrations reais `V202609131300` e `V202609131310`; nenhuma migration de produção foi criada ou alterada.
+- Testes dirigidos após a correção: `24` executados, `24` aprovados, `0` failures, `0` errors e `0` skipped.
+- Regressão de publicação: `OrderPaymentEventIntegrationTest`, `4/4` aprovados.
+- Suíte backend completa: `572` executados, `571` aprovados, `1` failure, `0` errors e `0` skipped. O failure `403` esperado × `400` observado permanece fora deste escopo e preservado para `TASK-QUALITY-GATE-003`.
+- Evidência detalhada: [task-quality-gate-002-2026-09-22.md](../../../../../../support/evidence/testing/task-quality-gate-002-2026-09-22.md).
+- `PEND-TECH-010`, `CONF-011`, `TD-003`, `SEC-WO-001` e `SEC-IDENT-001` permanecem abertos; nenhum foi resolvido por inferência.

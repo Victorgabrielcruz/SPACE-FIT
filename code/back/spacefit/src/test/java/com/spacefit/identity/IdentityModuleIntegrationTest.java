@@ -31,7 +31,8 @@ class IdentityModuleIntegrationTest {
 	@DynamicPropertySource
 	static void databaseProperties(DynamicPropertyRegistry registry) {
 		registry.add("spring.jpa.hibernate.ddl-auto", () -> "validate");
-		registry.add("spring.flyway.locations", () -> "classpath:db/migration/identity");
+		registry.add("spring.flyway.locations",
+				() -> "classpath:db/migration/identity,classpath:db/migration/order");
 	}
 
 	@MockitoBean BusinessMessagePublisher messages;

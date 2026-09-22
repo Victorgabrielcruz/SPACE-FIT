@@ -31,6 +31,7 @@
 - `drafts/infrastructure/local-development.md`: desenho de Docker cujos arquivos-alvo não existem integralmente;
 - `evidence/testing/payment-validation-2026-09-13.md`: evidência de execução datada;
 - `evidence/testing/task-quality-gate-001-2026-09-22.md`: evidência da execução da primeira Task da Sprint 1, incluindo baseline antes/depois, suítes dirigidas, regressão backend e handoff para review;
+- `evidence/testing/task-quality-gate-002-2026-09-22.md`: evidência da correção do bootstrap de `event_publication` nas cinco suites modulares, incluindo reprodução, migrations reais, regressão de publicação e suíte backend completa;
 - `evidence/generated/phase-14-github-publication.ps1`: automação idempotente de publicação, reparo, relações e validação de leitura da Phase 14; deriva expectativas dos Markdown canônicos e não os substitui;
 - `evidence/generated/legacy-doc-stat-index.json`: índice gerado e obsoleto, removido da árvore canônica;
 - `legacy-docs/backend/modules/`: desenhos anteriores e conflitantes de Identity e Order;

@@ -42,6 +42,12 @@ Os `@DataJpaTest` do backend usam o scan JPA da aplicação, não um conjunto de
 
 Esse bootstrap reutiliza as migrations reais de produção e preserva a validação de mappings. Não é permitido obter um context verde excluindo entidades do scan, criando tabelas artificiais divergentes ou alterando migrations já aplicadas. Por `TD-003`, qualquer mudança futura na lista deve ser confirmada diretamente contra os arquivos SQL, e não apenas pelo Graphify.
 
+### Bootstrap do registro de eventos nos contextos modulares
+
+Os testes modulares de Cart, Catalog, New Arrivals, Customer e Identity iniciam o repositório persistente do Spring Modulith enquanto a inicialização automática de schema permanece desabilitada pela configuração da aplicação. Suas locations Flyway devem, portanto, incluir `classpath:db/migration/order`, que contém as migrations reais atualmente responsáveis pelo schema de Order e pela criação de `event_publication` em `V202609131310__order_payment_events.sql`.
+
+Essa composição preserva o comportamento real de publicação e não pode ser substituída por tabela artificial, mock do repositório, remoção de entidades, desabilitação da infraestrutura ou enfraquecimento das assertions. A localização atual da migration não decide o boundary arquitetural final, a matriz de entrega ou os mecanismos de retry/DLQ/recovery: `PEND-TECH-010` e `CONF-011` permanecem abertos. Por `TD-003`, o conteúdo e a ordem dos SQLs devem continuar sendo verificados diretamente.
+
 ## Gates obrigatórios ainda sem evidência suficiente
 
 NFR-013 e SEC-WO-001 exigem testes e resultados preservados para Cancellation, Return, Refund, over-refund, duplicidade, autoridade financeira, IDOR/BOLA, webhook, reconciliação, crash/restart, estoque e conclusão. Como esses fluxos não estão implementados, os testes correspondentes são **REQUIRED / NOT IMPLEMENTED**.
