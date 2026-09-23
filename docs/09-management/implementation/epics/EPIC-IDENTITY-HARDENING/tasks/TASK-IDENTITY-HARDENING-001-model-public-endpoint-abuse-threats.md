@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+REVIEW
 
 ## Priority
 
@@ -82,23 +82,24 @@ Especificar cenários adversariais e concorrentes, sem executá-los.
 
 ## Acceptance Criteria
 
-- [ ] Endpoints públicos atuais/futuros classificados
-- [ ] Cada ameaça mapeia para controle/owner/evidência
-- [ ] Nenhum valor/provider vira decisão.
+- [x] Endpoints públicos atuais/futuros classificados
+- [x] Cada ameaça mapeia para controle/owner/evidência
+- [x] Nenhum valor/provider vira decisão.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas; não houve mudança de código e o Graphify foi reconciliado com os documentos.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
-Threat model/control matrix referenciado por SEC-IDENT-001.
+[Threat model/control matrix](../../../../../05-security/identity-public-endpoint-threat-model.md) referenciado por `SEC-IDENT-001` e [evidência de execução](../../../../../../support/evidence/security/task-identity-hardening-001-2026-09-22.md).
+
+GitHub Issue: [#111](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/111). O status final de execução é `REVIEW`/`In review`; não representa `DONE` nem fechamento de `SEC-IDENT-001`.
 
 ## Handoff Notes
 
 Começar por security-requirements e endpoints reais de AuthController.
-

@@ -7176,9 +7176,9 @@
     "semantic_hash": ""
   },
   "docs/05-security/security-requirements.md": {
-    "mtime": 1789957413.3841355,
-    "seen": 1789960887.0651402,
-    "ast_hash": "ae1449fd5c48e6488c2ce0a8fb05119a",
+    "mtime": 1790114034.9461534,
+    "seen": 1790114119.166801,
+    "ast_hash": "41ed1018ce719ecd9299b6569382e6dc",
     "semantic_hash": ""
   },
   "docs/07-infrastructure/integrations/mercado-pago-checkout.md": {
@@ -7230,9 +7230,9 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1790088668.7997265,
-    "seen": 1790097324.1933172,
-    "ast_hash": "54db16529fb2b7af4b6da54c81c3e9a1",
+    "mtime": 1790114037.3812885,
+    "seen": 1790114119.180139,
+    "ast_hash": "dea95d6dab0c6167ecda1aabd7b24253",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20260915_041057_25a7011e_why_does_storefront_login_show_you_do_not_have_per.md": {
@@ -7260,9 +7260,9 @@
     "semantic_hash": ""
   },
   "support/README.md": {
-    "mtime": 1790111964.424832,
-    "seen": 1790112036.055535,
-    "ast_hash": "0b86f43d3ce6e0155da40a2a3fb98d77",
+    "mtime": 1790114255.8774536,
+    "seen": 1790114341.181822,
+    "ast_hash": "167a23f8cab2ca0b7bb50b9f7852f705",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-7-consolidation-report.md": {
@@ -7512,9 +7512,9 @@
     "semantic_hash": "876b9a4a0d45dad8c09a8617a41747de"
   },
   "docs/06-quality/security-evidence-matrix.md": {
-    "mtime": 1789992237.7776494,
-    "seen": 1789992335.6663368,
-    "ast_hash": "430c9533635439c3454f2766e3eb8b5c",
+    "mtime": 1790114036.1733196,
+    "seen": 1790114119.1668043,
+    "ast_hash": "bf24105dcaf58cab28c7830002520180",
     "semantic_hash": ""
   },
   "docs/06-quality/testing-strategy.md": {
@@ -7716,9 +7716,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/overview.md": {
-    "mtime": 1790006993.402284,
-    "seen": 1790008932.590504,
-    "ast_hash": "891404e6e7b10fc6768ce98444d51234",
+    "mtime": 1790114039.9638274,
+    "seen": 1790114119.1700919,
+    "ast_hash": "60271d64c71445f119dd4bf74eabd346",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/overview.md": {
@@ -7872,9 +7872,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md": {
-    "mtime": 1790002089.8872352,
-    "seen": 1790008932.5905054,
-    "ast_hash": "eae5780a4b8a7b617414895821b95ef7",
+    "mtime": 1790114041.2218914,
+    "seen": 1790114119.1700945,
+    "ast_hash": "31cbfcd589262362cdfe576c1362523e",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md": {
@@ -8250,9 +8250,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790111961.9249837,
-    "seen": 1790112036.0514154,
-    "ast_hash": "ac5834bc31cdf2e9278b0d45f56c23e6",
+    "mtime": 1790114038.7529104,
+    "seen": 1790114119.1795087,
+    "ast_hash": "278683e1155c69d5fe0ef99bf72e1db9",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8307,6 +8307,18 @@
     "mtime": 1790112067.2852628,
     "seen": 1790112100.0554173,
     "ast_hash": "1412eb386e51bcb9914f46b17a76532f",
+    "semantic_hash": ""
+  },
+  "docs/05-security/identity-public-endpoint-threat-model.md": {
+    "mtime": 1790113982.3387015,
+    "seen": 1790114119.1666658,
+    "ast_hash": "7c3a5b0f7960b031c56d9bb1685722e4",
+    "semantic_hash": ""
+  },
+  "support/evidence/security/task-identity-hardening-001-2026-09-22.md": {
+    "mtime": 1790114360.2593684,
+    "seen": 1790114390.9574695,
+    "ast_hash": "c79062cd9a8d129d7e3008ad64efbbc0",
     "semantic_hash": ""
   }
 }

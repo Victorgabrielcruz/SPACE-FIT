@@ -45,6 +45,7 @@ Os documentos arquiteturais anteriores foram mantidos como canônicos apenas no 
 
 - [Arquitetura de segurança](05-security/security-architecture.md)
 - [Requisitos de segurança e gates](05-security/security-requirements.md)
+- [Threat model dos endpoints públicos de Identity](05-security/identity-public-endpoint-threat-model.md)
 
 ## Qualidade e evidências
 

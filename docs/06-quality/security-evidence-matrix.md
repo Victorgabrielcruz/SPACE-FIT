@@ -4,6 +4,8 @@
 
 Esta matriz materializa a rastreabilidade exigida por NFR-013, SEC-WO-001 e SEC-IDENT-001. Ela não fecha threat models nem gates. `Arquivo de teste` comprova apenas que um teste existe; `evidência de execução` exige resultado preservado e aplicável à mesma invariante.
 
+O [threat model dos endpoints públicos de Identity](../05-security/identity-public-endpoint-threat-model.md) é o inventário detalhado de superfície, abusos, controles esperados, ownership e cenários futuros produzido por `TASK-IDENTITY-HARDENING-001`. Ele é input desta matriz, não evidência de que os controles de recovery já foram implementados ou executados.
+
 | Ameaça/invariante | Requisito | Controle esperado | Arquivo/teste atual | Evidência de execução | Estado / risco residual |
 |---|---|---|---|---|---|
 | autenticação, sessão e CSRF da API atual | NFR-005 | sessão server-side, fixation protection, CSRF cookie/header, deny-by-default | `IdentitySecurityConfigurationTest`, `AuthenticationInfrastructureTest`, `AuthenticationServiceTest` | nenhuma da Phase 9 | PARTIAL; controles atuais não cobrem password recovery |

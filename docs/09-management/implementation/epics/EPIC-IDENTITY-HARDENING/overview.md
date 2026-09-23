@@ -123,7 +123,7 @@ Evidência de limite por IP e identidade, normalização, concorrência, expira�
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-IDENTITY-HARDENING-001](tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) | Modelar ameaças dos endpoints públicos de Identity | READY | SOFT: EPIC-PASSWORD-RECOVERY; EXTERNAL: threat/operational evidence. | Nenhum para modelar; parâmetros permanecem pendentes. |
+| [TASK-IDENTITY-HARDENING-001](tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) | Modelar ameaças dos endpoints públicos de Identity | REVIEW | SOFT: EPIC-PASSWORD-RECOVERY; EXTERNAL: threat/operational evidence. | Nenhum para modelar; parâmetros permanecem pendentes. |
 | [TASK-IDENTITY-HARDENING-002](tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md) | Implementar rate limiting por identidade normalizada | BLOCKED | HARD: TASK-IDENTITY-HARDENING-001; DECISION: parâmetros; RELEASE: Operations/Infrastructure. | Bloqueada para implementação concreta até parâmetros mínimos e semântica de falha autorizados. |
 | [TASK-IDENTITY-HARDENING-003](tasks/TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md) | Endurecer registration e login contra enumeração e abuso | READY WITH OPEN DEPENDENCIES | SECURITY: TASK-IDENTITY-HARDENING-002; DECISION: matriz da Task 001. | Races/constraints podem iniciar; conclusão pública depende da Task 001. |
 | [TASK-IDENTITY-HARDENING-004](tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) | Revogar ou revalidar sessões após redução de privilégios | READY | Nenhuma HARD; password reset é outra decisão. | Nenhum blocker para role/status atuais; ambiguidades novas devem ser registradas. |

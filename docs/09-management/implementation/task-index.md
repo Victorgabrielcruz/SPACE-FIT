@@ -8,10 +8,10 @@ This index provides the Phase 13 execution inventory. Each linked local Task Mar
 
 | Status | Count |
 | --- | ---: |
-| READY | 5 |
+| READY | 4 |
 | READY WITH OPEN DEPENDENCIES | 17 |
 | BLOCKED | 50 |
-| REVIEW | 2 |
+| REVIEW | 3 |
 | **Total** | **74** |
 
 READY WITH OPEN DEPENDENCIES means work can start only within the boundary stated by the Task; its completion, validation, or release may still depend on an explicit PEND, external validation, another Task, or an environment.
@@ -31,7 +31,7 @@ READY WITH OPEN DEPENDENCIES means work can start only within the boundary state
 | [TASK-EXCHANGE-002](epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-002-reserve-replacement-stock.md) | [EPIC-EXCHANGE](epics/EPIC-EXCHANGE/overview.md) | Reservar estoque de reposição concorrentemente | BLOCKED | CRITICAL | HARD: EXCHANGE-001 e STOCK-COMPENSATION-001; DECISION: PEND-TECH-009/01… | Blocked até processo Exchange e mecanismo causal/concorrente aprovados. | Post-sale / legal / stock / production |
 | [TASK-EXCHANGE-003](epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-003-fulfill-exchange-exactly-once.md) | [EPIC-EXCHANGE](epics/EPIC-EXCHANGE/overview.md) | Cumprir Exchange exatamente uma vez | BLOCKED | CRITICAL | HARD: EXCHANGE-002 e STOCK-COMPENSATION-004; ARCH: MESSAGING-RELIABILIT… | Blocked até reserva e movimentos causais. | Post-sale / legal / stock / production |
 | [TASK-EXCHANGE-004](epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-004-publish-exchange-outcomes.md) | [EPIC-EXCHANGE](epics/EPIC-EXCHANGE/overview.md) | Publicar e reconciliar resultados de Exchange | BLOCKED | HIGH | HARD: EXCHANGE-003, NOTIFICATION-002, MESSAGING-RELIABILITY-003/004; CO… | Blocked até contracts e publication boundary. | Post-sale / legal / stock / production |
-| [TASK-IDENTITY-HARDENING-001](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Modelar ameaças dos endpoints públicos de Identity | READY | CRITICAL | SOFT: EPIC-PASSWORD-RECOVERY; EXTERNAL: threat/operational evidence. | Nenhum para modelar; parâmetros permanecem pendentes. | Security / Identity exposure / production |
+| [TASK-IDENTITY-HARDENING-001](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Modelar ameaças dos endpoints públicos de Identity | REVIEW | CRITICAL | SOFT: EPIC-PASSWORD-RECOVERY; EXTERNAL: threat/operational evidence. | Nenhum para modelar; parâmetros permanecem pendentes. | Security / Identity exposure / production |
 | [TASK-IDENTITY-HARDENING-002](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Implementar rate limiting por identidade normalizada | BLOCKED | CRITICAL | HARD: TASK-IDENTITY-HARDENING-001; DECISION: parâmetros; RELEASE: Opera… | Bloqueada para implementação concreta até parâmetros mínimos e semântic… | Security / Identity exposure / production |
 | [TASK-IDENTITY-HARDENING-003](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Endurecer registration e login contra enumeração e abuso | READY WITH OPEN DEPENDENCIES | HIGH | SECURITY: TASK-IDENTITY-HARDENING-002; DECISION: matriz da Task 001. | Races/constraints podem iniciar; conclusão pública depende da Task 001. | Security / Identity exposure / production |
 | [TASK-IDENTITY-HARDENING-004](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Revogar ou revalidar sessões após redução de privilégios | READY | HIGH | Nenhuma HARD; password reset é outra decisão. | Nenhum blocker para role/status atuais; ambiguidades novas devem ser re… | Security / Identity exposure / production |

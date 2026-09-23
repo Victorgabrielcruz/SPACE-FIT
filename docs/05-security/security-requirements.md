@@ -35,6 +35,8 @@
 
 - **Estado:** OBRIGATÓRIO ANTES DE A IMPLEMENTAÇÃO SER CONSIDERADA PRONTA PARA PRODUÇÃO
 
+O inventário e a matriz de ameaças de endpoints públicos estão em [Threat model dos endpoints públicos de Identity](identity-public-endpoint-threat-model.md). Esse artefato modela controles, owners de capability, evidência esperada e risco residual; não satisfaz sozinho este gate, pois implementação e evidência de execução permanecem necessárias.
+
 O desenho deve analisar pelo menos:
 
 - enumeração de contas por conteúdo, status, tempo de resposta ou efeitos colaterais da entrega;
