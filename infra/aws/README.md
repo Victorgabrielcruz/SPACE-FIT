@@ -43,7 +43,7 @@ O profile local não requer AWS: ele persiste no mesmo outbox e entrega aos mesm
 
 ## Checkout Transparente
 
-O template define `PaymentProcessingQueue` e `PaymentProcessingDlq`, com cinco recebimentos antes do redrive, além da subscription raw delivery filtrada por `eventType=payment.attempt-requested`. Use `PaymentProcessingQueueUrl` no mesmo `SPACEFIT_MESSAGING_QUEUE_URLS` consumido pelo poller AWS; a aplicação não lê `SPACEFIT_PAYMENT_PROCESSING_QUEUE_URL`. A role da aplicação precisa de permissões SQS sobre `PaymentProcessingQueueArn`, além das permissões do tópico. Mensagens na DLQ representam falhas técnicas; recusa comercial é estado de Payment, não uma mensagem para DLQ. Ver [`docs/architecture/MESSAGING.md`](../../docs/architecture/MESSAGING.md).
+O template define `PaymentProcessingQueue` e `PaymentProcessingDlq`, com cinco recebimentos antes do redrive, além da subscription raw delivery filtrada por `eventType=payment.attempt-requested`. Use `PaymentProcessingQueueUrl` no mesmo `SPACEFIT_MESSAGING_QUEUE_URLS` consumido pelo poller AWS; a aplicação não lê `SPACEFIT_PAYMENT_PROCESSING_QUEUE_URL`. A role da aplicação precisa de permissões SQS sobre `PaymentProcessingQueueArn`, além das permissões do tópico. Mensagens na DLQ representam falhas técnicas; recusa comercial é estado de Payment, não uma mensagem para DLQ. Ver [`messaging.md`](../../docs/03-architecture/messaging.md).
 
 `PaymentProcessingDlqAlarm` monitora mensagens visíveis na DLQ. Para receber notificações, informe um tópico SNS operacional existente no parâmetro opcional `PaymentAlarmTopicArn` durante o deploy e permita que o CloudWatch publique nele. Sem esse parâmetro, o alarme continua visível no CloudWatch, mas não envia notificações.
 

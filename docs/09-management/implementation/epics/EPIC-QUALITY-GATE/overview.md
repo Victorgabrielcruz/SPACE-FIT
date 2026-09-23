@@ -1,0 +1,125 @@
+# EPIC-QUALITY-GATE — Backend Test Health and Release Evidence
+
+## Epic ID
+
+`EPIC-QUALITY-GATE`
+
+## Title
+
+Backend Test Health and Release Evidence
+
+## Status
+
+`PARTIALLY IMPLEMENTED / PLANNED`
+
+## Priority
+
+`CRITICAL`
+
+## Task Breakdown Readiness
+
+`READY FOR TASK BREAKDOWN`
+
+## Objective
+
+Restabelecer uma suíte backend confiável e uma cadeia de evidência de execução capaz de sustentar desenvolvimento, CI, staging e futuros gates de release, sem reinterpretar comportamento funcional para tornar testes verdes.
+
+## Why This Epic Exists
+
+A execução da Phase 10 terminou com 553 testes: 514 passed, 1 failed e 38 errors. A Phase 11 agrupou os errors em duas causas de bootstrap/configuração e manteve a divergência `403` esperado versus `400` observado como causa `UNVERIFIED`. NFR-013 e o quality gate estão abertos.
+
+## Current State
+
+`PARTIALLY IMPLEMENTED`: Maven, JUnit/Spring, Testcontainers e uma base extensa de testes existem. Trinta e três errors decorrem de slices JPA sem a migration de Payment, cinco de contextos modulares sem `event_publication` e um teste de segurança Catalog falha sem causa normativa determinada. O frontend está green no escopo executado.
+
+## Target State
+
+A infraestrutura de testes representa corretamente os contexts que pretende validar; a divergência Catalog é resolvida com base no contrato autorizado; suítes obrigatórias executam de forma reproduzível; resultados preservam comando, versão, ambiente, failures, skips e limitações.
+
+## In Scope
+
+- bootstrap e isolamento coerentes de testes JPA/Flyway e Spring Modulith;
+- investigação baseada em evidência do contrato `403 × 400`;
+- execução/reprodutibilidade de suites backend e preservação de evidências;
+- qualidade do feedback usado pelos demais Epics e pelos gates de release.
+
+## Out of Scope
+
+- alterar regra de negócio para satisfazer expectativa de teste;
+- testes detalhados das capacidades futuras, que pertencem aos respectivos Epics e ao Security Validation;
+- CI/CD, staging ou provisionamento de produção;
+- criação das Tasks desta capacidade nesta fase.
+
+## Requirements
+
+- NFR-005 — autorização e minimização, pela divergência Catalog;
+- NFR-013 — testes e evidências rastreáveis.
+
+## Business Rules
+
+Nenhuma BR cria diretamente este Epic. Os testes futuros devem preservar todas as BRs relacionadas às capacidades que validarem.
+
+## Use Cases
+
+Transversal a UC-001–UC-010 como evidence foundation; não implementa um UC de negócio.
+
+## ADRs
+
+- ADR-007 — gates e evidência para production readiness.
+
+## Security Requirements
+
+- SEC-WO-001 e SEC-IDENT-001 dependem de execução confiável, mas seus testes adversariais não são substituídos por este Epic.
+
+## Pending Decisions
+
+Nenhum PEND canônico bloqueia a decomposição. A causa normativa do `403 × 400` continua `UNVERIFIED` e deve ser investigada, não presumida.
+
+## Conflicts
+
+- CONF-011 é afetado pelos cinco contexts modulares, mas sua resolução arquitetural pertence a EPIC-MESSAGING-RELIABILITY.
+
+## Risks
+
+- RISK-SEC-007 — cobertura de autorização administrativa;
+- riscos de falso sinal de qualidade quando contextos não sobem ou testes verdes não cobrem invariantes futuras.
+
+## Technical Debt
+
+- TD-002 deve ser considerado quando testes de contrato de erro forem definidos, sem transformar este Epic em redesign da API;
+- TD-003 não é resolvido aqui e exige inspeção SQL direta.
+
+## Dependencies
+
+- nenhuma HARD DEPENDENCY para iniciar decomposição;
+- Docker/Testcontainers e o estado real das migrations são ENVIRONMENT DEPENDENCIES;
+- os capability Epics fornecem os testes funcionais futuros; este Epic fornece a foundation comum.
+
+## Dependents
+
+Todos os Epics dependem desta capacidade como `SOFT IMPLEMENTATION DEPENDENCY` e `HARD RELEASE DEPENDENCY` para feedback e evidência confiáveis.
+
+## Release Impact
+
+- Development: melhora feedback e evita falsos failures/errors;
+- Staging: necessário para um gate CI verde;
+- Production: necessário, mas não suficiente;
+- Security: suporta evidência, não fecha work orders;
+- Financial Flow e Identity Exposure: dependency de validação.
+
+## Validation Expectations
+
+Execução reproduzível das suites afetadas e da suíte obrigatória; zero failure/error não explicado; evidência preservada com escopo e ambiente; confirmação de que a solução não ocultou testes nem alterou contratos sem decisão.
+
+## Tasks
+
+| Task | Title | Status | Main dependencies | Main blocker |
+| --- | --- | --- | --- | --- |
+| [TASK-QUALITY-GATE-001](tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) | Alinhar bootstrap de Payment nos JPA test slices | REVIEW | ENVIRONMENT: Docker/Testcontainers. | Nenhum blocker decisório; a solução não pode ocultar mappings. |
+| [TASK-QUALITY-GATE-002](tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) | Alinhar event registry nos contextos modulares | REVIEW | SOFT: TASK-MESSAGING-RELIABILITY-001 para boundary futura. | Nenhum blocker para reparar o bootstrap atual. |
+| [TASK-QUALITY-GATE-003](tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md) | Estabelecer e alinhar o contrato Catalog 403 versus 400 | READY WITH OPEN DEPENDENCIES | DECISION: se fontes não determinarem o contrato, registrar pendência antes de mudar comportame… | Conclusão bloqueada se a precedência normativa continuar indeterminada; investigação pode inic… |
+| [TASK-QUALITY-GATE-004](tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md) | Executar e preservar o gate backend completo | BLOCKED | HARD: TASK-QUALITY-GATE-001/002/003. | Bloqueada até as três causas conhecidas estarem tratadas ou explicitamente reclassificadas. |
+
++## Completion Outcome
+
+O backend possui um gate executável e confiável, e qualquer resultado não aprovado remanescente está ligado a um defeito ou blocker explícito, não a bootstrap ambíguo.

@@ -42,7 +42,8 @@ class CustomerModuleIntegrationTest {
 	@DynamicPropertySource
 	static void databaseProperties(DynamicPropertyRegistry registry) {
 		registry.add("spring.jpa.hibernate.ddl-auto", () -> "validate");
-		registry.add("spring.flyway.locations", () -> "classpath:db/migration/customer");
+		registry.add("spring.flyway.locations",
+				() -> "classpath:db/migration/customer,classpath:db/migration/order");
 	}
 
 	@MockitoBean CurrentActor currentActor;

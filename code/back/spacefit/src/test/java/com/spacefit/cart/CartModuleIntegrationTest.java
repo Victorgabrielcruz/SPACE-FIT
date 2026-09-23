@@ -58,7 +58,8 @@ class CartModuleIntegrationTest {
 	@DynamicPropertySource
 	static void databaseProperties(DynamicPropertyRegistry registry) {
 		registry.add("spring.jpa.hibernate.ddl-auto", () -> "validate");
-		registry.add("spring.flyway.locations", () -> "classpath:db/migration/cart");
+		registry.add("spring.flyway.locations",
+				() -> "classpath:db/migration/cart,classpath:db/migration/order");
 	}
 
 	@MockitoBean CatalogQueryApi catalog;

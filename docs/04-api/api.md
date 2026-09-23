@@ -1,0 +1,99 @@
+# API HTTP atual
+
+## Escopo e fonte de verdade
+
+Este documento inventaria contratos HTTP **implementados e verificados no código** em 2026-09-21. As classes controller, DTOs, validações e configuração de segurança são a autoridade para detalhes de payload, query parameters e códigos; não há especificação OpenAPI no repositório.
+
+Os endpoints futuros de Cancellation, Return, Exchange, Refund e recuperação de senha não são definidos aqui porque não estão implementados e ainda possuem decisões técnicas pendentes.
+
+## Autenticação e proteção HTTP
+
+- autenticação atual: sessão server-side com Spring Security e Spring Session JDBC; não há JWT;
+- política padrão: rota não declarada é negada por `denyAll()`;
+- login troca o identificador de sessão para mitigar fixation;
+- CSRF usa cookie `XSRF-TOKEN`, header `X-XSRF-TOKEN` e path `/`;
+- somente `POST /api/v1/payments/webhooks/mercado-pago` está explicitamente fora do CSRF de navegador; sua segurança depende do contrato próprio do webhook;
+- CORS aceita credenciais e restringe origens à configuração `spacefit.security.allowed-origins`;
+- o header de correlação aceito/exposto é definido por `CorrelationIdResolver`;
+- method security complementa as regras de rota.
+
+### Endpoints de autenticação implementados
+
+| Método e caminho | Acesso na filter chain | Estado |
+|---|---|---|
+| `GET /api/v1/auth/csrf` | público | IMPLEMENTED |
+| `POST /api/v1/auth/register` | público; resposta `202 Accepted` | IMPLEMENTED |
+| `GET /api/v1/auth/registrations/{userId}` | público | IMPLEMENTED |
+| `POST /api/v1/auth/login` | público | IMPLEMENTED |
+| `POST /api/v1/auth/logout` | autenticado | IMPLEMENTED |
+| `GET /api/v1/auth/session` | público; informa estado da sessão | IMPLEMENTED |
+
+Não existem endpoints implementados de solicitação, validação ou conclusão de password recovery. O comportamento esperado permanece em FR-011/ADR-006 e os parâmetros em PEND-TECH-001–003.
+
+## Inventário de endpoints implementados
+
+### Público
+
+| Área | Método e caminho |
+|---|---|
+| Newsletter | `POST /api/v1/newsletter/subscriptions` |
+| Catálogo | `GET /api/v1/categories`; `GET /api/v1/categories/tree`; `GET /api/v1/categories/{categoryId}` |
+| Produtos | `GET /api/v1/products`; `GET /api/v1/products/facets`; `GET /api/v1/products/new-arrivals`; `GET /api/v1/products/{productId}` |
+| Imagem do catálogo | `GET /api/v1/catalog/image-content/{storageId}` |
+| Storefront | `GET /api/v1/storefront/home`; `GET /api/v1/storefront-content/media/{mediaId}/content` |
+| Mercado Pago | `POST /api/v1/payments/webhooks/mercado-pago` |
+
+### Cliente autenticado
+
+| Área | Método e caminho | Regra principal na configuração HTTP |
+|---|---|---|
+| Perfil | `GET/PUT /api/v1/customers/me` | autenticado; regras de ownership no backend |
+| Endereços | `GET/POST /api/v1/customers/me/addresses`; `GET/PUT/DELETE /api/v1/customers/me/addresses/{addressId}`; `PATCH .../{addressId}/primary` | autenticado; ownership no backend |
+| Favoritos | `GET /api/v1/customers/me/favorites`; `GET .../status`; `PUT/DELETE .../{productId}` | autenticado |
+| Carrinho | `GET/DELETE /api/v1/cart`; `POST /api/v1/cart/items`; `PATCH/DELETE /api/v1/cart/items/{itemId}` | authority `CART_MANAGE_OWN` |
+| Checkout | `POST /api/v1/checkout` | authority `ORDER_CREATE` |
+| Pedido/pagamento | `POST /api/v1/orders/{orderId}/payment-attempts`; `GET /api/v1/orders/{orderId}` | `ORDER_CREATE` / `ORDER_READ_OWN` |
+
+O checkout atual e seu `delivery_fee` estão em conflito com FR-003/ADR-005; este inventário descreve a implementação, não aprova o comportamento (CONF-003).
+
+### Administração autenticada
+
+| Área | Endpoints implementados |
+|---|---|
+| Usuários, roles e auditoria | `GET /api/v1/admin/users`; `GET/PATCH /api/v1/admin/users/{userId}` (status); `PUT .../{userId}/roles`; `GET /api/v1/admin/roles`; `GET /api/v1/admin/audit-logs` |
+| Clientes | `GET /api/v1/admin/customers`; `GET /api/v1/admin/customers/{customerId}` |
+| Categorias | CRUD e árvore/ordenação/movimentação/status sob `/api/v1/admin/categories` |
+| Produtos e variantes | CRUD, duplicação, summary, status, featured e busca por SKU sob `/api/v1/admin/products` e `/api/v1/admin/variants` |
+| Imagens de produto | listagem, cadastro, upload, edição, ordenação, primary e remoção sob `/api/v1/admin/products/{productId}/images` |
+| Etiquetas | emissão, consulta, status e print-data sob `/api/v1/admin/variants` e `/api/v1/admin/labels` |
+| Estoque | consultas, low stock, movimentos, ajustes e mínimo sob `/api/v1/admin/stock` |
+| Payment | `GET /api/v1/admin/payments`; `GET /api/v1/admin/payments/{paymentId}` |
+| Storefront home | `GET /api/v1/admin/storefront-content/home`; `PUT .../sections`; `PUT .../featured-categories`; `GET .../preview` |
+| Heroes/Musas | listagem, detalhe, criação, edição, publicação, arquivamento; Musas também possuem reorder, unarchive e delete |
+| Mídia do storefront | listagem, conteúdo, upload e delete sob `/api/v1/admin/storefront-content/media` |
+
+A filter chain exige authorities específicas para users/roles/audit e autenticação para o restante de `/api/v1/admin/**`; anotações de method security e casos de uso continuam sendo parte do contrato de autorização e devem ser conferidos antes de qualquer mudança.
+
+## Contratos de erro atuais
+
+Não existe hoje um único envelope global:
+
+| Escopo | Formato implementado |
+|---|---|
+| Cart, Catalog, Customer, Identity e Storefront Content | `{timestamp, status, error, message, path, correlationId, fieldErrors}` |
+| falhas 401/403 da filter chain | mesmo conjunto de campos, `Cache-Control: no-store` e correlation ID |
+| Favorites | `{timestamp, status, error, message}` |
+| Order/checkout/payment-attempt | `{error}` e `Cache-Control: no-store` |
+
+Os códigos de erro específicos permanecem definidos nos exception handlers. A divergência de formatos está registrada como TD-002; este documento não os unifica nem promete compatibilidade inexistente.
+
+## Contratos planejados ou pendentes
+
+| Área | Estado documental |
+|---|---|
+| fulfillment canônico, Cancellation e Completion | EXPECTED / NOT IMPLEMENTED; caminhos HTTP ainda não definidos |
+| Return e Exchange | EXPECTED / NOT IMPLEMENTED; caminhos/payloads pendem de PEND-TECH-007/008 |
+| Refund e reconciliação | EXPECTED / NOT IMPLEMENTED; contrato do provedor depende de PEND-TECH-005 |
+| password recovery | EXPECTED / NOT IMPLEMENTED; parâmetros e política dependem de PEND-TECH-001–003 |
+
+Nenhum endpoint, payload ou comportamento do Mercado Pago foi criado para essas áreas nesta fase.

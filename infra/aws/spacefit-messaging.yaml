@@ -7,7 +7,7 @@ Metadata:
   com.aws.cloudformation.Context:
     ref:
       - infra/aws/README.md
-      - docs/architecture/MESSAGING.md
+      - docs/03-architecture/messaging.md
 
 Parameters:
   Environment:

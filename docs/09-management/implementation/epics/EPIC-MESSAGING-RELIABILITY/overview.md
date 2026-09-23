@@ -1,0 +1,130 @@
+# EPIC-MESSAGING-RELIABILITY — Durable Messaging Boundaries and Recovery
+
+## Epic ID
+
+`EPIC-MESSAGING-RELIABILITY`
+
+## Title
+
+Durable Messaging Boundaries and Recovery
+
+## Status
+
+`PARTIALLY IMPLEMENTED / CONFLICTING`
+
+## Priority
+
+`CRITICAL`
+
+## Task Breakdown Readiness
+
+`READY WITH OPEN DEPENDENCIES`
+
+## Objective
+
+Aplicar a fronteira decidida entre eventos internos Spring Modulith e transporte externo outbox/SNS/SQS, com recuperação, idempotência e operação explícitas para cada publicação crítica.
+
+## Why This Epic Exists
+
+Primitivas de Modulith, `event_publication`, outbox, processed messages, SNS/SQS e DLQs existem, mas a alocação por publicação não está consolidada. Identity→Customer usa outbox para fluxo interno e cinco contexts modulares não sobem por ausência de `event_publication`. CONF-011/RISK-ARCH-001 permanecem abertos.
+
+## Current State
+
+`PARTIALLY IMPLEMENTED / CONFLICTING`: transporte e alguns controles existem; não há matriz comprovando um mecanismo por publicação, recovery/ordering variam e infraestrutura não está comprovadamente provisionada.
+
+## Target State
+
+Cada publicação tem owner, semântica, mecanismo único, idempotency/deduplication, retry/DLQ/recovery, payload mínimo e observabilidade conhecidos; redelivery/restart não perde nem duplica efeitos críticos.
+
+## In Scope
+
+- matriz de publicação e classificação INTERNAL/EXTERNAL;
+- fronteiras Modulith/outbox/inbox e correção do drift atual;
+- retry, DLQ, duplicate suppression, ordering quando exigido e recovery;
+- contratos/eventos dos novos fluxos em colaboração com seus Epics;
+- evidência de contextos e entrega local/AWS autorizada.
+
+## Out of Scope
+
+- regras de negócio internas de Cancellation/Return/Refund/Notification;
+- provisionar toda a infraestrutura AWS;
+- transformar todo evento em transporte externo;
+- criar Reporting sem requirement/boundary aprovado.
+
+## Requirements
+
+- NFR-001, NFR-003, NFR-004, NFR-007 e NFR-013;
+- suporta FR-002, FR-007, FR-009, FR-011 e FR-013.
+
+## Business Rules
+
+- BR-007, BR-010–BR-012 e BR-027 conforme os efeitos assíncronos afetados.
+
+## Use Cases
+
+- UC-003, UC-007–UC-010.
+
+## ADRs
+
+- ADR-004;
+- ADR-002 e ADR-007 para obrigações financeiras e recovery.
+
+## Security Requirements
+
+- SEC-WO-001 para replay, duplicate handling, webhook/recovery e crash/restart;
+- SEC-IDENT-001 quando a entrega de recovery utilizar transporte durável.
+
+## Pending Decisions
+
+- PEND-TECH-010 — bloqueia alocação final/DLQ/recovery por publicação;
+- PEND-OPS-001 — bloqueia thresholds finais, não a arquitetura base.
+
+## Conflicts
+
+- CONF-011.
+
+## Risks
+
+- RISK-ARCH-001;
+- RISK-OPS-001;
+- RISK-FIN-002 e RISK-FIN-005 nos fluxos financeiros.
+
+## Technical Debt
+
+TD-003 limita relações SQL do grafo para outbox/inbox/event registry; migrations devem ser verificadas diretamente. Nenhum outro TD é exclusivo deste Epic.
+
+## Dependencies
+
+- EPIC-QUALITY-GATE — contexts confiáveis;
+- EPIC-INFRASTRUCTURE-READINESS — `RELEASE DEPENDENCY` para recursos AWS reais;
+- EPIC-OPERATIONS-READINESS — alertas/recovery operacionais.
+
+## Dependents
+
+- EPIC-NOTIFICATION, EPIC-REFUND, EPIC-CANCELLATION, EPIC-RETURN, EPIC-EXCHANGE e EPIC-COMPLETION;
+- EPIC-SECURITY-VALIDATION.
+
+## Release Impact
+
+- Development: reduz drift e torna efeitos testáveis;
+- Staging/Production: exige transporte configurado/provisionado e recovery exercitado;
+- Security/Financial Flow: evita perda/duplicação e sustenta SEC-WO-001;
+- Identity Exposure: aplica-se se recovery usar transporte externo.
+
+## Validation Expectations
+
+Testes de um mecanismo por publicação, redelivery, duplicate suppression, restart/crash, DLQ, recovery, payload mínimo, ordering aplicável e observabilidade; evidência local e, quando autorizado, no transporte provisionado.
+
+## Tasks
+
+| Task | Title | Status | Main dependencies | Main blocker |
+| --- | --- | --- | --- | --- |
+| [TASK-MESSAGING-RELIABILITY-001](tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md) | Definir matriz canônica de publicação e entrega | READY WITH OPEN DEPENDENCIES | DECISION: PEND-TECH-010; capability Epics fornecem eventos futuros. | Conclusão depende de decisão arquitetural explícita; inventário pode iniciar. |
+| [TASK-MESSAGING-RELIABILITY-002](tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md) | Realinhar Identity→Customer ao mecanismo interno aprovado | BLOCKED | HARD: TASK-MESSAGING-RELIABILITY-001; QUALITY-GATE-002. | Bloqueada até mecanismo canônico da publicação ser decidido. |
+| [TASK-MESSAGING-RELIABILITY-003](tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md) | Padronizar claim, lease, inbox e recovery duráveis | BLOCKED | HARD: MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-006 para Refund-specific semantics. | Bloqueada para semântica final até matriz/lease policies aplicáveis aprovadas. |
+| [TASK-MESSAGING-RELIABILITY-004](tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md) | Implementar DLQ, recovery e observabilidade por publicação | BLOCKED | HARD: MESSAGING-RELIABILITY-001/003; INFRASTRUCTURE-READINESS; OPERATIONS-READINESS. | Bloqueada para validation real até staging/provisioning e PEND-OPS-001; implementação versiona… |
+| [TASK-MESSAGING-RELIABILITY-005](tasks/TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md) | Validar redelivery, restart e fronteiras de mensageria | BLOCKED | HARD: MESSAGING-RELIABILITY-002/003/004; QUALITY-GATE-004; capability publications. | Bloqueada até mechanisms/handlers existirem; staging evidence depende PEND-INFRA-001. |
+
++## Completion Outcome
+
+Publicações críticas atravessam uma fronteira única e comprovada, e falhas de transporte ficam recuperáveis e observáveis sem duplicar efeitos de negócio.

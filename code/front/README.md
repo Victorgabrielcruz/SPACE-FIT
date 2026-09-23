@@ -90,7 +90,7 @@ O cliente não registra requests ou responses e, portanto, não expõe senha, co
 
 Não existem clientes para Cart, Order, Payment, Sales, Reporting ou Notification porque ainda não há DTOs e Controllers públicos desses módulos no backend.
 
-Os contratos e a experiência futura do Checkout Transparente assíncrono estão especificados em [`docs/frontend/payment-checkout.md`](../../docs/frontend/payment-checkout.md). Quando os DTOs Java forem implementados, adicionar tipos a `@space-fit/contracts` e um cliente Order/Payment a `@space-fit/api-client`; componentes não devem chamar `fetch` diretamente.
+O contrato anterior do Checkout Transparente assíncrono foi preservado como material legado em [`payment-checkout.md`](../../support/legacy-docs/frontend/payment-checkout.md). Ele não substitui a baseline atual de requisitos e ADRs. Quando contratos aprovados forem implementados, adicionar tipos a `@space-fit/contracts` e clientes versionados a `@space-fit/api-client`; componentes não devem chamar `fetch` diretamente.
 
 ## Google Stitch
 
