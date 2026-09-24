@@ -8,10 +8,10 @@ This index provides the Phase 13 execution inventory. Each linked local Task Mar
 
 | Status | Count |
 | --- | ---: |
-| READY | 3 |
+| READY | 2 |
 | READY WITH OPEN DEPENDENCIES | 17 |
 | BLOCKED | 50 |
-| REVIEW | 4 |
+| REVIEW | 5 |
 | **Total** | **74** |
 
 READY WITH OPEN DEPENDENCIES means work can start only within the boundary stated by the Task; its completion, validation, or release may still depend on an explicit PEND, external validation, another Task, or an environment.
@@ -83,7 +83,7 @@ READY WITH OPEN DEPENDENCIES means work can start only within the boundary state
 | [TASK-RETURN-003](epics/EPIC-RETURN/tasks/TASK-RETURN-003-expose-customer-return-request.md) | [EPIC-RETURN](epics/EPIC-RETURN/overview.md) | Expor solicitação e acompanhamento de Return | BLOCKED | HIGH | HARD: RETURN-002 e ORDER-ALIGNMENT-004; EXTERNAL RELEASE: PEND-LEGAL-00… | Blocked até modelo e elegibilidade aprovada; validação legal bloqueia r… | Post-sale / legal / financial release |
 | [TASK-RETURN-004](epics/EPIC-RETURN/tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md) | [EPIC-RETURN](epics/EPIC-RETURN/overview.md) | Processar recebimento, inspeção e resolução autorizados | BLOCKED | CRITICAL | HARD: RETURN-002; DECISION: RETURN-001; SECURITY: roles/authorities can… | Blocked até PEND-TECH-007 e ator autorizado estarem decididos. | Post-sale / legal / financial release |
 | [TASK-RETURN-005](epics/EPIC-RETURN/tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md) | [EPIC-RETURN](epics/EPIC-RETURN/overview.md) | Originar resultados causais de Return | BLOCKED | CRITICAL | HARD: RETURN-004, REFUND-004, STOCK-COMPENSATION-003, EXCHANGE-001, NOT… | Blocked até contratos consumidores, checklist e publication boundary ap… | Post-sale / legal / financial release |
-| [TASK-SECURITY-VALIDATION-001](epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md) | [EPIC-SECURITY-VALIDATION](epics/EPIC-SECURITY-VALIDATION/overview.md) | Manter matriz threat → control → evidence | READY | CRITICAL | SOFT: todos os capability Epics fornecem ownership dos controles. | Nenhum blocker de início; fechamento depende das implementações e evidê… | Security / Identity / financial / production gates |
+| [TASK-SECURITY-VALIDATION-001](epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md) | [EPIC-SECURITY-VALIDATION](epics/EPIC-SECURITY-VALIDATION/overview.md) | Manter matriz threat → control → evidence | REVIEW | CRITICAL | SOFT: todos os capability Epics fornecem ownership dos controles. | Nenhum blocker de início; fechamento depende das implementações e evidê… | Security / Identity / financial / production gates |
 | [TASK-SECURITY-VALIDATION-002](epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls.md) | [EPIC-SECURITY-VALIDATION](epics/EPIC-SECURITY-VALIDATION/overview.md) | Validar controles adversariais de Identity | BLOCKED | CRITICAL | HARD: IDENTITY-HARDENING-002/003/005, PASSWORD-RECOVERY-003-006, INFRAS… | Blocked até controles implementados e staging autorizado; thresholds co… | Security / Identity / financial / production gates |
 | [TASK-SECURITY-VALIDATION-003](epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-003-validate-authorization-boundaries.md) | [EPIC-SECURITY-VALIDATION](epics/EPIC-SECURITY-VALIDATION/overview.md) | Validar authorization, IDOR/BOLA e privilege boundaries | BLOCKED | CRITICAL | HARD: capacidades/API implementadas; IDENTITY-HARDENING-004; QUALITY-GA… | Blocked para fluxos ainda não implementados e staging. | Security / Identity / financial / production gates |
 | [TASK-SECURITY-VALIDATION-004](epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-004-validate-financial-authority-and-replay.md) | [EPIC-SECURITY-VALIDATION](epics/EPIC-SECURITY-VALIDATION/overview.md) | Validar autoridade financeira, limites e replay | BLOCKED | CRITICAL | HARD: REFUND-003-007, CANCELLATION-002-004, COMPLETION-003, QUALITY-GAT… | Blocked até fluxo implementado e provider sandbox/staging autorizado. | Security / Identity / financial / production gates |

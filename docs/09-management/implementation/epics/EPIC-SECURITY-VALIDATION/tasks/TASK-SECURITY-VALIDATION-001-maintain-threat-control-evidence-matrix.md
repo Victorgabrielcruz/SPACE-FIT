@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+REVIEW
 
 ## Priority
 
@@ -82,24 +82,29 @@ Review de completude e link validation.
 
 ## Acceptance Criteria
 
-- [ ] Todos os critérios de SEC-WO-001 e SEC-IDENT-001 têm owner/task/evidence.
-- [ ] Estados especificado, implementado, testado e validado permanecem distintos.
-- [ ] Threats sem controle/evidência ficam explícitas.
-- [ ] Nenhum work order é fechado documentalmente.
+- [x] Todos os critérios de SEC-WO-001 e SEC-IDENT-001 têm owner/task/evidence, inclusive lacuna de Task de implementação específica para suporte/admin.
+- [x] Estados especificado, implementado, testado e validado permanecem distintos.
+- [x] Threats sem controle/evidência ficam explícitas.
+- [x] Nenhum work order é fechado documentalmente.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e validações documentais aplicáveis aprovados.
+- [x] Migrations e contratos não se aplicam; limites de segurança e gates abertos preservados.
+- [x] Documentação/rastreabilidade atualizadas; não houve alteração de código que exigisse atualização do Graphify.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
 Matriz revisada e links canônicos válidos.
 
+## Evidence
+
+- [Matriz revisada](../../../../../06-quality/security-evidence-matrix.md): 42 critérios canônicos, owners, Tasks, evidências necessárias e estados separados.
+- [Execução e validação documental de 2026-09-24](../../../../../../support/evidence/security/task-security-validation-001-2026-09-24.md).
+- `SEC-WO-001` e `SEC-IDENT-001` permanecem abertos; `REVIEW` desta Task não representa validação de controles nem aceite de release.
+
 ## Handoff Notes
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
-

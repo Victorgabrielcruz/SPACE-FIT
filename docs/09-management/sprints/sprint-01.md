@@ -18,19 +18,19 @@ As seções 3–22 preservam o plano aprovado e a fotografia da Phase 15, inclus
 
 A Sprint foi aprovada pelo owner e publicada no GitHub Project em 2026-09-22. O estado `PLANNED — PUBLISHED / PHASE 16 NOT AUTHORIZED` registra a situação **na publicação da Phase 15**: aquela autorização não abrangia implementação, alteração de código, conclusão de Tasks, commit, push, PR, merge ou deploy. O backlog original da seção 6 permanece intacto como registro do compromisso inicial.
 
-### Estado atual de execução — verificado em 2026-09-23
+### Estado atual de execução — verificado em 2026-09-24
 
-A Phase 16 está em execução, comprovada pelas quatro Tasks executadas e suas evidências. A [view Sprint 1 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/11) contém exatamente as cinco Tasks comprometidas. Os estados abaixo coincidem com o GitHub Project e as especificações canônicas; `In review`/`REVIEW` não significa `DONE`.
+A Phase 16 está em execução, comprovada pelas cinco Tasks executadas e suas evidências. A [view Sprint 1 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/11) contém exatamente as cinco Tasks comprometidas. Os estados abaixo coincidem com as especificações canônicas; `In review`/`REVIEW` não significa `DONE` nem liberação de produção.
 
 | Ordem original | Task / Issue | Estado atual Project / canônico | Evidência de execução |
 |---|---|---|---|
 | 1A | [TASK-QUALITY-GATE-001](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) / [#147](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/147) | `In review` / `REVIEW` | [Execução e testes de 2026-09-22](../../../support/evidence/testing/task-quality-gate-001-2026-09-22.md) |
 | 1B | [TASK-QUALITY-GATE-002](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) / [#148](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/148) | `In review` / `REVIEW` | [Execução e testes de 2026-09-22](../../../support/evidence/testing/task-quality-gate-002-2026-09-22.md) |
 | 1C | [TASK-IDENTITY-HARDENING-001](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) / [#111](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/111) | `In review` / `REVIEW` | [Modelagem e validação documental de 2026-09-22](../../../support/evidence/security/task-identity-hardening-001-2026-09-22.md) |
-| 1D | [TASK-IDENTITY-HARDENING-004](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) / [#114](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/114) | `In review` / `REVIEW` | [Execução e testes de 2026-09-23](../../../support/evidence/security/task-identity-hardening-004-2026-09-23.md); alterações locais sem commit/push. |
-| 2 | [TASK-SECURITY-VALIDATION-001](../implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md) / [#163](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/163) | `Ready` / `READY` | Sem evidência de execução vinculada. |
+| 1D | [TASK-IDENTITY-HARDENING-004](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) / [#114](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/114) | `In review` / `REVIEW` | [Execução e testes de 2026-09-23](../../../support/evidence/security/task-identity-hardening-004-2026-09-23.md); persistida no HEAD `a94f990`. |
+| 2 | [TASK-SECURITY-VALIDATION-001](../implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md) / [#163](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/163) | `In review` / `REVIEW` | [Matriz e validação documental de 2026-09-24](../../../support/evidence/security/task-security-validation-001-2026-09-24.md). |
 
-As três execuções anteriores estão persistidas no Git: os commits `ddb1de9` (QG-001), `8841de3` (QG-002) e `7037c37` (IDENTITY-001) são ancestrais do HEAD `8d36a77f36957a0fb3f758ade375cfdc83f10c81` na branch `feat/sprint-01`. A execução de IDENTITY-004 está no working tree, sem commit/push. A Sprint permanece aberta. Nenhum PEND, risco ou gate de release foi encerrado por esta execução.
+As quatro execuções anteriores estão persistidas no Git: os commits `ddb1de9` (QG-001), `8841de3` (QG-002), `7037c37` (IDENTITY-001) e `a94f990` (IDENTITY-004) são ancestrais da branch `feat/sprint-01`. A execução de SECURITY-VALIDATION-001 possui evidência própria e estado `REVIEW`; seu commit foi solicitado após a execução documental. A Sprint permanece aberta, sem próxima Task committed. Nenhum PEND, risco ou gate de release foi encerrado por esta execução.
 
 ## 3. Baseline
 
