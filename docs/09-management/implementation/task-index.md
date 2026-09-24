@@ -8,10 +8,10 @@ This index provides the Phase 13 execution inventory. Each linked local Task Mar
 
 | Status | Count |
 | --- | ---: |
-| READY | 4 |
+| READY | 3 |
 | READY WITH OPEN DEPENDENCIES | 17 |
 | BLOCKED | 50 |
-| REVIEW | 3 |
+| REVIEW | 4 |
 | **Total** | **74** |
 
 READY WITH OPEN DEPENDENCIES means work can start only within the boundary stated by the Task; its completion, validation, or release may still depend on an explicit PEND, external validation, another Task, or an environment.
@@ -34,7 +34,7 @@ READY WITH OPEN DEPENDENCIES means work can start only within the boundary state
 | [TASK-IDENTITY-HARDENING-001](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Modelar ameaças dos endpoints públicos de Identity | REVIEW | CRITICAL | SOFT: EPIC-PASSWORD-RECOVERY; EXTERNAL: threat/operational evidence. | Nenhum para modelar; parâmetros permanecem pendentes. | Security / Identity exposure / production |
 | [TASK-IDENTITY-HARDENING-002](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Implementar rate limiting por identidade normalizada | BLOCKED | CRITICAL | HARD: TASK-IDENTITY-HARDENING-001; DECISION: parâmetros; RELEASE: Opera… | Bloqueada para implementação concreta até parâmetros mínimos e semântic… | Security / Identity exposure / production |
 | [TASK-IDENTITY-HARDENING-003](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Endurecer registration e login contra enumeração e abuso | READY WITH OPEN DEPENDENCIES | HIGH | SECURITY: TASK-IDENTITY-HARDENING-002; DECISION: matriz da Task 001. | Races/constraints podem iniciar; conclusão pública depende da Task 001. | Security / Identity exposure / production |
-| [TASK-IDENTITY-HARDENING-004](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Revogar ou revalidar sessões após redução de privilégios | READY | HIGH | Nenhuma HARD; password reset é outra decisão. | Nenhum blocker para role/status atuais; ambiguidades novas devem ser re… | Security / Identity exposure / production |
+| [TASK-IDENTITY-HARDENING-004](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Revogar ou revalidar sessões após redução de privilégios | REVIEW | HIGH | Nenhuma HARD; password reset é outra decisão. | Nenhum blocker para role/status atuais; ambiguidades novas devem ser re… | Security / Identity exposure / production |
 | [TASK-IDENTITY-HARDENING-005](epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md) | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Instrumentar observabilidade de abuso de Identity | READY WITH OPEN DEPENDENCIES | HIGH | SOFT: Tasks 002-004; RELEASE: TASK-OPERATIONS-READINESS-002. | Thresholds finais bloqueados por PEND-OPS-001; instrumentação pode inic… | Security / Identity exposure / production |
 | [TASK-INFRASTRUCTURE-READINESS-001](epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md) | [EPIC-INFRASTRUCTURE-READINESS](epics/EPIC-INFRASTRUCTURE-READINESS/overview.md) | Resolver arquitetura e ownership de staging | READY WITH OPEN DEPENDENCIES | CRITICAL | EXTERNAL: owner/cloud access/provider accounts. | Provisionamento bloqueado até PEND-INFRA-001. | Staging / production / Identity edge |
 | [TASK-INFRASTRUCTURE-READINESS-002](epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md) | [EPIC-INFRASTRUCTURE-READINESS](epics/EPIC-INFRASTRUCTURE-READINESS/overview.md) | Versionar e provisionar staging isolado | BLOCKED | CRITICAL | HARD/DECISION: INFRASTRUCTURE-READINESS-001; ARCH: MESSAGING-RELIABILIT… | Blocked until staging decision and authorized cloud access. | Staging / production / Identity edge |

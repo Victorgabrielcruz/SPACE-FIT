@@ -45,7 +45,7 @@ public class UserManagementService {
 	 * @param users    porta de persistência de usuários
 	 * @param roles    porta de persistência de papéis (roles)
 	 * @param audit    serviço de auditoria usado para registrar mudanças de status e papéis
-	 * @param sessions porta de sessões, usada para invalidar sessões de usuários desativados
+	 * @param sessions porta de sessões, usada para invalidar sessões após desativação ou mudança de roles
 	 * @param clock    relógio utilizado para carimbar os instantes das alterações
 	 */
 	public UserManagementService(UserRepository users, RoleRepository roles,
@@ -142,7 +142,8 @@ public class UserManagementService {
 	 * Substitui integralmente o conjunto de papéis (roles) atribuídos a um
 	 * usuário. Garante que ao menos um papel seja informado e que a remoção do
 	 * papel OWNER não deixe o sistema sem nenhum owner ativo. Registra um
-	 * evento de auditoria caso o conjunto de papéis efetivamente mude.
+	 * evento de auditoria e invalida as sessões existentes caso o conjunto de papéis
+	 * efetivamente mude. Uma falha na invalidação é propagada para abortar a alteração.
 	 *
 	 * @param actor          ator autenticado que está executando a alteração
 	 * @param userId         identificador do usuário alvo da alteração
@@ -181,6 +182,7 @@ public class UserManagementService {
 			audit.record(actor.userId(), AuditAction.USER_ROLE_CHANGED, "USER", userId.toString(), correlationId,
 					Map.of("previousRoles", sortedCodes(previousCodes), "newRoles", sortedCodes(newCodes),
 							"targetUserId", userId.toString()));
+			sessions.invalidateAllForPrincipal(user.email().value());
 		}
 		return UserAdminView.from(user);
 	}

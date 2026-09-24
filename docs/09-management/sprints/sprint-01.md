@@ -3,17 +3,34 @@
 ## 1. Sprint Identification
 
 - **Sprint:** Sprint 01
-- **Phase:** 15 — Sprint Planning
-- **Estado:** `PLANNED — PUBLISHED / PHASE 16 NOT AUTHORIZED`
+- **Phase atual:** 16 — Sprint Execution
+- **Estado atual:** `ACTIVE — PHASE 16 IN EXECUTION`
+- **Baseline preservada:** Phase 15 — Sprint Planning; `PLANNED — PUBLISHED / PHASE 16 NOT AUTHORIZED` em 2026-09-22.
 - **Timebox/datas:** `PENDING — decisão operacional do owner`; nenhuma duração, data ou velocity foi inferida.
 - **Fonte canônica de escopo:** as especificações `TASK-*.md` ligadas abaixo.
 - **Controle operacional remoto:** [GitHub Project Spacefit — Implementation Control](https://github.com/users/Victorgabrielcruz/projects/5), com [view Sprint 1 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/11).
 
-Este documento é planejamento. Ele não implementa Tasks, não altera seus estados canônicos e não autoriza a Phase 16.
+As seções 3–22 preservam o plano aprovado e a fotografia da Phase 15, inclusive seus status e instruções prospectivas. A seção 2 registra separadamente o estado de execução verificado; este documento não substitui as especificações canônicas nem o GitHub Project.
 
 ## 2. Status
 
-A Sprint foi aprovada pelo owner e publicada no GitHub Project em 2026-09-22. O estado `PLANNED — PUBLISHED` representa somente o planejamento e sua projeção operacional. A autorização de publicação da Phase 15 não autoriza implementação, alteração de código, conclusão de Tasks, commit, push, PR, merge ou deploy.
+### Baseline de planejamento — 2026-09-22
+
+A Sprint foi aprovada pelo owner e publicada no GitHub Project em 2026-09-22. O estado `PLANNED — PUBLISHED / PHASE 16 NOT AUTHORIZED` registra a situação **na publicação da Phase 15**: aquela autorização não abrangia implementação, alteração de código, conclusão de Tasks, commit, push, PR, merge ou deploy. O backlog original da seção 6 permanece intacto como registro do compromisso inicial.
+
+### Estado atual de execução — verificado em 2026-09-23
+
+A Phase 16 está em execução, comprovada pelas quatro Tasks executadas e suas evidências. A [view Sprint 1 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/11) contém exatamente as cinco Tasks comprometidas. Os estados abaixo coincidem com o GitHub Project e as especificações canônicas; `In review`/`REVIEW` não significa `DONE`.
+
+| Ordem original | Task / Issue | Estado atual Project / canônico | Evidência de execução |
+|---|---|---|---|
+| 1A | [TASK-QUALITY-GATE-001](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) / [#147](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/147) | `In review` / `REVIEW` | [Execução e testes de 2026-09-22](../../../support/evidence/testing/task-quality-gate-001-2026-09-22.md) |
+| 1B | [TASK-QUALITY-GATE-002](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) / [#148](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/148) | `In review` / `REVIEW` | [Execução e testes de 2026-09-22](../../../support/evidence/testing/task-quality-gate-002-2026-09-22.md) |
+| 1C | [TASK-IDENTITY-HARDENING-001](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) / [#111](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/111) | `In review` / `REVIEW` | [Modelagem e validação documental de 2026-09-22](../../../support/evidence/security/task-identity-hardening-001-2026-09-22.md) |
+| 1D | [TASK-IDENTITY-HARDENING-004](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) / [#114](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/114) | `In review` / `REVIEW` | [Execução e testes de 2026-09-23](../../../support/evidence/security/task-identity-hardening-004-2026-09-23.md); alterações locais sem commit/push. |
+| 2 | [TASK-SECURITY-VALIDATION-001](../implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md) / [#163](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/163) | `Ready` / `READY` | Sem evidência de execução vinculada. |
+
+As três execuções anteriores estão persistidas no Git: os commits `ddb1de9` (QG-001), `8841de3` (QG-002) e `7037c37` (IDENTITY-001) são ancestrais do HEAD `8d36a77f36957a0fb3f758ade375cfdc83f10c81` na branch `feat/sprint-01`. A execução de IDENTITY-004 está no working tree, sem commit/push. A Sprint permanece aberta. Nenhum PEND, risco ou gate de release foi encerrado por esta execução.
 
 ## 3. Baseline
 
@@ -42,13 +59,13 @@ A Sprint foi aprovada pelo owner e publicada no GitHub Project em 2026-09-22. O 
 | Relações parent/sub-issue | 74 |
 | Relações HARD canônicas / nativas acíclicas | 138 / 135 |
 
-O Project remoto mantém 7 Tasks em `Ready`, 17 em `Backlog`, 50 em `Blocked` e 15 Epics em `Backlog`. O campo operacional equivalente a Type é `Plan Item`, com valores `EPIC` e `TASK`. As labels `security-critical`, `release-gate` e `external-dependency`, bem como as cinco views da Phase 14, permanecem presentes. As três arestas reversas que produziriam ciclos permanecem somente no contrato Markdown/body e não devem ser recriadas como dependências nativas:
+Na publicação da Phase 15, o Project remoto mantinha 7 Tasks em `Ready`, 17 em `Backlog`, 50 em `Blocked` e 15 Epics em `Backlog`. O campo operacional equivalente a Type é `Plan Item`, com valores `EPIC` e `TASK`. As labels `security-critical`, `release-gate` e `external-dependency`, bem como as cinco views da Phase 14, permanecem presentes. As três arestas reversas que produziriam ciclos permanecem somente no contrato Markdown/body e não devem ser recriadas como dependências nativas:
 
 - `TASK-RETURN-005` ← `TASK-EXCHANGE-001`;
 - `TASK-NOTIFICATION-003` ← `TASK-PASSWORD-RECOVERY-006`;
 - `TASK-RETURN-005` ← `TASK-STOCK-COMPENSATION-003`.
 
-A publicação da Phase 15 acrescentou somente o campo single-select `Sprint`, a opção `Sprint 1`, a atribuição das cinco Tasks comprometidas e a view `Sprint 1 — Execution`. Os status continuam `Ready`; Priority, Epic, Plan Item, labels, dependências, assignees e milestones não foram alterados.
+A publicação da Phase 15 acrescentou somente o campo single-select `Sprint`, a opção `Sprint 1`, a atribuição das cinco Tasks comprometidas e a view `Sprint 1 — Execution`. Naquela publicação, os status continuavam `Ready`; Priority, Epic, Plan Item, labels, dependências, assignees e milestones não foram alterados.
 
 ### Evidência de qualidade
 
@@ -79,7 +96,7 @@ O Sprint Goal não promete o backend gate completo verde: o failure Catalog perm
 
 “Committed” neste documento significa **escopo aprovado para a Sprint**, não autorização de execução.
 
-| Ordem | Task | Título | Epic | Prioridade | Status canônico | Motivo da inclusão | Dependências | Lane | Início imediato? | Desbloqueia | Relevância de segurança | Evidência esperada |
+| Ordem | Task | Título | Epic | Prioridade | Status na Phase 15 | Motivo da inclusão | Dependências | Lane | Início imediato? | Desbloqueia | Relevância de segurança | Evidência esperada |
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1A | [TASK-QUALITY-GATE-001](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) | Alinhar bootstrap de Payment nos JPA test slices | EPIC-QUALITY-GATE | CRITICAL | READY | Remove a maior causa conhecida do gate histórico (33 errors) e restaura feedback confiável para mudanças posteriores. | ENVIRONMENT: Docker/Testcontainers; sem HARD interno. | A — Backend Quality Gate | Sim, após verificar o ambiente local. | Parte do HARD de QG-004; reduz risco de Order/Payment futuro. | Indireta: evidencia mappings e migrations sem ocultá-los. | Testes slice afetados passando; contexto carrega mappings/migrations reais; ausência de mudança destrutiva em migration de produção. |
 | 1B | [TASK-QUALITY-GATE-002](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) | Alinhar event registry nos contextos modulares | EPIC-QUALITY-GATE | CRITICAL | READY | Remove os 5 errors históricos restantes de bootstrap estrutural e habilita validações modulares confiáveis. | SOFT: MESSAGING-RELIABILITY-001; sem HARD interno. | A — Backend Quality Gate | Sim. | Parte do HARD de QG-004 e base para Messaging Reliability. | Indireta: reduz risco de esconder entrega dupla, sem decidir PEND-TECH-010. | Testes afetados passando com `event_publication` disponível; produção não depende de fixture artificial; registros de execução. |
@@ -87,7 +104,7 @@ O Sprint Goal não promete o backend gate completo verde: o failure Catalog perm
 | 1D | [TASK-IDENTITY-HARDENING-004](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) | Revogar ou revalidar sessões após redução de privilégios | EPIC-IDENTITY-HARDENING | HIGH | READY | Trata o gap confirmado RISK-SEC-002 com capacidade já existente e escopo independente do password reset. | Sem HARD; PEND-TECH-002 fica fora do escopo para reset. | B — Identity Security | Sim. | SECURITY-VALIDATION-003 e confiabilidade de administração de usuários. | Direta: least privilege e autoridade de sessão. | Teste de integração com sessão anterior à mudança; authority removida deixa de operar; auditoria sanitizada; comportamento de falha/concurrency documentado. |
 | 2 | [TASK-SECURITY-VALIDATION-001](../implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md) | Manter matriz threat → control → evidence | EPIC-SECURITY-VALIDATION | CRITICAL | READY | Impede que controles e resultados da Sprint percam rastreabilidade ou sejam confundidos com fechamento de gate. | SOFT: todos os capability Epics; sincroniza com IDH-001/004 e evidências de QG. | C — Security Evidence | Sim para inventário; consolidação após as Lanes A/B. | Validações futuras de Identity e security release evidence. | Direta: preserva SEC-WO-001 e SEC-IDENT-001 sem encerrá-los. | Linhas com owner, controle, teste, resultado datado ou gap e risco residual; links para evidência real; nenhum gate fechado sem prova. |
 
-Quantidade comprometida: **5 Tasks** — 4 `CRITICAL` e 1 `HIGH`; todas estão canonicamente `READY`.
+Quantidade comprometida na Phase 15: **5 Tasks** — 4 `CRITICAL` e 1 `HIGH`; todas estavam canonicamente `READY` na publicação. Os estados atuais constam da seção 2.
 
 ## 7. Conditional Candidates
 
@@ -151,7 +168,7 @@ flowchart LR
   SEC1 -->|traceability| SEC2[Security validations futuras]
 ```
 
-As setas sólidas representam relações canônicas relevantes; as tracejadas representam sincronização de execução dentro da Sprint. O subgrafo não cria nenhuma relação nativa nova nem nenhum ciclo operacional.
+Este diagrama preserva os status na baseline da Phase 15; os status atuais constam da seção 2. As setas sólidas representam relações canônicas relevantes; as tracejadas representam sincronização de execução dentro da Sprint. O subgrafo não cria nenhuma relação nativa nova nem nenhum ciclo operacional.
 
 ### Classificação das dependências da Sprint
 
@@ -275,7 +292,7 @@ O encerramento desta Sprint não implica release readiness, backend gate integra
 
 ## 19. GitHub Project Mapping
 
-### Estado remoto publicado
+### Estado remoto na publicação da Phase 15
 
 A publicação autorizada foi concluída e validada:
 
@@ -293,9 +310,9 @@ O single-select foi usado porque não há decisão canônica de data/duração. 
 
 **Campos preservados sem alteração:** status canônico/projetado, Priority, Epic, Plan Item, labels, dependencies, parent/sub-issue relations, assignees e milestones.
 
-## 20. Handoff to Phase 16
+## 20. Handoff original to Phase 16 — registro histórico
 
-A Phase 15 está publicada. Outra autorização ainda será necessária para executar a Phase 16. O executor futuro poderá, somente após essa autorização separada:
+Na publicação da Phase 15, outra autorização ainda era necessária para executar a Phase 16. As instruções abaixo registram o handoff original; a execução atual e suas evidências constam da seção 2.
 
 - trabalhar somente nas cinco Tasks comprometidas, respeitando a ordem, lanes e especificações canônicas;
 - investigar QG-003 apenas como candidato condicional, sem implementá-la ou incluí-la sem change control;
@@ -324,7 +341,7 @@ O executor futuro **não pode assumir**:
 
 A seleção de cinco Tasks é coerente, paralelizável e controlada: primeiro restaura as duas causas estruturais conhecidas do backend gate, trata um gap confirmado de privilégio de sessão, produz o threat model necessário para os próximos controles de Identity e preserva a rastreabilidade de segurança. A opção deliberada de não iniciar Order nesta Sprint reduz risco de acumular migrations e mudanças financeiras amplas sobre um gate historicamente não confiável.
 
-O plano foi aprovado e publicado no Project, com a fonte canônica local preservada. A Phase 16 permanece não autorizada.
+Na conclusão da Phase 15, o plano estava aprovado e publicado no Project, com a fonte canônica local preservada; a Phase 16 ainda não estava autorizada naquele momento. O estado atual consta da seção 2.
 
 ## Referências
 

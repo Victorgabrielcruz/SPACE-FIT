@@ -110,11 +110,11 @@ Decisão atual: cadastro é assíncrono e não autentica automaticamente. A resp
 
 `GET /api/v1/auth/session` retorna userId, customerId quando aplicável, role codes e permissions públicas necessárias à UI. Não retorna dados internos de sessão.
 
-### Divergência implementada: revogação após mudança de roles
+### Revogação após mudança de roles
 
-O principal autenticado atualmente mantém um snapshot de roles/permissions na sessão. A desativação de usuário invalida suas sessões, porém a substituição de roles persiste a mudança sem invalidar as sessões já abertas. Assim, uma authority removida pode continuar efetiva até logout ou expiração da sessão.
+O principal autenticado mantém um snapshot de roles/permissions na sessão. A desativação de usuário invalida suas sessões. Após uma substituição efetiva de roles, `UserManagementService.replaceRoles` também invalida todas as sessões do principal pelo `SessionPort`, inclusive em elevação de privilégio. Uma substituição sem mudança não revoga sessões nem gera novo evento de auditoria. Se a invalidação falhar, a exceção é propagada e a transação de alteração de roles e auditoria é revertida.
 
-Esta situação é **CONFIRMED / OPEN** em `RISK-SEC-002`; não representa comportamento aprovado nem risco aceito. A correção deve garantir revogação imediata ou revalidação autoritativa equivalente e possuir teste que reutilize uma sessão criada antes da remoção da permission.
+O teste de integração de `TASK-IDENTITY-HARDENING-004` cria duas sessões JDBC com `USER_MANAGE` antes da redução para `CUSTOMER` e comprova que ambas deixam de ser recuperáveis após a alteração. `RISK-SEC-002` permanece aberto até revisão da evidência; a política de sessões após password reset continua em `PEND-TECH-002`. A revogação não cancela uma requisição que já esteja em andamento com um `SecurityContext` carregado antes da alteração.
 
 ## 5. CSRF e CORS
 

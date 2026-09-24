@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+REVIEW
 
 ## Priority
 
@@ -22,7 +22,7 @@ RISK-SEC-002 confirma snapshot na sessão; SessionPort já invalida por principa
 
 ## Current State
 
-PARTIALLY IMPLEMENTED: revogação existe, integração com role change não.
+Na baseline, revogação existia sem integração com role change. A execução de 2026-09-23 integrou a invalidação após mudança efetiva de roles; evidência vinculada abaixo. A Task aguarda revisão.
 
 ## Target State
 
@@ -82,17 +82,17 @@ Integration de sessão, authorization regression e failure path.
 
 ## Acceptance Criteria
 
-- [ ] Sessão antiga perde privilégio removido
-- [ ] Falha de invalidação não é silenciosa
-- [ ] Mudança auditada sem segredo.
+- [x] Sessão antiga perde privilégio removido
+- [x] Falha de invalidação não é silenciosa
+- [x] Mudança auditada sem segredo.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite atendidos e testes aplicáveis aprovados na execução; revisão humana pendente.
+- [x] Migrations, contratos e segurança validados quando aplicável; nenhuma alteração de migration ou contrato.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
@@ -102,3 +102,8 @@ Teste com sessão ativa antes/depois e audit record.
 
 CONF-009 comprova capacidade, não política de recovery.
 
+## Execution Evidence — 2026-09-23
+
+- [Registro de execução, testes, comportamento de falha e limites](../../../../../../support/evidence/security/task-identity-hardening-004-2026-09-23.md).
+- Implementação: `UserManagementService.replaceRoles`; testes: `UserManagementServiceTest`, `IdentityTransactionalIntegrationTest`, `IdentitySessionRevocationIntegrationTest` e `IdentitySecurityConfigurationTest`.
+- `RISK-SEC-002` permanece aberto até revisão; `PEND-TECH-002` permanece pendente para password reset. Nenhuma Task subsequente foi iniciada.

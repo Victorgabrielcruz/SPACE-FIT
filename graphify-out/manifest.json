@@ -1692,10 +1692,10 @@
     "semantic_hash": "4e619704a29ed3120fbf7e2a3578e43f"
   },
   "code/back/spacefit/src/main/java/com/spacefit/identity/application/UserManagementService.java": {
-    "mtime": 1789045093.0,
-    "seen": 1789987542.7610464,
-    "ast_hash": "9cb2a45eab9caa7b56f2ace80316cdaf",
-    "semantic_hash": "9cb2a45eab9caa7b56f2ace80316cdaf"
+    "mtime": 1790216318.879532,
+    "seen": 1790217978.7445674,
+    "ast_hash": "9b84bc52f08e4c3950be6fd53241bead",
+    "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/identity/application/UserNotFoundException.java": {
     "mtime": 1789045054.0,
@@ -2754,10 +2754,10 @@
     "semantic_hash": "12a2fbce69ddd7fa54f8cb02a4148738"
   },
   "code/back/spacefit/src/test/java/com/spacefit/identity/application/UserManagementServiceTest.java": {
-    "mtime": 1788973722.0,
-    "seen": 1789072800.055833,
-    "ast_hash": "555f9b7eadfd9c5fdb4dd84a7cf7b411",
-    "semantic_hash": "555f9b7eadfd9c5fdb4dd84a7cf7b411"
+    "mtime": 1790216385.3815782,
+    "seen": 1790217978.8110785,
+    "ast_hash": "c15b70cdc4a3327393f953e2c6e8034e",
+    "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/identity/domain/audit/AuditLogTest.java": {
     "mtime": 1788973722.0,
@@ -2802,9 +2802,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/IdentityTransactionalIntegrationTest.java": {
-    "mtime": 1790096436.6661584,
-    "seen": 1790097324.1533275,
-    "ast_hash": "a71b7efdd3e422fc0c2aab1393e7a53b",
+    "mtime": 1790217736.3334973,
+    "seen": 1790217978.8120039,
+    "ast_hash": "1b7ef49b201397cd9228a2da75ec74fa",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/security/AuthenticationInfrastructureTest.java": {
@@ -7170,9 +7170,9 @@
     "semantic_hash": ""
   },
   "docs/05-security/security-architecture.md": {
-    "mtime": 1789992239.1283262,
-    "seen": 1789992335.6662302,
-    "ast_hash": "9f21ef3f138906ea7bac4a97552b26d5",
+    "mtime": 1790217879.0318198,
+    "seen": 1790217978.846276,
+    "ast_hash": "4631b489957b45ec5d993a5f67d9b486",
     "semantic_hash": ""
   },
   "docs/05-security/security-requirements.md": {
@@ -7481,18 +7481,6 @@
     "ast_hash": "b2dbd104f4cced94d7d68e8aa0c838f2",
     "semantic_hash": ""
   },
-  "docs/10-client/assets/logo-com-fundo.png": {
-    "mtime": 1788973722.0,
-    "seen": 1789960887.0694382,
-    "ast_hash": "9f8dcc7647b43420c3461f119fe1cb84",
-    "semantic_hash": ""
-  },
-  "docs/10-client/assets/logo-sem-fundo.png": {
-    "mtime": 1788973722.0,
-    "seen": 1789960887.0694427,
-    "ast_hash": "067c1ad3124b55a2876a6562dabc4404",
-    "semantic_hash": ""
-  },
   "docs/02-requirements/use-cases.md": {
     "mtime": 1789962673.8516932,
     "seen": 1789987542.7696373,
@@ -7512,9 +7500,9 @@
     "semantic_hash": "876b9a4a0d45dad8c09a8617a41747de"
   },
   "docs/06-quality/security-evidence-matrix.md": {
-    "mtime": 1790114036.1733196,
-    "seen": 1790114119.1668043,
-    "ast_hash": "bf24105dcaf58cab28c7830002520180",
+    "mtime": 1790217921.3397655,
+    "seen": 1790217978.8463876,
+    "ast_hash": "28fa87aac128002fc536c562842a2dd3",
     "semantic_hash": ""
   },
   "docs/06-quality/testing-strategy.md": {
@@ -7542,9 +7530,9 @@
     "semantic_hash": "f1524242d0d0234e5c95648b1d1df7f5"
   },
   "docs/09-management/risks.md": {
-    "mtime": 1789992236.3671293,
-    "seen": 1789992335.6674337,
-    "ast_hash": "6ff65f1c236d982d3c00590477146ed4",
+    "mtime": 1790217897.6310608,
+    "seen": 1790217978.8620715,
+    "ast_hash": "5794df0e7582363f4583d724f6348237",
     "semantic_hash": ""
   },
   "docs/09-management/technical-debt.md": {
@@ -7716,9 +7704,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/overview.md": {
-    "mtime": 1790114039.9638274,
-    "seen": 1790114119.1700919,
-    "ast_hash": "60271d64c71445f119dd4bf74eabd346",
+    "mtime": 1790217929.8792596,
+    "seen": 1790217978.8501234,
+    "ast_hash": "0bb5a1499f4bdca36dfb1385696a8487",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/overview.md": {
@@ -7890,9 +7878,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md": {
-    "mtime": 1790002093.7516344,
-    "seen": 1790008932.5905106,
-    "ast_hash": "00790cbc4b1e5de9135a7d31de9a5c34",
+    "mtime": 1790216235.4997368,
+    "seen": 1790217978.8508182,
+    "ast_hash": "71a43ff75fe12d647cf3f1b19f196eda",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md": {
@@ -8250,9 +8238,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790114038.7529104,
-    "seen": 1790114119.1795087,
-    "ast_hash": "278683e1155c69d5fe0ef99bf72e1db9",
+    "mtime": 1790216275.6910696,
+    "seen": 1790217978.8619394,
+    "ast_hash": "4953742c3018044f9fadf13d12d2b6ff",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8286,9 +8274,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-01.md": {
-    "mtime": 1790088833.0947025,
-    "seen": 1790097324.192817,
-    "ast_hash": "418c33e1f782c1f9c93c3c493d021f61",
+    "mtime": 1790216235.9993677,
+    "seen": 1790217978.8620749,
+    "ast_hash": "483cbcd43a8e8df078357432799e4e0d",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-planning-report.md": {
@@ -8319,6 +8307,18 @@
     "mtime": 1790114360.2593684,
     "seen": 1790114390.9574695,
     "ast_hash": "c79062cd9a8d129d7e3008ad64efbbc0",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/session/IdentitySessionRevocationIntegrationTest.java": {
+    "mtime": 1790217571.0943182,
+    "seen": 1790217978.812671,
+    "ast_hash": "1b34ed1d678693fa6a361daf840b4545",
+    "semantic_hash": ""
+  },
+  "docs/10-client/assets/image.png": {
+    "mtime": 1790168178.3233461,
+    "seen": 1790217978.8744047,
+    "ast_hash": "3b1eab203ec98a7e7dd64344e904c3ec",
     "semantic_hash": ""
   }
 }
