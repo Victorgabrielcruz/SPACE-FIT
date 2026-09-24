@@ -2,7 +2,7 @@
 
 ## Status
 
-REVIEW
+DONE
 
 ## Priority
 
@@ -102,7 +102,7 @@ Relatórios Surefire, comando/ambiente e diff de configuração.
 
 - [TASK-QUALITY-GATE-001 execution evidence (2026-09-22)](../../../../../../support/evidence/testing/task-quality-gate-001-2026-09-22.md)
 - GitHub Issue: [#147](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/147)
-- Estado operacional ao encerrar a execução: `In review`; a Task não foi marcada `DONE`.
+- Estado operacional ao encerrar a Phase 16: `In review`. A revisão da Phase 17 confirmou os critérios e a validação dirigida; estado final: `DONE` (ver [reconciliação da Sprint 1](../../../../sprints/sprint-01.md)).
 
 ## Handoff Notes
 

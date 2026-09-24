@@ -35,3 +35,7 @@ A primeira execução não compilou o novo teste por referência ao tipo interno
 - Os critérios de aceite de revogação, falha não silenciosa e auditoria sem segredo estão cobertos pelos testes acima.
 - Nenhuma migration ou alteração de contrato de API foi necessária.
 - `RISK-SEC-002` permanece aberto até revisão da mitigação; `RISK-SEC-004` e `PEND-TECH-002` permanecem nos estados anteriores. A validação transversal de segurança pertence às Tasks futuras.
+
+## Adendo — revisão humana da Phase 17 (2026-09-24)
+
+A revisão da Phase 17 conferiu `UserManagementService.replaceRoles`, o teste de revogação com Spring Session JDBC, o rollback em falha de invalidação, a auditoria sanitizada e os 25 testes dirigidos acima. O comportamento e seu limite foram apresentados ao owner: mudança efetiva de roles invalida todas as sessões do principal; conjunto inalterado não invalida; falha da invalidação reverte a mudança; requisições já em andamento podem terminar com autoridade previamente carregada. O owner respondeu “confirmado” nesta conversa. Essa confirmação satisfaz a revisão humana registrada no DoD da Task, sem aprovar risco residual, política de password reset ou release. `RISK-SEC-002` permanece OPEN para validação transversal. A Task passou a `DONE` na reconciliação da Sprint 1.

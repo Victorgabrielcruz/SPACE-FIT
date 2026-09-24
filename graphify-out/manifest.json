@@ -7200,10 +7200,10 @@
     "semantic_hash": ""
   },
   "docs/09-management/conflicts.md": {
-    "mtime": 1789962912.0824037,
-    "seen": 1789987542.7696471,
-    "ast_hash": "797870dd2977c4efa8f4d8990ed5758d",
-    "semantic_hash": "797870dd2977c4efa8f4d8990ed5758d"
+    "mtime": 1790261499.8143528,
+    "seen": 1790261735.6128235,
+    "ast_hash": "10e3fe70da5fe87f747c1c051b17759e",
+    "semantic_hash": ""
   },
   "docs/09-management/decisions/phase-6-decision-register.md": {
     "mtime": 1789957370.342415,
@@ -7500,9 +7500,9 @@
     "semantic_hash": "876b9a4a0d45dad8c09a8617a41747de"
   },
   "docs/06-quality/security-evidence-matrix.md": {
-    "mtime": 1790217921.3397655,
-    "seen": 1790217978.8463876,
-    "ast_hash": "28fa87aac128002fc536c562842a2dd3",
+    "mtime": 1790253902.3229074,
+    "seen": 1790261735.6122906,
+    "ast_hash": "141c3ebdb13e717cb67e550c763e4afc",
     "semantic_hash": ""
   },
   "docs/06-quality/testing-strategy.md": {
@@ -7704,9 +7704,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/overview.md": {
-    "mtime": 1790217929.8792596,
-    "seen": 1790217978.8501234,
-    "ast_hash": "0bb5a1499f4bdca36dfb1385696a8487",
+    "mtime": 1790261584.963561,
+    "seen": 1790261735.61419,
+    "ast_hash": "b785c7e0478d56f10e1d4dbae8fd8452",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/overview.md": {
@@ -7746,9 +7746,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/overview.md": {
-    "mtime": 1790111960.658392,
-    "seen": 1790112036.0486567,
-    "ast_hash": "bb5ab052b68f90c9cee8d34c6d4bdfde",
+    "mtime": 1790261584.584764,
+    "seen": 1790261735.6175108,
+    "ast_hash": "da1fad4a6f17f9fcaf69f0c2c67bafd2",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-REFUND/overview.md": {
@@ -7764,9 +7764,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/overview.md": {
-    "mtime": 1790007006.0627995,
-    "seen": 1790008932.5905838,
-    "ast_hash": "254811db025a60c5d2c73b462f70a7a7",
+    "mtime": 1790252715.4162827,
+    "seen": 1790261735.6190054,
+    "ast_hash": "af9dbe55332dc3d22ef67029d3ee553a",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/overview.md": {
@@ -7860,9 +7860,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md": {
-    "mtime": 1790114041.2218914,
-    "seen": 1790114119.1700945,
-    "ast_hash": "31cbfcd589262362cdfe576c1362523e",
+    "mtime": 1790261549.544384,
+    "seen": 1790261735.6141913,
+    "ast_hash": "9acc8e67580841ce7c5d9c52e4193b17",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md": {
@@ -7878,9 +7878,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md": {
-    "mtime": 1790216235.4997368,
-    "seen": 1790217978.8508182,
-    "ast_hash": "71a43ff75fe12d647cf3f1b19f196eda",
+    "mtime": 1790261549.9839234,
+    "seen": 1790261735.6143575,
+    "ast_hash": "581d8007a0a84edf6b3abb15fe306a94",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md": {
@@ -8076,15 +8076,15 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md": {
-    "mtime": 1790097457.9416008,
-    "seen": 1790112036.0486598,
-    "ast_hash": "2d103a73733d646562c477ec5e787cff",
+    "mtime": 1790261548.7058418,
+    "seen": 1790261735.6175122,
+    "ast_hash": "a324caaf8e6b65ed23aa14a0c83cd7e5",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md": {
-    "mtime": 1790111959.424906,
-    "seen": 1790112036.0486624,
-    "ast_hash": "099e48c01b771cdb114fa4f370ddaed2",
+    "mtime": 1790261549.1079607,
+    "seen": 1790261735.617514,
+    "ast_hash": "ed35892e1211142bc31a8fd56c4cb06d",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md": {
@@ -8172,9 +8172,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md": {
-    "mtime": 1790006883.3520212,
-    "seen": 1790008932.5905845,
-    "ast_hash": "ec614f6e88dd31969361aca435c078ff",
+    "mtime": 1790261550.4602356,
+    "seen": 1790261735.6190066,
+    "ast_hash": "111c2d3554f4bf663a4fb2a7d909ffae",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls.md": {
@@ -8238,9 +8238,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790216275.6910696,
-    "seen": 1790217978.8619394,
-    "ast_hash": "4953742c3018044f9fadf13d12d2b6ff",
+    "mtime": 1790261584.2123482,
+    "seen": 1790261735.62,
+    "ast_hash": "a489a38a3bf9e6e66c2c9954d82ce046",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8274,9 +8274,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-01.md": {
-    "mtime": 1790216235.9993677,
-    "seen": 1790217978.8620749,
-    "ast_hash": "483cbcd43a8e8df078357432799e4e0d",
+    "mtime": 1790261696.7346096,
+    "seen": 1790261735.6202037,
+    "ast_hash": "277312f01672abae27a1a74114098017",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-planning-report.md": {
@@ -8298,9 +8298,9 @@
     "semantic_hash": ""
   },
   "docs/05-security/identity-public-endpoint-threat-model.md": {
-    "mtime": 1790113982.3387015,
-    "seen": 1790114119.1666658,
-    "ast_hash": "7c3a5b0f7960b031c56d9bb1685722e4",
+    "mtime": 1790252615.7341614,
+    "seen": 1790261735.6121402,
+    "ast_hash": "e2a69026503924cb518b3ad6613f3c82",
     "semantic_hash": ""
   },
   "support/evidence/security/task-identity-hardening-001-2026-09-22.md": {
@@ -8319,6 +8319,24 @@
     "mtime": 1790168178.3233461,
     "seen": 1790217978.8744047,
     "ast_hash": "3b1eab203ec98a7e7dd64344e904c3ec",
+    "semantic_hash": ""
+  },
+  "support/evidence/security/task-identity-hardening-004-2026-09-23.md": {
+    "mtime": 1790218000.8065493,
+    "seen": 1790261735.6249287,
+    "ast_hash": "86266ab22c2bf0dada8dcfe36efd885d",
+    "semantic_hash": ""
+  },
+  "support/evidence/security/task-security-validation-001-2026-09-24.md": {
+    "mtime": 1790254528.3883488,
+    "seen": 1790261735.6249309,
+    "ast_hash": "c99708a83fd0c542a3f0f3503b2ec30e",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-01-2026-09-24.md": {
+    "mtime": 1790261696.27178,
+    "seen": 1790261735.6250122,
+    "ast_hash": "e1564335e221cfce2fd21d0850343b46",
     "semantic_hash": ""
   }
 }

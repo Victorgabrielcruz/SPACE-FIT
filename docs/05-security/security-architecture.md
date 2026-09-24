@@ -114,7 +114,7 @@ Decisão atual: cadastro é assíncrono e não autentica automaticamente. A resp
 
 O principal autenticado mantém um snapshot de roles/permissions na sessão. A desativação de usuário invalida suas sessões. Após uma substituição efetiva de roles, `UserManagementService.replaceRoles` também invalida todas as sessões do principal pelo `SessionPort`, inclusive em elevação de privilégio. Uma substituição sem mudança não revoga sessões nem gera novo evento de auditoria. Se a invalidação falhar, a exceção é propagada e a transação de alteração de roles e auditoria é revertida.
 
-O teste de integração de `TASK-IDENTITY-HARDENING-004` cria duas sessões JDBC com `USER_MANAGE` antes da redução para `CUSTOMER` e comprova que ambas deixam de ser recuperáveis após a alteração. `RISK-SEC-002` permanece aberto até revisão da evidência; a política de sessões após password reset continua em `PEND-TECH-002`. A revogação não cancela uma requisição que já esteja em andamento com um `SecurityContext` carregado antes da alteração.
+O teste de integração de `TASK-IDENTITY-HARDENING-004` cria duas sessões JDBC com `USER_MANAGE` antes da redução para `CUSTOMER` e comprova que ambas deixam de ser recuperáveis após a alteração. A evidência e o comportamento foram revisados e confirmados pelo owner em 2026-09-24; `RISK-SEC-002` permanece aberto para risco residual e validação transversal. A política de sessões após password reset continua em `PEND-TECH-002`. A revogação não cancela uma requisição que já esteja em andamento com um `SecurityContext` carregado antes da alteração.
 
 ## 5. CSRF e CORS
 

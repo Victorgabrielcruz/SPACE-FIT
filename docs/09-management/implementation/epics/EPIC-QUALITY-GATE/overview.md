@@ -115,8 +115,8 @@ Execução reproduzível das suites afetadas e da suíte obrigatória; zero fail
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-QUALITY-GATE-001](tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) | Alinhar bootstrap de Payment nos JPA test slices | REVIEW | ENVIRONMENT: Docker/Testcontainers. | Nenhum blocker decisório; a solução não pode ocultar mappings. |
-| [TASK-QUALITY-GATE-002](tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) | Alinhar event registry nos contextos modulares | REVIEW | SOFT: TASK-MESSAGING-RELIABILITY-001 para boundary futura. | Nenhum blocker para reparar o bootstrap atual. |
+| [TASK-QUALITY-GATE-001](tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) | Alinhar bootstrap de Payment nos JPA test slices | DONE | ENVIRONMENT: Docker/Testcontainers. | Nenhum blocker decisório; a solução não pode ocultar mappings. |
+| [TASK-QUALITY-GATE-002](tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) | Alinhar event registry nos contextos modulares | DONE | SOFT: TASK-MESSAGING-RELIABILITY-001 para boundary futura. | Nenhum blocker para reparar o bootstrap atual. |
 | [TASK-QUALITY-GATE-003](tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md) | Estabelecer e alinhar o contrato Catalog 403 versus 400 | READY WITH OPEN DEPENDENCIES | DECISION: se fontes não determinarem o contrato, registrar pendência antes de mudar comportame… | Conclusão bloqueada se a precedência normativa continuar indeterminada; investigação pode inic… |
 | [TASK-QUALITY-GATE-004](tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md) | Executar e preservar o gate backend completo | BLOCKED | HARD: TASK-QUALITY-GATE-001/002/003. | Bloqueada até as três causas conhecidas estarem tratadas ou explicitamente reclassificadas. |
 

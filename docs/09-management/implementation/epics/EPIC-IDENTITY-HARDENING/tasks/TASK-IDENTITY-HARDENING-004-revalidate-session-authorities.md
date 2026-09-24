@@ -2,7 +2,7 @@
 
 ## Status
 
-REVIEW
+DONE
 
 ## Priority
 
@@ -89,7 +89,7 @@ Integration de sessão, authorization regression e failure path.
 ## Definition of Done
 
 - [x] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [x] Critérios de aceite atendidos e testes aplicáveis aprovados na execução; revisão humana pendente.
+- [x] Critérios de aceite atendidos, testes aplicáveis aprovados na execução e comportamento de revogação confirmado pelo owner na revisão humana de 2026-09-24.
 - [x] Migrations, contratos e segurança validados quando aplicável; nenhuma alteração de migration ou contrato.
 - [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
 - [x] Evidência preservada e nenhum blocker oculto.
@@ -106,4 +106,5 @@ CONF-009 comprova capacidade, não política de recovery.
 
 - [Registro de execução, testes, comportamento de falha e limites](../../../../../../support/evidence/security/task-identity-hardening-004-2026-09-23.md).
 - Implementação: `UserManagementService.replaceRoles`; testes: `UserManagementServiceTest`, `IdentityTransactionalIntegrationTest`, `IdentitySessionRevocationIntegrationTest` e `IdentitySecurityConfigurationTest`.
-- `RISK-SEC-002` permanece aberto até revisão; `PEND-TECH-002` permanece pendente para password reset. Nenhuma Task subsequente foi iniciada.
+- Na revisão inicial da Phase 17, a implementação e os testes dirigidos foram conferidos; a Task permaneceu `PARTIAL`/`REVIEW` por falta de confirmação humana.
+- Em 2026-09-24, após apresentação ao owner do comportamento implementado, dos 25 testes e do limite de requisições já em andamento, o owner respondeu “confirmado”. A revisão da implementação/evidência e a confirmação do comportamento completam o DoD desta Task. Resultado final `COMPLETED`, estado `DONE` (ver [reconciliação da Sprint 1](../../../../sprints/sprint-01.md)). `RISK-SEC-002` continua aberto para risco residual e validação transversal; `PEND-TECH-002` continua pendente para password reset.

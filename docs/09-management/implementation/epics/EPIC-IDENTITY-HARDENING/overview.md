@@ -30,7 +30,7 @@ A Phase 11 confirmou que registro, login e sessão existem, mas nenhum endpoint 
 
 ## Current State
 
-`PARTIALLY IMPLEMENTED`: BCrypt, sessão JDBC server-side, CSRF, respostas genéricas de login, contador/bloqueio de conta, e-mail normalizado, method security e audit existem. A revogação após mudança administrativa efetiva de roles foi implementada e testada em `TASK-IDENTITY-HARDENING-004`, ainda em revisão. Rate limiting por IP e identidade, métricas de abuso e validação de deploy permanecem ausentes ou não validados.
+`PARTIALLY IMPLEMENTED`: BCrypt, sessão JDBC server-side, CSRF, respostas genéricas de login, contador/bloqueio de conta, e-mail normalizado, method security e audit existem. A revogação após mudança administrativa efetiva de roles foi implementada, testada e revisada em `TASK-IDENTITY-HARDENING-004`. Rate limiting por IP e identidade, métricas de abuso e validação de deploy permanecem ausentes ou não validados.
 
 ## Target State
 
@@ -123,10 +123,10 @@ Evidência de limite por IP e identidade, normalização, concorrência, expira�
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-IDENTITY-HARDENING-001](tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) | Modelar ameaças dos endpoints públicos de Identity | REVIEW | SOFT: EPIC-PASSWORD-RECOVERY; EXTERNAL: threat/operational evidence. | Nenhum para modelar; parâmetros permanecem pendentes. |
+| [TASK-IDENTITY-HARDENING-001](tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) | Modelar ameaças dos endpoints públicos de Identity | DONE | SOFT: EPIC-PASSWORD-RECOVERY; EXTERNAL: threat/operational evidence. | Nenhum para modelar; parâmetros permanecem pendentes. |
 | [TASK-IDENTITY-HARDENING-002](tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md) | Implementar rate limiting por identidade normalizada | BLOCKED | HARD: TASK-IDENTITY-HARDENING-001; DECISION: parâmetros; RELEASE: Operations/Infrastructure. | Bloqueada para implementação concreta até parâmetros mínimos e semântica de falha autorizados. |
 | [TASK-IDENTITY-HARDENING-003](tasks/TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md) | Endurecer registration e login contra enumeração e abuso | READY WITH OPEN DEPENDENCIES | SECURITY: TASK-IDENTITY-HARDENING-002; DECISION: matriz da Task 001. | Races/constraints podem iniciar; conclusão pública depende da Task 001. |
-| [TASK-IDENTITY-HARDENING-004](tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) | Revogar ou revalidar sessões após redução de privilégios | REVIEW | Nenhuma HARD; password reset é outra decisão. | Nenhum blocker para role/status atuais; ambiguidades novas devem ser registradas. |
+| [TASK-IDENTITY-HARDENING-004](tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) | Revogar ou revalidar sessões após redução de privilégios | DONE | Nenhuma HARD; password reset é outra decisão. | Mitigação de role change revisada; risco residual e validação transversal permanecem. |
 | [TASK-IDENTITY-HARDENING-005](tasks/TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md) | Instrumentar observabilidade de abuso de Identity | READY WITH OPEN DEPENDENCIES | SOFT: Tasks 002-004; RELEASE: TASK-OPERATIONS-READINESS-002. | Thresholds finais bloqueados por PEND-OPS-001; instrumentação pode iniciar. |
 
 +## Completion Outcome

@@ -30,3 +30,9 @@
 
 - Após a revisão documental e o completion gate, a Issue #163 foi movida de `In progress` para `In review` na view `Sprint 1 — Execution`, com o novo valor verificado na linha da Task. A Task canônica permanece `REVIEW`; isso não significa `DONE` ou gate de release aprovado.
 - O owner solicitou um commit após a execução documental; não houve push nesta ação. O commit abrange apenas os documentos da Task, a evidência e a reconciliação operacional da Sprint.
+
+## Adendo — decisão do owner e revisão da Phase 17 (2026-09-24)
+
+Após explicação explícita de que a aprovação se limita à **conclusão da Task documental** com `IDENT-A12` sem Task específica de implementação, o owner respondeu “ata, aceito” nesta conversa. O critério de aceite e o Target State da Task foram precisados para permitir uma lacuna de implementação explicitamente registrada. A cobertura de 42 critérios, estados `S/I/T/V`, revisão de completude e links já estavam verificados acima. O DoD documental está satisfeito; `SEC-WO-001`, `SEC-IDENT-001`, riscos, PENDs e a lacuna `IDENT-A12` permanecem abertos. Nenhum controle ou fluxo suporte/admin foi implementado, nenhuma Task entrou retroativamente na Sprint e não houve aceite de risco ou release.
+
+Após o ajuste canônico, a Issue [#163](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/163) passou por `In review → Testing → Done` na view da Sprint 1. O Project mostra `Done` e a Issue fechada como concluída. As outras quatro Tasks mantiveram seus estados.
