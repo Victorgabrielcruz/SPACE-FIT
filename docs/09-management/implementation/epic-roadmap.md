@@ -235,4 +235,4 @@ Prioridade não define Sprint, data, esforço ou ordem absoluta.
 | EPIC-INFRASTRUCTURE-READINESS | READY WITH OPEN DEPENDENCIES | PEND-INFRA-001 impede desenho concreto integral de staging; PEND-OPS-002 |
 | EPIC-OPERATIONS-READINESS | READY WITH OPEN DEPENDENCIES | Infraestrutura provisionada; PEND-OPS-001/002 e PEND-DATA-001 |
 
-Nenhum Epic está `DONE`. A Phase 13 decompôs os 15 Epics em 74 Tasks canônicas: 7 `READY`, 17 `READY WITH OPEN DEPENDENCIES` e 50 `BLOCKED`. O inventário global, os status e os links para cada especificação estão em [`task-index.md`](task-index.md). Essa decomposição não iniciou implementação, Sprint ou publicação no GitHub.
+Nenhum Epic está `DONE`. Após a reentrada focal das Phases 12–13, os 16 Epics agrupam 79 Tasks canônicas: 5 `DONE` históricos da Sprint 1, 5 `READY`, 16 `READY WITH OPEN DEPENDENCIES` e 53 `BLOCKED`. O inventário global, os status e os links para cada especificação estão em [`task-index.md`](task-index.md). A reconciliação focal da Phase 14 publicou o delta no [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5), sem executar Tasks ou alterar a Sprint 1.

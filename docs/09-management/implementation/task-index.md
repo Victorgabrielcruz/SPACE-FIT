@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This index provides the Phase 13 execution inventory. Each linked local Task Markdown file is the canonical specification; future GitHub Issues must link to it and must not silently replace its scope, decisions, dependencies, acceptance criteria, or evidence requirements.
+This index provides the Phase 13 execution inventory. Each linked local Task Markdown file is the canonical specification; GitHub Issues link to it and must not silently replace its scope, decisions, dependencies, acceptance criteria, or evidence requirements.
 
 ## Status Summary
 
@@ -16,7 +16,7 @@ This index provides the Phase 13 execution inventory. Each linked local Task Mar
 
 READY WITH OPEN DEPENDENCIES means work can start only within the boundary stated by the Task; its completion, validation, or release may still depend on an explicit PEND, external validation, another Task, or an environment.
 
-Reentrada focal das Phases 12–13 em 2026-09-25: cinco Tasks locais novas (`PAYMENT-CHECKOUT-001–003`, `QUALITY-GATE-005`, `PASSWORD-RECOVERY-007`) e um Epic novo. `QUALITY-GATE-003` passou a READY porque a fonte normativa do 403 foi localizada e a correção focal está persistida; continua sem execução/aceite formal da Task e fora de qualquer Sprint. Os cinco DONE da Sprint 1 permanecem históricos. Nenhuma Issue ou item do GitHub Project foi criado para as novas Tasks nesta reentrada; publicação remota exige autorização específica da Phase 14. Os status abaixo são planejamento canônico local, não estados remotos sincronizados.
+Reentrada focal das Phases 12–13 em 2026-09-25: cinco Tasks novas (`PAYMENT-CHECKOUT-001–003`, `QUALITY-GATE-005`, `PASSWORD-RECOVERY-007`) e um Epic novo. `QUALITY-GATE-003` passou a READY porque a fonte normativa do 403 foi localizada e a correção focal está persistida; continua sem execução/aceite formal da Task e fora de qualquer Sprint. Os cinco DONE da Sprint 1 permanecem históricos. A reconciliação focal autorizada da Phase 14 publicou o delta no [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5): 16 Epics, 79 Tasks e 140 dependências HARD nativas sem ciclos. O Project projeta este índice como 5 Done, 5 Ready, 16 Backlog (`READY WITH OPEN DEPENDENCIES`) e 53 Blocked. Nenhuma Task nova recebeu Sprint; os status e especificações locais continuam canônicos.
 
 ## Task Inventory
 
