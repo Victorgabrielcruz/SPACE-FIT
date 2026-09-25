@@ -18,7 +18,7 @@ Depois do envio, o cancelamento deixa de ser utilizado. Necessidades de pós-ven
 
 ## Incluído no MVP
 
-- catálogo online, carrinho, checkout e pagamento original;
+- catálogo online, carrinho, checkout e pagamento original pela integração real existente com Mercado Pago, conforme [decisão explícita do owner na Phase 18](../09-management/decisions/phase-18-mercado-pago-checkout.md); o runtime atual e o gate de liberação são avaliados separadamente;
 - estados simplificados de envio e entrega administrados pelo owner;
 - acompanhamento pelo cliente;
 - cancelamento self-service do pedido inteiro antes do envio;

@@ -1,6 +1,10 @@
 # Payment — operação e rollout Fake/Mercado Pago
 
-## Estado deste release
+## Decisão de produto e estado da implementação
+
+O [owner decidiu em 2026-09-24](../09-management/decisions/phase-18-mercado-pago-checkout.md) que o checkout do MVP deve usar a integração real Mercado Pago, não `FAKE`. Esta é a meta de release, não prova de ativação. A configuração local observada na Phase 18 é parcial e a validade/carga efetiva das credenciais não foi comprovada; veja a [evidência sem valores sensíveis](../../support/evidence/release/phase-18-mercado-pago-checkout-2026-09-24.md). O gate abaixo continua obrigatório.
+
+### Estado atual do runtime
 
 **FAKE é o único provider selecionado em runtime. Mercado Pago é NO-GO para checkout.**
 O resolvedor exige configuração Mercado Pago completa **e** um bean
@@ -113,3 +117,5 @@ Este projeto não possui um flag de tráfego ou seleção de provider por client
 Qualquer canário deve ser planejado por ambiente/implantação e validado antes de
 receber tráfego de pagamento; instâncias com configurações diferentes podem
 criar Payments de providers diferentes no mesmo período.
+
+O fallback de novos Payments para `FAKE` descrito acima é comportamento técnico atual, **não** um plano aprovado para continuar compras reais do MVP. A decisão de checkout real exige que o plano de reversão produtiva seja revisto e validado em staging antes de liberar tráfego; esta Phase não o definiu nem o executou.
