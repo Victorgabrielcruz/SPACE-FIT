@@ -4,6 +4,7 @@ import com.spacefit.catalog.domain.stock.StockMovementType;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -44,9 +45,19 @@ class CatalogRequestValidationTest {
 	@Test
 	void rejectsNegativeInitialVariantQuantity() {
 		var request = new CreateVariantRequest("TOP-P-PRE", "Preto", "P", null,
-				BigDecimal.TEN, null, -1);
+				BigDecimal.TEN, null, -1L);
 
 		assertFields(request, "initialQuantity");
+	}
+
+	@Test
+	void omittedInitialVariantQuantityDefaultsToZero() {
+		CreateVariantRequest request = new ObjectMapper().readValue("""
+				{"sku":"TOP-P-PRE","color":"Preto","size":"P","cost":30.00}
+				""", CreateVariantRequest.class);
+
+		assertEquals(0L, request.initialQuantity());
+		assertTrue(validator.validate(request).isEmpty());
 	}
 
 	private void assertFields(Object request, String... expectedFields) {

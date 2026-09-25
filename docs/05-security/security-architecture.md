@@ -160,10 +160,11 @@ Política de rotas:
 | `/api/v1/orders/**` | CUSTOMER own ou permission admin específica |
 | `POST /api/v1/payments/webhooks/mercado-pago` | público sem sessão/CSRF, mas assinatura `x-signature` e `x-request-id` obrigatória |
 | `/api/v1/customers/me/**` | CUSTOMER own |
+| `POST /api/v1/admin/products` | `PRODUCT_CREATE` na filter chain, antes da leitura do corpo; method security permanece |
 | `/api/v1/admin/**` | autenticado + authority por método/caso de uso |
 | qualquer outra | deny by default |
 
-`/api/v1/admin/**` não usa apenas role OWNER de forma genérica; cada método recebe permission específica para preparar EMPLOYEE/MANAGER.
+`/api/v1/admin/**` não usa apenas role OWNER de forma genérica; cada método recebe permission específica para preparar EMPLOYEE/MANAGER. A regra específica de criação de produto nega CUSTOMER com `403` mesmo quando o JSON é inválido; para quem possui `PRODUCT_CREATE`, validação de corpo inválido continua retornando `400`.
 
 ## 7. Roles
 

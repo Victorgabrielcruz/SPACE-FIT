@@ -72,7 +72,7 @@ O checkout atual e seu `delivery_fee` estão em conflito com FR-003/ADR-005; est
 | Heroes/Musas | listagem, detalhe, criação, edição, publicação, arquivamento; Musas também possuem reorder, unarchive e delete |
 | Mídia do storefront | listagem, conteúdo, upload e delete sob `/api/v1/admin/storefront-content/media` |
 
-A filter chain exige authorities específicas para users/roles/audit e autenticação para o restante de `/api/v1/admin/**`; anotações de method security e casos de uso continuam sendo parte do contrato de autorização e devem ser conferidos antes de qualquer mudança.
+A filter chain exige authorities específicas para users/roles/audit e `PRODUCT_CREATE` em `POST /api/v1/admin/products`; as demais rotas de `/api/v1/admin/**` exigem autenticação antes das permissões por método/caso de uso. O filtro nega a criação de produto por CUSTOMER com `403` antes de desserializar o JSON; um corpo inválido enviado por ator autorizado continua sujeito a `400`. Em `CreateVariantRequest`, `initialQuantity` omitido equivale a zero. As anotações de method security e os casos de uso continuam sendo parte do contrato de autorização.
 
 ## Contratos de erro atuais
 

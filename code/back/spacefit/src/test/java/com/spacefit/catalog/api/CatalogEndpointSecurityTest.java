@@ -76,6 +76,15 @@ class CatalogEndpointSecurityTest {
 	}
 
 	@Test
+	void authorizedUserStillReceivesBadRequestForMalformedProductJson() throws Exception {
+		mvc.perform(post("/api/v1/admin/products").with(csrf())
+				.with(user("owner").authorities(new SimpleGrantedAuthority("PRODUCT_CREATE")))
+				.contentType(MediaType.APPLICATION_JSON).content("{invalid-json"))
+				.andExpect(status().isBadRequest());
+		verifyNoInteractions(products);
+	}
+
+	@Test
 	void customerCannotCreateStockMovementsOrAdjustments() throws Exception {
 		String movement = """
 				{"requestId":"9a5f02fd-2938-4ee7-8929-d28133fa18a1","expectedUpdatedAt":"2026-09-08T10:00:00Z",

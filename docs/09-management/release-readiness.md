@@ -20,7 +20,7 @@ Classificações por gate: **READY** = requisito do gate demonstrado; **PARTIAL*
 |---|---|---|
 | Cinco Tasks committed da Sprint 1 | READY **para o DoD dessas Tasks** | QG-001, QG-002, IDENTITY-HARDENING-001, IDENTITY-HARDENING-004 e SECURITY-VALIDATION-001: `DONE` canônico, Project `Done`, Issues fechadas, commits e evidências na [Sprint 1](sprints/sprint-01.md), §23. Não é aceite do MVP. |
 | Requisitos e regras de negócio do MVP | NOT READY | [FR-001–013](../02-requirements/functional-requirements.md) continuam marcados `NOT IMPLEMENTED` ou `CONFLICTING`; [conflitos](conflicts.md) incluem delivery fee, Refund ledger, cancelamento, Return/Exchange e recovery. Os [NFRs](../02-requirements/non-functional-requirements.md) exigem idempotência, segurança, operação e recuperação adicionais. |
-| Backend, suíte integral | NOT READY | [Execução histórica da Phase 17](../../support/evidence/testing/phase-17-sprint-01-2026-09-24.md): 150 XML, 576 testes, 1 failure, 0 errors, 0 skipped; `CatalogEndpointSecurityTest.customerCannotCreateProducts` esperou 403 e recebeu 400. O Maven foi interrompido no encerramento do fork, sem exit code 0. A suíte integral não foi reexecutada durante a Phase 18; o gate permaneceu vermelho. |
+| Backend, suíte integral | NOT READY | [Execução histórica da Phase 17](../../support/evidence/testing/phase-17-sprint-01-2026-09-24.md): 150 XML, 576 testes, 1 failure, 0 errors, 0 skipped; `CatalogEndpointSecurityTest.customerCannotCreateProducts` esperou 403 e recebeu 400. O Maven foi interrompido no encerramento do fork, sem exit code 0. Depois da avaliação inicial, houve [correção focal local](../../support/evidence/testing/catalog-403-400-followup-2026-09-24.md), com 9 testes dirigidos verdes e um failure distinto de CSRF em execução mais ampla. A suíte integral não foi reexecutada sobre o código local; o gate segue vermelho/não verificado. |
 | QG-001 e QG-002 dirigidos | READY **no escopo dirigido** | QG-001: 34 casos dirigidos na Phase 17; QG-002: 24 modulares mais 4 de publicação, sem failures/errors; ver [evidência Phase 17](../../support/evidence/testing/phase-17-sprint-01-2026-09-24.md). Os grupos se sobrepõem à suíte integral. |
 | QG-003 / QG-004 | NOT READY | [QG-003](implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md) segue candidata condicional fora da Sprint, sem contrato 403 × 400 resolvido; [QG-004](implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md) permanece `BLOCKED`. Nenhuma das duas foi executada nesta Phase. |
 | Frontend | NOT VERIFIED **no HEAD atual** | 70/70 verde é [evidência histórica](sprints/sprint-01.md), §23; não houve execução atual, build de release ou E2E de staging comprovados. |
@@ -83,7 +83,7 @@ Permanecem **18** no [registro canônico](risks.md): `RISK-FIN-001–006` (todos
 ## Release Blockers
 
 1. Requisitos MVP não implementados/conflitantes, inclusive Cancellation, Return, Refund, recovery e aceite de delivery; ver [FRs](../02-requirements/functional-requirements.md) e [conflitos](conflicts.md).
-2. Backend gate integral vermelho (Catalog 403 × 400) e QG-004 bloqueada; ausência de suíte de release integral verde.
+2. Backend gate integral historicamente vermelho (Catalog 403 × 400), com correção focal local ainda sem suíte integral verde e um failure distinto de CSRF; QG-004 bloqueada.
 3. `SEC-WO-001`/`PEND-SEC-001` e `RISK-FIN-001–006` para fluxos capazes de Refund; `SEC-IDENT-001` para password recovery.
    `IDENT-A12` permanece sem Task específica de implementação do procedimento suporte/admin exigido para esse gate; o DONE da Task documental não o fecha.
 4. Staging isolado e integrações reais não validados; Mercado Pago checkout real é **DECIDED como alvo / NOT READY como implementação e gate**. `FAKE` não satisfaz o checkout do MVP para release.
@@ -120,8 +120,12 @@ Project/Issues/Sprint Plan/Tasks canônicas concordam em 5/5 committed DONE. O P
 
 ## Git Status
 
-Antes da Phase 18: working tree limpo, HEAD local igual ao remote-tracking `origin/feat/sprint-01` em `34d6f04`. A avaliação e sua continuação Mercado Pago produziram apenas documentação e evidência, sem alteração de código. Não houve commit ou push durante a Phase 18.
+Antes da Phase 18: working tree limpo, HEAD local igual ao remote-tracking `origin/feat/sprint-01` em `34d6f04`. A correção focal de Catalog ocorreu **depois** da avaliação inicial e deixou código/testes, documentação, evidência e Graphify locais não commitados. Esta continuação Mercado Pago modifica apenas documentação e evidência, preservando esse trabalho. Ao final, validar `git status`, `git diff --check` e `git diff --stat`; não houve commit ou push.
 
 ## Recommended Lifecycle Next Step
 
 **Reentrar no nível apropriado do lifecycle de implementação (§75 do AGENTS.md)** para decisões pendentes, Tasks e planejamento futuro autorizado que removam os blockers, seguidos de execução, review e nova avaliação de release sobre um candidato concreto. Não há Phase 19 definida nem autorização de produção. Esta recomendação não inicia Sprint 2, QG-003, deploy ou nova Phase.
+
+## Atualização posterior à Phase 18 — Catalog (2026-09-24)
+
+Por solicitação posterior do owner, o failure Catalog 403 × 400 recebeu uma [correção focal local](../../support/evidence/testing/catalog-403-400-followup-2026-09-24.md): `initialQuantity` omitido passa a valer zero e a filter chain exige `PRODUCT_CREATE` antes de ler o corpo de `POST /api/v1/admin/products`. **9 testes dirigidos passaram**, inclusive o caso que falhava na Phase 17, e `graphify update .` foi executado após o código. Esta atualização não altera o snapshot da Phase 18 acima. Uma execução mais ampla encontrou um failure separado no teste de cookie CSRF; a suíte backend integral ainda não foi reexecutada e o gate de release permanece vermelho/não verificado. `TASK-QUALITY-GATE-003/004` não foram marcadas DONE, a Sprint 1 não recebeu Task retroativa e o resultado global permanece **RELEASE NOT READY**.

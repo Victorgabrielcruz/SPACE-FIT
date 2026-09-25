@@ -119,6 +119,9 @@ public class IdentitySecurityConfiguration {
 								.hasAuthority("ORDER_CREATE")
 						.requestMatchers(HttpMethod.GET, "/api/v1/orders/*")
 								.hasAuthority("ORDER_READ_OWN")
+						// Negar criação administrativa antes da leitura/validação do corpo da requisição.
+						.requestMatchers(HttpMethod.POST, "/api/v1/admin/products")
+								.hasAuthority("PRODUCT_CREATE")
 						.requestMatchers("/api/v1/admin/audit-logs/**").hasAuthority("AUDIT_READ")
 						.requestMatchers("/api/v1/admin/users/**", "/api/v1/admin/roles/**")
 								.hasAuthority("USER_MANAGE")
