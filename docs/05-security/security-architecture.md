@@ -110,11 +110,11 @@ Decisão atual: cadastro é assíncrono e não autentica automaticamente. A resp
 
 `GET /api/v1/auth/session` retorna userId, customerId quando aplicável, role codes e permissions públicas necessárias à UI. Não retorna dados internos de sessão.
 
-### Divergência implementada: revogação após mudança de roles
+### Revogação após mudança de roles
 
-O principal autenticado atualmente mantém um snapshot de roles/permissions na sessão. A desativação de usuário invalida suas sessões, porém a substituição de roles persiste a mudança sem invalidar as sessões já abertas. Assim, uma authority removida pode continuar efetiva até logout ou expiração da sessão.
+O principal autenticado mantém um snapshot de roles/permissions na sessão. A desativação de usuário invalida suas sessões. Após uma substituição efetiva de roles, `UserManagementService.replaceRoles` também invalida todas as sessões do principal pelo `SessionPort`, inclusive em elevação de privilégio. Uma substituição sem mudança não revoga sessões nem gera novo evento de auditoria. Se a invalidação falhar, a exceção é propagada e a transação de alteração de roles e auditoria é revertida.
 
-Esta situação é **CONFIRMED / OPEN** em `RISK-SEC-002`; não representa comportamento aprovado nem risco aceito. A correção deve garantir revogação imediata ou revalidação autoritativa equivalente e possuir teste que reutilize uma sessão criada antes da remoção da permission.
+O teste de integração de `TASK-IDENTITY-HARDENING-004` cria duas sessões JDBC com `USER_MANAGE` antes da redução para `CUSTOMER` e comprova que ambas deixam de ser recuperáveis após a alteração. A evidência e o comportamento foram revisados e confirmados pelo owner em 2026-09-24; `RISK-SEC-002` permanece aberto para risco residual e validação transversal. A política de sessões após password reset continua em `PEND-TECH-002`. A revogação não cancela uma requisição que já esteja em andamento com um `SecurityContext` carregado antes da alteração.
 
 ## 5. CSRF e CORS
 
@@ -160,10 +160,11 @@ Política de rotas:
 | `/api/v1/orders/**` | CUSTOMER own ou permission admin específica |
 | `POST /api/v1/payments/webhooks/mercado-pago` | público sem sessão/CSRF, mas assinatura `x-signature` e `x-request-id` obrigatória |
 | `/api/v1/customers/me/**` | CUSTOMER own |
+| `POST /api/v1/admin/products` | `PRODUCT_CREATE` na filter chain, antes da leitura do corpo; method security permanece |
 | `/api/v1/admin/**` | autenticado + authority por método/caso de uso |
 | qualquer outra | deny by default |
 
-`/api/v1/admin/**` não usa apenas role OWNER de forma genérica; cada método recebe permission específica para preparar EMPLOYEE/MANAGER.
+`/api/v1/admin/**` não usa apenas role OWNER de forma genérica; cada método recebe permission específica para preparar EMPLOYEE/MANAGER. A regra específica de criação de produto nega CUSTOMER com `403` mesmo quando o JSON é inválido; para quem possui `PRODUCT_CREATE`, validação de corpo inválido continua retornando `400`.
 
 ## 7. Roles
 

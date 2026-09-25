@@ -2,7 +2,7 @@
 
 ## Status
 
-REVIEW
+DONE
 
 ## Priority
 
@@ -98,7 +98,7 @@ Especificar cenários adversariais e concorrentes, sem executá-los.
 
 [Threat model/control matrix](../../../../../05-security/identity-public-endpoint-threat-model.md) referenciado por `SEC-IDENT-001` e [evidência de execução](../../../../../../support/evidence/security/task-identity-hardening-001-2026-09-22.md).
 
-GitHub Issue: [#111](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/111). O status final de execução é `REVIEW`/`In review`; não representa `DONE` nem fechamento de `SEC-IDENT-001`.
+GitHub Issue: [#111](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/111). O status ao encerrar a Phase 16 era `REVIEW`/`In review`. A revisão da Phase 17 confirmou o DoD documental desta Task; estado final `DONE`, sem fechamento de `SEC-IDENT-001` (ver [reconciliação da Sprint 1](../../../../sprints/sprint-01.md)).
 
 ## Handoff Notes
 

@@ -68,6 +68,44 @@ class UserManagementServiceTest {
 		assertTrue(customer.hasRole(RoleCode.OWNER));
 		assertEquals(AuditAction.USER_ROLE_CHANGED, context.audits.all().getFirst().action());
 		assertEquals(correlationId, context.audits.all().getFirst().correlationId());
+		assertEquals(java.util.List.of(customer.email().value()), context.sessions.invalidatedPrincipals());
+	}
+
+	@Test
+	void oldSessionLosesRemovedPermissionAndAuditContainsNoSessionSecret() {
+		var context = context();
+		User target = User.createManaged(UUID.randomUUID(), NormalizedEmail.of("target@example.com"),
+				new PasswordHash("{bcrypt}encoded"),
+				Set.of(role(RoleCode.OWNER, PermissionCode.USER_MANAGE), role(RoleCode.CUSTOMER)), NOW);
+		context.users.save(target);
+		context.users.save(User.createManaged(UUID.randomUUID(), NormalizedEmail.of("other-owner@example.com"),
+				new PasswordHash("{bcrypt}encoded"), Set.of(role(RoleCode.OWNER, PermissionCode.USER_MANAGE)), NOW));
+		assertTrue(context.sessions.establishOrRotate(target, null).permissions().contains(PermissionCode.USER_MANAGE));
+
+		context.service.replaceRoles(actor(PermissionCode.USER_MANAGE), target.id(),
+				Set.of(RoleCode.CUSTOMER), UUID.randomUUID());
+
+		assertFalse(context.sessions.current().isPresent());
+		assertEquals(java.util.List.of(target.email().value()), context.sessions.invalidatedPrincipals());
+		assertEquals(AuditAction.USER_ROLE_CHANGED, context.audits.all().getFirst().action());
+		assertEquals("CUSTOMER", context.audits.all().getFirst().metadata().get("newRoles"));
+		assertTrue(context.audits.all().getFirst().metadata().keySet().stream()
+				.noneMatch(key -> key.toLowerCase().contains("session") || key.toLowerCase().contains("token")));
+	}
+
+	@Test
+	void unchangedRolesDoNotRevokeSessionsOrCreateAudit() {
+		var context = context();
+		User customer = customer();
+		context.users.save(customer);
+		context.sessions.establishOrRotate(customer, null);
+
+		context.service.replaceRoles(actor(PermissionCode.USER_MANAGE), customer.id(),
+				Set.of(RoleCode.CUSTOMER), UUID.randomUUID());
+
+		assertTrue(context.sessions.current().isPresent());
+		assertTrue(context.sessions.invalidatedPrincipals().isEmpty());
+		assertTrue(context.audits.all().isEmpty());
 	}
 
 	@Test

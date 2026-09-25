@@ -1,6 +1,6 @@
 # Mercado Pago — Checkout Transparente assíncrono
 
-Mercado Pago faz parte do módulo Payment via **Checkout Transparente pela Orders API**. As propriedades ficam pré-configuradas no código. O checkout usa `FAKE` enquanto a configuração estiver ausente ou parcial. **Neste release, também permanece em FAKE com configuração completa**, pois `MercadoPagoCheckoutAvailability` ainda não é registrado. O [runbook de operação](../../08-operations/payment-rollout.md) define o gate para habilitar Mercado Pago e a reversão segura. O cliente não escolhe o provider.
+Mercado Pago faz parte do módulo Payment via **Checkout Transparente pela Orders API**. As propriedades ficam pré-configuradas no código. O [owner decidiu](../../09-management/decisions/phase-18-mercado-pago-checkout.md) que o checkout do MVP deve usar a integração real; isso não a ativa automaticamente. O checkout atual usa `FAKE` enquanto a configuração estiver ausente ou parcial e **também permanece em `FAKE` com configuração completa** enquanto `MercadoPagoCheckoutAvailability` não estiver registrado. O [runbook de operação](../../08-operations/payment-rollout.md) define o gate para habilitar Mercado Pago e a reversão segura a ser revisada para produção. O cliente não escolhe o provider.
 
 ## 1. Criar a aplicação de teste
 

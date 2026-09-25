@@ -55,6 +55,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 
 @Testcontainers(disabledWithoutDocker = true)
@@ -89,11 +90,42 @@ class IdentityTransactionalIntegrationTest {
 	@Autowired UserRepository users;
 	@Autowired RoleRepository roles;
 	@Autowired BusinessMessagePublisher messages;
+	@Autowired SessionPort sessions;
 	@Autowired JdbcTemplate jdbc;
 
 	@AfterEach
 	void cleanDatabaseAndMocks() {
-		reset(messages);
+		reset(messages, sessions);
+		jdbc.update("""
+				delete from identity.user_role where user_id in
+				(select id from identity.app_user where email in
+				('revocation-target@example.com', 'revocation-other@example.com'))
+				""");
+		jdbc.update("""
+				delete from identity.app_user where email in
+				('revocation-target@example.com', 'revocation-other@example.com')
+				""");
+	}
+
+	@Test
+	void rollsBackRoleChangeAndAuditWhenSessionRevocationFails() {
+		Role ownerRole = roles.findByCode(RoleCode.OWNER).orElseThrow();
+		User target = owner("revocation-target@example.com", ownerRole);
+		User anotherOwner = owner("revocation-other@example.com", ownerRole);
+		users.save(target);
+		users.save(anotherOwner);
+		doThrow(new IllegalStateException("Session repository unavailable"))
+				.when(sessions).invalidateAllForPrincipal(target.email().value());
+		Actor actor = new Actor(anotherOwner.id(), ActorType.USER, Set.of(PermissionCode.USER_MANAGE));
+
+		assertThrows(IllegalStateException.class, () -> userManagement.replaceRoles(actor, target.id(),
+				Set.of(RoleCode.CUSTOMER), UUID.randomUUID()));
+
+		assertEquals(Set.of(RoleCode.OWNER), users.findById(target.id()).orElseThrow().roles().stream()
+				.map(Role::code).collect(java.util.stream.Collectors.toSet()));
+		assertEquals(0, jdbc.queryForObject(
+				"select count(*) from identity.audit_log where action = 'USER_ROLE_CHANGED' and resource_id = ?",
+				Integer.class, target.id().toString()));
 	}
 
 	@Test

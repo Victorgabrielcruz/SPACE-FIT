@@ -3,17 +3,34 @@
 ## 1. Sprint Identification
 
 - **Sprint:** Sprint 01
-- **Phase:** 15 — Sprint Planning
-- **Estado:** `PLANNED — PUBLISHED / PHASE 16 NOT AUTHORIZED`
+- **Phase atual:** 17 — Sprint Review & Reconciliation, concluída nesta revisão
+- **Estado atual:** `COMPLETED — PHASE 17 RECONCILED`; cinco Tasks committed `DONE`, sem equivaler a backend gate integral verde ou release readiness.
+- **Baseline preservada:** Phase 15 — Sprint Planning; `PLANNED — PUBLISHED / PHASE 16 NOT AUTHORIZED` em 2026-09-22.
 - **Timebox/datas:** `PENDING — decisão operacional do owner`; nenhuma duração, data ou velocity foi inferida.
 - **Fonte canônica de escopo:** as especificações `TASK-*.md` ligadas abaixo.
 - **Controle operacional remoto:** [GitHub Project Spacefit — Implementation Control](https://github.com/users/Victorgabrielcruz/projects/5), com [view Sprint 1 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/11).
 
-Este documento é planejamento. Ele não implementa Tasks, não altera seus estados canônicos e não autoriza a Phase 16.
+As seções 3–22 preservam o plano aprovado e a fotografia da Phase 15, inclusive seus status e instruções prospectivas. A seção 2 registra a execução da Phase 16; a seção 23 é o relatório de revisão da Phase 17. Este documento não substitui as especificações canônicas nem o GitHub Project.
 
 ## 2. Status
 
-A Sprint foi aprovada pelo owner e publicada no GitHub Project em 2026-09-22. O estado `PLANNED — PUBLISHED` representa somente o planejamento e sua projeção operacional. A autorização de publicação da Phase 15 não autoriza implementação, alteração de código, conclusão de Tasks, commit, push, PR, merge ou deploy.
+### Baseline de planejamento — 2026-09-22
+
+A Sprint foi aprovada pelo owner e publicada no GitHub Project em 2026-09-22. O estado `PLANNED — PUBLISHED / PHASE 16 NOT AUTHORIZED` registra a situação **na publicação da Phase 15**: aquela autorização não abrangia implementação, alteração de código, conclusão de Tasks, commit, push, PR, merge ou deploy. O backlog original da seção 6 permanece intacto como registro do compromisso inicial.
+
+### Fotografia ao fim da execução — verificada em 2026-09-24
+
+Esta fotografia documenta o fim da execução da Phase 16, comprovada pelas cinco Tasks e suas evidências. A [view Sprint 1 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/11) continha exatamente as cinco Tasks comprometidas, todas então `In review`/`REVIEW`; esse estado não significava `DONE` nem liberação de produção. Os estados após a revisão constam da seção 23.
+
+| Ordem original | Task / Issue | Estado atual Project / canônico | Evidência de execução |
+|---|---|---|---|
+| 1A | [TASK-QUALITY-GATE-001](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) / [#147](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/147) | `In review` / `REVIEW` | [Execução e testes de 2026-09-22](../../../support/evidence/testing/task-quality-gate-001-2026-09-22.md) |
+| 1B | [TASK-QUALITY-GATE-002](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) / [#148](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/148) | `In review` / `REVIEW` | [Execução e testes de 2026-09-22](../../../support/evidence/testing/task-quality-gate-002-2026-09-22.md) |
+| 1C | [TASK-IDENTITY-HARDENING-001](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) / [#111](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/111) | `In review` / `REVIEW` | [Modelagem e validação documental de 2026-09-22](../../../support/evidence/security/task-identity-hardening-001-2026-09-22.md) |
+| 1D | [TASK-IDENTITY-HARDENING-004](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) / [#114](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/114) | `In review` / `REVIEW` | [Execução e testes de 2026-09-23](../../../support/evidence/security/task-identity-hardening-004-2026-09-23.md); persistida no commit `a94f990`. |
+| 2 | [TASK-SECURITY-VALIDATION-001](../implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md) / [#163](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/163) | `In review` / `REVIEW` | [Matriz e validação documental de 2026-09-24](../../../support/evidence/security/task-security-validation-001-2026-09-24.md). |
+
+As cinco execuções estão persistidas no Git: os commits `ddb1de9` (QG-001), `8841de3` (QG-002), `7037c37` (IDENTITY-001), `a94f990` (IDENTITY-004) e `2b4a67d` (SECURITY-VALIDATION-001) são ancestrais do HEAD da branch `feat/sprint-01`. O HEAD local e `origin/feat/sprint-01` coincidem em `1e7d46c`, que reconciliou esta fotografia operacional; o working tree estava limpo antes da Phase 17. O resultado atual está na seção 23. Nenhum PEND, risco ou gate de release foi encerrado por estas execuções.
 
 ## 3. Baseline
 
@@ -42,13 +59,13 @@ A Sprint foi aprovada pelo owner e publicada no GitHub Project em 2026-09-22. O 
 | Relações parent/sub-issue | 74 |
 | Relações HARD canônicas / nativas acíclicas | 138 / 135 |
 
-O Project remoto mantém 7 Tasks em `Ready`, 17 em `Backlog`, 50 em `Blocked` e 15 Epics em `Backlog`. O campo operacional equivalente a Type é `Plan Item`, com valores `EPIC` e `TASK`. As labels `security-critical`, `release-gate` e `external-dependency`, bem como as cinco views da Phase 14, permanecem presentes. As três arestas reversas que produziriam ciclos permanecem somente no contrato Markdown/body e não devem ser recriadas como dependências nativas:
+Na publicação da Phase 15, o Project remoto mantinha 7 Tasks em `Ready`, 17 em `Backlog`, 50 em `Blocked` e 15 Epics em `Backlog`. O campo operacional equivalente a Type é `Plan Item`, com valores `EPIC` e `TASK`. As labels `security-critical`, `release-gate` e `external-dependency`, bem como as cinco views da Phase 14, permanecem presentes. As três arestas reversas que produziriam ciclos permanecem somente no contrato Markdown/body e não devem ser recriadas como dependências nativas:
 
 - `TASK-RETURN-005` ← `TASK-EXCHANGE-001`;
 - `TASK-NOTIFICATION-003` ← `TASK-PASSWORD-RECOVERY-006`;
 - `TASK-RETURN-005` ← `TASK-STOCK-COMPENSATION-003`.
 
-A publicação da Phase 15 acrescentou somente o campo single-select `Sprint`, a opção `Sprint 1`, a atribuição das cinco Tasks comprometidas e a view `Sprint 1 — Execution`. Os status continuam `Ready`; Priority, Epic, Plan Item, labels, dependências, assignees e milestones não foram alterados.
+A publicação da Phase 15 acrescentou somente o campo single-select `Sprint`, a opção `Sprint 1`, a atribuição das cinco Tasks comprometidas e a view `Sprint 1 — Execution`. Naquela publicação, os status continuavam `Ready`; Priority, Epic, Plan Item, labels, dependências, assignees e milestones não foram alterados.
 
 ### Evidência de qualidade
 
@@ -79,7 +96,7 @@ O Sprint Goal não promete o backend gate completo verde: o failure Catalog perm
 
 “Committed” neste documento significa **escopo aprovado para a Sprint**, não autorização de execução.
 
-| Ordem | Task | Título | Epic | Prioridade | Status canônico | Motivo da inclusão | Dependências | Lane | Início imediato? | Desbloqueia | Relevância de segurança | Evidência esperada |
+| Ordem | Task | Título | Epic | Prioridade | Status na Phase 15 | Motivo da inclusão | Dependências | Lane | Início imediato? | Desbloqueia | Relevância de segurança | Evidência esperada |
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1A | [TASK-QUALITY-GATE-001](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) | Alinhar bootstrap de Payment nos JPA test slices | EPIC-QUALITY-GATE | CRITICAL | READY | Remove a maior causa conhecida do gate histórico (33 errors) e restaura feedback confiável para mudanças posteriores. | ENVIRONMENT: Docker/Testcontainers; sem HARD interno. | A — Backend Quality Gate | Sim, após verificar o ambiente local. | Parte do HARD de QG-004; reduz risco de Order/Payment futuro. | Indireta: evidencia mappings e migrations sem ocultá-los. | Testes slice afetados passando; contexto carrega mappings/migrations reais; ausência de mudança destrutiva em migration de produção. |
 | 1B | [TASK-QUALITY-GATE-002](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) | Alinhar event registry nos contextos modulares | EPIC-QUALITY-GATE | CRITICAL | READY | Remove os 5 errors históricos restantes de bootstrap estrutural e habilita validações modulares confiáveis. | SOFT: MESSAGING-RELIABILITY-001; sem HARD interno. | A — Backend Quality Gate | Sim. | Parte do HARD de QG-004 e base para Messaging Reliability. | Indireta: reduz risco de esconder entrega dupla, sem decidir PEND-TECH-010. | Testes afetados passando com `event_publication` disponível; produção não depende de fixture artificial; registros de execução. |
@@ -87,7 +104,7 @@ O Sprint Goal não promete o backend gate completo verde: o failure Catalog perm
 | 1D | [TASK-IDENTITY-HARDENING-004](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) | Revogar ou revalidar sessões após redução de privilégios | EPIC-IDENTITY-HARDENING | HIGH | READY | Trata o gap confirmado RISK-SEC-002 com capacidade já existente e escopo independente do password reset. | Sem HARD; PEND-TECH-002 fica fora do escopo para reset. | B — Identity Security | Sim. | SECURITY-VALIDATION-003 e confiabilidade de administração de usuários. | Direta: least privilege e autoridade de sessão. | Teste de integração com sessão anterior à mudança; authority removida deixa de operar; auditoria sanitizada; comportamento de falha/concurrency documentado. |
 | 2 | [TASK-SECURITY-VALIDATION-001](../implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md) | Manter matriz threat → control → evidence | EPIC-SECURITY-VALIDATION | CRITICAL | READY | Impede que controles e resultados da Sprint percam rastreabilidade ou sejam confundidos com fechamento de gate. | SOFT: todos os capability Epics; sincroniza com IDH-001/004 e evidências de QG. | C — Security Evidence | Sim para inventário; consolidação após as Lanes A/B. | Validações futuras de Identity e security release evidence. | Direta: preserva SEC-WO-001 e SEC-IDENT-001 sem encerrá-los. | Linhas com owner, controle, teste, resultado datado ou gap e risco residual; links para evidência real; nenhum gate fechado sem prova. |
 
-Quantidade comprometida: **5 Tasks** — 4 `CRITICAL` e 1 `HIGH`; todas estão canonicamente `READY`.
+Quantidade comprometida na Phase 15: **5 Tasks** — 4 `CRITICAL` e 1 `HIGH`; todas estavam canonicamente `READY` na publicação. Os estados atuais constam da seção 2.
 
 ## 7. Conditional Candidates
 
@@ -151,7 +168,7 @@ flowchart LR
   SEC1 -->|traceability| SEC2[Security validations futuras]
 ```
 
-As setas sólidas representam relações canônicas relevantes; as tracejadas representam sincronização de execução dentro da Sprint. O subgrafo não cria nenhuma relação nativa nova nem nenhum ciclo operacional.
+Este diagrama preserva os status na baseline da Phase 15; os status atuais constam da seção 2. As setas sólidas representam relações canônicas relevantes; as tracejadas representam sincronização de execução dentro da Sprint. O subgrafo não cria nenhuma relação nativa nova nem nenhum ciclo operacional.
 
 ### Classificação das dependências da Sprint
 
@@ -275,7 +292,7 @@ O encerramento desta Sprint não implica release readiness, backend gate integra
 
 ## 19. GitHub Project Mapping
 
-### Estado remoto publicado
+### Estado remoto na publicação da Phase 15
 
 A publicação autorizada foi concluída e validada:
 
@@ -293,9 +310,9 @@ O single-select foi usado porque não há decisão canônica de data/duração. 
 
 **Campos preservados sem alteração:** status canônico/projetado, Priority, Epic, Plan Item, labels, dependencies, parent/sub-issue relations, assignees e milestones.
 
-## 20. Handoff to Phase 16
+## 20. Handoff original to Phase 16 — registro histórico
 
-A Phase 15 está publicada. Outra autorização ainda será necessária para executar a Phase 16. O executor futuro poderá, somente após essa autorização separada:
+Na publicação da Phase 15, outra autorização ainda era necessária para executar a Phase 16. As instruções abaixo registram o handoff original; a execução atual e suas evidências constam da seção 2.
 
 - trabalhar somente nas cinco Tasks comprometidas, respeitando a ordem, lanes e especificações canônicas;
 - investigar QG-003 apenas como candidato condicional, sem implementá-la ou incluí-la sem change control;
@@ -324,7 +341,46 @@ O executor futuro **não pode assumir**:
 
 A seleção de cinco Tasks é coerente, paralelizável e controlada: primeiro restaura as duas causas estruturais conhecidas do backend gate, trata um gap confirmado de privilégio de sessão, produz o threat model necessário para os próximos controles de Identity e preserva a rastreabilidade de segurança. A opção deliberada de não iniciar Order nesta Sprint reduz risco de acumular migrations e mudanças financeiras amplas sobre um gate historicamente não confiável.
 
-O plano foi aprovado e publicado no Project, com a fonte canônica local preservada. A Phase 16 permanece não autorizada.
+Na conclusão da Phase 15, o plano estava aprovado e publicado no Project, com a fonte canônica local preservada; a Phase 16 ainda não estava autorizada naquele momento. O estado atual consta da seção 2.
+
+## 23. Phase 17 — Sprint Review & Reconciliation (2026-09-24)
+
+### Resultado frente ao plano
+
+O objetivo original está na seção 4 e o compromisso original de **cinco Tasks** permanece na seção 6. A Phase 16 terminou sua execução: as cinco receberam alterações persistidas em Git e evidência individual; nenhuma Task candidata ou adiável foi executada como compromisso. Após decisão explícita do owner sobre o critério documental de `SECURITY-VALIDATION-001` e confirmação da revisão humana de `IDENTITY-HARDENING-004`, a revisão registra **5 COMPLETED, 0 PARTIAL, 0 NOT STARTED, 0 BLOCKED, 0 FAILED VALIDATION e 0 CANCELLED** entre as cinco. Os critérios da seção 18 foram satisfeitos **para o escopo committed**, e a Sprint 1 está concluída. Isso não torna o backend gate integral verde nem autoriza release.
+
+| Task committed | Resultado Phase 17 | Estado canônico / Project / Issue | Critérios de aceite, DoD e motivo |
+|---|---|---|---|
+| [QG-001](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) | COMPLETED | `DONE` / `Done` / #147 closed | Os cinco slices carregam migrations reais de Payment; os 33 erros históricos de bootstrap não reapareceram nos testes dirigidos nem na execução atual. Sem migration de produção alterada. Critérios e DoD atendidos, com [evidência individual](../../../support/evidence/testing/task-quality-gate-001-2026-09-22.md). |
+| [QG-002](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) | COMPLETED | `DONE` / `Done` / #148 closed | Os cinco contextos modulares carregam `event_publication` pela migration Order real; 24/24 testes dirigidos e 4/4 de publicação passaram. Sem desabilitar infraestrutura, mudar migration de produção ou decidir `CONF-011`/`PEND-TECH-010`. Critérios e DoD atendidos, com [evidência individual](../../../support/evidence/testing/task-quality-gate-002-2026-09-22.md). |
+| [IDENTITY-HARDENING-001](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md) | COMPLETED | `DONE` / `Done` / #111 closed | O [modelo](../../05-security/identity-public-endpoint-threat-model.md) contém 20 ameaças e 15 cenários especificados, com fronteiras, controles/owners e lacunas; não escolhe thresholds ou provedor. Revisão documental satisfaz os critérios e DoD da Task, sem alegar execução adversarial ou fechamento de `SEC-IDENT-001`. [Evidência individual](../../../support/evidence/security/task-identity-hardening-001-2026-09-22.md). |
+| [IDENTITY-HARDENING-004](../implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md) | COMPLETED | `DONE` / `Done` / #114 closed | A implementação revoga sessões após mudança efetiva de roles; testes cobrem sessão prévia, falha de invalidação e auditoria sanitizada. Os 25 testes dirigidos passaram. Após revisão da implementação/evidência e apresentação do limite de requisições em andamento, o owner confirmou o comportamento em 2026-09-24, completando a revisão humana do DoD. `RISK-SEC-002` permanece aberto para risco residual e validação transversal. [Evidência e adendo](../../../support/evidence/security/task-identity-hardening-004-2026-09-23.md). |
+| [SECURITY-VALIDATION-001](../implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md) | COMPLETED | `DONE` / `Done` / #163 closed | A [matriz](../../06-quality/security-evidence-matrix.md) cobre os 42 critérios, distingue `S/I/T/V`, preserva gaps e não fecha gates. `IDENT-A12` continua sem Task específica de implementação. O owner aprovou explicitamente concluir **a Task documental** com essa lacuna registrada; critério e Target State foram precisados, após a classificação inicial `PARTIAL`. Validação de completude e links passou, sem Task retroativa, controle implementado, risco aceito ou gate liberado. [Evidência e adendo da decisão](../../../support/evidence/security/task-security-validation-001-2026-09-24.md). |
+
+Os cinco itens comprovados seguiram `Review → Testing → Done` no Project; a automação do GitHub fechou as Issues correspondentes. A view `Sprint 1 — Execution` conserva **exatamente cinco itens**, todos `Done`. `TASK-QUALITY-GATE-003` não entrou na Sprint nem recebeu `Sprint 1`.
+
+### Testes, gates e evidências
+
+- A baseline da Phase 15 de **553 testes, 38 errors e 1 failure** permanece histórica. QG-001 eliminou os 33 errors de Payment; QG-002 eliminou os 5 de `event_publication`, conforme registros dirigidos datados e configuração verificada.
+- A [verificação local da Phase 17](../../../support/evidence/testing/phase-17-sprint-01-2026-09-24.md) produziu 150 XML Surefire com **576 testes, 1 failure, 0 errors e 0 skipped**. Os grupos dirigidos de QG-001, QG-002 e IDENTITY-004 permanecem verdes. O failure único é `CatalogEndpointSecurityTest.customerCannotCreateProducts`: 403 esperado, 400 observado. O backend gate integral está **vermelho**.
+- O comando Maven foi interrompido após gerar os XML porque o fork Surefire ficou preso no encerramento e Hikari perdeu conexões com os contêineres; não há exit code 0 do comando completo. Os XML sustentam as contagens, e esse limite não foi escondido.
+- Frontend **70/70 verde apenas como evidência histórica**; não reexecutado na Phase 17. A validação documental da matriz encontrou 42 IDs únicos e links relativos válidos. A aprovação do critério documental não resolve a implementação pendente de `IDENT-A12`.
+- `graphify update .` terminou com exit code 0 na Phase 17 e regenerou o grafo de código (**12.584 nodes, 33.971 edges, 499 communities**). A extração de 41 arquivos SQL continua limitada pela falta de `tree_sitter_sql` (`TD-003`); migrations relevantes foram inspecionadas diretamente. A atualização AST não equivale a extração semântica dos documentos nem a validação de controles de segurança.
+
+### Segurança, desvios e trabalho descoberto
+
+`SEC-WO-001` continua **OPEN / release blocker** de Refund e `SEC-IDENT-001` continua obrigatório antes de recovery em produção. A matriz registra os 42 critérios como especificados e não declara os controles futuros implementados, testados ou validados. `RISK-SEC-002` permanece aberto apesar da mitigação revisada, pois requisições já em andamento não são canceladas e falta validação transversal. Não houve mudança arquitetural, de produto, contrato de API ou migration nesta Phase; a aprovação explícita do owner alterou somente o critério de conclusão documental, sem criar fluxo ou Task nesta Sprint.
+
+Permanecem **17 PENDs**: `PEND-TECH-001`–`010`, `PEND-OPS-001/002`, `PEND-DATA-001`, `PEND-LEGAL-001/002`, `PEND-INFRA-001` e `PEND-SEC-001`. Permanecem **18 riscos**: `RISK-FIN-001`–`006`, `RISK-SEC-001`–`008`, `RISK-OPS-001`, `RISK-DATA-001`, `RISK-ARCH-001` e `RISK-LEGAL-001`. Nenhum foi aceito, resolvido ou encerrado nesta revisão. Não surgiu novo ID de PEND, risco, bug ou dívida: o failure Catalog, `TD-003` e a lacuna `IDENT-A12` já estavam registrados. `CONF-009` foi atualizado somente para refletir o uso implementado da porta de sessão após mudança de roles; a política de password reset segue pendente.
+
+### Carry-over e condição para seguir
+
+- `RISK-SEC-002`: manter a validação transversal e avaliar o risco residual das requisições já em andamento; a confirmação da Task não equivale a aceite do risco.
+- `IDENT-A12`: manter visível a ausência de Task específica para implementar o procedimento suporte/admin e tratá-la em planejamento futuro autorizado. A conclusão de `SECURITY-VALIDATION-001` não fecha essa lacuna nem o gate `SEC-IDENT-001`.
+- `TASK-QUALITY-GATE-003` continua **necessária condicionalmente** para esclarecer 403 × 400. Só poderá entrar em Sprint mediante evidência normativa inequívoca ou decisão explícita do owner, capacidade/escopo preservados, change control e atualização prévia de plano/Project. Não foi executada nesta Phase. `TASK-QUALITY-GATE-004` continua `BLOCKED` por sua dependência HARD de QG-003 e pelo gate backend vermelho.
+- Permanecem bloqueadas as validações de release de Refund/recovery, dependências legais, provider, infraestrutura, Operations e as demais Tasks `BLOCKED` conforme o [task index](../implementation/task-index.md). As Tasks adiadas da seção 8 não foram promovidas.
+
+**Prontidão:** o escopo committed da Sprint 1 está concluído e reconciliado, permitindo planejar uma próxima Sprint em fase/autorização própria. O backend gate integral permanece vermelho, `TASK-QUALITY-GATE-003` continua condicional e os gates de release seguem abertos. Nenhum planejamento da Sprint 2 ou Phase 18 foi iniciado aqui. As confirmações do owner nesta continuidade limitaram-se ao critério documental de `SECURITY-VALIDATION-001` e à revisão do comportamento de `IDENTITY-HARDENING-004`; não houve commit, push ou mudança arquitetural/de produto.
 
 ## Referências
 

@@ -196,6 +196,19 @@ class IdentitySecurityConfigurationTest {
 	}
 
 	@Test
+	void rejectsCustomerProductCreationBeforeParsingTheBody() throws Exception {
+		mvc.perform(post("/api/v1/admin/products").with(csrf())
+				.with(user("customer").authorities(new SimpleGrantedAuthority("CATALOG_READ")))
+				.contentType(MediaType.APPLICATION_JSON).content("{invalid-json"))
+				.andExpect(status().isForbidden())
+				.andExpect(jsonPath("$.error").value("ACCESS_DENIED"));
+
+		mvc.perform(post("/api/v1/admin/products").with(csrf())
+				.with(user("owner").authorities(new SimpleGrantedAuthority("PRODUCT_CREATE"))))
+				.andExpect(status().isOk());
+	}
+
+	@Test
 	void acceptsOnlyConfiguredCorsOrigins() throws Exception {
 		mvc.perform(options("/api/v1/auth/login")
 				.header("Origin", "http://localhost:5173")
@@ -302,6 +315,11 @@ class IdentitySecurityConfigurationTest {
 		@GetMapping("/api/v1/admin/users")
 		@PreAuthorize("hasAuthority('USER_MANAGE')")
 		String users() {
+			return "ok";
+		}
+
+		@PostMapping("/api/v1/admin/products")
+		String createProduct() {
 			return "ok";
 		}
 
