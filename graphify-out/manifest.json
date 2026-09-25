@@ -7212,9 +7212,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/pending-decisions.md": {
-    "mtime": 1789957300.9546506,
-    "seen": 1789960887.065148,
-    "ast_hash": "7786d0ae53c6a81f70377cf15ed7ea20",
+    "mtime": 1790343189.9319804,
+    "seen": 1790343254.2045643,
+    "ast_hash": "fc2f0667118128034d9becf93e79a378",
     "semantic_hash": ""
   },
   "docs/10-client/design-system.md": {
@@ -7500,9 +7500,9 @@
     "semantic_hash": ""
   },
   "docs/06-quality/security-evidence-matrix.md": {
-    "mtime": 1790282041.3838077,
-    "seen": 1790286146.048643,
-    "ast_hash": "8a68e9748fa333b54ca518559373c663",
+    "mtime": 1790342785.3340275,
+    "seen": 1790343114.4439628,
+    "ast_hash": "49e32a27b62eb387209fb6332ce9daae",
     "semantic_hash": ""
   },
   "docs/06-quality/testing-strategy.md": {
@@ -7680,9 +7680,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epic-roadmap.md": {
-    "mtime": 1790008867.3125668,
-    "seen": 1790008932.5904775,
-    "ast_hash": "1cf02fd807d8b4cbaa3d5830917fc60d",
+    "mtime": 1790343023.290937,
+    "seen": 1790343114.4447563,
+    "ast_hash": "dd8cfe437450803f6712d1c1b6312ebc",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-CANCELLATION/overview.md": {
@@ -7710,9 +7710,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/overview.md": {
-    "mtime": 1790006994.6039102,
-    "seen": 1790008932.5905135,
-    "ast_hash": "548eb5f086f0aad66929590330c9f42c",
+    "mtime": 1790342928.9338367,
+    "seen": 1790343114.446502,
+    "ast_hash": "48e971a22e3e24f78a702cbdf2b5a7eb",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/overview.md": {
@@ -7740,15 +7740,15 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/overview.md": {
-    "mtime": 1790007000.8632195,
-    "seen": 1790008932.5905535,
-    "ast_hash": "1d1aa8ccc34b88f72d24964dc21196c3",
+    "mtime": 1790342928.4961808,
+    "seen": 1790343114.448922,
+    "ast_hash": "194e6045ae3673cdaf871f5b1c2a6e34",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/overview.md": {
-    "mtime": 1790261584.584764,
-    "seen": 1790261735.6175108,
-    "ast_hash": "da1fad4a6f17f9fcaf69f0c2c67bafd2",
+    "mtime": 1790342929.4230397,
+    "seen": 1790343114.4494426,
+    "ast_hash": "04f30103dcc8cbe73a04ea5736193d04",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-REFUND/overview.md": {
@@ -7908,15 +7908,15 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md": {
-    "mtime": 1790006896.7417974,
-    "seen": 1790008932.5905197,
-    "ast_hash": "b2fb647f7b79aed5366e1cd347073070",
+    "mtime": 1790342785.7588453,
+    "seen": 1790343114.4467847,
+    "ast_hash": "5026e5b1967b2dae556d97f1102bd541",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment.md": {
-    "mtime": 1790006898.0137973,
-    "seen": 1790008932.590521,
-    "ast_hash": "318836a65e8bcafc91415fc7d4e7afa7",
+    "mtime": 1790342786.156575,
+    "seen": 1790343114.446787,
+    "ast_hash": "ea8f41b6b5e23491792fe9711097777c",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md": {
@@ -8088,15 +8088,15 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md": {
-    "mtime": 1790002086.4879775,
-    "seen": 1790008932.5905654,
-    "ast_hash": "67be3c13c7be8d5fdda4d94690475cd6",
+    "mtime": 1790342834.6593313,
+    "seen": 1790343114.449614,
+    "ast_hash": "539678bbee1cf3a1990435316f65cda4",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md": {
-    "mtime": 1790002087.7169144,
-    "seen": 1790008932.5905664,
-    "ast_hash": "b24d59a3f43639200bb4e7c80cd63a14",
+    "mtime": 1790342824.7850382,
+    "seen": 1790343114.449615,
+    "ast_hash": "780bbfa83d5c176db126501988fcd116",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-001-validate-mercado-pago-refund-contract.md": {
@@ -8238,9 +8238,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790280255.8884902,
-    "seen": 1790286146.0566063,
-    "ast_hash": "55bc1a92f92fef3698d2849de65ace26",
+    "mtime": 1790342916.6702232,
+    "seen": 1790343114.4523315,
+    "ast_hash": "add03db6b73a0ea035d1812f8b8539e0",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8340,9 +8340,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/release-readiness.md": {
-    "mtime": 1790286765.9436193,
-    "seen": 1790308102.5977173,
-    "ast_hash": "c46360c87d013162ebea314af0220c19",
+    "mtime": 1790342995.332827,
+    "seen": 1790343114.4523356,
+    "ast_hash": "f07ade0c0ad1d09f2f5192ffaf35b36d",
     "semantic_hash": ""
   },
   "support/evidence/testing/catalog-403-400-followup-2026-09-24.md": {
@@ -8361,6 +8361,42 @@
     "mtime": 1790307909.074452,
     "seen": 1790308102.603551,
     "ast_hash": "1913dba695084507a671a5d1172a6fc8",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md": {
+    "mtime": 1790343224.074261,
+    "seen": 1790343254.201337,
+    "ast_hash": "cd3b5e0b67ed01dc027952f3a2de114f",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/overview.md": {
+    "mtime": 1790342835.1359978,
+    "seen": 1790343114.4494374,
+    "ast_hash": "4fa53bb8d86b2a7869a10e50400af0a0",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md": {
+    "mtime": 1790343222.403548,
+    "seen": 1790343254.2014248,
+    "ast_hash": "c6f0c8247346c50d6b22658a9523c54e",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md": {
+    "mtime": 1790343222.7904458,
+    "seen": 1790343254.2014267,
+    "ast_hash": "8b565daae66746d4df1b483deca0592f",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md": {
+    "mtime": 1790343223.1794083,
+    "seen": 1790343254.2014284,
+    "ast_hash": "653af2f7ad280bd42f1faa3573c4d1cc",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md": {
+    "mtime": 1790343223.6457503,
+    "seen": 1790343254.2019012,
+    "ast_hash": "04e6c80ba16cd3c7e896c28a57bc89e3",
     "semantic_hash": ""
   }
 }

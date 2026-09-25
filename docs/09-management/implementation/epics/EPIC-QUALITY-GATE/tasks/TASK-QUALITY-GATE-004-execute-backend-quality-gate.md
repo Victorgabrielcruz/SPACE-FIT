@@ -46,11 +46,11 @@ code/back/spacefit/pom.xml; target/surefire-reports; docs/06-quality.
 
 ## Dependencies
 
-HARD: TASK-QUALITY-GATE-001/002/003.
+HARD: TASK-QUALITY-GATE-001/002/003/005. QG-001/002 estão DONE; QG-003 requer aceite formal da evidência Catalog; QG-005 trata o failure CSRF distinto. Não transferir correções para esta Task de execução do gate.
 
 ## Blocking Conditions
 
-Bloqueada até as três causas conhecidas estarem tratadas ou explicitamente reclassificadas.
+Bloqueada até QG-003 e QG-005 estarem concluídas ou os resultados terem classificação sustentada; a suíte integral ainda não foi executada sobre o HEAD com a correção focal Catalog.
 
 ## Implementation Notes
 
@@ -102,4 +102,3 @@ Surefire arquivado e resumo com SHA/ambiente.
 ## Handoff Notes
 
 Não fecha SEC-WO-001 nem SEC-IDENT-001.
-

@@ -58,7 +58,7 @@ O [modelo Identity](../05-security/identity-public-endpoint-threat-model.md) esp
 | IDENT-A9 | Bypass da política de senha/mass assignment: validação e DTO explícito | PASSWORD-RECOVERY-005 | SECURITY-VALIDATION-002/003 | Payloads indevidos, senha inválida e nenhuma alteração (`ID-THR-15`) | ✓ | — | — | — |
 | IDENT-A10 | Segredos/PII em logs/auditoria: sanitização ponta a ponta | PASSWORD-RECOVERY-006; IDENTITY-HARDENING-005; OPERATIONS-READINESS-002 | SECURITY-VALIDATION-002 | Logs, audit, proxy/APM sem código/senha/cookie/e-mail indevido (`ID-THR-16`) | ✓ | — | — | — |
 | IDENT-A11 | Race entre validação, troca de senha e outro validador: transação atômica | PASSWORD-RECOVERY-004/005 | SECURITY-VALIDATION-002 | Interleavings controlados e um único resultado (`ID-THR-17`) | ✓ | — | — | — |
-| IDENT-A12 | Abuso de suporte/admin: least privilege, nenhum acesso ao segredo e auditoria | SECURITY-VALIDATION-001 (lacuna de owner de capability); PASSWORD-RECOVERY Epic | SECURITY-VALIDATION-003/007 | Procedimento/fluxo autorizado e teste adversarial de privilégio (`ID-THR-18`); **Task de implementação específica não identificada** | ✓ | — | — | — |
+| IDENT-A12 | Abuso de suporte/admin: least privilege, nenhum acesso ao segredo e auditoria | PASSWORD-RECOVERY-007, bloqueada por PEND-SEC-002; SECURITY-VALIDATION-001 preservou a lacuna | SECURITY-VALIDATION-003/007 | Procedimento/fluxo autorizado e teste adversarial de privilégio (`ID-THR-18`); implementação ainda não iniciada | ✓ | — | — | — |
 
 ### SEC-IDENT-001 — controles obrigatórios
 
@@ -80,7 +80,7 @@ O [modelo Identity](../05-security/identity-public-endpoint-threat-model.md) esp
 
 O [registro de riscos](../09-management/risks.md) mantém seus próprios estados. `RISK-FIN-001`–`006` se ligam a WO-B1/B2/B3/B5/B6/B7/B8/B11 e aos testes `SECURITY-VALIDATION-004/005/006`; `RISK-SEC-001` a IDENT-A1–A12/C1–C11; `RISK-SEC-002` à mitigação de sessão abaixo e a IDENT-A8/C11 apenas no escopo **distinto** de reset; `RISK-SEC-003`–`008` às linhas de Identity, autenticação e infraestrutura abaixo e a `SECURITY-VALIDATION-002/003/007`. `RISK-ARCH-001`/`CONF-011` exigem a matriz de `MESSAGING-RELIABILITY-001` e validação de redelivery em `MESSAGING-RELIABILITY-005`; `RISK-OPS-001` exige sinais/recovery de `OPERATIONS-READINESS-001/002/004`; `RISK-DATA-001` exige classificação/retenção e validação de logs/dados em `OPERATIONS-READINESS-003` e `SECURITY-VALIDATION-007`. Os vínculos são índices para trabalho futuro, não encerram os riscos.
 
-`IDENT-A12` não tem Task canônica de implementação de procedimento de suporte/admin identificada. `SECURITY-VALIDATION-001` conserva a lacuna e `SECURITY-VALIDATION-003/007` farão a validação; nenhum fluxo administrativo foi criado por esta matriz. Os deliverables WO-D1/D2/D7/D8 também dependem da implementação futura das capabilities e de revisão formal, não se completam com este índice. Os PENDs e `PEND-SEC-001` permanecem abertos.
+`IDENT-A12` agora possui `TASK-PASSWORD-RECOVERY-007`, ainda `BLOCKED` por `PEND-SEC-002`; a lacuna de implementação e evidência continua aberta. `SECURITY-VALIDATION-003/007` farão a validação, e nenhum fluxo administrativo foi criado por esta matriz. Os deliverables WO-D1/D2/D7/D8 também dependem da implementação futura das capabilities e de revisão formal, não se completam com este índice. Os PENDs e `PEND-SEC-001` permanecem abertos.
 
 ## Resumo de ameaças e evidências já disponíveis
 

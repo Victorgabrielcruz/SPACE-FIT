@@ -111,14 +111,17 @@ Todos os Epics dependem desta capacidade como `SOFT IMPLEMENTATION DEPENDENCY` e
 
 Execução reproduzível das suites afetadas e da suíte obrigatória; zero failure/error não explicado; evidência preservada com escopo e ambiente; confirmação de que a solução não ocultou testes nem alterou contratos sem decisão.
 
+Na reentrada focal de 2026-09-25, a correção Catalog posterior à Phase 18 foi persistida e teve 9 testes dirigidos verdes; QG-003 ainda requer aceite formal. A execução mais ampla identificou failure distinto de cookie CSRF, agora QG-005. QG-004 continua bloqueada e a suíte integral não foi reexecutada nesta reentrada.
+
 ## Tasks
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
 | [TASK-QUALITY-GATE-001](tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) | Alinhar bootstrap de Payment nos JPA test slices | DONE | ENVIRONMENT: Docker/Testcontainers. | Nenhum blocker decisório; a solução não pode ocultar mappings. |
 | [TASK-QUALITY-GATE-002](tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) | Alinhar event registry nos contextos modulares | DONE | SOFT: TASK-MESSAGING-RELIABILITY-001 para boundary futura. | Nenhum blocker para reparar o bootstrap atual. |
-| [TASK-QUALITY-GATE-003](tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md) | Estabelecer e alinhar o contrato Catalog 403 versus 400 | READY WITH OPEN DEPENDENCIES | DECISION: se fontes não determinarem o contrato, registrar pendência antes de mudar comportame… | Conclusão bloqueada se a precedência normativa continuar indeterminada; investigação pode inic… |
-| [TASK-QUALITY-GATE-004](tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md) | Executar e preservar o gate backend completo | BLOCKED | HARD: TASK-QUALITY-GATE-001/002/003. | Bloqueada até as três causas conhecidas estarem tratadas ou explicitamente reclassificadas. |
+| [TASK-QUALITY-GATE-003](tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md) | Estabelecer e alinhar o contrato Catalog 403 versus 400 | READY | Fonte canônica e correção focal persistida; revisão/aceite da Task pendentes. | Nenhum PEND normativo conhecido; não é DONE nem está em Sprint. |
+| [TASK-QUALITY-GATE-004](tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md) | Executar e preservar o gate backend completo | BLOCKED | HARD: TASK-QUALITY-GATE-001/002/003/005. | QG-003 aguarda aceite e failure CSRF distinto exige QG-005. |
+| [TASK-QUALITY-GATE-005](tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md) | Investigar e resolver failure do cookie CSRF | READY | Sem predecessor HARD; evidência reproduzível posterior à Phase 18. | Causa ainda não demonstrada; investigação pode iniciar sem decisão de produto. |
 
 +## Completion Outcome
 

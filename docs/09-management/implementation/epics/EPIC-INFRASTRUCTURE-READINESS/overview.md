@@ -100,6 +100,7 @@ Least privilege, segregação, secrets, TLS, configuração segura, edge/IP rate
 ## Dependents
 
 `EPIC-IDENTITY-HARDENING`, `EPIC-OPERATIONS-READINESS`, `EPIC-SECURITY-VALIDATION` e todos os gates de staging/produção.
+`EPIC-PAYMENT-CHECKOUT` consome a configuração e o smoke genérico de staging para validar a cobrança original; a dependência não é reversa.
 
 ## Release Impact
 
@@ -120,8 +121,8 @@ Evidência versionada e de provisionamento real, isolamento, secret handling, co
 | [TASK-INFRASTRUCTURE-READINESS-001](tasks/TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md) | Resolver arquitetura e ownership de staging | READY WITH OPEN DEPENDENCIES | EXTERNAL: owner/cloud access/provider accounts. | Provisionamento bloqueado até PEND-INFRA-001. |
 | [TASK-INFRASTRUCTURE-READINESS-002](tasks/TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md) | Versionar e provisionar staging isolado | BLOCKED | HARD/DECISION: INFRASTRUCTURE-READINESS-001; ARCH: MESSAGING-RELIABILITY-001. | Blocked until staging decision and authorized cloud access. |
 | [TASK-INFRASTRUCTURE-READINESS-003](tasks/TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit.md) | Configurar rate limiting por IP no edge/proxy | BLOCKED | HARD: INFRASTRUCTURE-READINESS-001/002; DECISION: parâmetros threat-model/owner; INPUT: IDENTI… | Blocked até edge escolhido/provisionado e parâmetros aprovados; não inventar valores. |
-| [TASK-INFRASTRUCTURE-READINESS-004](tasks/TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md) | Configurar secrets, providers, webhooks e dados sintéticos | BLOCKED | HARD: INFRASTRUCTURE-READINESS-002; EXTERNAL: provider accounts/contracts; REFUND-001 for prov… | Blocked por environment/provider access and pending provider validation. |
-| [TASK-INFRASTRUCTURE-READINESS-005](tasks/TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment.md) | Validar isolamento, deploy e smoke de staging | BLOCKED | HARD: INFRASTRUCTURE-READINESS-002-004, QUALITY-GATE-004; OPERATIONS signals. | Blocked until staging provisioned/configured. |
+| [TASK-INFRASTRUCTURE-READINESS-004](tasks/TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md) | Configurar secrets, providers, webhooks e dados sintéticos | BLOCKED | HARD: INFRASTRUCTURE-READINESS-002; EXTERNAL: provider accounts/contracts; REFUND-001 só para configuração específica de Refund. | Staging/contas ausentes; checkout original não depende do contrato de Refund. |
+| [TASK-INFRASTRUCTURE-READINESS-005](tasks/TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment.md) | Validar isolamento, deploy e smoke de staging | BLOCKED | HARD: INFRASTRUCTURE-READINESS-002-004, QUALITY-GATE-004; OPERATIONS signals. | Staging ausente; validação específica de checkout segue em PAYMENT-CHECKOUT-002/003. |
 
 +## Completion Outcome
 

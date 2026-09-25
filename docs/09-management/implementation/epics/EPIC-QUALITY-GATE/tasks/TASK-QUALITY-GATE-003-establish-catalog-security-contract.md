@@ -2,7 +2,7 @@
 
 ## Status
 
-READY WITH OPEN DEPENDENCIES
+READY
 
 ## Priority
 
@@ -18,11 +18,11 @@ Determinar por fontes canônicas a precedência entre autorização e validaçã
 
 ## Why
 
-CatalogEndpointSecurityTest esperava 403 e recebeu 400; a auditoria não determinou a causa normativa.
+CatalogEndpointSecurityTest esperava 403 e recebeu 400. A [correção focal posterior à Phase 18](../../../../../../support/evidence/testing/catalog-403-400-followup-2026-09-24.md) identificou a causa, a fonte canônica do 403 e obteve 9 testes dirigidos verdes. Essa intervenção autorizada separadamente não executou nem concluiu esta Task canônica.
 
 ## Current State
 
-UNVERIFIED / SECURITY CONTRACT MISMATCH.
+Contrato 403 identificado em `docs/05-security/security-architecture.md` §§6, 12 e 18; correção focal persistida, com 9 testes dirigidos verdes. Aceite formal da Task e gate integral continuam pendentes. A falha CSRF distinta pertence a `TASK-QUALITY-GATE-005`.
 
 ## Target State
 
@@ -46,11 +46,11 @@ CatalogEndpointSecurityTest; controllers/DTO validation Catalog; IdentitySecurit
 
 ## Dependencies
 
-DECISION: se fontes não determinarem o contrato, registrar pendência antes de mudar comportamento.
+Nenhuma decisão normativa aberta para o 403 conhecido; revisar código, teste e evidência focal antes de aceitar esta Task. `QUALITY-GATE-005` é independente e não deve ser incorporada ao escopo Catalog.
 
 ## Blocking Conditions
 
-Conclusão bloqueada se a precedência normativa continuar indeterminada; investigação pode iniciar.
+Sem blocker decisório conhecido para revisar o escopo já corrigido. O estado READY não é DONE, não atribui Sprint e não autoriza executar QG-004; qualquer conflito novo exige PEND explícito.
 
 ## Implementation Notes
 
@@ -96,9 +96,8 @@ API/security regression com ator CUSTOMER e payloads válido/inválido.
 
 ## Evidence Required
 
-Teste reproduzível, referência canônica/decisão e resultado da suite.
+Teste reproduzível, referência canônica do 403, revisão da correção focal persistida e resultado da suíte **dirigida** Catalog/segurança. A suíte integral é evidência própria de QG-004, sem dependência circular.
 
 ## Handoff Notes
 
 Não começar alterando o assert; ler customerCannotCreateProducts.
-
