@@ -7170,9 +7170,9 @@
     "semantic_hash": ""
   },
   "docs/05-security/security-architecture.md": {
-    "mtime": 1790286072.6275253,
-    "seen": 1790286146.0485702,
-    "ast_hash": "cc274280f68e489194657aa92493c359",
+    "mtime": 1790365140.852471,
+    "seen": 1790365244.884097,
+    "ast_hash": "add8026d649aeae8d4754f425f5f5836",
     "semantic_hash": ""
   },
   "docs/05-security/security-requirements.md": {
@@ -7230,9 +7230,9 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1790114037.3812885,
-    "seen": 1790114119.180139,
-    "ast_hash": "dea95d6dab0c6167ecda1aabd7b24253",
+    "mtime": 1790354139.2815738,
+    "seen": 1790365244.9028273,
+    "ast_hash": "2cd3864aa79b27da5a3c14d715b61048",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20260915_041057_25a7011e_why_does_storefront_login_show_you_do_not_have_per.md": {
@@ -7494,9 +7494,9 @@
     "semantic_hash": "cba79f763c6b860c5ac0417dfcd118b6"
   },
   "docs/04-api/api.md": {
-    "mtime": 1790286073.0529244,
-    "seen": 1790286146.0484912,
-    "ast_hash": "4be6494a51bfe800f7085db6ab97f05a",
+    "mtime": 1790365140.4333465,
+    "seen": 1790365244.8839319,
+    "ast_hash": "44ba48eed8faa5771a13b6a05e20f138",
     "semantic_hash": ""
   },
   "docs/06-quality/security-evidence-matrix.md": {
@@ -7680,9 +7680,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epic-roadmap.md": {
-    "mtime": 1790343023.290937,
-    "seen": 1790343114.4447563,
-    "ast_hash": "dd8cfe437450803f6712d1c1b6312ebc",
+    "mtime": 1790345755.066074,
+    "seen": 1790365244.8859794,
+    "ast_hash": "237bfa927fb0d9533c6689dac8d2a400",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-CANCELLATION/overview.md": {
@@ -7746,9 +7746,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/overview.md": {
-    "mtime": 1790342929.4230397,
-    "seen": 1790343114.4494426,
-    "ast_hash": "04f30103dcc8cbe73a04ea5736193d04",
+    "mtime": 1790365141.6835701,
+    "seen": 1790365244.8966725,
+    "ast_hash": "051940b13460ce4b55d6aca26cc79e78",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-REFUND/overview.md": {
@@ -8088,9 +8088,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md": {
-    "mtime": 1790342834.6593313,
-    "seen": 1790343114.449614,
-    "ast_hash": "539678bbee1cf3a1990435316f65cda4",
+    "mtime": 1790365141.2691905,
+    "seen": 1790365244.8969047,
+    "ast_hash": "0c4553efc724dd30c9f96d6e88f91a63",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md": {
@@ -8238,9 +8238,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790342916.6702232,
-    "seen": 1790343114.4523315,
-    "ast_hash": "add03db6b73a0ea035d1812f8b8539e0",
+    "mtime": 1790365142.113254,
+    "seen": 1790365244.9019427,
+    "ast_hash": "19f51ceb6e14156ea742b78771797833",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8340,9 +8340,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/release-readiness.md": {
-    "mtime": 1790342995.332827,
-    "seen": 1790343114.4523356,
-    "ast_hash": "f07ade0c0ad1d09f2f5192ffaf35b36d",
+    "mtime": 1790365191.7523296,
+    "seen": 1790365244.9020922,
+    "ast_hash": "197978b7ff17ad91d34aabff1a2460de",
     "semantic_hash": ""
   },
   "support/evidence/testing/catalog-403-400-followup-2026-09-24.md": {
@@ -8397,6 +8397,36 @@
     "mtime": 1790343223.6457503,
     "seen": 1790343254.2019012,
     "ast_hash": "04e6c80ba16cd3c7e896c28a57bc89e3",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/security/CatalogProductCreateContractTest.java": {
+    "mtime": 1790364058.682732,
+    "seen": 1790365244.8310015,
+    "ast_hash": "64f1017166f258344eded5ca93e6ae21",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-02.md": {
+    "mtime": 1790365191.3035035,
+    "seen": 1790365244.902374,
+    "ast_hash": "0146231cace640a90fbb882122c09215",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-roadmap.md": {
+    "mtime": 1790354144.9861007,
+    "seen": 1790365244.9023762,
+    "ast_hash": "dea6ba8256fcfc1a58c3758922e3f227",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
+    "mtime": 1790354179.7093182,
+    "seen": 1790365244.9101126,
+    "ast_hash": "e75799b9b6ec0b64cfe96355bee9de78",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/task-quality-gate-003-2026-09-25.md": {
+    "mtime": 1790365192.1868963,
+    "seen": 1790365244.9127965,
+    "ast_hash": "8bae0b58bc90926c81b69dc697ac67fa",
     "semantic_hash": ""
   }
 }

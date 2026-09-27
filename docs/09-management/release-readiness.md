@@ -133,3 +133,7 @@ Por solicitação posterior do owner, o failure Catalog 403 × 400 recebeu uma [
 ## Referência posterior — reentrada focal das Phases 12–13 (2026-09-25)
 
 O [roadmap de Epics](implementation/epic-roadmap.md) e o [task-index](implementation/task-index.md) formalizam os gaps encontrados acima, inclusive checkout Mercado Pago, CSRF e `IDENT-A12`. O snapshot de 17 PENDs desta avaliação é histórico; o registro canônico atual inclui também `PEND-SEC-002`, identificado na reentrada para a decisão de suporte/admin do recovery. A reentrada das Phases 12–13 não executou nem atribuiu Tasks a Sprint; sua reconciliação focal da Phase 14 publicou apenas o delta no [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5). Esta referência não modifica o resultado da Phase 18: **RELEASE NOT READY**.
+
+## Referência posterior — Phase 16, QG-003 (2026-09-25)
+
+O [Sprint Plan 02](sprints/sprint-02.md) publicou QG-003, QG-005 e PAYMENT-CHECKOUT-001. QG-003 foi executada e tem [evidência própria](../../support/evidence/testing/task-quality-gate-003-2026-09-25.md): contrato Catalog 403 × 400 validado por 24 testes dirigidos/adjacentes verdes. A execução completa de `IdentitySecurityConfigurationTest` ainda falha apenas no teste do cookie CSRF (15/16), em escopo QG-005. `TASK-QUALITY-GATE-004` continua BLOCKED e a suíte backend integral não foi reexecutada. Este registro posterior não altera o resultado histórico da Phase 18: **RELEASE NOT READY**.

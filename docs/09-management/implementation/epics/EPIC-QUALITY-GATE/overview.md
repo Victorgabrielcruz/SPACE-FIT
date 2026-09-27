@@ -119,8 +119,8 @@ Na reentrada focal de 2026-09-25, a correção Catalog posterior à Phase 18 foi
 | --- | --- | --- | --- | --- |
 | [TASK-QUALITY-GATE-001](tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md) | Alinhar bootstrap de Payment nos JPA test slices | DONE | ENVIRONMENT: Docker/Testcontainers. | Nenhum blocker decisório; a solução não pode ocultar mappings. |
 | [TASK-QUALITY-GATE-002](tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md) | Alinhar event registry nos contextos modulares | DONE | SOFT: TASK-MESSAGING-RELIABILITY-001 para boundary futura. | Nenhum blocker para reparar o bootstrap atual. |
-| [TASK-QUALITY-GATE-003](tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md) | Estabelecer e alinhar o contrato Catalog 403 versus 400 | READY | Fonte canônica e correção focal persistida; revisão/aceite da Task pendentes. | Nenhum PEND normativo conhecido; não é DONE nem está em Sprint. |
-| [TASK-QUALITY-GATE-004](tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md) | Executar e preservar o gate backend completo | BLOCKED | HARD: TASK-QUALITY-GATE-001/002/003/005. | QG-003 aguarda aceite e failure CSRF distinto exige QG-005. |
+| [TASK-QUALITY-GATE-003](tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md) | Estabelecer e alinhar o contrato Catalog 403 versus 400 | DONE | Sprint 2 / Phase 16: contrato e correção focal revisados; 24 testes dirigidos/adjacentes verdes com prova da filter chain real. | QG-005/004 permanecem pendentes em seus escopos; gate integral não declarado verde. |
+| [TASK-QUALITY-GATE-004](tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md) | Executar e preservar o gate backend completo | BLOCKED | HARD: TASK-QUALITY-GATE-001/002/003/005. | QG-003 concluída; failure CSRF distinto ainda exige QG-005. |
 | [TASK-QUALITY-GATE-005](tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md) | Investigar e resolver failure do cookie CSRF | READY | Sem predecessor HARD; evidência reproduzível posterior à Phase 18. | Causa ainda não demonstrada; investigação pode iniciar sem decisão de produto. |
 
 +## Completion Outcome

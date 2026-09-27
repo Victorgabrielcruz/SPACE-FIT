@@ -2,7 +2,7 @@
 
 ## Status
 
-`PLANNED — PUBLISHED / PHASE 16 NOT STARTED`. O [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5) projeta somente as três Tasks committed na [view Sprint 2 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/12). Phase 16 não iniciada. Nenhuma data, duração, assignee, estimativa ou velocity foi decidida.
+`EXECUTING — QG-003 DONE / PHASE 16`. O [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5) projeta somente as três Tasks committed na [view Sprint 2 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/12). Somente QG-003 foi executada nesta continuidade; QG-005 e PAYMENT-CHECKOUT-001 permanecem READY. Nenhuma data, duração, assignee, estimativa ou velocity foi decidida.
 
 ## Goal
 
@@ -18,7 +18,7 @@ Somente as três Tasks abaixo estão comprometidas. As especificações locais v
 | 1B | [TASK-QUALITY-GATE-005](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md) / [#180](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/180) | Causa da ausência de `Set-Cookie` demonstrada e correção mínima validada, mantendo a proteção CSRF. |
 | 2 | [TASK-PAYMENT-CHECKOUT-001](../implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md) / [#177](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/177) | Seleção segura e reversível de `MERCADO_PAGO` para novos Payments de Order, provada somente com configuração não sensível e testes locais simulados. |
 
-`1A` e `1B` são independentes e podem avançar separadamente. A ordem `2` é uma preferência de integração e revisão: a Task de Payment não tem dependência HARD de `1A` ou `1B`, mas seus testes precisam de feedback confiável e os dois problemas do gate devem ser conhecidos antes de interpretar falhas transversais. Não criar aresta HARD artificial.
+`1A` e `1B` são independentes e podem avançar separadamente. A ordem `2` é uma preferência de integração e revisão: a Task de Payment não tem dependência HARD de `1A` ou `1B`, mas seus testes precisam de feedback confiável e os dois problemas do gate devem ser conhecidos antes de interpretar falhas transversais. Não criar aresta HARD artificial. O resultado atual da ordem 1A está em [evidência própria](../../../support/evidence/testing/task-quality-gate-003-2026-09-25.md); o compromisso de Sprint permanece de três Tasks.
 
 ## Candidate analysis e adiamentos
 
@@ -70,7 +70,7 @@ As três Tasks satisfazem individualmente seus critérios de aceite e DoD, com r
 
 ## Results, carry-over e discovered work
 
-Reservados para Phase 16/17. Nenhuma Task foi executada nesta Phase 15.
+O planejamento da Phase 15 não executou Tasks. Na Phase 16, `TASK-QUALITY-GATE-003` foi concluída com contrato canônico 403 × 400 confirmado, correção focal preservada, teste integrado adicional, 24 testes dirigidos/adjacentes verdes e [evidência](../../../support/evidence/testing/task-quality-gate-003-2026-09-25.md). A suíte `IdentitySecurityConfigurationTest` permanece com um failure no cookie CSRF (15/16), pertencente a QG-005. `TASK-QUALITY-GATE-005` e `TASK-PAYMENT-CHECKOUT-001` continuam READY e não executadas; QG-004 continua BLOCKED. Phase 17 e release readiness não foram reavaliadas.
 
 ## Fontes
 

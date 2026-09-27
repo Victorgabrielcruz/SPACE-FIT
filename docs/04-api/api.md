@@ -74,6 +74,8 @@ O checkout atual e seu `delivery_fee` estão em conflito com FR-003/ADR-005; est
 
 A filter chain exige authorities específicas para users/roles/audit e `PRODUCT_CREATE` em `POST /api/v1/admin/products`; as demais rotas de `/api/v1/admin/**` exigem autenticação antes das permissões por método/caso de uso. O filtro nega a criação de produto por CUSTOMER com `403` antes de desserializar o JSON; um corpo inválido enviado por ator autorizado continua sujeito a `400`. Em `CreateVariantRequest`, `initialQuantity` omitido equivale a zero. As anotações de method security e os casos de uso continuam sendo parte do contrato de autorização.
 
+Para essa rota, com token CSRF válido, a ordem observável é: autenticação (`401` se ausente), authority `PRODUCT_CREATE` na filter chain (`403` se ausente), parsing/desserialização (`400` se malformado), Bean Validation (`400` se inválido), autorização em método/caso de uso e regras de domínio. O handler de Catalog mapeia `DomainValidationException` para `400`; conflitos e recursos ausentes conservam seus próprios status. Requisição de escrita sem CSRF válido é rejeitada na filter chain antes do controller, inclusive quando o ator possui `PRODUCT_CREATE`.
+
 ## Contratos de erro atuais
 
 Não existe hoje um único envelope global:
