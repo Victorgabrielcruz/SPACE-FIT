@@ -2,7 +2,7 @@
 
 ## Status
 
-BLOCKED
+READY — predecessores HARD concluídos; fora da Sprint 2. Não executada.
 
 ## Priority
 
@@ -46,11 +46,11 @@ code/back/spacefit/pom.xml; target/surefire-reports; docs/06-quality.
 
 ## Dependencies
 
-HARD: TASK-QUALITY-GATE-001/002/003/005. QG-001/002 estão DONE; QG-003 requer aceite formal da evidência Catalog; QG-005 trata o failure CSRF distinto. Não transferir correções para esta Task de execução do gate.
+HARD: TASK-QUALITY-GATE-001/002/003/005, todos DONE. QG-003 formalizou o contrato Catalog; QG-005 classificou o failure CSRF como fixture MockMvc e preservou [evidência](../../../../../../support/evidence/testing/task-quality-gate-005-2026-09-27.md). Não transferir correções para esta Task de execução do gate.
 
 ## Blocking Conditions
 
-Bloqueada até QG-003 e QG-005 estarem concluídas ou os resultados terem classificação sustentada; a suíte integral ainda não foi executada sobre o HEAD com a correção focal Catalog.
+Nenhum predecessor HARD permanece aberto. A suíte integral ainda não foi executada sobre o HEAD atual; sua execução e classificação são o trabalho desta Task, sem compromisso na Sprint 2.
 
 ## Implementation Notes
 

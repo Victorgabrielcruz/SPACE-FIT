@@ -1,6 +1,11 @@
 package com.spacefit.identity.infrastructure.security;
 
+import com.spacefit.identity.api.auth.AuthController;
+import com.spacefit.identity.api.common.CorrelationIdResolver;
+import com.spacefit.identity.application.AuthenticationService;
+import com.spacefit.identity.application.RegisterCustomerAccount;
 import com.spacefit.identity.application.port.UuidGenerator;
+import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -10,10 +15,14 @@ import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.web.FilterChainProxy;
 import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.security.web.method.annotation.CsrfTokenArgumentResolver;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,8 +37,12 @@ import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -46,9 +59,11 @@ class IdentitySecurityConfigurationTest {
 	private static final UUID CORRELATION_ID = UUID.fromString("f75cd0a6-b1fd-4d57-96a8-9215fe945645");
 
 	private final MockMvc mvc;
+	private final WebApplicationContext context;
 
 	@Autowired
 	IdentitySecurityConfigurationTest(WebApplicationContext context) {
+		this.context = context;
 		this.mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
 	}
 
@@ -90,10 +105,10 @@ class IdentitySecurityConfigurationTest {
 		mvc.perform(get("/api/v1/orders/{orderId}", orderId).with(user("customer")
 				.authorities(new SimpleGrantedAuthority("ORDER_READ_OWN"))))
 				.andExpect(status().isOk());
-		mvc.perform(post("/api/v1/orders/{orderId}/payment-attempts", orderId).with(csrf())
+		mvc.perform(withCookieCsrf(post("/api/v1/orders/{orderId}/payment-attempts", orderId))
 				.with(user("customer").authorities(new SimpleGrantedAuthority("ORDER_READ_OWN"))))
 				.andExpect(status().isForbidden());
-		mvc.perform(post("/api/v1/orders/{orderId}/payment-attempts", orderId).with(csrf())
+		mvc.perform(withCookieCsrf(post("/api/v1/orders/{orderId}/payment-attempts", orderId))
 				.with(user("customer").authorities(new SimpleGrantedAuthority("ORDER_CREATE"))))
 				.andExpect(status().isOk());
 	}
@@ -102,12 +117,21 @@ class IdentitySecurityConfigurationTest {
 	void checkoutRequiresOrderCreateAndCsrf() throws Exception {
 		mvc.perform(post("/api/v1/checkout"))
 				.andExpect(status().isForbidden());
-		mvc.perform(post("/api/v1/checkout").with(csrf()).with(user("customer")))
+		mvc.perform(withCookieCsrf(post("/api/v1/checkout")).with(user("customer")))
 				.andExpect(status().isForbidden());
 		mvc.perform(post("/api/v1/checkout").with(user("customer")
 				.authorities(new SimpleGrantedAuthority("ORDER_CREATE"))))
 				.andExpect(status().isForbidden());
-		mvc.perform(post("/api/v1/checkout").with(csrf()).with(user("customer")
+		Cookie cookie = issueCsrfCookie();
+		mvc.perform(post("/api/v1/checkout").cookie(cookie).with(user("customer")
+				.authorities(new SimpleGrantedAuthority("ORDER_CREATE"))))
+				.andExpect(status().isForbidden());
+		mvc.perform(post("/api/v1/checkout").cookie(cookie)
+				.header("X-XSRF-TOKEN", "invalid-token").with(user("customer")
+				.authorities(new SimpleGrantedAuthority("ORDER_CREATE"))))
+				.andExpect(status().isForbidden());
+		mvc.perform(post("/api/v1/checkout").cookie(cookie)
+				.header("X-XSRF-TOKEN", cookie.getValue()).with(user("customer")
 				.authorities(new SimpleGrantedAuthority("ORDER_CREATE"))))
 				.andExpect(status().isOk());
 	}
@@ -123,7 +147,7 @@ class IdentitySecurityConfigurationTest {
 	@Test
 	void allowsNewsletterSignupOnlyWithCsrfAndKeepsSubscriberReadsPrivate() throws Exception {
 		mvc.perform(post("/api/v1/newsletter/subscriptions")).andExpect(status().isForbidden());
-		mvc.perform(post("/api/v1/newsletter/subscriptions").with(csrf())).andExpect(status().isOk());
+		mvc.perform(withCookieCsrf(post("/api/v1/newsletter/subscriptions"))).andExpect(status().isOk());
 		mvc.perform(get("/api/v1/newsletter/subscriptions")).andExpect(status().isUnauthorized());
 	}
 
@@ -164,16 +188,44 @@ class IdentitySecurityConfigurationTest {
 		mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON))
 				.andExpect(status().isForbidden());
 
-		mvc.perform(post("/api/v1/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON))
+		mvc.perform(withCookieCsrf(post("/api/v1/auth/login")).contentType(MediaType.APPLICATION_JSON))
 				.andExpect(status().isOk());
 	}
 
 	@Test
 	void exposesTheCsrfTokenThroughTheExpectedCookie() throws Exception {
-		mvc.perform(get("/api/v1/auth/csrf"))
+		MvcResult response = mvc.perform(get("/api/v1/auth/csrf"))
 				.andExpect(status().isOk())
 				.andExpect(header().string("Set-Cookie", org.hamcrest.Matchers.containsString("XSRF-TOKEN=")))
-				.andExpect(header().string("Set-Cookie", org.hamcrest.Matchers.containsString("Path=/")));
+				.andExpect(header().string("Set-Cookie", org.hamcrest.Matchers.containsString("Path=/")))
+				.andReturn();
+		Cookie cookie = response.getResponse().getCookie("XSRF-TOKEN");
+		assertNotNull(cookie);
+		assertEquals(response.getResponse().getContentAsString(), cookie.getValue());
+		assertEquals("/", cookie.getPath());
+		assertFalse(cookie.isHttpOnly());
+		assertFalse(cookie.getSecure());
+
+		Cookie secureCookie = mvc.perform(get("/api/v1/auth/csrf").secure(true))
+				.andExpect(status().isOk()).andReturn().getResponse().getCookie("XSRF-TOKEN");
+		assertNotNull(secureCookie);
+		assertTrue(secureCookie.getSecure());
+	}
+
+	@Test
+	void actualAuthControllerMaterializesTheCsrfTokenAndCookie() throws Exception {
+		AuthController controller = new AuthController(mock(RegisterCustomerAccount.class),
+				mock(AuthenticationService.class), mock(CorrelationIdResolver.class));
+		MockMvc actualMvc = MockMvcBuilders.standaloneSetup(controller)
+				.setCustomArgumentResolvers(new CsrfTokenArgumentResolver())
+				.apply(springSecurity(context.getBean(FilterChainProxy.class))).build();
+		MvcResult response = actualMvc.perform(get("/api/v1/auth/csrf"))
+				.andExpect(status().isOk())
+				.andExpect(header().string("Cache-Control", "no-store"))
+				.andReturn();
+		Cookie cookie = response.getResponse().getCookie("XSRF-TOKEN");
+		assertNotNull(cookie);
+		jsonPath("$.token").value(cookie.getValue()).match(response);
 	}
 
 	@Test
@@ -197,13 +249,13 @@ class IdentitySecurityConfigurationTest {
 
 	@Test
 	void rejectsCustomerProductCreationBeforeParsingTheBody() throws Exception {
-		mvc.perform(post("/api/v1/admin/products").with(csrf())
+		mvc.perform(withCookieCsrf(post("/api/v1/admin/products"))
 				.with(user("customer").authorities(new SimpleGrantedAuthority("CATALOG_READ")))
 				.contentType(MediaType.APPLICATION_JSON).content("{invalid-json"))
 				.andExpect(status().isForbidden())
 				.andExpect(jsonPath("$.error").value("ACCESS_DENIED"));
 
-		mvc.perform(post("/api/v1/admin/products").with(csrf())
+		mvc.perform(withCookieCsrf(post("/api/v1/admin/products"))
 				.with(user("owner").authorities(new SimpleGrantedAuthority("PRODUCT_CREATE"))))
 				.andExpect(status().isOk());
 	}
@@ -230,6 +282,20 @@ class IdentitySecurityConfigurationTest {
 		assertThrows(IllegalArgumentException.class, () -> properties.setAllowedOrigins(List.of("*")));
 		assertThrows(IllegalArgumentException.class,
 				() -> properties.setAllowedOrigins(List.of("https://*.spacefit.example")));
+	}
+
+	private MockHttpServletRequestBuilder withCookieCsrf(MockHttpServletRequestBuilder request) throws Exception {
+		// csrf() replaces the shared CsrfFilter repository in this MockMvc context.
+		Cookie cookie = issueCsrfCookie();
+		return request.cookie(cookie).header("X-XSRF-TOKEN", cookie.getValue());
+	}
+
+	private Cookie issueCsrfCookie() throws Exception {
+		MvcResult response = mvc.perform(get("/api/v1/auth/csrf"))
+				.andExpect(status().isOk()).andReturn();
+		Cookie cookie = response.getResponse().getCookie("XSRF-TOKEN");
+		assertNotNull(cookie, "GET /api/v1/auth/csrf must emit the CSRF cookie");
+		return cookie;
 	}
 
 	@Configuration(proxyBeanMethods = false)

@@ -11,7 +11,7 @@ Os endpoints futuros de Cancellation, Return, Exchange, Refund e recuperação d
 - autenticação atual: sessão server-side com Spring Security e Spring Session JDBC; não há JWT;
 - política padrão: rota não declarada é negada por `denyAll()`;
 - login troca o identificador de sessão para mitigar fixation;
-- CSRF usa cookie `XSRF-TOKEN`, header `X-XSRF-TOKEN` e path `/`;
+- CSRF usa cookie `XSRF-TOKEN` legível pelo frontend (`HttpOnly=false`), header `X-XSRF-TOKEN` e path `/`; `GET /api/v1/auth/csrf` materializa o token e emite o cookie, cujo atributo `Secure` acompanha HTTPS; uma mutação protegida exige cookie e header correspondentes;
 - somente `POST /api/v1/payments/webhooks/mercado-pago` está explicitamente fora do CSRF de navegador; sua segurança depende do contrato próprio do webhook;
 - CORS aceita credenciais e restringe origens à configuração `spacefit.security.allowed-origins`;
 - o header de correlação aceito/exposto é definido por `CorrelationIdResolver`;

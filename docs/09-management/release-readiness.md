@@ -137,3 +137,7 @@ O [roadmap de Epics](implementation/epic-roadmap.md) e o [task-index](implementa
 ## Referência posterior — Phase 16, QG-003 (2026-09-25)
 
 O [Sprint Plan 02](sprints/sprint-02.md) publicou QG-003, QG-005 e PAYMENT-CHECKOUT-001. QG-003 foi executada e tem [evidência própria](../../support/evidence/testing/task-quality-gate-003-2026-09-25.md): contrato Catalog 403 × 400 validado por 24 testes dirigidos/adjacentes verdes. A execução completa de `IdentitySecurityConfigurationTest` ainda falha apenas no teste do cookie CSRF (15/16), em escopo QG-005. `TASK-QUALITY-GATE-004` continua BLOCKED e a suíte backend integral não foi reexecutada. Este registro posterior não altera o resultado histórico da Phase 18: **RELEASE NOT READY**.
+
+## Referência posterior — Phase 16, QG-005 (2026-09-27)
+
+QG-005 foi concluída com [evidência focal](../../support/evidence/testing/task-quality-gate-005-2026-09-27.md). A ausência de `Set-Cookie` foi atribuída à fixture MockMvc que substituía o repositório CSRF compartilhado; a classe de segurança passou a usar cookie/header reais, com 17/17 testes dirigidos e 33/33 adjacentes verdes, inclusive o contrato Catalog da QG-003. QG-004 tem os predecessores HARD concluídos e passa a READY, fora da Sprint 2. A suíte backend integral continua **não executada**; nenhuma conclusão de quality gate global ou release foi inferida. O resultado histórico da Phase 18 permanece **RELEASE NOT READY**.
