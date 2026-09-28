@@ -10,7 +10,7 @@ Backend Test Health and Release Evidence
 
 ## Status
 
-`PARTIALLY IMPLEMENTED / PLANNED`
+`COMPLETED — BACKEND QUALITY FOUNDATION`
 
 ## Priority
 
@@ -18,7 +18,7 @@ Backend Test Health and Release Evidence
 
 ## Task Breakdown Readiness
 
-`READY FOR TASK BREAKDOWN`
+`TASK BREAKDOWN COMPLETE`
 
 ## Objective
 
@@ -30,7 +30,7 @@ A execução da Phase 10 terminou com 553 testes: 514 passed, 1 failed e 38 erro
 
 ## Current State
 
-As cinco Tasks deste Epic estão DONE. Os 33 errors de slices JPA e cinco errors de contextos modulares são históricos e foram tratados em QG-001/002. O contrato Catalog foi formalizado em QG-003 e a regressão de cookie CSRF foi corrigida na fixture de teste em QG-005. Na Sprint 3 / Phase 16, [QG-004](../../../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md) executou a suíte backend integral no SHA `bc2f660`: 595 testes, 0 failures/errors/skips. A [Phase 17 da Sprint 3](../../../../../support/evidence/testing/phase-17-sprint-03-2026-09-28.md) reconciliou esse resultado. O tracker do Epic (#95) permanece Open/Backlog e requer reconciliação própria; a conclusão da Sprint 3 não muda automaticamente seu estado. O frontend green permanece evidência histórica no escopo então executado; gate local não valida release.
+As cinco Tasks deste Epic estão DONE. Os 33 errors de slices JPA e cinco errors de contextos modulares são históricos e foram tratados em QG-001/002. O contrato Catalog foi formalizado em QG-003 e a regressão de cookie CSRF foi corrigida na fixture de teste em QG-005. Na Sprint 3 / Phase 16, [QG-004](../../../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md) executou a suíte backend integral no SHA `bc2f660`: 595 testes, 0 failures/errors/skips. A [Phase 17 da Sprint 3](../../../../../support/evidence/testing/phase-17-sprint-03-2026-09-28.md) reconciliou esse resultado. Nesta reentrada da Phase 15, o critério de conclusão abaixo foi conferido contra as cinco Tasks e a evidência; CI, staging, testes futuros de capacidades e release são explicitamente fora do escopo deste Epic e permanecem gates próprios. O frontend green permanece evidência histórica no escopo então executado; gate local não valida release.
 
 ## Target State
 
@@ -125,4 +125,4 @@ Na reentrada focal de 2026-09-25, a correção Catalog posterior à Phase 18 foi
 
 ## Completion Outcome
 
-O backend possui um gate executável e confiável, e qualquer resultado não aprovado remanescente está ligado a um defeito ou blocker explícito, não a bootstrap ambíguo.
+O backend possui um gate executável e confiável, e qualquer resultado não aprovado remanescente está ligado a um defeito ou blocker explícito, não a bootstrap ambíguo. Este outcome foi satisfeito pela execução integral, rastreabilidade e classificação da QG-004; o Epic pode ser concluído sem inferir prontidão de CI, staging, segurança ou release.

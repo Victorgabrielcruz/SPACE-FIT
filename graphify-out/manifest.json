@@ -7680,9 +7680,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epic-roadmap.md": {
-    "mtime": 1790597677.2938862,
-    "seen": 1790601385.6223168,
-    "ast_hash": "0214fb8527aec4e4a5e19a6a254c0041",
+    "mtime": 1790624028.889936,
+    "seen": 1790624473.1833532,
+    "ast_hash": "3ce0bd1ec44dd02ae2b50101d1e81d4b",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-CANCELLATION/overview.md": {
@@ -7746,9 +7746,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/overview.md": {
-    "mtime": 1790609138.9623244,
-    "seen": 1790609183.873348,
-    "ast_hash": "ac2a0a927677fabbfe743f78a792c8c9",
+    "mtime": 1790624010.2694874,
+    "seen": 1790624473.19368,
+    "ast_hash": "48c54c6c733714058f18db3d8bde3890",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-REFUND/overview.md": {
@@ -8412,9 +8412,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790608908.9489126,
-    "seen": 1790608962.50516,
-    "ast_hash": "c85fd5fb88609e64f5d93a78bfc76277",
+    "mtime": 1790624009.7152097,
+    "seen": 1790624473.2011986,
+    "ast_hash": "5bd63934920addfe3d686040c9813fb8",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8487,6 +8487,18 @@
     "mtime": 1790609152.5594647,
     "seen": 1790609183.8832378,
     "ast_hash": "52e29392c47169e93626be72d3e6c0d3",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-04.md": {
+    "mtime": 1790624402.6488996,
+    "seen": 1790624473.201195,
+    "ast_hash": "626b66c8c0b1b28b7815978b04a33562",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-15-sprint-04-planning-report.md": {
+    "mtime": 1790624385.4486487,
+    "seen": 1790624473.2096274,
+    "ast_hash": "bda12ccf1757bf108dfa24fd8d918dd6",
     "semantic_hash": ""
   }
 }

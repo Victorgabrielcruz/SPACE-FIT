@@ -12,7 +12,7 @@ A direção das setas no grafo é **capacidade habilitadora → capacidade depen
 
 | Epic | Capability | Current State | Priority | Hard Dependencies | Open PENDs | Security Gate | Release Impact |
 |---|---|---|---|---|---|---|---|
-| [EPIC-QUALITY-GATE](epics/EPIC-QUALITY-GATE/overview.md) | Saúde da suíte backend e evidência de qualidade | PARTIALLY IMPLEMENTED; Catalog dirigido verde, CSRF failure e gate integral não verificado | CRITICAL | — | — | Suporta NFR-013 e evidência dos SEC-WOs | Development e quality/release gate |
+| [EPIC-QUALITY-GATE](epics/EPIC-QUALITY-GATE/overview.md) | Saúde da suíte backend e evidência de qualidade | COMPLETED no escopo do Epic: QG-001–005 DONE; gate backend integral 595/0/0/0 na Sprint 3 | CRITICAL | — | — | Suporta NFR-013 e evidência dos SEC-WOs; não os conclui | Development e quality/release gate |
 | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Proteção dos endpoints públicos, sessões e autorização | PARTIALLY IMPLEMENTED / BLOCKED FOR PUBLIC EXPOSURE | CRITICAL | Infraestrutura para o controle de edge, no release | PEND-OPS-001; PEND-INFRA-001 como dependências de validação/deploy | Identity public exposure gate | Security e produção |
 | [EPIC-PASSWORD-RECOVERY](epics/EPIC-PASSWORD-RECOVERY/overview.md) | Recuperação de senha por código de e-mail | NOT IMPLEMENTED | HIGH | Identity Hardening; Notification para entrega completa | PEND-TECH-001–003 | SEC-IDENT-001 | Recovery e Identity exposure |
 | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Fulfillment canônico e entrega externa | PARTIALLY IMPLEMENTED / CONFLICTING | CRITICAL | — | PEND-LEGAL-001/002 são release dependencies | Ownership e autoridade server-side | Order/checkout e legal gate |
@@ -126,12 +126,12 @@ As setas não definem Sprints. Epics com dependências comuns podem ser detalhad
 
 | Gate | Primary Epics | Blocking condition preserved |
 |---|---|---|
-| Development / reliable feedback | EPIC-QUALITY-GATE | Phase 17: 576 testes, 1 failure Catalog, 0 errors; correção Catalog dirigida 9/9, failure CSRF distinto e suíte integral sobre o HEAD atual não verificada |
+| Development / reliable feedback | EPIC-QUALITY-GATE | Gate backend integral verde no SHA testado da Sprint 3: 595 testes, 0 failures/errors/skips; novas mudanças exigem sua própria validação. |
 | Identity public exposure | EPIC-IDENTITY-HARDENING; EPIC-INFRASTRUCTURE-READINESS; EPIC-OPERATIONS-READINESS; EPIC-SECURITY-VALIDATION | Limite por IP + limite por identidade, multi-instance, observabilidade e evidência ausentes |
 | Password recovery | EPIC-PASSWORD-RECOVERY; EPIC-NOTIFICATION; EPIC-IDENTITY-HARDENING; EPIC-SECURITY-VALIDATION | SEC-IDENT-001 e PEND-TECH-001–003 abertos |
 | Financial flow | EPIC-ORDER-ALIGNMENT; EPIC-CANCELLATION; EPIC-RETURN; EPIC-REFUND; EPIC-STOCK-COMPENSATION; EPIC-COMPLETION; EPIC-MESSAGING-RELIABILITY; EPIC-SECURITY-VALIDATION | SEC-WO-001/PEND-SEC-001, implementação e evidência ausentes |
 | Staging | EPIC-INFRASTRUCTURE-READINESS; EPIC-QUALITY-GATE | PEND-INFRA-001 e nenhum ambiente provisionado/validado |
-| Checkout Mercado Pago real | EPIC-PAYMENT-CHECKOUT; EPIC-INFRASTRUCTURE-READINESS; EPIC-OPERATIONS-READINESS | Owner decidiu integração real; runtime ainda seleciona FAKE; falta ativação, configuração validada, sandbox/staging e jornada SPACE-FIT. Refund mantém gates separados. |
+| Checkout Mercado Pago real | EPIC-PAYMENT-CHECKOUT; EPIC-INFRASTRUCTURE-READINESS; EPIC-OPERATIONS-READINESS | Admissão local explícita do provider real concluída em PAYMENT-CHECKOUT-001; faltam configuração autorizada, sandbox/staging e jornada SPACE-FIT em 002/003. Refund mantém gates separados. |
 | Production operations | EPIC-INFRASTRUCTURE-READINESS; EPIC-OPERATIONS-READINESS; EPIC-SECURITY-VALIDATION | Backup/restore, alertas, deploy security e drills não validados |
 | Legal/external | Order/Cancellation/Return/Exchange/Refund e Infrastructure/Operations conforme afetados | PEND-LEGAL-001/002, PEND-DATA-001 e PEND-TECH-005 permanecem externos |
 
@@ -216,6 +216,8 @@ Na reentrada de 2026-09-25, `PEND-SEC-002` foi acrescentado para a fronteira sup
 Prioridade não define Sprint, data, esforço ou ordem absoluta.
 
 ## Phase 13 Input and Result
+
+Esta tabela preserva o snapshot de entrada da Phase 13. Os estados correntes após as Sprints 1–3 estão no inventário acima, nos overviews dos Epics e no task-index; em particular, a divergência Catalog foi resolvida e EPIC-QUALITY-GATE foi concluído no seu escopo.
 
 | Epic | Task Breakdown Readiness | Open dependencies to preserve |
 |---|---|---|
