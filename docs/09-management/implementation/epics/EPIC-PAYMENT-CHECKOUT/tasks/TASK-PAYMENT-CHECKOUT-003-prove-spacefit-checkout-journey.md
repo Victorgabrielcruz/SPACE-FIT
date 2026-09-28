@@ -25,7 +25,7 @@ Refund, pós-venda, configuração de secrets/staging, deploy produtivo, cobran�
 - **HARD:** `TASK-PAYMENT-CHECKOUT-002`; staging/conta de teste já validados. O escopo de Order usado na jornada deve estar estável e documentado; correções de lifecycle pertencem a `EPIC-ORDER-ALIGNMENT`.
 - **RELEASE:** `TASK-QUALITY-GATE-004`, `TASK-OPERATIONS-READINESS-005`, validação de segurança e requisitos MVP são gates separados, não predecessores circulares desta prova.
 - **PEND:** `PEND-INFRA-001` impede o ambiente; `PEND-OPS-001` afeta monitoramento/rollback produtivo; `PEND-LEGAL-001/002` continuam gates de compras reais. Nenhum PEND de Refund é resolvido.
-- **Blocker atual:** integração de staging não validada e provider real ausente no runtime atual.
+- **Blocker atual:** integração de staging não validada; a admissão local do provider real existe em `PAYMENT-CHECKOUT-001`, mas não há ativação/validação em staging nem prova E2E.
 
 ## Affected components
 

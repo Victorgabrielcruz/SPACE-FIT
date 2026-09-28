@@ -2,7 +2,7 @@
 
 ## Status
 
-DONE — Sprint 3 / Phase 16: suíte backend integral executada no SHA `bc2f660`, com 595 testes, 0 failures, 0 errors e 0 skipped. A revisão da Sprint ainda pertence à Phase 17.
+DONE — Sprint 3 / Phase 16: suíte backend integral executada no SHA `bc2f660`, com 595 testes, 0 failures, 0 errors e 0 skipped. Phase 17 da Sprint 3 [reconciliada](../../../../../../support/evidence/testing/phase-17-sprint-03-2026-09-28.md).
 
 ## Priority
 
@@ -50,7 +50,7 @@ HARD: TASK-QUALITY-GATE-001/002/003/005, todos DONE. QG-003 formalizou o contrat
 
 ## Blocking Conditions
 
-Nenhum predecessor HARD permanece aberto. A suíte integral ainda não foi executada sobre o HEAD atual; sua execução e classificação são o trabalho desta Task, committed somente na Sprint 3.
+Nenhum blocker residual pertence a esta Task. A suíte integral foi executada no SHA `bc2f660`; o commit posterior `70b4178` persistiu apenas documentação/evidência, sem alterar código backend, POM ou testes. Gates de staging, segurança e release continuam independentes.
 
 ## Implementation Notes
 

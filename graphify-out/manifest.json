@@ -7746,9 +7746,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/overview.md": {
-    "mtime": 1790601318.1405294,
-    "seen": 1790601385.6224036,
-    "ast_hash": "c748336752aa1f3a0ee624594d1bafcf",
+    "mtime": 1790609138.9623244,
+    "seen": 1790609183.873348,
+    "ast_hash": "ac2a0a927677fabbfe743f78a792c8c9",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-REFUND/overview.md": {
@@ -8094,9 +8094,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md": {
-    "mtime": 1790601257.1111135,
-    "seen": 1790601385.622409,
-    "ast_hash": "31290f3d267c550b7216a0183b47dff5",
+    "mtime": 1790608909.456645,
+    "seen": 1790608962.5012403,
+    "ast_hash": "e1c25d246743557869aacf49d162edac",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-001-validate-mercado-pago-refund-contract.md": {
@@ -8238,9 +8238,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790601287.2696002,
-    "seen": 1790601385.6224463,
-    "ast_hash": "43b94fdae85df392cfe165dd7d2caa41",
+    "mtime": 1790608910.0121636,
+    "seen": 1790608962.5043795,
+    "ast_hash": "f9721922aaaaa7d2483103d6fe26b99e",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8388,9 +8388,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md": {
-    "mtime": 1790597677.4551957,
-    "seen": 1790601385.6224022,
-    "ast_hash": "2cc2c953f330cdd9a1838407722766d2",
+    "mtime": 1790608910.4862494,
+    "seen": 1790608962.5008948,
+    "ast_hash": "88326da732506adad5e117d80a7ec511",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md": {
@@ -8412,9 +8412,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790597677.5303884,
-    "seen": 1790601385.622455,
-    "ast_hash": "eacbfd65ef02d148df5a8c2655e1a409",
+    "mtime": 1790608908.9489126,
+    "seen": 1790608962.50516,
+    "ast_hash": "c85fd5fb88609e64f5d93a78bfc76277",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8466,9 +8466,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-03.md": {
-    "mtime": 1790601346.1651301,
-    "seen": 1790601385.6224537,
-    "ast_hash": "d9f372f7204122f9bf4157841e7bcf2e",
+    "mtime": 1790608908.4381733,
+    "seen": 1790608962.5051277,
+    "ast_hash": "043ddb00a69fc72f32fa3d02d7920ae7",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-03-planning-report.md": {
@@ -8481,6 +8481,12 @@
     "mtime": 1790601588.0271606,
     "seen": 1790601626.5222838,
     "ast_hash": "b0ec06f0e60d5e599a846de5a69f1ef1",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-03-2026-09-28.md": {
+    "mtime": 1790609152.5594647,
+    "seen": 1790609183.8832378,
+    "ast_hash": "52e29392c47169e93626be72d3e6c0d3",
     "semantic_hash": ""
   }
 }

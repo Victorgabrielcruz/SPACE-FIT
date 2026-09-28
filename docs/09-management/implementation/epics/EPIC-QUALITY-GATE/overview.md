@@ -30,7 +30,7 @@ A execução da Phase 10 terminou com 553 testes: 514 passed, 1 failed e 38 erro
 
 ## Current State
 
-`PARTIALLY IMPLEMENTED`: Maven, JUnit/Spring, Testcontainers e uma base extensa de testes existem. Os 33 errors de slices JPA e cinco errors de contextos modulares são históricos e foram tratados em QG-001/002. O contrato Catalog foi formalizado em QG-003 e a regressão de cookie CSRF foi corrigida na fixture de teste em QG-005. Na Sprint 3 / Phase 16, [QG-004](../../../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md) executou a suíte backend integral no SHA `bc2f660`: 595 testes, 0 failures/errors/skips. O frontend green permanece evidência histórica no escopo então executado; gate local não valida release.
+As cinco Tasks deste Epic estão DONE. Os 33 errors de slices JPA e cinco errors de contextos modulares são históricos e foram tratados em QG-001/002. O contrato Catalog foi formalizado em QG-003 e a regressão de cookie CSRF foi corrigida na fixture de teste em QG-005. Na Sprint 3 / Phase 16, [QG-004](../../../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md) executou a suíte backend integral no SHA `bc2f660`: 595 testes, 0 failures/errors/skips. A [Phase 17 da Sprint 3](../../../../../support/evidence/testing/phase-17-sprint-03-2026-09-28.md) reconciliou esse resultado. O tracker do Epic (#95) permanece Open/Backlog e requer reconciliação própria; a conclusão da Sprint 3 não muda automaticamente seu estado. O frontend green permanece evidência histórica no escopo então executado; gate local não valida release.
 
 ## Target State
 
@@ -73,7 +73,7 @@ Transversal a UC-001–UC-010 como evidence foundation; não implementa um UC de
 
 ## Pending Decisions
 
-Nenhum PEND canônico bloqueia a decomposição. A causa normativa do `403 × 400` continua `UNVERIFIED` e deve ser investigada, não presumida.
+Nenhum PEND canônico bloqueia as Tasks concluídas deste Epic. O contrato `401/403/400` do Catalog foi formalizado em QG-003; não permanece `UNVERIFIED` nesse escopo.
 
 ## Conflicts
 
@@ -111,7 +111,7 @@ Todos os Epics dependem desta capacidade como `SOFT IMPLEMENTATION DEPENDENCY` e
 
 Execução reproduzível das suites afetadas e da suíte obrigatória; zero failure/error não explicado; evidência preservada com escopo e ambiente; confirmação de que a solução não ocultou testes nem alterou contratos sem decisão.
 
-Na reentrada focal de 2026-09-25, a correção Catalog posterior à Phase 18 foi persistida e teve 9 testes dirigidos verdes; QG-003 ainda requeria aceite formal naquele snapshot. A execução mais ampla identificou failure distinto de cookie CSRF, posteriormente tratado por QG-005. Após a Sprint 2, QG-003/005 ficaram DONE e QG-004 foi committed na Sprint 3. Sua execução integral na Phase 16 passou, com evidência preservada; a Phase 17 da Sprint 3 ainda não ocorreu.
+Na reentrada focal de 2026-09-25, a correção Catalog posterior à Phase 18 foi persistida e teve 9 testes dirigidos verdes; QG-003 ainda requeria aceite formal naquele snapshot. A execução mais ampla identificou failure distinto de cookie CSRF, posteriormente tratado por QG-005. Após a Sprint 2, QG-003/005 ficaram DONE e QG-004 foi committed na Sprint 3. Sua execução integral na Phase 16 passou, com evidência preservada, e a Phase 17 da Sprint 3 reconciliou a Sprint no escopo committed.
 
 ## Tasks
 
@@ -123,6 +123,6 @@ Na reentrada focal de 2026-09-25, a correção Catalog posterior à Phase 18 foi
 | [TASK-QUALITY-GATE-004](tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md) | Executar e preservar o gate backend completo | DONE | HARD: TASK-QUALITY-GATE-001/002/003/005, todos DONE. | [Gate integral](../../../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md) verde no SHA `bc2f660`; release continua não validado. |
 | [TASK-QUALITY-GATE-005](tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md) | Investigar e resolver failure do cookie CSRF | DONE | Sprint 2 / Phase 16: causa na fixture MockMvc, fluxo real de cookie/header e 33 testes dirigidos/adjacentes verdes. | [Evidência focal](../../../../../support/evidence/testing/task-quality-gate-005-2026-09-27.md); gate integral posterior de QG-004 verde na Sprint 3. |
 
-+## Completion Outcome
+## Completion Outcome
 
 O backend possui um gate executável e confiável, e qualquer resultado não aprovado remanescente está ligado a um defeito ou blocker explícito, não a bootstrap ambíguo.

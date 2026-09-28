@@ -2,7 +2,7 @@
 
 ## Status
 
-`IN EXECUTION — QG-004 DONE / PHASE 17 PENDING`. A [view Sprint 3 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/13) contém somente a Task committed abaixo. Seu gate integral passou na Phase 16; a Sprint ainda requer review/reconciliation da Phase 17. O resultado não altera `RELEASE NOT READY`. Não há data, duração, assignee, estimativa ou velocity decidida.
+`COMPLETED — PHASE 17 RECONCILED`. A [view Sprint 3 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/13) contém somente a Task committed abaixo, em `Done`. O gate integral passou na Phase 16 e foi revisado na [Phase 17](../../../support/evidence/testing/phase-17-sprint-03-2026-09-28.md). O resultado não altera `RELEASE NOT READY`. Não há data, duração, assignee, estimativa ou velocity decidida.
 
 ## Goal
 
@@ -48,11 +48,17 @@ Na Phase 16, executar o comando Maven backend completo definido pela Task, sem f
 
 ## Definition of Done da Sprint
 
-QG-004 satisfaz individualmente seus Acceptance Criteria e DoD, com execução integral, evidência versionável, todos os resultados classificados, limitações/skips explícitos, documentação/rastreabilidade e revisão na Phase 17. Falhas novas não são corrigidas dentro de QG-004, mas precisam ficar visíveis e rastreadas. A Sprint só será `COMPLETED` após review; isso não autoriza release nem nova Phase 18 automaticamente.
+QG-004 satisfaz individualmente seus Acceptance Criteria e DoD, com execução integral, evidência versionável, todos os resultados classificados, limitações/skips explícitos, documentação/rastreabilidade e revisão na Phase 17. Nenhuma falha nova de teste foi encontrada. A Sprint foi classificada `COMPLETED` após review; isso não autoriza release nem nova Phase 18 automaticamente.
 
 ## Results, carry-over e discovered work
 
-Phase 16 concluiu a única Task committed: [QG-004](../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md), `mvn test` no SHA `bc2f660`, 595 testes, 0 failures, 0 errors, 0 skipped, `BUILD SUCCESS`. A primeira tentativa não iniciou testes por restrição de rede do sandbox; a repetição integral com acesso a Maven Central e Docker passou. Avisos de encerramento de conexões Testcontainers/fork Surefire e os limites de release estão classificados na evidência. Nenhuma Task foi adicionada retroativamente; nenhum carry-over funcional foi criado pelo gate. Phase 17 ainda não foi executada.
+Phase 16 concluiu a única Task committed: [QG-004](../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md), `mvn test` no SHA `bc2f660`, 595 testes, 0 failures, 0 errors, 0 skipped, `BUILD SUCCESS`. A primeira tentativa não iniciou testes por restrição de rede do sandbox; a repetição integral com acesso a Maven Central e Docker passou. Avisos de encerramento de conexões Testcontainers/fork Surefire e os limites de release estão classificados na evidência. Nenhuma Task foi adicionada retroativamente; nenhum carry-over funcional foi criado pelo gate.
+
+## Phase 17 — Sprint Review & Reconciliation
+
+A [review canônica](../../../support/evidence/testing/phase-17-sprint-03-2026-09-28.md) cruzou Git, Project, Task, evidência, 153 XML Surefire locais e versionados, documentação e Graphify. O SHA testado `bc2f660` é ancestral do HEAD reconciliado `70b4178`; entre eles não há alteração de backend, POM ou testes. Resultado: **1 committed, 1 COMPLETED/DONE, 0 PARTIAL/BLOCKED**, sem failed validation. Sprints 1/2 e seus Project views seguem intactos.
+
+QG-004 removeu apenas sua parcela das dependências de infraestrutura, staging, segurança e mensageria; nenhuma Task adicional ficou Ready por sua conclusão isolada. `ORDER-ALIGNMENT-001/003` já estavam Ready e continuam sem Sprint atribuída. As 16 Tasks `READY WITH OPEN DEPENDENCIES` e as 52 `BLOCKED` mantêm seus demais predecessores e PENDs. `INFRASTRUCTURE-READINESS-004/005`, `PAYMENT-CHECKOUT-002/003`, controles de segurança, operação, backup/restore, Refund e gates legais seguem abertos. Nenhum bug, débito, risco ou PEND novo foi confirmado nesta revisão; o aviso de shutdown do Surefire permanece uma limitação observada. O resultado histórico da Phase 18 continua `RELEASE NOT READY`.
 
 ## Scope control
 
