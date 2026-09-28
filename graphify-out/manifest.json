@@ -6024,10 +6024,10 @@
     "semantic_hash": "128c4df75bff9fb0a75d28e33d44f8a0"
   },
   "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/persistence/AttemptInstructionCipher.java": {
-    "mtime": 1789320951.7904084,
-    "seen": 1789987542.7636595,
-    "ast_hash": "e1fb89c5dbab1586b87e677fbc269aa2",
-    "semantic_hash": "e1fb89c5dbab1586b87e677fbc269aa2"
+    "mtime": 1790555644.9420977,
+    "seen": 1790557065.727797,
+    "ast_hash": "ee9989b568649ad58df8e36cc1e2c0a7",
+    "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/persistence/ExpiredAttemptInstructionCleanup.java": {
     "mtime": 1789321015.476728,
@@ -6090,10 +6090,10 @@
     "semantic_hash": "de3ec0ea291f773cd51504f7f622b66d"
   },
   "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/messaging/PaymentAttemptRequestedHandler.java": {
-    "mtime": 1789322049.1367188,
-    "seen": 1789987542.7636585,
-    "ast_hash": "e6e1d931beadd0c5b898c5ef6d02ad84",
-    "semantic_hash": "e6e1d931beadd0c5b898c5ef6d02ad84"
+    "mtime": 1790556145.4626923,
+    "seen": 1790557065.7277954,
+    "ast_hash": "1ec4aabbd40c19ca9b3d63adbac5944e",
+    "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/payment/PaymentAttemptLocalHandlerIntegrationTest.java": {
     "mtime": 1789333765.9451375,
@@ -6156,10 +6156,10 @@
     "semantic_hash": "4e28296ad100ef0b86ad59e8128cc03c"
   },
   "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/config/MercadoPagoCheckoutAvailability.java": {
-    "mtime": 1789324519.717388,
-    "seen": 1789987542.7636542,
-    "ast_hash": "4577fdab49b8689d2544d6a0b4faf1a5",
-    "semantic_hash": "4577fdab49b8689d2544d6a0b4faf1a5"
+    "mtime": 1790556144.4787138,
+    "seen": 1790557065.7274477,
+    "ast_hash": "74e05cb26c67fa5ef34283149d8757ed",
+    "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/config/MercadoPagoProperties.java": {
     "mtime": 1789324518.729345,
@@ -7134,9 +7134,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/architecture.md": {
-    "mtime": 1789959908.2624867,
-    "seen": 1789960887.0651307,
-    "ast_hash": "2d7e803b66a8eac39ef2fbe9de50cb2e",
+    "mtime": 1790556180.2057295,
+    "seen": 1790557065.7890635,
+    "ast_hash": "95d4aa3c2b07c07b03a7182c6b4b667a",
     "semantic_hash": ""
   },
   "docs/03-architecture/components.md": {
@@ -7182,9 +7182,9 @@
     "semantic_hash": ""
   },
   "docs/07-infrastructure/integrations/mercado-pago-checkout.md": {
-    "mtime": 1790286616.851404,
-    "seen": 1790308102.585257,
-    "ast_hash": "79d40ddc77b51e2575ecd33629fdc5d2",
+    "mtime": 1790556398.6173732,
+    "seen": 1790557065.7902367,
+    "ast_hash": "f3547b32752ba21f69ca6d4562c1b20e",
     "semantic_hash": ""
   },
   "docs/07-infrastructure/production-architecture.md": {
@@ -7194,9 +7194,9 @@
     "semantic_hash": ""
   },
   "docs/08-operations/payment-rollout.md": {
-    "mtime": 1790286616.409776,
-    "seen": 1790308102.5855029,
-    "ast_hash": "b00567c2d0d5f7ee4cb2593c81147bb0",
+    "mtime": 1790556399.349001,
+    "seen": 1790557065.7905812,
+    "ast_hash": "8312e9c78af772dbd9c87dabe83c859e",
     "semantic_hash": ""
   },
   "docs/09-management/conflicts.md": {
@@ -7494,9 +7494,9 @@
     "semantic_hash": "cba79f763c6b860c5ac0417dfcd118b6"
   },
   "docs/04-api/api.md": {
-    "mtime": 1790544630.3474076,
-    "seen": 1790544692.0306325,
-    "ast_hash": "bbf279fb158dc3b2d8b9a51c483bcf8f",
+    "mtime": 1790556211.8775578,
+    "seen": 1790557065.7897136,
+    "ast_hash": "8df8c7014aff8d326f5bf7acc6652f20",
     "semantic_hash": ""
   },
   "docs/06-quality/security-evidence-matrix.md": {
@@ -8238,9 +8238,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790550892.8172905,
-    "seen": 1790551029.1711595,
-    "ast_hash": "caa2ecba7b3381c4559e3fc6f678fd70",
+    "mtime": 1790557015.4293995,
+    "seen": 1790557065.803639,
+    "ast_hash": "3b0b8f61eebd781b8f91b6af80ce6669",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8340,9 +8340,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/release-readiness.md": {
-    "mtime": 1790550893.2705736,
-    "seen": 1790551029.1712425,
-    "ast_hash": "9488fbee39c9e235485b585ae5b06666",
+    "mtime": 1790557014.8050694,
+    "seen": 1790557065.8037517,
+    "ast_hash": "32720c62470ef0586bc0c090d48d4d1f",
     "semantic_hash": ""
   },
   "support/evidence/testing/catalog-403-400-followup-2026-09-24.md": {
@@ -8370,21 +8370,21 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/overview.md": {
-    "mtime": 1790342835.1359978,
-    "seen": 1790343114.4494374,
-    "ast_hash": "4fa53bb8d86b2a7869a10e50400af0a0",
+    "mtime": 1790556956.6487148,
+    "seen": 1790557065.7993052,
+    "ast_hash": "3841b57fdc54ea9e0ca0805dd6ebf1bb",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md": {
-    "mtime": 1790343222.403548,
-    "seen": 1790343254.2014248,
-    "ast_hash": "c6f0c8247346c50d6b22658a9523c54e",
+    "mtime": 1790556941.8538673,
+    "seen": 1790557065.7993114,
+    "ast_hash": "725dd9704f34913ccedc2e8607255db7",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md": {
-    "mtime": 1790343222.7904458,
-    "seen": 1790343254.2014267,
-    "ast_hash": "8b565daae66746d4df1b483deca0592f",
+    "mtime": 1790556956.0190167,
+    "seen": 1790557065.7993145,
+    "ast_hash": "3fc8e9de9084a1ca3030916e1417d42b",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md": {
@@ -8406,9 +8406,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-02.md": {
-    "mtime": 1790550893.7274642,
-    "seen": 1790551029.1713989,
-    "ast_hash": "b3d5305154339eda05bb57723fe3c23e",
+    "mtime": 1790556987.445409,
+    "seen": 1790557065.8039713,
+    "ast_hash": "222093123a94f95777dd9d2845b34f00",
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
@@ -8430,9 +8430,33 @@
     "semantic_hash": ""
   },
   "support/evidence/testing/task-quality-gate-005-2026-09-27.md": {
-    "mtime": 1790550891.2534828,
-    "seen": 1790551029.177296,
-    "ast_hash": "5c9cfccbc8222002ce061852c57b14df",
+    "mtime": 1790551036.9363902,
+    "seen": 1790557065.8124492,
+    "ast_hash": "c242a3cd569bba58a09aa093f87d9fcc",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/config/MercadoPagoCheckoutConfiguration.java": {
+    "mtime": 1790556335.0264149,
+    "seen": 1790557065.7274508,
+    "ast_hash": "034f73ec26605351a5b03424af6fa30d",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/payment/MercadoPagoCheckoutSelectionIntegrationTest.java": {
+    "mtime": 1790556075.004793,
+    "seen": 1790557065.7561154,
+    "ast_hash": "c3e0b535b6670f4f653502cc448cbe17",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/payment/infrastructure/config/MercadoPagoCheckoutConfigurationTest.java": {
+    "mtime": 1790556336.1311557,
+    "seen": 1790557065.757355,
+    "ast_hash": "20a1de2b6aadf7ac2024537d8c13feda",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/task-payment-checkout-001-2026-09-27.md": {
+    "mtime": 1790556865.303791,
+    "seen": 1790557065.8120914,
+    "ast_hash": "20937f208ae478b6ae83658821c2acad",
     "semantic_hash": ""
   }
 }

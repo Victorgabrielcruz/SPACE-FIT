@@ -1,6 +1,6 @@
 # Mercado Pago — Checkout Transparente assíncrono
 
-Mercado Pago faz parte do módulo Payment via **Checkout Transparente pela Orders API**. As propriedades ficam pré-configuradas no código. O [owner decidiu](../../09-management/decisions/phase-18-mercado-pago-checkout.md) que o checkout do MVP deve usar a integração real; isso não a ativa automaticamente. O checkout atual usa `FAKE` enquanto a configuração estiver ausente ou parcial e **também permanece em `FAKE` com configuração completa** enquanto `MercadoPagoCheckoutAvailability` não estiver registrado. O [runbook de operação](../../08-operations/payment-rollout.md) define o gate para habilitar Mercado Pago e a reversão segura a ser revisada para produção. O cliente não escolhe o provider.
+Mercado Pago faz parte do módulo Payment via **Checkout Transparente pela Orders API**. O [owner decidiu](../../09-management/decisions/phase-18-mercado-pago-checkout.md) que o checkout do MVP deve usar a integração real. Para **novos** Payments de Order, o runtime registra `MercadoPagoCheckoutAvailability` somente com `SPACEFIT_PAYMENT_MERCADO_PAGO_CHECKOUT_ENABLED=true` e os pré-requisitos locais verificados. A chave é `false` por padrão; credenciais preenchidas sozinhas não ativam a seleção. A integração ainda não foi validada em staging e não está liberada para produção. O [runbook](../../08-operations/payment-rollout.md) separa essa seleção local dos gates externos. O cliente não escolhe o provider.
 
 ## 1. Criar a aplicação de teste
 
@@ -58,12 +58,13 @@ MERCADO_PAGO_ACCESS_TOKEN=TEST-...
 MERCADO_PAGO_PUBLIC_KEY=TEST-...
 MERCADO_PAGO_WEBHOOK_SECRET=...
 MERCADO_PAGO_NOTIFICATION_URL=https://SEU_HOST/api/v1/payments/webhooks/mercado-pago
+SPACEFIT_PAYMENT_MERCADO_PAGO_CHECKOUT_ENABLED=false
 SPACEFIT_MESSAGING_QUEUE_URLS=<CustomerRegistrationQueueUrl>,<IdentityRegistrationQueueUrl>,<PaymentProcessingQueueUrl>
 ```
 
 O storefront recebe o provider pela Order. Para cartão, usa a Public Key informada no build como `VITE_MERCADO_PAGO_PUBLIC_KEY`; o backend não expõe hoje um endpoint público para essa chave. Access Token e segredo de webhook não chegam ao bundle.
 
-Antes de informar todas as configurações exigidas, o backend permanece em FAKE e o storefront não oferece cartão/Pix. Configuração parcial mantém esse fallback; valores preenchidos mas inválidos impedem a inicialização e devem ser corrigidos. O log informa apenas os nomes dos campos ausentes. A criação e reconciliação de orders de cartão e Pix pelo backend estão implementadas, mas a entrada do checkout ainda não: mesmo com os quatro valores presentes, FAKE permanece ativo até que o fluxo completo registre `MercadoPagoCheckoutAvailability`. Não há flag adicional para alternar providers.
+Com a chave desligada, o resolvedor seleciona `FAKE` para novos Orders conforme o comportamento de ambientes isolados. Com a chave ligada, o processo exige as quatro propriedades Mercado Pago completas e válidas, cifra de instruções configurada, worker/handler, controller de webhook e recuperação/reconciliação ligados no contexto Spring e, no transporte AWS, a URL da fila Payment no inventário de filas. Falha nesse gate impede a inicialização; não há fallback para `FAKE`. Valores inválidos da configuração Mercado Pago também impedem a inicialização sem expor seus conteúdos. A verificação local de beans e configuração não prova conectividade, credenciais válidas, webhook público, fila/DLQ operacional ou checkout ponta a ponta; estes são gates de staging em `PAYMENT-CHECKOUT-002`. A chave não controla processamento de Payments Mercado Pago já persistidos: worker, webhook, lookup e recovery continuam pelo provider armazenado. Não desligue as credenciais nem a chave de cifra enquanto houver tentativas pendentes.
 
 No profile local, o mesmo application handler pode ser acionado pelo transporte local após commit. No profile AWS, apenas o consumer SQS equivalente fica ativo, evitando processamento duplicado.
 

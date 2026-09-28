@@ -6,23 +6,31 @@ O [owner decidiu em 2026-09-24](../09-management/decisions/phase-18-mercado-pago
 
 ### Estado atual do runtime
 
-**FAKE é o único provider selecionado em runtime. Mercado Pago é NO-GO para checkout.**
-O resolvedor exige configuração Mercado Pago completa **e** um bean
-`MercadoPagoCheckoutAvailability`. Essa interface ainda não possui implementação
-registrada. Assim, preencher as quatro variáveis Mercado Pago não ativa cobranças
-na aplicação. O teste `MercadoPagoConfigurationTest` valida a regra do resolvedor;
-o teste `OrderPaymentEndToEndIntegrationTest` valida o fluxo Fake até a Order paga.
+**Mercado Pago pode ser selecionado localmente por configuração explícita; continua NO-GO para checkout de staging/produção até os gates correspondentes.**
+O resolvedor exige configuração Mercado Pago completa **e** o bean
+`MercadoPagoCheckoutAvailability`. O bean só é registrado com
+`SPACEFIT_PAYMENT_MERCADO_PAGO_CHECKOUT_ENABLED=true`, configuração completa/válida,
+cifra de instruções configurada, componentes de processamento, webhook e reconciliação ligados
+e, para transporte AWS, URL da fila Payment no inventário de filas. A chave é
+`false` por padrão. Preencher apenas as quatro variáveis Mercado Pago não ativa cobranças.
+Quando a chave está ligada e algum pré-requisito falta, o processo falha na inicialização
+sem usar `FAKE` silenciosamente. Uma chave com valor diferente de `true` ou `false`
+também falha. Os testes `MercadoPagoConfigurationTest`,
+`MercadoPagoCheckoutConfigurationTest` e `MercadoPagoCheckoutSelectionIntegrationTest`
+validam a seleção local; `OrderPaymentEndToEndIntegrationTest` valida o fluxo Fake.
 O [relatório de validação](../../support/evidence/testing/payment-validation-2026-09-13.md) distingue testes locais de operação real.
 
 | Configuração no backend | Disponibilidade do checkout | Novo Payment de Order | CounterSale |
 |---|---|---|---|
-| Ausente ou parcial | qualquer | FAKE | FAKE |
-| Completa, mas sem bean de disponibilidade (estado atual) | ausente | FAKE | FAKE |
-| Completa e bean registrado após validação do fluxo | presente | MERCADO_PAGO | FAKE |
-| Valor fornecido inválido | qualquer | aplicação falha na inicialização | aplicação falha na inicialização |
+| Chave desligada e configuração ausente/parcial | ausente | FAKE apenas em ambiente isolado/teste | FAKE |
+| Chave desligada e configuração completa | ausente | FAKE apenas em ambiente isolado/teste | FAKE |
+| Chave ligada e pré-requisitos locais completos | presente | MERCADO_PAGO | FAKE |
+| Chave ligada e pré-requisito ausente/inválido | ausente | aplicação falha na inicialização | aplicação falha na inicialização |
+| Valor Mercado Pago fornecido inválido ou chave malformada | qualquer | aplicação falha na inicialização | aplicação falha na inicialização |
 
-Não use configuração parcial como mecanismo de rollback de uma implantação já
-ativa: ela pode impedir a reconciliação de tentativas Mercado Pago existentes.
+O desligamento da chave afeta somente a admissão de novos Payments; o provider de cada
+Payment já criado permanece persistido. Não use configuração parcial como rollback de
+uma implantação já ativa: ela pode impedir a reconciliação de tentativas existentes.
 
 ## Preparação de cada ambiente
 
@@ -64,9 +72,16 @@ ativa: ela pode impedir a reconciliação de tentativas Mercado Pago existentes.
 5. Se houver `RETRYABLE_ERROR`, mantenha a mesma tentativa em processamento;
    apenas `REJECTED` ou `CANCELLED` permitem retry comercial com novo ID.
 
-## Gate para habilitar Mercado Pago
+## Gate de seleção local e validação externa
 
-Antes de registrar `MercadoPagoCheckoutAvailability`, cumpra todos os itens:
+Para testar a seleção **sem rede ou cobrança**, use somente dados fictícios e
+`SPACEFIT_PAYMENT_MERCADO_PAGO_CHECKOUT_ENABLED=true` num processo local isolado.
+O bean verifica propriedades, cifra, componentes de worker/recovery/reconciliação e,
+no transporte AWS, a presença da URL da fila Payment. A presença desses elementos
+não demonstra operação externa. Não use essa chave em produção por efeito desta Task.
+
+Antes de habilitar tráfego de teste em staging autorizado e considerar o provider validado,
+é necessário comprovar todos os itens:
 
 - checkout e worker funcionam com cartão e Pix usando apenas credenciais de
   **teste**, sem PAN/CVV no backend e sem dados de pagamento na Outbox/SQS;
@@ -81,7 +96,7 @@ Antes de registrar `MercadoPagoCheckoutAvailability`, cumpra todos os itens:
   e o GET de outro customer não expõe a Order;
 - o plano de monitoramento e rollback abaixo foi exercitado em staging.
 
-Depois de implementar o marcador, implante primeiro em staging. Valide uma
+Após provisionar e autorizar o ambiente, implante primeiro em staging. Valide uma
 tentativa Pix e uma de cartão de teste, observando `QUEUED → PROCESSING →
 PENDING_PROVIDER → APPROVED` (ou recusa terminal verdadeira). O `202` não
 confirma cobrança. Libere produção somente após inspeção dos resultados de
@@ -106,16 +121,16 @@ passa por Order, Payment ou webhook da aplicação.
 ## Reversão segura
 
 Se a versão habilitada para Mercado Pago apresentar erro, pare de criar **novos**
-Payments Mercado Pago por uma versão/implantação que não registre o bean de
-disponibilidade. Mantenha o Access Token, webhook, worker, recovery e fila
+Payments Mercado Pago desligando a chave de admissão na implantação controlada.
+Mantenha o Access Token, segredo de webhook, chave de cifra, worker, recovery e fila
 operacionais para reconciliar Orders Mercado Pago já criadas. Não apague
 tentativas, mensagens ou instruções pendentes; não gere outra cobrança para uma
 tentativa de resultado remoto incerto. Confirme que novos checkouts usam FAKE e
 que os pagamentos Mercado Pago antigos continuam chegando a um estado final.
 
-Este projeto não possui um flag de tráfego ou seleção de provider por cliente.
-Qualquer canário deve ser planejado por ambiente/implantação e validado antes de
-receber tráfego de pagamento; instâncias com configurações diferentes podem
-criar Payments de providers diferentes no mesmo período.
+O flag é por processo/implantação, não por cliente. Todas as instâncias que admitem
+novos checkouts precisam compartilhar a mesma configuração; se divergirem, podem
+criar Payments com providers diferentes no mesmo período. A desativação deve ser
+coordenada entre instâncias e não altera o provider de Payments persistidos.
 
 O fallback de novos Payments para `FAKE` descrito acima é comportamento técnico atual, **não** um plano aprovado para continuar compras reais do MVP. A decisão de checkout real exige que o plano de reversão produtiva seja revisto e validado em staging antes de liberar tráfego; esta Phase não o definiu nem o executou.

@@ -54,6 +54,8 @@ Não existem endpoints implementados de solicitação, validação ou conclusão
 | Checkout | `POST /api/v1/checkout` | authority `ORDER_CREATE` |
 | Pedido/pagamento | `POST /api/v1/orders/{orderId}/payment-attempts`; `GET /api/v1/orders/{orderId}` | `ORDER_CREATE` / `ORDER_READ_OWN` |
 
+Payment decide e persiste o provider ao criar um novo Order no checkout; o cliente não o envia nem o altera. O contrato HTTP dessas rotas não mudou com o gate local de seleção Mercado Pago. Tentativas antigas continuam vinculadas ao provider persistido.
+
 O checkout atual e seu `delivery_fee` estão em conflito com FR-003/ADR-005; este inventário descreve a implementação, não aprova o comportamento (CONF-003).
 
 ### Administração autenticada

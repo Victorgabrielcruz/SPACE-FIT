@@ -2,7 +2,7 @@
 
 ## Status / Priority / Severity
 
-`READY` — `CRITICAL` / release blocker do checkout do MVP. Sem Sprint atribuída.
+`DONE` — `CRITICAL` / Sprint 2, Phase 16 (2026-09-27). O checkout do MVP permanece release blocked.
 
 ## Epic / Source
 
@@ -44,16 +44,16 @@ Ativação acidental em produção, seleção de provider divergente entre inst�
 
 ## Acceptance criteria
 
-- [ ] Com configuração incompleta/inválida ou disponibilidade desabilitada, nenhum Payment novo de Order usa Mercado Pago indevidamente; erro de configuração não expõe valores.
-- [ ] Com condições completas em implantação controlada, novos Payments de Order selecionam `MERCADO_PAGO`; CounterSale permanece conforme contrato atual.
-- [ ] A reversão impede novas seleções sem parar o processamento/recovery de tentativas Mercado Pago já persistidas.
-- [ ] Testes reproduzíveis exercitam os estados acima e falhas de inicialização, sem chamada externa ou cobrança.
-- [ ] O runbook descreve o mecanismo efetivamente implementado e os gates de staging/produção sem tratar teste local como aprovação de release.
+- [x] Com configuração incompleta/inválida ou disponibilidade desabilitada, nenhum Payment novo de Order usa Mercado Pago indevidamente; erro de configuração não expõe valores.
+- [x] Com condições completas em implantação local controlada, novos Payments de Order selecionam `MERCADO_PAGO`; CounterSale permanece conforme contrato atual.
+- [x] A reversão impede novas seleções sem parar o processamento/recovery de tentativas Mercado Pago já persistidas.
+- [x] Testes reproduzíveis exercitam os estados acima e falhas de inicialização, sem chamada externa ou cobrança.
+- [x] O runbook descreve o mecanismo efetivamente implementado e os gates de staging/produção sem tratar teste local como aprovação de release.
 
 ## Definition of Done
 
-Implementação, testes dirigidos, revisão de segurança, documentação e evidência com SHA/ambiente completos; Graphify atualizado após código; nenhuma credencial versionada; blockers de staging/release continuam visíveis. A Task não é DONE por somente registrar o bean.
+Implementação, testes dirigidos, revisão de segurança, documentação e [evidência com SHA/ambiente](../../../../../../support/evidence/testing/task-payment-checkout-001-2026-09-27.md) completos; Graphify atualizado após código; nenhuma credencial versionada; blockers de staging/release continuam visíveis. A Task foi validada além do registro do bean: contexto Spring, persistência do provider, recovery e regressões adjacentes. Não houve teste externo ou autorização produtiva.
 
 ## Traceability / expected evidence
 
-FR-001; BR-001; UC-001; NFR-001/003/005/006/013; ADR-002/004/007; decisão do owner de 2026-09-24. Evidência esperada: diff de código, resultado de `MercadoPagoConfigurationTest` e integração local pertinente, teste de reversão sem perda de recovery, documentação operacional e SHA. Nenhuma evidência de execução foi produzida nesta reentrada.
+FR-001; BR-001; UC-001; NFR-001/003/005/006/013; ADR-002/004/007; decisão do owner de 2026-09-24. [Evidência de execução da Phase 16](../../../../../../support/evidence/testing/task-payment-checkout-001-2026-09-27.md): diff, testes dirigidos e adjacentes, reversão sem perda de recovery, documentação operacional e SHA.

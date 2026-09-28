@@ -141,3 +141,7 @@ O [Sprint Plan 02](sprints/sprint-02.md) publicou QG-003, QG-005 e PAYMENT-CHECK
 ## Referência posterior — Phase 16, QG-005 (2026-09-27)
 
 QG-005 foi concluída com [evidência focal](../../support/evidence/testing/task-quality-gate-005-2026-09-27.md). A ausência de `Set-Cookie` foi atribuída à fixture MockMvc que substituía o repositório CSRF compartilhado; a classe de segurança passou a usar cookie/header reais, com 17/17 testes dirigidos e 33/33 adjacentes verdes, inclusive o contrato Catalog da QG-003. QG-004 tem os predecessores HARD concluídos e passa a READY, fora da Sprint 2. A suíte backend integral continua **não executada**; nenhuma conclusão de quality gate global ou release foi inferida. O resultado histórico da Phase 18 permanece **RELEASE NOT READY**.
+
+## Referência posterior — Phase 16, PAYMENT-CHECKOUT-001 (2026-09-27)
+
+A seleção local de `MERCADO_PAGO` para novos Payments de Order foi implementada com ativação explícita e fail closed, conforme a [evidência da Task](../../support/evidence/testing/task-payment-checkout-001-2026-09-27.md). Testes locais com doubles e PostgreSQL efêmero validaram seleção, persistência e recuperação após desligamento. `PAYMENT-CHECKOUT-002` permanece BLOCKED por infraestrutura/staging; `003` e os gates transversais permanecem abertos. Nenhuma cobrança, chamada ao provider ou validação de staging foi executada. O resultado da Phase 18 permanece **RELEASE NOT READY**.

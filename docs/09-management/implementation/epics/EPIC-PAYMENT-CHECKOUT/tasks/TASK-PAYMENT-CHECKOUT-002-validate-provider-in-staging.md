@@ -22,10 +22,10 @@ Configurar secrets/contas (`INFRASTRUCTURE-READINESS-004`), provar deploy e isol
 
 ## Dependencies / blockers / PENDs
 
-- **HARD:** `TASK-PAYMENT-CHECKOUT-001`, `TASK-INFRASTRUCTURE-READINESS-004/005`; ambiente, conta sandbox e webhook de teste autorizados.
+- **HARD:** `TASK-PAYMENT-CHECKOUT-001` (DONE localmente), `TASK-INFRASTRUCTURE-READINESS-004/005` (BLOCKED); ambiente, conta sandbox e webhook de teste autorizados.
 - **RELEASE:** sinais/alertas e resposta operacional de `OPERATIONS-READINESS-001/002/005`, security validation aplicável e `QUALITY-GATE-004` permanecem gates, sem formar dependência inversa com staging genérico.
 - **PEND:** `PEND-INFRA-001` impede staging até decisão/provisionamento; `PEND-OPS-001` impede declarar monitoramento produtivo. `PEND-TECH-005` continua restrito a Refund.
-- **Blocker atual:** não há staging isolado nem configuração efetiva comprovada. Não executar contra produção/contas não autorizadas.
+- **Blocker atual:** a seleção local foi implementada em `001`, mas não há staging isolado nem configuração efetiva comprovada. `INFRASTRUCTURE-READINESS-004/005` e `PEND-INFRA-001` continuam bloqueando esta Task. Não executar contra produção/contas não autorizadas.
 
 ## Affected components
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-`EXECUTING — QG-003 E QG-005 DONE / PHASE 16`. O [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5) projeta somente as três Tasks committed na [view Sprint 2 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/12). QG-003 e QG-005 foram executadas; PAYMENT-CHECKOUT-001 permanece READY e não executada. Nenhuma data, duração, assignee, estimativa ou velocity foi decidida.
+`EXECUTING — TRÊS TASKS DONE / PHASE 16`. O [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5) projeta somente as três Tasks committed na [view Sprint 2 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/12). QG-003, QG-005 e PAYMENT-CHECKOUT-001 foram executadas; a Sprint ainda requer Phase 17 para reconciliação e encerramento. Nenhuma data, duração, assignee, estimativa ou velocity foi decidida.
 
 ## Goal
 
@@ -36,7 +36,7 @@ Não há capacidade quantitativa ou timebox decidido. Três Tasks sem HARD abert
 
 - **HARD interno:** nenhum entre as três Tasks committed.
 - **HARD já satisfeito para a cadeia de qualidade:** `QUALITY-GATE-001/002/003/005` estão DONE. `QUALITY-GATE-004` passa a `READY` apenas por dependência; continua fora desta Sprint e sem execução/evidência integral.
-- **Checkout posterior:** `PAYMENT-CHECKOUT-002` depende de `001`, `INFRASTRUCTURE-READINESS-004/005`, staging/conta sandbox/webhook autorizados. `PAYMENT-CHECKOUT-003` depende de `002`. Ambas continuam `BLOCKED`, sem Sprint 2.
+- **Checkout posterior:** `PAYMENT-CHECKOUT-001` está DONE; `PAYMENT-CHECKOUT-002` ainda depende de `INFRASTRUCTURE-READINESS-004/005` e staging/conta sandbox/webhook autorizados. `PAYMENT-CHECKOUT-003` depende de `002`. Ambas continuam `BLOCKED`, sem Sprint 2.
 - **Dependência de release, não de implementação local:** `PEND-INFRA-001`, quality gate integral, segurança, operação, validação jurídica e staging impedem checkout real produtivo. Não impedem implementação/testes locais simulados de `PAYMENT-CHECKOUT-001`.
 - **Order:** `ORDER-ALIGNMENT-001/003` continuam no caminho do MVP e devem preceder validação final de comportamento Order/valor. O adiamento preserva `CONF-001/003` e não permite tratar `PAYMENT-CHECKOUT-001` como checkout MVP completo.
 
@@ -70,7 +70,7 @@ As três Tasks satisfazem individualmente seus critérios de aceite e DoD, com r
 
 ## Results, carry-over e discovered work
 
-O planejamento da Phase 15 não executou Tasks. Na Phase 16, `TASK-QUALITY-GATE-003` foi concluída com contrato canônico 403 × 400 confirmado, correção focal preservada, teste integrado adicional, 24 testes dirigidos/adjacentes verdes e [evidência](../../../support/evidence/testing/task-quality-gate-003-2026-09-25.md). `TASK-QUALITY-GATE-005` identificou a alteração persistente do repositório CSRF pela fixture `with(csrf())`, substituiu seu uso nessa classe por cookie/header reais e obteve 17/17 testes dirigidos e 33/33 adjacentes verdes, com [evidência](../../../support/evidence/testing/task-quality-gate-005-2026-09-27.md). `TASK-PAYMENT-CHECKOUT-001` continua READY e não executada. QG-004 tem os predecessores HARD concluídos e passa somente a READY, fora da Sprint 2; sua suíte backend integral não foi executada. Phase 17 e release readiness não foram reavaliadas.
+O planejamento da Phase 15 não executou Tasks. Na Phase 16, `TASK-QUALITY-GATE-003` foi concluída com contrato canônico 403 × 400 confirmado, correção focal preservada, teste integrado adicional, 24 testes dirigidos/adjacentes verdes e [evidência](../../../support/evidence/testing/task-quality-gate-003-2026-09-25.md). `TASK-QUALITY-GATE-005` identificou a alteração persistente do repositório CSRF pela fixture `with(csrf())`, substituiu seu uso nessa classe por cookie/header reais e obteve 17/17 testes dirigidos e 33/33 adjacentes verdes, com [evidência](../../../support/evidence/testing/task-quality-gate-005-2026-09-27.md). `TASK-PAYMENT-CHECKOUT-001` habilitou a seleção local controlada de Mercado Pago e passou 14 testes dirigidos/arquiteturais mais 24 adjacentes, com [evidência](../../../support/evidence/testing/task-payment-checkout-001-2026-09-27.md). QG-004 está READY fora da Sprint 2; sua suíte backend integral não foi executada. Phase 17 e release readiness não foram reavaliadas; **RELEASE NOT READY** permanece.
 
 ## Fontes
 

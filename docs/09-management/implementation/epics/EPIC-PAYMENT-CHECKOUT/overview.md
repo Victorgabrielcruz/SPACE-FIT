@@ -14,7 +14,7 @@ Habilitar e comprovar o checkout original de Order pelo Mercado Pago real, confo
 
 ## Boundary and current state
 
-Payment é dono da seleção do provider, das tentativas, do worker, da consulta e reconciliação da cobrança original. Order cria o checkout e consome o resultado. O resolvedor atual seleciona `FAKE` para Order porque exige configuração completa **e** `MercadoPagoCheckoutAvailability`, interface sem bean registrado. Há clientes cartão/Pix, webhook/inbox e testes locais, mas nenhuma evidência de checkout real ponta a ponta em staging. CounterSale permanece fora da decisão.
+Payment é dono da seleção do provider, das tentativas, do worker, da consulta e reconciliação da cobrança original. Order cria o checkout e consome o resultado. A `TASK-PAYMENT-CHECKOUT-001` implementou o registro condicional de `MercadoPagoCheckoutAvailability`: com ativação explícita e pré-requisitos locais completos, novos Payments de Order selecionam `MERCADO_PAGO`; o padrão permanece desligado. Há clientes cartão/Pix, webhook/inbox e testes locais, mas nenhuma evidência de checkout real ponta a ponta em staging. CounterSale permanece fora da decisão.
 
 Este Epic cobre o comportamento da cobrança original. `EPIC-ORDER-ALIGNMENT` continua dono do lifecycle e da compatibilidade de `delivery_fee`; `EPIC-REFUND` continua dono da obrigação e execução de Refund. `EPIC-INFRASTRUCTURE-READINESS` fornece secrets, provider, webhook, filas e staging; `EPIC-OPERATIONS-READINESS` fornece alertas, incidentes e rollback; `EPIC-SECURITY-VALIDATION` verifica as fronteiras de segurança. Uma Task deste Epic não fecha esses gates transversais.
 
@@ -56,6 +56,6 @@ As três Tasks têm aceite e evidência próprios; a integração real é observ
 
 | Task | Status | Outcome |
 |---|---|---|
-| [TASK-PAYMENT-CHECKOUT-001](tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md) | READY | Seleção segura do provider real para novos Payments de Order, com testes locais. |
+| [TASK-PAYMENT-CHECKOUT-001](tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md) | DONE | Seleção segura do provider real para novos Payments de Order, com testes locais. |
 | [TASK-PAYMENT-CHECKOUT-002](tasks/TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md) | BLOCKED | Integração cartão/Pix, webhook, worker e consulta validada em staging/sandbox. |
 | [TASK-PAYMENT-CHECKOUT-003](tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md) | BLOCKED | Jornada ponta a ponta e evidência versionada do checkout original. |
