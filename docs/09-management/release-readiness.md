@@ -129,3 +129,19 @@ Antes da Phase 18: working tree limpo, HEAD local igual ao remote-tracking `orig
 ## Atualização posterior à Phase 18 — Catalog (2026-09-24)
 
 Por solicitação posterior do owner, o failure Catalog 403 × 400 recebeu uma [correção focal local](../../support/evidence/testing/catalog-403-400-followup-2026-09-24.md): `initialQuantity` omitido passa a valer zero e a filter chain exige `PRODUCT_CREATE` antes de ler o corpo de `POST /api/v1/admin/products`. **9 testes dirigidos passaram**, inclusive o caso que falhava na Phase 17, e `graphify update .` foi executado após o código. Esta atualização não altera o snapshot da Phase 18 acima. Uma execução mais ampla encontrou um failure separado no teste de cookie CSRF; a suíte backend integral ainda não foi reexecutada e o gate de release permanece vermelho/não verificado. `TASK-QUALITY-GATE-003/004` não foram marcadas DONE, a Sprint 1 não recebeu Task retroativa e o resultado global permanece **RELEASE NOT READY**.
+
+## Referência posterior — reentrada focal das Phases 12–13 (2026-09-25)
+
+O [roadmap de Epics](implementation/epic-roadmap.md) e o [task-index](implementation/task-index.md) formalizam os gaps encontrados acima, inclusive checkout Mercado Pago, CSRF e `IDENT-A12`. O snapshot de 17 PENDs desta avaliação é histórico; o registro canônico atual inclui também `PEND-SEC-002`, identificado na reentrada para a decisão de suporte/admin do recovery. A reentrada das Phases 12–13 não executou nem atribuiu Tasks a Sprint; sua reconciliação focal da Phase 14 publicou apenas o delta no [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5). Esta referência não modifica o resultado da Phase 18: **RELEASE NOT READY**.
+
+## Referência posterior — Phase 16, QG-003 (2026-09-25)
+
+O [Sprint Plan 02](sprints/sprint-02.md) publicou QG-003, QG-005 e PAYMENT-CHECKOUT-001. QG-003 foi executada e tem [evidência própria](../../support/evidence/testing/task-quality-gate-003-2026-09-25.md): contrato Catalog 403 × 400 validado por 24 testes dirigidos/adjacentes verdes. A execução completa de `IdentitySecurityConfigurationTest` ainda falha apenas no teste do cookie CSRF (15/16), em escopo QG-005. `TASK-QUALITY-GATE-004` continua BLOCKED e a suíte backend integral não foi reexecutada. Este registro posterior não altera o resultado histórico da Phase 18: **RELEASE NOT READY**.
+
+## Referência posterior — Phase 16, QG-005 (2026-09-27)
+
+QG-005 foi concluída com [evidência focal](../../support/evidence/testing/task-quality-gate-005-2026-09-27.md). A ausência de `Set-Cookie` foi atribuída à fixture MockMvc que substituía o repositório CSRF compartilhado; a classe de segurança passou a usar cookie/header reais, com 17/17 testes dirigidos e 33/33 adjacentes verdes, inclusive o contrato Catalog da QG-003. QG-004 tem os predecessores HARD concluídos e passa a READY, fora da Sprint 2. A suíte backend integral continua **não executada**; nenhuma conclusão de quality gate global ou release foi inferida. O resultado histórico da Phase 18 permanece **RELEASE NOT READY**.
+
+## Referência posterior — Phase 16, PAYMENT-CHECKOUT-001 (2026-09-27)
+
+A seleção local de `MERCADO_PAGO` para novos Payments de Order foi implementada com ativação explícita e fail closed, conforme a [evidência da Task](../../support/evidence/testing/task-payment-checkout-001-2026-09-27.md). Testes locais com doubles e PostgreSQL efêmero validaram seleção, persistência e recuperação após desligamento. `PAYMENT-CHECKOUT-002` permanece BLOCKED por infraestrutura/staging; `003` e os gates transversais permanecem abertos. Nenhuma cobrança, chamada ao provider ou validação de staging foi executada. O resultado da Phase 18 permanece **RELEASE NOT READY**.

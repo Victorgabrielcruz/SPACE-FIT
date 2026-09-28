@@ -1,5 +1,5 @@
 package com.spacefit.payment.infrastructure.config;
 
-/** Implement only when the provider, queued worker and reconciliation are ready. */
+/** Admission marker for new Order payments; recovery of existing attempts is independent of it. */
 public interface MercadoPagoCheckoutAvailability {
 }

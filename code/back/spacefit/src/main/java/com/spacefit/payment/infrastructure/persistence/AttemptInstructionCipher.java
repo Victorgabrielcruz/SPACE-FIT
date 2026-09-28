@@ -42,6 +42,10 @@ public final class AttemptInstructionCipher {
 		java.util.Arrays.fill(decoded, (byte) 0);
 	}
 
+	public boolean isConfigured() {
+		return key != null;
+	}
+
 	public Encrypted encrypt(UUID attemptId, byte[] plaintext) {
 		requireConfigured();
 		byte[] nonce = new byte[NONCE_BYTES];

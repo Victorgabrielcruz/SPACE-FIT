@@ -2,7 +2,7 @@
 
 ## Status
 
-BLOCKED
+READY — predecessores HARD concluídos; committed na Sprint 3, Phase 16 não iniciada. Não executada.
 
 ## Priority
 
@@ -46,11 +46,11 @@ code/back/spacefit/pom.xml; target/surefire-reports; docs/06-quality.
 
 ## Dependencies
 
-HARD: TASK-QUALITY-GATE-001/002/003.
+HARD: TASK-QUALITY-GATE-001/002/003/005, todos DONE. QG-003 formalizou o contrato Catalog; QG-005 classificou o failure CSRF como fixture MockMvc e preservou [evidência](../../../../../../support/evidence/testing/task-quality-gate-005-2026-09-27.md). Não transferir correções para esta Task de execução do gate.
 
 ## Blocking Conditions
 
-Bloqueada até as três causas conhecidas estarem tratadas ou explicitamente reclassificadas.
+Nenhum predecessor HARD permanece aberto. A suíte integral ainda não foi executada sobre o HEAD atual; sua execução e classificação são o trabalho desta Task, committed somente na Sprint 3.
 
 ## Implementation Notes
 
@@ -102,4 +102,3 @@ Surefire arquivado e resumo com SHA/ambiente.
 ## Handoff Notes
 
 Não fecha SEC-WO-001 nem SEC-IDENT-001.
-

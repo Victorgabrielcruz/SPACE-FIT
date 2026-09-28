@@ -30,11 +30,11 @@ Staging usa credenciais próprias, callbacks/TLS corretos, rotação/least privi
 
 ## Scope
 
-Secret references, Mercado Pago/email/AWS accounts, webhook URLs/verification, synthetic fixtures e config inventory.
+Secret references, Mercado Pago/email/AWS accounts, webhook URLs/verification, synthetic fixtures e config inventory. Para checkout de Order, incluir correspondência entre Public Key do storefront e backend, chave de instrução cifrada, fila/DLQ e URL HTTPS de notificação, sem registrar valores.
 
 ## Out of Scope
 
-Validar comportamento oficial (Tasks externas), usar produção ou documentar secret values.
+Validar comportamento oficial ou jornada de checkout (`PAYMENT-CHECKOUT-002/003`), usar produção ou documentar secret values. A configuração não registra `MercadoPagoCheckoutAvailability` por si só.
 
 ## Traceability
 
@@ -46,7 +46,7 @@ application profiles/env refs; secret manager; provider consoles/config; webhook
 
 ## Dependencies
 
-HARD: INFRASTRUCTURE-READINESS-002; EXTERNAL: provider accounts/contracts; REFUND-001 for provider contract.
+HARD: INFRASTRUCTURE-READINESS-002; EXTERNAL: provider accounts/contracts. `REFUND-001` é entrada somente para configuração específica de Refund, não para credenciais/webhook/filas da cobrança original de Order; `PEND-TECH-005` não bloqueia a configuração desse checkout.
 
 ## Blocking Conditions
 
@@ -102,4 +102,3 @@ Redacted config inventory and smoke results.
 ## Handoff Notes
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
-

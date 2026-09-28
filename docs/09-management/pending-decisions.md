@@ -23,9 +23,20 @@ A Phase 6 foi encerrada. Os itens abaixo não reabrem a entrevista de produto: s
 | PEND-LEGAL-002 | Contrato | PENDING / RELEASE GATE | Validar delimitação de chargeback/contestações e responsabilidade operacional por logística/entrega externa. | Contrato e riscos do lojista. |
 | PEND-INFRA-001 | Staging | PENDING | Selecionar provisionamento e isolamento concreto, incluindo secrets, contas do provedor, webhooks e dados sintéticos. | Validação pré-produção. |
 | PEND-SEC-001 | Segurança financeira | OPEN / RELEASE BLOCKER | Concluir SEC-WO-001 com modelo de ameaças, controles, implementação, testes, evidências e risco residual. | Liberação de Refund. |
+| PEND-SEC-002 | Segurança de Identity / suporte | PENDING | Owner deve decidir a fronteira do suporte/admin em password recovery: apenas orientação para o fluxo comum ou ação administrativa restrita, com autoridade, auditoria e ausência de acesso/reuso do segredo. O threat model `ID-THR-18` e a lacuna `IDENT-A12` não autorizam criar bypass. | Bloqueia `TASK-PASSWORD-RECOVERY-007` e a validação integral de `SEC-IDENT-001`; não altera a decisão já tomada sobre recovery por código de e-mail. |
+
+### PEND-SEC-002 — fronteira de suporte/admin no password recovery
+
+- **Categoria / estado / prioridade:** segurança de Identity; `PENDING`; `CRITICAL` para liberar o recovery do MVP, sem criar novo gate para as demais capacidades.
+- **Contexto e evidência:** `SEC-IDENT-001` exige análise de abuso administrativo; `ID-THR-18` modela o risco, e `IDENT-A12` demonstrou que faltava owner de implementação. A Phase 18 classificou o gate como não pronto. A decisão de recovery por código de e-mail continua válida.
+- **Alternativas conhecidas:** (a) suporte apenas orienta o usuário no fluxo comum e não executa ação de recovery; (b) ação administrativa estritamente delimitada, autorizada e auditada, sem ler/reusar código ou senha. Escopo, necessidade e viabilidade da alternativa (b) não estão aprovados.
+- **Impacto:** define controles/procedimento e testes de `TASK-PASSWORD-RECOVERY-007`; ausência de decisão bloqueia seu DONE e a evidência `IDENT-A12` do gate `SEC-IDENT-001`.
+- **Documentos/componentes afetados:** `docs/05-security/security-requirements.md`, `identity-public-endpoint-threat-model.md`, `docs/06-quality/security-evidence-matrix.md`, `EPIC-PASSWORD-RECOVERY`, autorização/auditoria de Identity e runbook de suporte se existir.
+- **Decisão necessária do owner:** quem pode auxiliar, quais ações são permitidas/proibidas, como a autorização e a auditoria são verificadas, e se há algum fluxo administrativo a implementar. Nenhuma opção é aceita por esta linha.
 
 ## Regras
 
 - Pendência técnica não autoriza um comportamento padrão silencioso.
 - Números operacionais devem vir de modelo de ameaças, contrato do provedor, medição ou validação especializada.
 - `PEND-SEC-001` não bloqueia documentação, desenvolvimento ou staging; bloqueia a liberação do mecanismo financeiro em produção.
+- `PEND-SEC-002` foi identificado na reentrada focal das Phases 12–13 após a Phase 18. A decisão exige owner e evidência do fluxo de suporte; nenhuma alternativa foi aceita por inferência.

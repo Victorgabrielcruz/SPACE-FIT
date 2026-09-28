@@ -166,6 +166,8 @@ Política de rotas:
 
 `/api/v1/admin/**` não usa apenas role OWNER de forma genérica; cada método recebe permission específica para preparar EMPLOYEE/MANAGER. A regra específica de criação de produto nega CUSTOMER com `403` mesmo quando o JSON é inválido; para quem possui `PRODUCT_CREATE`, validação de corpo inválido continua retornando `400`.
 
+Em `POST /api/v1/admin/products`, o CSRF é verificado antes da autorização HTTP. Com CSRF válido, uma sessão ausente resulta em `401`; para sessão autenticada sem `PRODUCT_CREATE`, a autorização HTTP resulta em `403` antes de parsing ou Bean Validation, sem chamar a criação no caso de uso. Só após essa fronteira um ator autorizado recebe `400` por JSON malformado ou violação de Bean Validation e pode alcançar regras de domínio. `@PreAuthorize` no controller e em `ProductApplicationService.create` permanece como defesa adicional. A [evidência da TASK-QUALITY-GATE-003](../../support/evidence/testing/task-quality-gate-003-2026-09-25.md) verifica essa precedência; ela não substitui o gate backend integral.
+
 ## 7. Roles
 
 ### Ativas no MVP

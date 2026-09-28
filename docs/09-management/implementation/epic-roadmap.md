@@ -4,16 +4,19 @@
 
 Este roadmap transforma a baseline encerrada na Phase 11 em workstreams de implementação. Ele define fronteiras, dependências, gates e a entrada usada pela Phase 13. A decomposição concluída está no [`task-index.md`](task-index.md) e nas especificações locais sob [`epics/`](epics/).
 
+**Reentrada focal de 2026-09-25:** a Phase 18 e a decisão do owner sobre checkout Mercado Pago real acrescentaram `EPIC-PAYMENT-CHECKOUT`, sem alterar os Epics válidos de Refund, Order, Infraestrutura, Operações, Qualidade ou Segurança. O inventário atual tem **16 Epics**. Nenhuma Sprint foi planejada ou alterada nesta reentrada.
+
 A direção das setas no grafo é **capacidade habilitadora → capacidade dependente**. Dependência de implementação, dependência de release e dependência externa permanecem distintas.
 
 ## Epic Inventory
 
 | Epic | Capability | Current State | Priority | Hard Dependencies | Open PENDs | Security Gate | Release Impact |
 |---|---|---|---|---|---|---|---|
-| [EPIC-QUALITY-GATE](epics/EPIC-QUALITY-GATE/overview.md) | Saúde da suíte backend e evidência de qualidade | PARTIALLY IMPLEMENTED; backend red | CRITICAL | — | — | Suporta NFR-013 e evidência dos SEC-WOs | Development e quality/release gate |
+| [EPIC-QUALITY-GATE](epics/EPIC-QUALITY-GATE/overview.md) | Saúde da suíte backend e evidência de qualidade | PARTIALLY IMPLEMENTED; Catalog dirigido verde, CSRF failure e gate integral não verificado | CRITICAL | — | — | Suporta NFR-013 e evidência dos SEC-WOs | Development e quality/release gate |
 | [EPIC-IDENTITY-HARDENING](epics/EPIC-IDENTITY-HARDENING/overview.md) | Proteção dos endpoints públicos, sessões e autorização | PARTIALLY IMPLEMENTED / BLOCKED FOR PUBLIC EXPOSURE | CRITICAL | Infraestrutura para o controle de edge, no release | PEND-OPS-001; PEND-INFRA-001 como dependências de validação/deploy | Identity public exposure gate | Security e produção |
 | [EPIC-PASSWORD-RECOVERY](epics/EPIC-PASSWORD-RECOVERY/overview.md) | Recuperação de senha por código de e-mail | NOT IMPLEMENTED | HIGH | Identity Hardening; Notification para entrega completa | PEND-TECH-001–003 | SEC-IDENT-001 | Recovery e Identity exposure |
 | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Fulfillment canônico e entrega externa | PARTIALLY IMPLEMENTED / CONFLICTING | CRITICAL | — | PEND-LEGAL-001/002 são release dependencies | Ownership e autoridade server-side | Order/checkout e legal gate |
+| [EPIC-PAYMENT-CHECKOUT](epics/EPIC-PAYMENT-CHECKOUT/overview.md) | Cobrança original do checkout de Order via Mercado Pago real | PARTIALLY IMPLEMENTED / RELEASE BLOCKED | CRITICAL | Infra 004/005 para staging; Quality Gate e Operations para release | PEND-INFRA-001 bloqueia staging; PEND-OPS-001/002 e legais são gates de release; PEND-TECH-005 não é predecessor de checkout | Seleção segura, idempotência, webhook e evidência de cobrança original | Checkout real do MVP / integração externa |
 | [EPIC-MESSAGING-RELIABILITY](epics/EPIC-MESSAGING-RELIABILITY/overview.md) | Fronteiras Modulith/outbox e entrega durável | PARTIALLY IMPLEMENTED / CONFLICTING | CRITICAL | Quality Gate como dependency de evidência | PEND-TECH-010; PEND-OPS-001 | Segurança de efeitos assíncronos | Financial, notification e production gates |
 | [EPIC-NOTIFICATION](epics/EPIC-NOTIFICATION/overview.md) | Notificações duráveis e contato operacional | NOT IMPLEMENTED para novos fluxos | HIGH | Messaging Reliability | PEND-TECH-003/010; PEND-OPS-001 | PII, abuso e entrega confiável | Recovery e pós-venda |
 | [EPIC-STOCK-COMPENSATION](epics/EPIC-STOCK-COMPENSATION/overview.md) | Movimentos causais de compensação e reintegração | PARTIALLY IMPLEMENTED / CONFLICTING | CRITICAL | Order/Return semantics conforme o fluxo | PEND-TECH-007/009/010 | SEC-WO-001 | Financial/inventory gate |
@@ -34,6 +37,7 @@ flowchart TD
     I[EPIC-IDENTITY-HARDENING]
     P[EPIC-PASSWORD-RECOVERY]
     O[EPIC-ORDER-ALIGNMENT]
+    PC[EPIC-PAYMENT-CHECKOUT]
     M[EPIC-MESSAGING-RELIABILITY]
     N[EPIC-NOTIFICATION]
     S[EPIC-STOCK-COMPENSATION]
@@ -70,6 +74,9 @@ flowchart TD
     N -->|required outcome| K
 
     X -->|deployed environment| A
+    X -->|staging/config para checkout| PC
+    PC -.->|resultado de pagamento aprovado| O
+    PC -->|controles a validar| V
     A -->|operational evidence| V
     I -->|controls to validate| V
     P -->|controls to validate| V
@@ -83,6 +90,7 @@ flowchart TD
     Q -.->|reliable feedback| O
     Q -.->|reliable feedback| M
     Q -.->|release evidence| V
+    Q -.->|feedback e release gate| PC
 ```
 
 ## Dependency Explanation
@@ -91,6 +99,7 @@ flowchart TD
 - **Infrastructure Readiness → Identity Hardening — RELEASE DEPENDENCY:** o limiter de aplicação pertence ao contexto de Identity; o limiter por IP exige edge/proxy configurado e comprovadamente provisionado.
 - **Messaging Reliability → Notification/Refund/Cancellation/Return — ARCHITECTURAL DEPENDENCY:** os novos efeitos duráveis precisam de uma única fronteira de entrega por publicação, sem dupla entrega Modulith/outbox.
 - **Order Alignment → Cancellation/Return — HARD DEPENDENCY:** Cancellation decide contra `SHIPPED`; Return depende de pedido entregue e `deliveredAt` confiável.
+- **Payment Checkout — CAPABILITY BOUNDARY:** Payment seleciona e processa a cobrança original; Order consome o resultado. Infraestrutura fornece secrets/staging, mas não implementa o provider; Refund conserva contrato, ledger, webhooks e reconciliação próprios. O teste E2E de checkout usa a interface de Order sem criar dependência circular entre os dois Epics.
 - **Refund e Stock Compensation → Cancellation/Return — HARD COMPLETION DEPENDENCY:** os processos originam obrigações distintas que não podem ser simuladas dentro de Order ou Return.
 - **Return → Exchange — HARD DEPENDENCY:** Exchange somente pode ser autorizada após recebimento/inspeção e variante substituta confirmada.
 - **Cancellation/Return/Refund/Stock/Notification → Completion — HARD INVARIANT DEPENDENCY:** o selo só existe depois que todos os efeitos obrigatórios estiverem estáveis.
@@ -105,6 +114,7 @@ As setas não definem Sprints. Epics com dependências comuns podem ser detalhad
 - Controles funcionais e de segurança são implementados dentro do Epic da capacidade; `EPIC-SECURITY-VALIDATION` não os substitui.
 - `EPIC-STOCK-COMPENSATION` pertence à capacidade Catalog e serve Cancellation, Return e Exchange sem transferir ownership de estoque.
 - `EPIC-REFUND` pertence à capacidade Payment; Cancellation e Return somente criam a intenção/causa autorizada.
+- `EPIC-PAYMENT-CHECKOUT` também pertence à capacidade Payment, mas cobre somente cobrança original de Order. `PEND-TECH-005` é específico de Refund; configuração segura é de Infraestrutura e evidência funcional em staging é de Payment Checkout.
 - `EPIC-NOTIFICATION` comunica resultados; falha de entrega não desfaz estado de negócio, financeiro ou de estoque.
 - Compatibilidade de `delivery_fee` fica em `EPIC-ORDER-ALIGNMENT`; compatibilidade de `PaymentStatus.REFUNDED` fica em `EPIC-REFUND`.
 - `TD-002` permanece dívida transversal e deve ser considerada por qualquer Epic que altere contratos HTTP; não justifica sozinho um Epic de produto.
@@ -116,15 +126,18 @@ As setas não definem Sprints. Epics com dependências comuns podem ser detalhad
 
 | Gate | Primary Epics | Blocking condition preserved |
 |---|---|---|
-| Development / reliable feedback | EPIC-QUALITY-GATE | Backend 1 failure + 38 errors; resultado verde ainda inexistente |
+| Development / reliable feedback | EPIC-QUALITY-GATE | Phase 17: 576 testes, 1 failure Catalog, 0 errors; correção Catalog dirigida 9/9, failure CSRF distinto e suíte integral sobre o HEAD atual não verificada |
 | Identity public exposure | EPIC-IDENTITY-HARDENING; EPIC-INFRASTRUCTURE-READINESS; EPIC-OPERATIONS-READINESS; EPIC-SECURITY-VALIDATION | Limite por IP + limite por identidade, multi-instance, observabilidade e evidência ausentes |
 | Password recovery | EPIC-PASSWORD-RECOVERY; EPIC-NOTIFICATION; EPIC-IDENTITY-HARDENING; EPIC-SECURITY-VALIDATION | SEC-IDENT-001 e PEND-TECH-001–003 abertos |
 | Financial flow | EPIC-ORDER-ALIGNMENT; EPIC-CANCELLATION; EPIC-RETURN; EPIC-REFUND; EPIC-STOCK-COMPENSATION; EPIC-COMPLETION; EPIC-MESSAGING-RELIABILITY; EPIC-SECURITY-VALIDATION | SEC-WO-001/PEND-SEC-001, implementação e evidência ausentes |
 | Staging | EPIC-INFRASTRUCTURE-READINESS; EPIC-QUALITY-GATE | PEND-INFRA-001 e nenhum ambiente provisionado/validado |
+| Checkout Mercado Pago real | EPIC-PAYMENT-CHECKOUT; EPIC-INFRASTRUCTURE-READINESS; EPIC-OPERATIONS-READINESS | Owner decidiu integração real; runtime ainda seleciona FAKE; falta ativação, configuração validada, sandbox/staging e jornada SPACE-FIT. Refund mantém gates separados. |
 | Production operations | EPIC-INFRASTRUCTURE-READINESS; EPIC-OPERATIONS-READINESS; EPIC-SECURITY-VALIDATION | Backup/restore, alertas, deploy security e drills não validados |
 | Legal/external | Order/Cancellation/Return/Exchange/Refund e Infrastructure/Operations conforme afetados | PEND-LEGAL-001/002, PEND-DATA-001 e PEND-TECH-005 permanecem externos |
 
 ## Pending Decision Mapping
+
+Na reentrada de 2026-09-25, `PEND-SEC-002` foi acrescentado para a fronteira suporte/admin de Password Recovery (`IDENT-A12`). `PEND-INFRA-001` afeta também a validação do `EPIC-PAYMENT-CHECKOUT`; `PEND-TECH-005` permanece limitado ao contrato de Refund e não bloqueia a cobrança original.
 
 | PEND | Epic associations | Impact on the Epic |
 |---|---|---|
@@ -145,6 +158,23 @@ As setas não definem Sprints. Epics com dependências comuns podem ser detalhad
 | PEND-LEGAL-002 | Order Alignment; Refund; Operations | EXTERNAL / RELEASE DEPENDENCY; does not block safe technical planning |
 | PEND-INFRA-001 | Infrastructure Readiness; Security Validation | BLOCKS concrete staging task design/provisioning and staging validation |
 | PEND-SEC-001 | Refund; Cancellation; Return; Completion; Security Validation | DOES NOT BLOCK implementation planning; BLOCKS financial production release |
+| PEND-SEC-002 | Password Recovery; Security Validation | BLOCKS suporte/admin recovery Task 007 até decisão do owner; não autoriza bypass administrativo |
+
+## Phase 18 blocker disposition — reentrada focal 2026-09-25
+
+| Gap comprovado | Ownership canônico / resultado da reentrada | Condição ainda aberta |
+|---|---|---|
+| Checkout real Mercado Pago | Novo `EPIC-PAYMENT-CHECKOUT` e Tasks 001–003; `INFRASTRUCTURE-READINESS-004/005` continuam para configuração e staging genérico | Ativação não implementada; PEND-INFRA-001, ambiente e evidência ausentes; sem cobrança real |
+| Catalog 403 × 400 e candidatura QG-003 | `QUALITY-GATE-003` agora READY para revisão/aceite formal da correção focal já persistida, sem execução nem Sprint | 9 testes dirigidos não são gate integral |
+| Failure cookie CSRF | Nova `QUALITY-GATE-005` READY para investigação/correção própria | Causa ainda não demonstrada; não executar aqui |
+| Backend gate integral | `QUALITY-GATE-004` BLOCKED, dependente de QG-003/005; QG-001/002 DONE | Sem suíte integral verde sobre o HEAD atual |
+| `SEC-WO-001` | Epics de Cancellation, Return, Refund, Completion, Messaging, Stock e `SECURITY-VALIDATION-004–007` já cobrem implementação/validação | `PEND-SEC-001` e `RISK-FIN-001–006` OPEN; Refund continua independente do checkout original |
+| `SEC-IDENT-001` | Password Recovery 001–006, Identity Hardening e Security Validation 002/003/007 existentes; nova `PASSWORD-RECOVERY-007` cobre `IDENT-A12` | `PEND-TECH-001–003`, novo `PEND-SEC-002` e `RISK-SEC-001` abertos |
+| Staging, secrets, integrações | `INFRASTRUCTURE-READINESS-001–005` existentes; 004/005 explicitamente separados da validação Payment Checkout | `PEND-INFRA-001`; provisionamento/configuração e acesso autorizados ausentes |
+| Observabilidade e incidentes | `OPERATIONS-READINESS-001/002/005` existentes | `PEND-OPS-001`, owners/thresholds e exercício ausentes |
+| Backup/restore e retenção | `OPERATIONS-READINESS-003/004` existentes | `PEND-OPS-002`, `PEND-DATA-001`, `RISK-DATA-001`; sem restore/reconciliação exercitados |
+| MVP não implementado/conflitante | Epics/Tasks existentes de Order, Cancellation, Return, Exchange, Refund, Notification, Completion, Password Recovery e Stock | FR-001–013 e conflitos canônicos mantidos; não converter tudo em Sprint próxima |
+| Jurídico/operacional e candidato de release | `PEND-LEGAL-001/002`, `PEND-DATA-001`, `RISK-LEGAL-001`, `OPERATIONS-READINESS-005` e futuro registro de candidato na Phase 18 | Validações externas e evidência de release ausentes; não criar Task de implementação fictícia nem aprovar compra real |
 
 ## Security Work Order Mapping
 
@@ -205,4 +235,4 @@ Prioridade não define Sprint, data, esforço ou ordem absoluta.
 | EPIC-INFRASTRUCTURE-READINESS | READY WITH OPEN DEPENDENCIES | PEND-INFRA-001 impede desenho concreto integral de staging; PEND-OPS-002 |
 | EPIC-OPERATIONS-READINESS | READY WITH OPEN DEPENDENCIES | Infraestrutura provisionada; PEND-OPS-001/002 e PEND-DATA-001 |
 
-Nenhum Epic está `DONE`. A Phase 13 decompôs os 15 Epics em 74 Tasks canônicas: 7 `READY`, 17 `READY WITH OPEN DEPENDENCIES` e 50 `BLOCKED`. O inventário global, os status e os links para cada especificação estão em [`task-index.md`](task-index.md). Essa decomposição não iniciou implementação, Sprint ou publicação no GitHub.
+Nenhum Epic está `DONE`. Após a reentrada focal das Phases 12–13, os 16 Epics agrupam 79 Tasks canônicas: 5 `DONE` históricos da Sprint 1, 5 `READY`, 16 `READY WITH OPEN DEPENDENCIES` e 53 `BLOCKED`. O inventário global, os status e os links para cada especificação estão em [`task-index.md`](task-index.md). A reconciliação focal da Phase 14 publicou o delta no [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5), sem executar Tasks ou alterar a Sprint 1.

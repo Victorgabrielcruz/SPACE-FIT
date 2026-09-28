@@ -42,6 +42,7 @@ Usuário solicita recovery sem revelar existência da conta; conta elegível rec
 - solicitação, emissão/reemissão, validação e reset server-authoritative;
 - resposta neutra, password policy, auditoria sanitizada e session handling;
 - integração com Notification para entrega e Identity Hardening para abuse protection;
+- fronteira e procedimento de suporte/admin referentes a `IDENT-A12`, somente após decisão explícita do owner;
 - comportamento concorrente e idempotente.
 
 ## Out of Scope
@@ -81,6 +82,7 @@ Usuário solicita recovery sem revelar existência da conta; conta elegível rec
 - PEND-TECH-001 — parâmetros, frequência e concorrência;
 - PEND-TECH-002 — revogação de sessões após reset;
 - PEND-TECH-003 — provider/canal e política durável de entrega.
+- PEND-SEC-002 — autoridade e limites de atuação de suporte/admin no recovery.
 
 Todos bloqueiam detalhes de Task/implementação ou release, não a existência do Epic.
 
@@ -132,6 +134,7 @@ Threat model e testes de enumeração, brute force, replay, reemissão, expiraç
 | [TASK-PASSWORD-RECOVERY-004](tasks/TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md) | Validar e consumir código de recovery atomicamente | BLOCKED | HARD: PASSWORD-RECOVERY-001/002 e IDENTITY-HARDENING-002. | Bloqueada por PEND-TECH-001. |
 | [TASK-PASSWORD-RECOVERY-005](tasks/TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md) | Redefinir senha e tratar sessões em uma unidade segura | BLOCKED | HARD: PASSWORD-RECOVERY-004; DECISION: PEND-TECH-002. | Bloqueada até política e failure atomicity aprovadas. |
 | [TASK-PASSWORD-RECOVERY-006](tasks/TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md) | Entregar e observar e-mail de recovery com segurança | BLOCKED | HARD: NOTIFICATION-001/003 e MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-003/010; INFRA san… | Provider real bloqueado por PEND-TECH-003; contract/mock após publication matrix. |
+| [TASK-PASSWORD-RECOVERY-007](tasks/TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md) | Definir e aplicar fronteira segura de suporte/admin no recovery | BLOCKED | DECISION: PEND-SEC-002; INPUT: PASSWORD-RECOVERY-001–006 conforme fluxo aprovado. | Owner ainda não definiu atuação de suporte/admin; IDENT-A12 sem implementação. |
 
 +## Completion Outcome
 

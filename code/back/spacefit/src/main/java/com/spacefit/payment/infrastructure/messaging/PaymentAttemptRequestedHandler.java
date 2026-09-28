@@ -9,7 +9,7 @@ import com.spacefit.payment.application.ProcessQueuedPaymentAttempt;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
-/** Shared local/AWS inbound entry point; only the Fake provider is processed until its remote adapter exists. */
+/** Shared local/AWS inbound entry point for persisted Fake and Mercado Pago attempts. */
 @Component
 public class PaymentAttemptRequestedHandler implements MessageHandler {
 	private final ProcessQueuedPaymentAttempt processor;

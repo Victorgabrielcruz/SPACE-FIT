@@ -34,7 +34,7 @@ Deployment, DB migrations, service health, queues/providers, isolation, edge, sy
 
 ## Out of Scope
 
-Production readiness declaration or full security suite.
+Production readiness declaration, full security suite ou validação funcional específica do provider e da jornada SPACE-FIT (`PAYMENT-CHECKOUT-002/003`).
 
 ## Traceability
 
@@ -46,7 +46,7 @@ Staging stack, deployment pipeline, application runtime, database/messaging/prov
 
 ## Dependencies
 
-HARD: INFRASTRUCTURE-READINESS-002-004, QUALITY-GATE-004; OPERATIONS signals.
+HARD: INFRASTRUCTURE-READINESS-002-004, QUALITY-GATE-004; OPERATIONS signals. `PAYMENT-CHECKOUT-002/003` consomem o staging validado; esta Task não depende delas, evitando ciclo.
 
 ## Blocking Conditions
 
@@ -102,4 +102,3 @@ Deployment/run logs redacted, environment inventory and results.
 ## Handoff Notes
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
-

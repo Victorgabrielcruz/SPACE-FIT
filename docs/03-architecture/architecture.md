@@ -148,7 +148,7 @@ com.spacefit
 - `customer`: perfil comercial e endereços do cliente.
 - `cart`: carrinho autenticado e itens ainda não reservados.
 - `order`: checkout, pedido online, snapshots, ticket, entrega e retirada.
-- `payment`: pagamentos desacoplados por provider; Fake no MVP.
+- `payment`: pagamentos desacoplados por provider; o MVP exige Mercado Pago real para checkout de Order, sujeito aos gates de validação e release. Fake permanece para testes/ambientes isolados e CounterSale.
 - `sales`: venda presencial/balcão sem checkout, incluindo correção e exclusão lógica exclusivas desse canal.
 - `reporting`: projeções gerenciais, dashboard e relatórios básicos.
 - `notification`: preparação de WhatsApp e envio assíncrono de recibos/alertas por e-mail à loja.
@@ -269,7 +269,7 @@ O checkout usa orquestração no módulo Order:
 5. calcula valores no backend;
 6. cria número e snapshot do Order;
 7. reserva no Catalog somente o estoque selecionado, com locks em ordem determinística;
-8. cria Payment `PENDING` pelo Payment API;
+8. cria Payment `PENDING` pelo Payment API; Payment resolve o provider para o novo Order por um gate explícito de configuração e disponibilidade, persistindo a escolha;
 9. converte a seleção: o Cart original CONVERTED retém somente itens comprados e os demais são copiados para um sucessor ACTIVE;
 10. confirma a transação;
 11. Fake pode ser processado por handler local pós-commit;
