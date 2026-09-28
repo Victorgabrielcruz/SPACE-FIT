@@ -2,7 +2,7 @@
 
 ## Status
 
-`PLANNED — PUBLISHED / PHASE 16 NOT STARTED`. A [view Sprint 3 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/13) contém somente a Task committed abaixo, em `Ready`. Planejamento não executa o gate, não declara backend verde e não altera `RELEASE NOT READY`. Não há data, duração, assignee, estimativa ou velocity decidida.
+`IN EXECUTION — QG-004 DONE / PHASE 17 PENDING`. A [view Sprint 3 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/13) contém somente a Task committed abaixo. Seu gate integral passou na Phase 16; a Sprint ainda requer review/reconciliation da Phase 17. O resultado não altera `RELEASE NOT READY`. Não há data, duração, assignee, estimativa ou velocity decidida.
 
 ## Goal
 
@@ -14,7 +14,7 @@ Estabelecer uma baseline backend integral, reproduzível e classificável sobre 
 | --- | --- | --- |
 | 1 | [TASK-QUALITY-GATE-004](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md) / [#150](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/150) | Executar a suíte Maven backend integral, preservar Surefire, ambiente e SHA, classificar cada failure/error/skip e reconciliar as matrizes de qualidade. |
 
-A especificação local é a fonte canônica de escopo, Acceptance Criteria, Definition of Done e evidência. QG-004 permanece `READY` até a Phase 16. Falhas novas identificadas pelo gate geram trabalho separado; esta Sprint não corrige defeitos novos, não desabilita/skippa testes para obter verde e não converte testes locais em validação de produção.
+A especificação local é a fonte canônica de escopo, Acceptance Criteria, Definition of Done e evidência. QG-004 foi concluída na Phase 16, sem falhas novas de teste. Esta Sprint não converte testes locais em validação de produção.
 
 ## Candidate analysis e adiamentos
 
@@ -52,11 +52,11 @@ QG-004 satisfaz individualmente seus Acceptance Criteria e DoD, com execução i
 
 ## Results, carry-over e discovered work
 
-Ainda não aplicável: Phase 16 não começou. Registrar resultados reais, trabalho descoberto e carry-over após a execução, sem atribuir Tasks retroativamente.
+Phase 16 concluiu a única Task committed: [QG-004](../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md), `mvn test` no SHA `bc2f660`, 595 testes, 0 failures, 0 errors, 0 skipped, `BUILD SUCCESS`. A primeira tentativa não iniciou testes por restrição de rede do sandbox; a repetição integral com acesso a Maven Central e Docker passou. Avisos de encerramento de conexões Testcontainers/fork Surefire e os limites de release estão classificados na evidência. Nenhuma Task foi adicionada retroativamente; nenhum carry-over funcional foi criado pelo gate. Phase 17 ainda não foi executada.
 
 ## Scope control
 
-Somente QG-004/#150 recebeu `Sprint 3`. ORDER-ALIGNMENT-001/#136 e 003/#138 permanecem READY sem Sprint 3; QG-004 não foi executada no planejamento. Sprint 1 e Sprint 2, suas Issues, evidências e views históricas permanecem intactas. Não há staging, checkout E2E, Refund, deploy, cobrança real ou release candidate nesta Sprint planejada.
+Somente QG-004/#150 recebeu `Sprint 3`. ORDER-ALIGNMENT-001/#136 e 003/#138 permanecem READY sem Sprint 3; QG-004 não foi executada no planejamento e foi executada somente na Phase 16. Sprint 1 e Sprint 2, suas Issues, evidências e views históricas permanecem intactas. Não há staging, checkout E2E, Refund, deploy, cobrança real ou release candidate nesta Sprint.
 
 ## Fontes
 

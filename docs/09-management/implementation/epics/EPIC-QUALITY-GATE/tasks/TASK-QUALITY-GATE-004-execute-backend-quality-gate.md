@@ -2,7 +2,7 @@
 
 ## Status
 
-READY — predecessores HARD concluídos; committed na Sprint 3, Phase 16 não iniciada. Não executada.
+DONE — Sprint 3 / Phase 16: suíte backend integral executada no SHA `bc2f660`, com 595 testes, 0 failures, 0 errors e 0 skipped. A revisão da Sprint ainda pertence à Phase 17.
 
 ## Priority
 
@@ -22,7 +22,7 @@ NFR-013 exige nova evidência após as correções; a baseline 553/514/1/38 perm
 
 ## Current State
 
-NOT VALIDATED; gate backend vermelho.
+VALIDATED no SHA `bc2f660` e ambiente registrados na [evidência](../../../../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md); gate backend integral verde. A baseline 553/514/1/38 permanece histórica.
 
 ## Target State
 
@@ -82,22 +82,26 @@ Suíte backend completa e eventual rerun de estabilidade.
 
 ## Acceptance Criteria
 
-- [ ] Comando e SHA registrados
-- [ ] Nenhum resultado sem classificação
-- [ ] Skips/limitações explícitos
-- [ ] Matriz separa teste de release validation.
+- [x] Comando e SHA registrados
+- [x] Nenhum resultado sem classificação
+- [x] Skips/limitações explícitos
+- [x] Matriz separa teste de release validation.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado executado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança existentes exercitados pela suíte aplicável, somente no ambiente local descrito na evidência.
+- [x] Documentação/rastreabilidade atualizadas; não houve mudança de código de aplicação.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
 Surefire arquivado e resumo com SHA/ambiente.
+
+## Evidence
+
+[Resultado integral, classificação e limites](../../../../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md); [153 relatórios Surefire sanitizados](../../../../../../support/evidence/testing/task-quality-gate-004-surefire-2026-09-28.zip).
 
 ## Handoff Notes
 
