@@ -8088,9 +8088,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md": {
-    "mtime": 1790365141.2691905,
-    "seen": 1790365244.8969047,
-    "ast_hash": "0c4553efc724dd30c9f96d6e88f91a63",
+    "mtime": 1790560657.3702276,
+    "seen": 1790560772.8993535,
+    "ast_hash": "2de186bdb995ef80af8995c2897d1fbf",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md": {
@@ -8370,9 +8370,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/overview.md": {
-    "mtime": 1790556956.6487148,
-    "seen": 1790557065.7993052,
-    "ast_hash": "3841b57fdc54ea9e0ca0805dd6ebf1bb",
+    "mtime": 1790560728.7410376,
+    "seen": 1790560772.8989036,
+    "ast_hash": "3859405fc8592d038762a76015c356aa",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md": {
@@ -8382,9 +8382,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md": {
-    "mtime": 1790556956.0190167,
-    "seen": 1790557065.7993145,
-    "ast_hash": "3fc8e9de9084a1ca3030916e1417d42b",
+    "mtime": 1790560656.7035122,
+    "seen": 1790560772.8990088,
+    "ast_hash": "b843c19edbaf86a7467f1fb0da026571",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md": {
@@ -8406,9 +8406,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-02.md": {
-    "mtime": 1790556987.445409,
-    "seen": 1790557065.8039713,
-    "ast_hash": "222093123a94f95777dd9d2845b34f00",
+    "mtime": 1790560656.0450237,
+    "seen": 1790560772.902195,
+    "ast_hash": "be089d89b488a3f74aa0b217d69ecca2",
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
@@ -8457,6 +8457,12 @@
     "mtime": 1790556865.303791,
     "seen": 1790557065.8120914,
     "ast_hash": "20937f208ae478b6ae83658821c2acad",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-02-2026-09-27.md": {
+    "mtime": 1790560812.5785592,
+    "seen": 1790560836.5873122,
+    "ast_hash": "e8c9c123c8b06080e74bae035bc0f281",
     "semantic_hash": ""
   }
 }

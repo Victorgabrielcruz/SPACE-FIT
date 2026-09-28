@@ -2,7 +2,7 @@
 
 ## Status
 
-`EXECUTING — TRÊS TASKS DONE / PHASE 16`. O [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5) projeta somente as três Tasks committed na [view Sprint 2 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/12). QG-003, QG-005 e PAYMENT-CHECKOUT-001 foram executadas; a Sprint ainda requer Phase 17 para reconciliação e encerramento. Nenhuma data, duração, assignee, estimativa ou velocity foi decidida.
+`COMPLETED — PHASE 17 RECONCILED`. O [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5) projeta somente as três Tasks committed na [view Sprint 2 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/12). QG-003, QG-005 e PAYMENT-CHECKOUT-001 estão Done; o resultado da revisão está na seção Phase 17 abaixo. Nenhuma data, duração, assignee, estimativa ou velocity foi decidida.
 
 ## Goal
 
@@ -71,6 +71,32 @@ As três Tasks satisfazem individualmente seus critérios de aceite e DoD, com r
 ## Results, carry-over e discovered work
 
 O planejamento da Phase 15 não executou Tasks. Na Phase 16, `TASK-QUALITY-GATE-003` foi concluída com contrato canônico 403 × 400 confirmado, correção focal preservada, teste integrado adicional, 24 testes dirigidos/adjacentes verdes e [evidência](../../../support/evidence/testing/task-quality-gate-003-2026-09-25.md). `TASK-QUALITY-GATE-005` identificou a alteração persistente do repositório CSRF pela fixture `with(csrf())`, substituiu seu uso nessa classe por cookie/header reais e obteve 17/17 testes dirigidos e 33/33 adjacentes verdes, com [evidência](../../../support/evidence/testing/task-quality-gate-005-2026-09-27.md). `TASK-PAYMENT-CHECKOUT-001` habilitou a seleção local controlada de Mercado Pago e passou 14 testes dirigidos/arquiteturais mais 24 adjacentes, com [evidência](../../../support/evidence/testing/task-payment-checkout-001-2026-09-27.md). QG-004 está READY fora da Sprint 2; sua suíte backend integral não foi executada. Phase 17 e release readiness não foram reavaliadas; **RELEASE NOT READY** permanece.
+
+## Phase 17 — Sprint Review & Reconciliation (2026-09-27)
+
+### Resultado frente ao compromisso
+
+O objetivo e as três Tasks committed acima permanecem o escopo histórico. As implementações/evidências estão persistidas, respectivamente, nos commits `247d7ea` (QG-003), `d41d1fb` (QG-005) e `a90624e` (PAYMENT-CHECKOUT-001). Antes desta revisão, `HEAD` e `origin/feat/sprint-02` coincidiam em `a90624e` e a working tree estava limpa. A [view Sprint 2](https://github.com/users/Victorgabrielcruz/projects/5/views/12) continha exatamente três itens, todos `Done`, com Issues #149, #180 e #177 fechadas como completed. A [view Sprint 1](https://github.com/users/Victorgabrielcruz/projects/5/views/11) permanecia com seus cinco itens `Done`; seu documento não foi alterado.
+
+| Task committed | Resultado Phase 17 | Evidência e limite |
+| --- | --- | --- |
+| [QG-003](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md) | COMPLETED / DONE | [Evidência individual](../../../support/evidence/testing/task-quality-gate-003-2026-09-25.md): contrato Catalog 401/403/400, precedência de autorização, ausência de chamada ao serviço sem autoridade e 24 testes dirigidos/adjacentes verdes. O failure CSRF posterior pertenceu a QG-005. |
+| [QG-005](../implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md) | COMPLETED / DONE | [Evidência individual](../../../support/evidence/testing/task-quality-gate-005-2026-09-27.md): causa na fixture MockMvc compartilhada; nenhum código CSRF de produção foi alterado. Testes finais 17/17 dirigidos e 33/33 adjacentes verdes. |
+| [PAYMENT-CHECKOUT-001](../implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md) | COMPLETED / DONE | [Evidência individual](../../../support/evidence/testing/task-payment-checkout-001-2026-09-27.md): admissão explícita e desligada por padrão, falha segura de inicialização, persistência/recovery e CounterSale preservados. 14/14 testes dirigidos/arquiteturais e 24/24 adjacentes verdes, sem credencial, chamada ou cobrança externa. |
+
+**Resultado:** 3 committed, 3 COMPLETED/DONE, 0 PARTIAL, 0 NOT STARTED, 0 BLOCKED, 0 FAILED VALIDATION e 0 CANCELLED dentro da Sprint. Critérios de aceite e Definition of Done individuais estão sustentados pelas especificações, código, testes e evidências. Não há blocker residual pertencente a uma das três Tasks. A Sprint 2 pode ser considerada concluída no seu escopo committed; isso não conclui o quality gate backend nem altera o release.
+
+### Testes e reconciliação
+
+A [evidência da Phase 17](../../../support/evidence/testing/phase-17-sprint-02-2026-09-27.md) registra um rerun focal no HEAD reconciliado: `CatalogProductCreateContractTest`, `IdentitySecurityConfigurationTest`, `MercadoPagoCheckoutConfigurationTest` e `MercadoPagoCheckoutSelectionIntegrationTest`: **32 testes, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS**. O teste de integração usou PostgreSQL efêmero e clients Mercado Pago substituídos por doubles. O conjunto cruza as três mudanças da Sprint, sem executar a suíte integral de QG-004. Resultados individuais da Phase 16 continuam evidência válida; suas falhas intermediárias e limites permanecem registrados nos respectivos relatórios.
+
+### Dependências, segurança e carry-over
+
+`QUALITY-GATE-004` tem QG-001/002/003/005 DONE e continua `READY`, fora da Sprint 2, sem suíte integral executada. `PAYMENT-CHECKOUT-002` teve apenas o predecessor 001 concluído; permanece `BLOCKED` por `INFRASTRUCTURE-READINESS-004/005`, `PEND-INFRA-001` e ausência de staging/sandbox autorizado. `PAYMENT-CHECKOUT-003` continua `BLOCKED` por 002. `ORDER-ALIGNMENT-001/003` foram adiadas e não receberam Sprint retroativa. Nenhuma Task adicional foi executada ou atribuída.
+
+`SEC-WO-001`, `SEC-IDENT-001`, `PEND-SEC-001`, `PEND-INFRA-001`, os gates legais, observabilidade, backup/restore, staging, Refund e os demais riscos/PENDs canônicos permanecem abertos nos seus escopos. Não surgiu bug, risco, PEND ou dívida nova que exija ID nesta revisão. Não houve mudança arquitetural, de API, migration ou código na Phase 17. O registro histórico da Phase 18 continua **RELEASE NOT READY**; esta revisão não é uma nova Phase 18.
+
+As referências da Phase 16 acima permanecem como fotografia da execução, inclusive sua frase de que Phase 17 ainda não havia ocorrido naquele momento. Esta seção é a reconciliação posterior. O próximo passo do lifecycle, quando autorizado, é reentrar em planejamento da próxima Sprint (Phase 15) para selecionar trabalho READY conforme dependências; nenhum planejamento foi iniciado aqui.
 
 ## Fontes
 

@@ -50,7 +50,7 @@ Nenhuma decisão normativa aberta para o 403 conhecido; revisar código, teste e
 
 ## Blocking Conditions
 
-Sem blocker decisório conhecido para revisar o escopo já corrigido. O estado READY não é DONE, não atribui Sprint e não autoriza executar QG-004; qualquer conflito novo exige PEND explícito.
+Nenhum blocker decisório residual pertence a esta Task concluída. Seu DONE não executa QG-004 nem declara o gate backend integral verde; qualquer conflito novo exige PEND explícito.
 
 ## Implementation Notes
 
