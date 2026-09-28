@@ -2,7 +2,7 @@
 
 ## Status
 
-READY — predecessores HARD concluídos; fora da Sprint 2. Não executada.
+READY — predecessores HARD concluídos; committed na Sprint 3, Phase 16 não iniciada. Não executada.
 
 ## Priority
 
@@ -50,7 +50,7 @@ HARD: TASK-QUALITY-GATE-001/002/003/005, todos DONE. QG-003 formalizou o contrat
 
 ## Blocking Conditions
 
-Nenhum predecessor HARD permanece aberto. A suíte integral ainda não foi executada sobre o HEAD atual; sua execução e classificação são o trabalho desta Task, sem compromisso na Sprint 2.
+Nenhum predecessor HARD permanece aberto. A suíte integral ainda não foi executada sobre o HEAD atual; sua execução e classificação são o trabalho desta Task, committed somente na Sprint 3.
 
 ## Implementation Notes
 

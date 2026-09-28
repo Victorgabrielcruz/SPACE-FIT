@@ -1,17 +1,17 @@
 # Graph Report - SPACE-FIT  (2026-09-27)
 
 ## Corpus Check
-- 1390 files · ~1,120,929 words
+- 1392 files · ~1,122,910 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 55 file(s) not represented in the graph (top: (none) 24, .css 23, .properties 4)
 
 ## Summary
-- 12846 nodes · 34666 edges · 509 communities (449 shown, 60 thin omitted)
+- 12867 nodes · 34699 edges · 521 communities (457 shown, 64 thin omitted)
 - Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 4371 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a90624e6`
+- Built from commit: `e817f861`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -22,27 +22,27 @@
 - PermissionCode
 - api-client/src/index.ts
 - Category
-- ReliableCatalogEventPublisher.java
-- .status
+- StockMovement
+- Role
 - PaymentReferenceType
 - MusaFitFeature
-- OutboxStateService.java
-- org.springframework.transaction.annotation.Transactional
-- PaymentRepository
+- OutboundMessageEntity
+- .toDomain
+- .register
 - MercadoPagoOrderLookupClient
 - Actor
 - PageRequest
 - MessagingProperties
-- .of
-- org.springframework.context.annotation.Bean
+- PasswordHash
+- ProductRepository
 - HeroBannerEntity
 - StockReservation
 - PaymentAttempt
 - HeroBanner
-- HomeSection
+- HomePageConfiguration
 - AGENTS.md
 - contracts/src/index.ts
-- StorefrontMedia
+- DomainValidationException
 - AuditAction
 - Address
 - Customer
@@ -50,9 +50,9 @@
 - .toDomain
 - MusaFitFeatureEntity
 - Phase 11 — Final Audit Report
-- StorefrontHomeApplicationService
-- ProductVariant
-- CustomerAdminService
+- .create
+- Product
+- .list
 - org.springframework.web.bind.annotation.GetMapping
 - User
 - org.springframework.web.bind.annotation.RestController
@@ -60,47 +60,47 @@
 - Módulo Identity — Especificação Técnica Detalhada
 - org.junit.jupiter.api.Test
 - org.springframework.web.bind.annotation.ExceptionHandler
-- ImageView
-- OrderCheckoutApplicationService.java
+- CatalogInventoryApi
+- EventEnvelope
 - OrderPaymentPage.tsx
 - Phase 13 — Task Breakdown Report
 - Label
-- StorefrontContentApiTest.java
+- instant
 - CartApplicationService
-- AuthenticatedIdentity
+- AdminAuditController.java
 - Phase 12 — Implementation Epics Report
 - SpringDataProductRepository
-- IdentitySecurityConfiguration.java
+- org.springframework.context.annotation.Bean
 - Sprint 01 — Quality Gate e fundações imediatas de segurança
 - Order Module — Technical Documentation
 - CartApplicationException
 - MercadoPagoProperties
-- FavoriteRepository
+- CatalogQueryApi
 - .toDomain
 - CatalogExceptionHandler
 - Payment
 - Space Fit — Catálogo de Eventos
-- CurrentCustomer
+- OrderPaymentController
 - ReliableCatalogEventPublisher
 - StorefrontContentDomainException
 - Cart
-- docs/README.md
+- release-readiness.md
 - Space Fit — Segurança, Autenticação e Autorização
 - CatalogImageStorage
 - 4. Catalog
 - LabelEntity
-- Product
+- ProductApplicationService
 - Mapa da documentação canônica do Spacefit
 - size
 - CustomerRepository
 - InitialVariantsModal.tsx
 - SPACE FIT — Prompts das telas da proprietária
 - MercadoPagoCheckoutAvailability
-- .addItem
+- CartItem
 - Space Fit — Mensageria e Fluxos Orientados a Eventos
 - Space Fit - arquitetura minima economica de producao e comparativo AWS
 - Notification Module — Technical Documentation
-- PaymentApi
+- Payment Module — Technical Documentation
 - CatalogConflictException
 - StorefrontContentPage.tsx
 - pages/LoginPage.tsx
@@ -108,49 +108,49 @@
 - Favorites Module — Technical Documentation
 - TASK-CANCELLATION-001 — Persistir processo e contrato de Cancellation
 - .toDomain
-- S3StorefrontMediaStorageTest
+- AddressRepositoryAdapter
 - Reporting Module — Technical Documentation
 - Identity Module — Technical Documentation
 - .response
 - EPIC-CANCELLATION — Durable Pre-Shipment Cancellation
 - Customer Module — Technical Documentation
-- StorefrontContentMetrics
+- FeaturedCategorySlotEntity
 - Phase 15 — Sprint Planning Report
 - IdentityAuthenticationProvider.java
-- CustomerAlreadyExistsException
+- CustomerNotFoundException
 - .id
 - BrazilianState
 - S3StorefrontMediaStorage.java
-- DomainValidationException
+- FeaturedCategorySlot
 - SPACE FIT — Frontend Design System
-- JdbcOrderWebhookInbox
+- PaymentDatabaseMigrationTest
 - Sales Module — Technical Documentation
 - Space Fit — Módulos e Dependências
 - EPIC-COMPLETION — Selos verificáveis de conclusão
 - AttemptInstructionCipher
 - What You Must Do When Invoked
 - EPIC-EXCHANGE — Processo de troca
-- StorefrontHomeResponse
+- StorefrontHomeView
 - EPIC-IDENTITY-HARDENING — Identity Public Endpoint and Session Hardening
-- StorefrontHomeApplicationServiceTest.java
+- StorefrontProductView
 - .identity
-- Storefront — Checkout Transparente assíncrono
+- tools.jackson.databind.JsonNode
 - .items
 - IdentityExceptionHandler.java
 - .error
 - 6. Componentes fundamentais
 - Catalog Module — Technical Documentation
 - TASK-PASSWORD-RECOVERY-007 — Definir e aplicar fronteira segura de suporte/admin no recovery
-- CartItem
+- StockReservationEntity
 - CustomerSelfService
 - dashboard-model.ts
 - OrderPaymentEventIntegrationTest
 - Requisitos funcionais
 - Storefront Content Module — Technical Documentation
-- CartQuantity
+- Cart Module — Implementation Tasks
 - EPIC-INFRASTRUCTURE-READINESS — Ambientes e infraestrutura verificável
 - EPIC-MESSAGING-RELIABILITY — Durable Messaging Boundaries and Recovery
-- org.junit.jupiter.api.AfterEach
+- .publish
 - EPIC-NOTIFICATION — Durable Notifications and Authorized Operational Contact
 - Space Fit — Docker e Execução Local
 - Módulo Catalog - Especificação Técnica Detalhada
@@ -158,12 +158,12 @@
 - EPIC-OPERATIONS-READINESS — Operação, observabilidade e recuperação
 - jakarta.servlet.http.HttpServletRequest
 - EPIC-ORDER-ALIGNMENT — Canonical Order Fulfillment and Delivery Alignment
-- CatalogSalesApi
+- CatalogItemRequest
 - compilerOptions
 - Phase 8 — Relatório de organização da documentação
 - Módulo Storefront Content - Especificação Técnica Detalhada
 - TASK-CANCELLATION-002 — Garantir decisão atômica cancel × ship
-- IdentityInfrastructureProperties
+- .bootstrap
 - EPIC-PASSWORD-RECOVERY — Secure Password Recovery by Email Code
 - Space Fit — Arquitetura do Backend
 - Cart Module — Technical Documentation
@@ -174,7 +174,7 @@
 - 6. Catálogo de tabelas
 - EPIC-QUALITY-GATE — Backend Test Health and Release Evidence
 - TASK-CANCELLATION-003 — Originar efeitos causais de Cancellation
-- .csrf
+- Storefront Content Module — Implementation Tasks
 - IdentityDomainException
 - EPIC-REFUND — Refund Obligation Ledger, Execution and Reconciliation
 - EPIC-RETURN — Return Request, Inspection and Resolution
@@ -192,17 +192,17 @@
 - Módulo Cart — Especificação Técnica Detalhada
 - 28. Audit Report
 - Phase 10 — Cross-Validation Report
-- NewsletterSubscriptionService
+- CartModuleIntegrationTest
 - TASK-COMPLETION-001 — Resolver checklists canônicos de Completion
 - Phase 14 — GitHub Project Setup Report
 - CatalogImageStorageProperties
-- MercadoPagoCheckoutConfiguration.java
+- .mercadoPagoCheckoutAvailability
 - auth/package.json
 - api-client/package.json
 - Conflitos entre estado atual e baseline da Phase 6
-- Mercado Pago — Checkout Transparente assíncrono
+- CategoryApplicationService
 - Threat model dos endpoints públicos de Identity
-- .register
+- Override
 - Notification Module — Implementation Tasks
 - Order Module — Implementation Tasks
 - Reporting Module — Implementation Tasks
@@ -211,7 +211,7 @@
 - StorefrontMediaStorageProperties
 - TASK-COMPLETION-002 — Persistir visão causal de Completion
 - org.springframework.data.jpa.repository.EntityGraph
-- FavoriteExceptionHandler
+- FavoriteExceptionHandler.java
 - admin/src/app/App.tsx
 - TASK-COMPLETION-003 — Aplicar conclusão idempotente e reconciliável
 - config/package.json
@@ -234,7 +234,7 @@
 - ADR-005 — Custo de entrega fora da automação financeira do Spacefit
 - ADR-006 — Recuperação de senha por código temporário enviado por e-mail
 - ADR-007 — Prontidão para produção e recuperação financeira
-- MusaFitFeatureRepositoryAdapter
+- MessageHandlerInvoker.java
 - 13. Product Detail Page
 - 1.2 Princípios de UI
 - SPACE FIT — Semantic Design System for Stitch
@@ -243,17 +243,17 @@
 - CatalogDatabaseMigrationTest
 - Phase 18 — Release Readiness do MVP (2026-09-24)
 - Favorite
-- org.springframework.jdbc.core.JdbcTemplate
+- org.springframework.transaction.annotation.Transactional
 - design-tokens/package.json
 - 9. Tom de voz
 - TD-001 â€” PaymentStatus.REFUNDED legado
 - 20. Acessibilidade
 - 2. Fundamental Rule
 - NewArrivalRowProjection
-- .upload
-- TASK-QUALITY-GATE-003 — evidência de execução da Phase 16 (2026-09-25)
-- CatalogInventoryApi
-- S3StorefrontMediaStorage
+- CustomerDatabaseMigrationTest
+- Sprint 03 — Baseline integral de qualidade backend
+- ProductCreatedEvent
+- Customer Module — Implementation Tasks
 - 14. Decision-Making Process
 - contracts/package.json
 - graphify reference: extra exports and benchmark
@@ -261,9 +261,9 @@
 - 27. Revisão final de alinhamento
 - TASK-QUALITY-GATE-005 — Investigar e resolver failure do cookie CSRF
 - Spacefit MVP — Visão da solução para apresentação ao cliente
-- StorefrontMediaEntity
-- MercadoPagoPixOrderClient
-- CatalogEndpointSecurityTest
+- CategoryView
+- MercadoPagoPixOrderClientTest
+- 23. Phase 17 — Sprint Review & Reconciliation (2026-09-24)
 - org.springframework.data.jpa.repository.Query
 - 58. Sprint Result Classification
 - Identity Module — Implementation Tasks
@@ -275,29 +275,29 @@
 - 16. MusasSpaceFit
 - 19. Estados da interface
 - 2. Design tokens
-- S3
-- .exposesASafeCurrentActorWithoutCredentials
-- S3
+- CategoryRepositoryAdapter
+- CounterSalePaymentIntegrationTest
+- .translate
 - Postman — Identity e Customer
 - TASK-IDENTITY-HARDENING-001 — Modelar ameaças dos endpoints públicos de Identity
 - TASK-IDENTITY-HARDENING-002 — Implementar rate limiting por identidade normalizada
 - CatalogModuleApi
 - TASK-IDENTITY-HARDENING-003 — Endurecer registration e login contra enumeração e abuso
-- CartControllerTest
+- IdentityEvent
 - 10. Sales
 - vite.ts
 - storefront/package.json
 - 1. Essência da marca
 - CatalogModuleIntegrationTest
 - Backup e restauração segura
-- CatalogColorCount
+- JdbcOrderPaymentTransitionStore
 - ui/tsconfig.json
 - 10. Product Card
 - 14. Cart Drawer
 - 22. SEO e estrutura de e-commerce
 - 7. Header
 - Google Stitch MCP — configuração para o SPACE FIT
-- PaymentDomainException
+- CounterSalePaymentTest
 - TextValues
 - 11. Reporting
 - LabelsPage
@@ -306,14 +306,14 @@
 - 12. Notification
 - TASK-IDENTITY-HARDENING-001 — Execution Evidence
 - NewArrivalsIntegrationTest
-- DomainValidationException
-- EventEnvelope
-- Runbook operacional mínimo
-- .of
+- ProductImage
+- MessageHandler
+- 7. Cart
+- .hydratedCurrentCustomerForUpdate
 - MercadoPagoCheckoutConfigurationTest
-- .id
+- PageRequest
 - CatalogEventSupport
-- tools.jackson.databind.ObjectMapper
+- MercadoPagoCardOrderClientTest
 - CartCatalogIntegrationTest
 - TASK-IDENTITY-HARDENING-004 — Revogar ou revalidar sessões após redução de privilégios
 - CartConflictException
@@ -356,16 +356,16 @@
 - Q: Documentar decisao pelo modelo economico e sem load balancer ativo ate aproximacao do limite
 - Q: Quais provedores, modalidades e orcamentos atendem a arquitetura economica de producao da Space Fit?
 - Q: Qual e o custo e quais sao os trade-offs da Hostinger para a arquitetura economica da Space Fit?
-- CustomerProfileControllerTest
-- Fixtures
-- AuthControllerTest
+- 8. Order
+- 9. Payment
+- 9. StockReservation
 - auth/src/index.ts
 - TASK-SECURITY-VALIDATION-001 — evidência de execução
 - Payment — operação e rollout Fake/Mercado Pago
 - 12. Filtros
 - 18. Footer
-- TASK-QUALITY-GATE-005 — evidência de execução da Phase 16 (2026-09-27)
-- Space Fit — AWS Messaging
+- ArchitectureVerificationTest
+- .translate
 - .api
 - org.springframework.http.ResponseEntity
 - api-client/tsconfig.json
@@ -379,7 +379,7 @@
 - design-tokens/tsconfig.json
 - SpringPaymentEventPublisherTest
 - 3. Grid e responsividade
-- Status
+- MercadoPagoOrderSignatureVerifier
 - CatalogApiPolicyTest
 - TASK-PAYMENT-CHECKOUT-003 — Comprovar jornada ponta a ponta do checkout SPACE-FIT
 - 67. Release Readiness Result
@@ -392,16 +392,16 @@
 - graphify reference: transcribe video and audio
 - Backup criptografado de PostgreSQL e WAL
 - AGENTS.md
-- CustomerRequestValidationTest
+- CustomerCorrelationId
 - graphify reference: query, path, explain
 - Status
-- JdbcFavoriteRepository
+- CatalogRequestValidationTest
 - Phase 17 — Sprint 2 Review & Reconciliation (2026-09-27)
-- 12. DTOs
-- 19. Testes
-- org.springframework.stereotype.Component
+- 5. Identity
+- 6. Customer
+- CorrelationContext
 - 8. Hero
-- .mvc
+- Phase 15 — reentrada e publicação da Sprint 03 (2026-09-27)
 - init-s3.sh
 - 6. Modelo de domínio
 - extraction-spec.md
@@ -409,13 +409,13 @@
 - README.md
 - Nenhuma alteraÃ§Ã£o de application code, migration ou schema
 - com.spacefit:spacefit
-- CatalogSummaryView
+- AdminProductController
 - CustomerDomainException
 - Conflitos entre o estado atual e a baseline da Phase 6
-- CustomerRegistrationStatus
+- AuthController
 - Escopo do MVP do Spacefit
-- Registro de dívida técnica
-- .Fixture
+- 11. API REST — referência rápida
+- StorefrontContentProperties
 - 17. Configuração e observabilidade
 - Phase 12 — Implementation Epic Roadmap
 - jakarta.persistence.Entity
@@ -423,23 +423,28 @@
 - TASK-IDENTITY-HARDENING-005 — Instrumentar observabilidade de abuso de Identity
 - HIGH
 - TASK-INFRASTRUCTURE-READINESS-001 — Resolver arquitetura e ownership de staging
+- TextValues
 - Phase 14 — GitHub Project Setup: Pre-Publication Preparation
 - TASK-INFRASTRUCTURE-READINESS-002 — Versionar e provisionar staging isolado
 - TASK-INFRASTRUCTURE-READINESS-003 — Configurar rate limiting por IP no edge/proxy
+- 3. Estilo arquitetural
 - phase-14-github-publication.ps1
+- 5. Estrutura interna padrão
 - TASK-INFRASTRUCTURE-READINESS-004 — Configurar secrets, providers, webhooks e dados sintéticos
 - TASK-INFRASTRUCTURE-READINESS-005 — Validar isolamento, deploy e smoke de staging
 - TASK-MESSAGING-RELIABILITY-001 — Definir matriz canônica de publicação e entrega
 - TASK-MESSAGING-RELIABILITY-002 — Realinhar Identity→Customer ao mecanismo interno aprovado
-- MercadoPagoOrderWebhookControllerTest
+- 3. Baseline
 - TASK-MESSAGING-RELIABILITY-003 — Padronizar claim, lease, inbox e recovery duráveis
+- LabelPrintData
 - TASK-MESSAGING-RELIABILITY-004 — Implementar DLQ, recovery e observabilidade por publicação
 - TASK-MESSAGING-RELIABILITY-005 — Validar redelivery, restart e fronteiras de mensageria
-- PaymentAttemptStatus
+- .claim
 - TASK-NOTIFICATION-001 — Estabelecer boundary e contratos canônicos de Notification
-- clock
-- Identity Abuse Protection
-- 4. Modelo de domínio
+- org.springframework.stereotype.Component
+- .encodesWithDelegatingBcryptAtStrengthTwelve
+- 8. Explicitly Deferred Tasks
+- NormalizedEmail
 - TASK-NOTIFICATION-002 — Processar notificações pós-venda de forma idempotente
 - TASK-NOTIFICATION-003 — Integrar entrega de e-mail de recovery
 - TASK-NOTIFICATION-004 — Expor contato operacional autorizado
@@ -487,15 +492,21 @@
 - TASK-STOCK-COMPENSATION-002 — Compensar venda online cancelada exatamente uma vez
 - TASK-STOCK-COMPENSATION-003 — Reintegrar estoque somente após Return física vendável
 - TASK-STOCK-COMPENSATION-004 — Reservar e cumprir estoque de Exchange uma única vez
-- CategoryTreeView
+- Phase 14 — Proposed GitHub Issue Manifest
+- .treeNode
+- 7. Passeio pelos pacotes
 - IdentitySecurityErrorWriter
+- 2. Status
 - 13. API REST
 - StockSnapshotProjection
 - 19. Guia prático de manutenção
 - 9. Fluxos administrativos
 - 15. REST API
 - Sprint 02 — Contratos do quality gate e seleção controlada de checkout
+- Business rules
 - CatalogImageUploadValidator
+- Requirements Validation Matrix
+- 14. API pública interna
 - Global Task Index — Phase 13
 - CategoriesPage
 - Decisões pendentes
@@ -527,8 +538,8 @@
   support/references/backend/modules/cart/technical.md → code/back/spacefit/src/main/java/com/spacefit/cart/CartCheckoutApi.java
 - `11. DTOs` --references--> `CartSnapshot`  [INFERRED]
   support/references/backend/modules/cart/technical.md → code/back/spacefit/src/main/java/com/spacefit/cart/CartSnapshot.java
-- `3. Catalog Integration` --references--> `CatalogQueryApi`  [INFERRED]
-  support/legacy-docs/implementation-plans/backend/favorites.md → code/back/spacefit/src/main/java/com/spacefit/catalog/CatalogQueryApi.java
+- `12. Repositories e queries` --references--> `CartRepository`  [INFERRED]
+  support/references/backend/modules/cart/technical.md → code/back/spacefit/src/main/java/com/spacefit/cart/application/port/CartRepository.java
 
 ## Import Cycles
 - None detected.
@@ -541,131 +552,131 @@
 - **Phase 9 Canonical Management Records** — docs_09_management_risks_registro_de_riscos, docs_09_management_technical_debt_document, docs_09_management_conflicts_document, support_assessments_audit_phase_9_missing_documentation_report_traceability_matrix [EXTRACTED 1.00]
 - **Mapa de estado esperado e implementado** — docs_02_requirements_use_cases_casos_de_uso_canônicos, docs_02_requirements_traceability_matrix_matriz_de_rastreabilidade, docs_03_architecture_module_status_estado_atual_dos_módulos_do_backend, docs_04_api_api_api_http_atual [INFERRED 0.85]
 
-## Communities (509 total, 60 thin omitted)
+## Communities (521 total, 64 thin omitted)
 
 ### Community 0 - "UUID"
 Cohesion: 0.02
-Nodes (152): CriticalStockItem, LabelSelection, InventoryItem, allInventory(), InventorySnapshot, toItem(), AdminClient, CustomerClient (+144 more)
+Nodes (146): CategoryFormModalProps, CriticalStockItem, LabelSelection, InventoryItem, allInventory(), InventorySnapshot, toItem(), AdminClient (+138 more)
 
 ### Community 1 - "ref_react"
 Cohesion: 0.03
-Nodes (134): AdminLayout(), navigation, NavigationItem, HelpPopover(), notificationKey, NotificationPopover(), PAGE_HELP, PageHelpContent (+126 more)
+Nodes (133): AdminLayout(), navigation, NavigationItem, HelpPopover(), notificationKey, NotificationPopover(), PAGE_HELP, PageHelpContent (+125 more)
 
 ### Community 2 - "PaymentRepositoryIntegrationTest"
-Cohesion: 0.11
-Nodes (7): PaymentAttemptRepository, CreatePendingPaymentCommand, SpringPaymentEventPublisher, PaymentEventPublicationTest, PaymentRepositoryIntegrationTest, PaymentRepositoryIntegrationTest.FixedClockConfiguration, 12. Repositories
+Cohesion: 0.12
+Nodes (5): CreatePendingPaymentCommand, Override, QueuePaymentAttemptCommand, PaymentRepositoryIntegrationTest, PaymentRepositoryIntegrationTest.FixedClockConfiguration
 
 ### Community 3 - "PermissionCode"
 Cohesion: 0.04
-Nodes (46): PermissionResponse, PermissionCode, ADDRESS_MANAGE_OWN, AUDIT_READ, CART_MANAGE_OWN, CATALOG_READ, CATEGORY_ACTIVATE, CATEGORY_CREATE (+38 more)
+Nodes (48): PermissionResponse, RoleResponse, RoleView, PermissionCode, ADDRESS_MANAGE_OWN, AUDIT_READ, CART_MANAGE_OWN, CATALOG_READ (+40 more)
 
 ### Community 4 - "api-client/src/index.ts"
 Cohesion: 0.04
-Nodes (50): AuthClient, CatalogClient, CsrfTokenManager, isApiErrorResponse(), NetworkError, RequestAbortedError, RequestTimeoutError, HttpClient (+42 more)
+Nodes (52): AuthClient, CatalogClient, CsrfTokenManager, isApiErrorResponse(), NetworkError, RequestTimeoutError, HttpClient, HttpClientOptions (+44 more)
 
-### Community 5 - "Category"
-Cohesion: 0.06
-Nodes (10): PublicCategoryResponse, CategoryApplicationService, CategoryProductCount, CategoryView, Category, CategoryRepositoryAdapter, Override, CategoryApplicationServiceTest (+2 more)
+### Community 6 - "StockMovement"
+Cohesion: 0.08
+Nodes (16): StockMovement, StockMovementType, ADJUSTMENT, COUNTER_SALE, DAMAGE, ENTRY, MANUAL_EXIT, ONLINE_SALE (+8 more)
 
-### Community 6 - "ReliableCatalogEventPublisher.java"
-Cohesion: 0.10
-Nodes (15): CatalogCorrelationScope, CatalogEventIdGenerator, FunctionalInterface, ProductCreatedPayload, StockChangedEvent, StockChangedPayload, StockReleasedEvent, StockReleasedPayload (+7 more)
-
-### Community 7 - ".status"
-Cohesion: 0.15
-Nodes (5): AdminCustomerControllerTest, IdentitySecurityConfigurationTest, IdentitySecurityConfigurationTest.TestConfiguration, jakarta.servlet.http.Cookie, org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder
+### Community 7 - "Role"
+Cohesion: 0.11
+Nodes (5): Override, Permission, Override, Role, Roles
 
 ### Community 8 - "PaymentReferenceType"
-Cohesion: 0.07
-Nodes (34): OrderPaymentAmountMismatchException, PaymentAdminSummaryResponse, PaymentAdminFilter, PaymentAdminPage, PaymentApplicationService, PaymentEventPublisher, FunctionalInterface, PaymentIdGenerator (+26 more)
+Cohesion: 0.03
+Nodes (87): atomicinteger, atomicreference, PaymentAdminSummaryResponse, PaymentAdminFilter, PaymentAdminPage, PaymentProviderIdempotencyConflictException, PaymentProviderTemporaryException, PaymentReferenceConflictException (+79 more)
 
 ### Community 9 - "MusaFitFeature"
-Cohesion: 0.07
-Nodes (11): MusaFitDraftCommand, ReorderMusaFitCommand, MusaFitAdminView, MusaFitApplicationService, MusaFitFeatureRepository, StorefrontTechnicalContext, Musa, ContentPublicationStateException (+3 more)
-
-### Community 10 - "OutboxStateService.java"
-Cohesion: 0.08
-Nodes (13): OutboxDispatcher, OutboxStateService, OutboundMessageEntity, OutboundMessageRepository, OutboundMessageStatus, FAILED, PENDING, PUBLISHED (+5 more)
-
-### Community 11 - "org.springframework.transaction.annotation.Transactional"
 Cohesion: 0.06
-Nodes (17): Override, JdbcCheckoutOrderStore, Override, JdbcOrderPaymentTransitionStore, PaymentAttemptEntity, Override, PaymentAttemptRepositoryAdapter, PaymentEntity (+9 more)
+Nodes (12): MusaFitDraftCommand, ReorderMusaFitCommand, MusaFitAdminView, MusaFitApplicationService, Musa, ContentPublicationStateException, MusaFitFeature, PublicationWindow (+4 more)
 
-### Community 12 - "PaymentRepository"
-Cohesion: 0.10
-Nodes (18): OrderPaymentSnapshot, Override, PaymentAdminQueryService, PaymentAdminReadRepository, PaymentRepository, PixInstructionStore, Override, JdbcPixInstructionStore (+10 more)
+### Community 10 - "OutboundMessageEntity"
+Cohesion: 0.22
+Nodes (5): OutboundMessageEntity, OutboundMessageStatus, FAILED, PENDING, PUBLISHED
+
+### Community 11 - ".toDomain"
+Cohesion: 0.08
+Nodes (10): PaymentAttemptEntity, Override, PaymentAttemptRepositoryAdapter, PaymentEntity, Override, PaymentRepositoryAdapter, SpringDataPaymentAttemptRepository, SpringDataPaymentRepository (+2 more)
+
+### Community 12 - ".register"
+Cohesion: 0.13
+Nodes (6): BooleanSupplier, Override, PasswordInput, RegisterCustomerCommand, Messages, RegisterCustomerAccountTest
 
 ### Community 13 - "MercadoPagoOrderLookupClient"
-Cohesion: 0.08
-Nodes (13): AttemptInstructionStore, Claim, OrderWebhookInbox, ReconcileMercadoPagoOrderWebhooks, RecoverMercadoPagoAttempts, ExpiredAttemptInstructionCleanup, Status, MercadoPagoOrderLookupClient (+5 more)
+Cohesion: 0.07
+Nodes (19): Override, PaymentAdminQueryService, Claim, OrderWebhookInbox, ProviderOrderSnapshot, Status, APPROVED, CANCELLED (+11 more)
 
 ### Community 14 - "Actor"
-Cohesion: 0.11
-Nodes (11): ActorAuthorization, UserAdminView, Actor, Capacidade atual confirmada, Adendo — revisão humana da Phase 17 (2026-09-24), Alteração e comportamento observado, Estado e limites, Readiness (+3 more)
+Cohesion: 0.10
+Nodes (12): ActorAuthorization, Actor, ActorType, SYSTEM, USER, Execution Evidence — 2026-09-23, Adendo — revisão humana da Phase 17 (2026-09-24), Alteração e comportamento observado (+4 more)
 
 ### Community 15 - "PageRequest"
 Cohesion: 0.05
-Nodes (38): AdminInventoryItemResponse, AdminInventorySummaryResponse, PageResponse, InventoryQueryService, InventoryItemView, InventorySearchCriteria, InventorySort, NAME_ASC (+30 more)
+Nodes (36): AdminInventoryItemResponse, AdminInventorySummaryResponse, AdminStockController, PageResponse, InventoryQueryService, InventoryItemView, InventorySearchCriteria, InventorySort (+28 more)
 
 ### Community 16 - "MessagingProperties"
-Cohesion: 0.07
-Nodes (23): AwsMessagingConfiguration, MessagingConfiguration, AwsSqsMessagePoller, AwsSnsMessageTransport, Override, Aws, MessagingProperties, Transport (+15 more)
+Cohesion: 0.09
+Nodes (12): AwsMessagingConfiguration, AwsSnsMessageTransport, Override, Aws, MessagingProperties, Transport, AWS, LOCAL (+4 more)
 
-### Community 17 - ".of"
-Cohesion: 0.16
-Nodes (6): Override, NormalizedEmailTest, UserTest, AuthenticationInfrastructureTest, Matriz threat → control → owner → evidence, Sources inspected
+### Community 17 - "PasswordHash"
+Cohesion: 0.10
+Nodes (9): PasswordHash, Context, UserManagementServiceTest, NormalizedEmailTest, UserTest, AuthenticationInfrastructureTest, IdentityTechnicalContextTest, Matriz threat → control → owner → evidence (+1 more)
 
-### Community 18 - "org.springframework.context.annotation.Bean"
-Cohesion: 0.07
-Nodes (29): CatalogQueryService, InventoryApplicationService, LabelApplicationService, CatalogEventPublisher, CatalogIdGenerator, CatalogSecurityContext, CategoryRepository, LabelRepository (+21 more)
+### Community 18 - "ProductRepository"
+Cohesion: 0.10
+Nodes (19): CatalogQueryService, InventoryApplicationService, LabelApplicationService, SalesItemView, CatalogEventPublisher, CatalogIdGenerator, CatalogSecurityContext, CategoryRepository (+11 more)
+
+### Community 19 - "HeroBannerEntity"
+Cohesion: 0.10
+Nodes (4): HeroBannerEntity, HeroBannerRepositoryAdapter, Override, SpringDataHeroRepository
 
 ### Community 20 - "StockReservation"
 Cohesion: 0.08
-Nodes (15): ReservationCommand, ReservationView, StockItemInput, StockReservationRepository, StockReservationApplicationService, StockReservation, StockReservationItem, StockReservationStatus (+7 more)
+Nodes (15): ReservationCommand, ReservationView, StockItemInput, StockReservationApplicationService, StockReservation, StockReservationItem, StockReservationStatus, CONSUMED (+7 more)
 
 ### Community 21 - "PaymentAttempt"
-Cohesion: 0.06
-Nodes (14): ProcessQueuedPaymentAttempt, ProviderOutcome, PaymentAttempt, PaymentFailureCode, DECLINED, EXPIRED, FRAUD_REJECTED, Override (+6 more)
+Cohesion: 0.07
+Nodes (6): PaymentResultApplicationService, PaymentAttemptRepository, PaymentAttempt, PaymentPersistenceMapper, Status, MercadoPagoOrderReconciliationTest
 
 ### Community 22 - "HeroBanner"
 Cohesion: 0.06
-Nodes (12): PublicationCommand, HeroApplicationService, HeroAdminView, HeroBannerRepository, Hero, HeroBanner, PublicationWindow, HeroBannerRepositoryAdapter (+4 more)
+Nodes (8): HeroDraftCommand, HeroApplicationService, HeroAdminView, Hero, HeroBanner, HeroBannerSelector, HeroApplicationServiceTest, HeroBannerTest
 
-### Community 23 - "HomeSection"
-Cohesion: 0.08
-Nodes (20): Section, FeaturedCategoriesPayload, Hero, HeroPayload, Musa, MusaFitPayload, NewArrivalsPayload, Payload (+12 more)
+### Community 23 - "HomePageConfiguration"
+Cohesion: 0.05
+Nodes (20): AdminStorefrontHomeController, SetFeaturedCategoriesRequest, FeaturedCategory, HomeConfigurationAdminView, Section, Section, HomePageConfiguration, HomeSection (+12 more)
 
 ### Community 24 - "AGENTS.md"
 Cohesion: 0.03
 Nodes (78): 10. Architecture Decision Records, 11. When to Create an ADR, 12. Pending Decisions, 13. Technical Debt, 15. Security, 16. Database Changes, 17. API Changes, 18. Testing (+70 more)
 
 ### Community 25 - "contracts/src/index.ts"
-Cohesion: 0.04
-Nodes (120): App(), Icon(), CommerceHeaderActions(), removeCartItem(), removeFavorite(), Footer(), FooterLinks(), FooterLinksProps (+112 more)
+Cohesion: 0.03
+Nodes (152): EditorialImage(), EditorialImageProps, Reveal(), SectionHeading(), Icon(), CommerceHeaderActions(), removeCartItem(), removeFavorite() (+144 more)
 
-### Community 26 - "StorefrontMedia"
-Cohesion: 0.04
-Nodes (33): Override, StorefrontMediaUploadCommand, StorefrontMediaRepository, Override, StoredMedia, StoredMediaContent, StorefrontMediaStorage, StorefrontMediaApplicationService (+25 more)
+### Community 26 - "DomainValidationException"
+Cohesion: 0.06
+Nodes (10): DomainValidationException, InvalidSectionOrderException, InvalidContentLinkException, InvalidPublicationWindowException, StorefrontMedia, SpringDataStorefrontMediaRepository, StorefrontMediaEntity, Override (+2 more)
 
 ### Community 27 - "AuditAction"
 Cohesion: 0.06
-Nodes (31): AuditAction, COUNTER_SALE_COMPLETED, ORDER_CANCELLED, ORDER_MANUALLY_COMPLETED, ORDER_PICKUP_COMPLETED, OWNER_BOOTSTRAPPED, PRODUCT_DEACTIVATED, PRODUCT_DELETED (+23 more)
+Nodes (31): AuditLogResponse, AuditLogView, AuditAction, COUNTER_SALE_COMPLETED, ORDER_CANCELLED, ORDER_MANUALLY_COMPLETED, ORDER_PICKUP_COMPLETED, OWNER_BOOTSTRAPPED (+23 more)
 
 ### Community 28 - "Address"
-Cohesion: 0.11
-Nodes (4): Address, Override, PostalCode, DomainValidationException
+Cohesion: 0.09
+Nodes (12): Address, Override, PostalCode, Override, PhoneNumber, DomainValidationException, java.util.regex.Pattern, 1. Customer-Domain (+4 more)
 
 ### Community 29 - "Customer"
-Cohesion: 0.12
-Nodes (7): Customer, Override, PhoneNumber, CustomerRepositoryAdapter, Override, CustomerTest, 7. Regras de negócio importantes
+Cohesion: 0.17
+Nodes (4): Customer, CustomerAddressTest, 12. Como dar manutenção (guia prático), 7. Regras de negócio importantes
 
 ### Community 30 - "Stock"
-Cohesion: 0.04
-Nodes (23): MovementView, StockView, Stock, StockMovement, StockMovementType, ADJUSTMENT, COUNTER_SALE, DAMAGE (+15 more)
+Cohesion: 0.08
+Nodes (7): DomainValidationException, Stock, StockReference, Override, StockRepositoryAdapter, InventoryApplicationServiceTest, StockTest
 
 ### Community 31 - ".toDomain"
-Cohesion: 0.04
-Nodes (12): CatalogPersistenceMapper, CategoryEntity, ProductEntity, Override, ProductImageEntity, Override, ProductVariantEntity, StockEntity (+4 more)
+Cohesion: 0.05
+Nodes (10): CatalogPersistenceMapper, CategoryEntity, ProductEntity, Override, ProductImageEntity, Override, ProductVariantEntity, StockEntity (+2 more)
 
 ### Community 32 - "MusaFitFeatureEntity"
 Cohesion: 0.12
@@ -675,53 +686,49 @@ Nodes (3): MusaFitFeatureEntity, ContentLinkType, StorefrontContentPersistenceMa
 Cohesion: 0.05
 Nodes (36): API Status, Architecture Status, Audit History, Audit Scope, Conflict Register Final Status, Consolidated control state, Data / Migration Status, Decided layered abuse protection (+28 more)
 
-### Community 34 - "StorefrontHomeApplicationService"
+### Community 35 - "Product"
 Cohesion: 0.06
-Nodes (16): CatalogStorefrontApi, HomeConfigurationAdminView, PreviewWarning, HomePageConfigurationRepository, StorefrontContentIdGenerator, StorefrontContentObservability, CatalogData, Entry (+8 more)
+Nodes (8): Prices, Product, ProductVariant, CatalogQueryAndLabelServiceTest, ProductTest, CatalogPersistenceMapperTest, 16. Glossário, 10. API pública interna consumida
 
-### Community 35 - "ProductVariant"
-Cohesion: 0.08
-Nodes (4): LabelPrintDataResponse, LabelPrintData, ProductVariant, ProductTest
-
-### Community 36 - "CustomerAdminService"
-Cohesion: 0.10
-Nodes (9): PageResponse, CustomerActorAuthorization, CustomerAdminService, CustomerQueryService, Override, CustomerSearchCriteria, PageRequest, PageResult (+1 more)
+### Community 36 - ".list"
+Cohesion: 0.11
+Nodes (7): PageResponse, CustomerSearchCriteria, PageRequest, PageResult, CustomerRepositoryAdapter, Override, AdminCustomerControllerTest
 
 ### Community 37 - "org.springframework.web.bind.annotation.GetMapping"
-Cohesion: 0.05
-Nodes (14): AdminLabelController, AdminLabelResponse, LabelStatusRequest, NewArrivalsResponse, PublicCatalogController, PublicProductResponse, PublicVariantResponse, CatalogResourceNotFoundException (+6 more)
+Cohesion: 0.07
+Nodes (10): NewArrivalsResponse, PublicCatalogController, PublicProductResponse, PublicVariantResponse, CatalogResourceNotFoundException, PageResponse, TestController, modifier (+2 more)
 
 ### Community 38 - "User"
-Cohesion: 0.14
-Nodes (3): LoginCommand, User, AuthenticationServiceTest
+Cohesion: 0.08
+Nodes (10): LoginCommand, CustomerRegistrationStatus, ACTIVE, FAILED, NOT_APPLICABLE, PENDING, User, CustomerRegistrationOutcomeHandler (+2 more)
 
 ### Community 39 - "org.springframework.web.bind.annotation.RestController"
-Cohesion: 0.10
-Nodes (38): authenticationprincipal, cachecontrol, CartPermissions, CatalogImageContentController, AdminCustomerController, CustomerPermissions, FavoritePermissions, AdminAuditController (+30 more)
+Cohesion: 0.11
+Nodes (34): cachecontrol, CartPermissions, AdminLabelController, CatalogImageContentController, ProductImageUploadService, AdminCustomerController, CustomerPermissions, FavoritePermissions (+26 more)
 
 ### Community 40 - "ContentLink"
 Cohesion: 0.12
 Nodes (8): ContentLinkResponse, ContentLink, Override, ContentLinkType, CATEGORY, INTERNAL_PATH, NONE, PRODUCT
 
 ### Community 41 - "Módulo Identity — Especificação Técnica Detalhada"
-Cohesion: 0.09
-Nodes (18): 11. API REST — referência rápida, 1. Visão geral: para que serve o módulo, 2. Onde o código vive, 3. Arquitetura em camadas (hexagonal), 4.1 Domínio (regras de negócio), 4.2 Aplicação (casos de uso) e Infraestrutura (adapters), 4. Diagrama de classes, 5. Passeio guiado pelos pacotes (+10 more)
+Cohesion: 0.08
+Nodes (23): AuthorizationDomainTest, 6.3 Identity, 11. API REST — referência rápida, 12. Como dar manutenção (guia prático), 13. Glossário, 1. Visão geral: para que serve o módulo, 2. Onde o código vive, 3. Arquitetura em camadas (hexagonal) (+15 more)
 
 ### Community 42 - "org.junit.jupiter.api.Test"
 Cohesion: 0.03
-Nodes (35): arrays, assertdoesnotthrow, assertequals, assertfalse, assertnotequals, assertnull, assertthrows, asserttrue (+27 more)
+Nodes (32): AdminPaymentControllerTest.TestConfiguration, assertdoesnotthrow, CatalogEndpointSecurityTest.TestConfiguration, CatalogProductCreateContractTest.TestConfiguration, CartControllerTest, Fixtures, CartEventPolicyTest, CatalogEndpointSecurityTest (+24 more)
 
 ### Community 43 - "org.springframework.web.bind.annotation.ExceptionHandler"
-Cohesion: 0.31
+Cohesion: 0.30
 Nodes (4): ApiErrorResponse, CartExceptionHandler, FieldErrorResponse, org.springframework.web.bind.annotation.ExceptionHandler
 
-### Community 44 - "ImageView"
-Cohesion: 0.19
-Nodes (6): PublicImageResponse, ImageUploadCommand, Override, ImageView, StoredImage, ProductImageUploadServiceTest
+### Community 44 - "CatalogInventoryApi"
+Cohesion: 0.16
+Nodes (9): CatalogInventoryApi, OrderPaymentEventService, OrderPaymentTransitionStore, PaymentOrder, OrderPaymentEventListener, org.springframework.modulith.events.ApplicationModuleListener, 9. APIs entre módulos, 26. Glossário (+1 more)
 
-### Community 45 - "OrderCheckoutApplicationService.java"
+### Community 45 - "EventEnvelope"
 Cohesion: 0.06
-Nodes (30): AddressSnapshot, CustomerQueryApi, CustomerRegistrationApi, CustomerRegistrationCommand, CustomerRegistrationResult, CustomerSummary, CustomerRegistrationRequestedHandler, Override (+22 more)
+Nodes (23): CustomerAlreadyExistsException, CustomerRegistrationApi, CustomerRegistrationCommand, CustomerRegistrationResult, CustomerRegistrationRequestedHandler, Override, CustomerRegisteredPayload, CustomerRegistrationFailedPayload (+15 more)
 
 ### Community 46 - "OrderPaymentPage.tsx"
 Cohesion: 0.05
@@ -732,36 +739,36 @@ Cohesion: 0.06
 Nodes (33): 10. Security-Critical Tasks, 11. Identity Hardening Coverage, 12. Password Recovery Coverage, 13. Financial Flow Coverage, 14. Messaging / Notification Coverage, 15. Return / Exchange Coverage, 16. Infrastructure Coverage, 17. Operations Coverage (+25 more)
 
 ### Community 48 - "Label"
-Cohesion: 0.10
-Nodes (5): Label, LabelCode, CatalogQueryAndLabelServiceTest, LabelTest, 18. Glossário
+Cohesion: 0.12
+Nodes (5): Label, LabelCode, LabelTest, 6.1 Catalog, 18. Glossário
 
-### Community 49 - "StorefrontContentApiTest.java"
-Cohesion: 0.04
-Nodes (89): AdminPaymentControllerTest.TestConfiguration, any, anyboolean, anyint, argumentcaptor, assertarrayequals, assertsame, bytearrayoutputstream (+81 more)
+### Community 49 - "instant"
+Cohesion: 0.03
+Nodes (112): any, anyboolean, anyint, argumentcaptor, arrays, assertarrayequals, assertequals, assertfalse (+104 more)
 
 ### Community 50 - "CartApplicationService"
-Cohesion: 0.08
-Nodes (16): CartApplicationService, Override, CartIdGenerator, FunctionalInterface, CartRepository, CartCheckoutApi, CartInfrastructureConfiguration, CartModuleIntegrationTest (+8 more)
+Cohesion: 0.10
+Nodes (9): CartApplicationService, Override, CartViewMapper, CartView, CartIdGenerator, FunctionalInterface, CartRepository, Fixtures (+1 more)
 
-### Community 51 - "AuthenticatedIdentity"
-Cohesion: 0.08
-Nodes (12): AdminRoleController, AdminUserController, UserAdminResponse, AuthController, AuthSessionResponse, CsrfResponse, Override, LoginRequest (+4 more)
+### Community 51 - "AdminAuditController.java"
+Cohesion: 0.16
+Nodes (8): authenticationprincipal, AdminRoleController, AdminUserController, UserAdminResponse, AuthenticatedActorFactory, AuthenticatedIdentity, RoleQueryService, datetimeformat
 
 ### Community 52 - "Phase 12 — Implementation Epics Report"
 Cohesion: 0.06
 Nodes (31): BLOCKED FOR TASK BREAKDOWN, Conflict Mapping, Documentation Created, Epic Dependency Graph, Epic Inventory, Epic Rationale, Epic Readiness, Executive Summary (+23 more)
 
 ### Community 53 - "SpringDataProductRepository"
-Cohesion: 0.07
-Nodes (7): Override, ProductRepositoryAdapter, CatalogColorCountProjection, CategoryProductCountProjection, Override, SpringDataCategoryRepository, SpringDataProductRepository
+Cohesion: 0.09
+Nodes (6): Override, ProductRepositoryAdapter, CatalogColorCountProjection, CategoryProductCountProjection, Override, SpringDataProductRepository
 
-### Community 54 - "IdentitySecurityConfiguration.java"
-Cohesion: 0.11
-Nodes (16): IdentitySecurityConfiguration, IdentitySecurityProperties, cookiecsrftokenrepository, corsconfiguration, csrftoken, csrftokenrequestattributehandler, Fontes e classificação, Affected components (+8 more)
+### Community 54 - "org.springframework.context.annotation.Bean"
+Cohesion: 0.03
+Nodes (62): bcryptpasswordencoder, CartInfrastructureConfiguration, CustomerInfrastructureConfiguration, IdentityInfrastructureConfiguration, IdentityInfrastructureProperties, Login, IdentitySecurityConfiguration, IdentitySecurityProperties (+54 more)
 
 ### Community 55 - "Sprint 01 — Quality Gate e fundações imediatas de segurança"
-Cohesion: 0.06
-Nodes (36): 10. Execution Order, 11. Parallel Execution Lanes, 12. Quality Gate Strategy, 13. Security Considerations, 14. Pending Decisions Affecting Sprint, 15. External Dependencies, 16. Risks, 17. Evidence Required (+28 more)
+Cohesion: 0.08
+Nodes (24): 10. Execution Order, 11. Parallel Execution Lanes, 12. Quality Gate Strategy, 13. Security Considerations, 14. Pending Decisions Affecting Sprint, 15. External Dependencies, 16. Risks, 17. Evidence Required (+16 more)
 
 ### Community 56 - "Order Module — Technical Documentation"
 Cohesion: 0.05
@@ -773,55 +780,55 @@ Nodes (8): ActiveCartNotFoundException, CartApplicationException, CartNotFoundEx
 
 ### Community 58 - "MercadoPagoProperties"
 Cohesion: 0.10
-Nodes (12): MercadoPagoOrderSignatureVerifier, MercadoPagoProperties, PaymentInfrastructureConfiguration, MercadoPagoConfigurationTest, Conclusão e trabalho formal, Configuração examinada sem expor valores, Estado comprovado do código, Evidência de testes e limites (+4 more)
+Nodes (11): MercadoPagoProperties, PaymentInfrastructureConfiguration, MercadoPagoOrderWebhookControllerTest, MercadoPagoConfigurationTest, Conclusão e trabalho formal, Configuração examinada sem expor valores, Estado comprovado do código, Evidência de testes e limites (+3 more)
 
-### Community 59 - "FavoriteRepository"
-Cohesion: 0.17
-Nodes (7): FavoriteApplicationService, FavoriteIdGenerator, FunctionalInterface, FavoriteRepository, FavoritesConfiguration, 4. Infrastructure, 13. Repositories, transações e concorrência
+### Community 59 - "CatalogQueryApi"
+Cohesion: 0.10
+Nodes (15): CatalogQueryApi, FavoriteApplicationService, FavoriteIdGenerator, FunctionalInterface, FavoriteRepository, FavoritesConfiguration, FavoriteApplicationServiceTest, Fixtures (+7 more)
 
 ### Community 60 - ".toDomain"
 Cohesion: 0.08
 Nodes (7): AuditLogEntity, IdentityPersistenceMapper, Override, PermissionEntity, Override, RoleEntity, UserEntity
 
 ### Community 61 - "CatalogExceptionHandler"
-Cohesion: 0.24
-Nodes (4): ApiErrorResponse, CatalogExceptionHandler, FieldErrorResponse, InvalidImageUploadException
+Cohesion: 0.16
+Nodes (6): ApiErrorResponse, CatalogExceptionHandler, FieldErrorResponse, CatalogApplicationException, DuplicateCatalogValueException, InvalidImageUploadException
 
 ### Community 62 - "Payment"
-Cohesion: 0.16
-Nodes (4): Override, Payment, CounterSalePaymentTest, PaymentTest
+Cohesion: 0.08
+Nodes (7): Override, Payment, PaymentAmount, PaymentAttemptRequestedPayload, PaymentEventPublicationTest, PaymentAttemptTest, PaymentTest
 
 ### Community 63 - "Space Fit — Catálogo de Eventos"
 Cohesion: 0.05
 Nodes (43): 10.1 ProductCreated v1, 10.2 ProductActivated v1, 10.3 ProductDeactivated v1, 10. Eventos de Product, 11. SNS subscriptions, 12. Versionamento, 13. Idempotência, 14. Testes de contrato de eventos (+35 more)
 
-### Community 64 - "CurrentCustomer"
-Cohesion: 0.10
-Nodes (19): FavoriteController, FavoriteStatusResponse, CheckoutController, AttemptAcceptedResponse, AttemptResponse, OrderPaymentController, OrderPaymentResponse, PixResponse (+11 more)
+### Community 64 - "OrderPaymentController"
+Cohesion: 0.20
+Nodes (13): AttemptAcceptedResponse, AttemptResponse, OrderPaymentController, OrderPaymentResponse, PixResponse, PaymentAttemptState, APPROVED, CANCELLED (+5 more)
 
 ### Community 65 - "ReliableCatalogEventPublisher"
-Cohesion: 0.16
-Nodes (7): CatalogEvent, ProductActivatedEvent, ProductActivatedPayload, ProductDeactivatedEvent, ProductDeactivatedPayload, Override, ReliableCatalogEventPublisher
+Cohesion: 0.12
+Nodes (12): CatalogEvent, ProductActivatedEvent, ProductActivatedPayload, ProductDeactivatedEvent, ProductDeactivatedPayload, StockReleasedEvent, StockReleasedPayload, StockReservationItemPayload (+4 more)
 
 ### Community 66 - "StorefrontContentDomainException"
 Cohesion: 0.10
 Nodes (10): ApiErrorResponse, FieldErrorResponse, StorefrontContentExceptionHandler, InactiveCatalogReferenceException, InvalidMediaContentException, MediaTooLargeException, StorefrontContentNotFoundException, DuplicateFeaturedCategoryException (+2 more)
 
 ### Community 67 - "Cart"
-Cohesion: 0.13
-Nodes (6): CartViewMapper, Cart, CartConstraintTranslator, CartRepositoryAdapter, Override, CartPersistenceAdaptersTest
+Cohesion: 0.15
+Nodes (6): Cart, CartRepositoryAdapter, Override, CartSelectionTest, CartPersistenceAdaptersTest, 5.1 `Cart`: raiz do agregado
 
-### Community 68 - "docs/README.md"
-Cohesion: 0.09
-Nodes (3): Regras de negócio, Registros de decisões arquiteturais, Roadmap de Sprints
+### Community 68 - "release-readiness.md"
+Cohesion: 0.08
+Nodes (6): Regras de negócio, Registros de decisões arquiteturais, Roadmap de Sprints, Critério, Itens deliberadamente não classificados como dívida, Registro de dívida técnica
 
 ### Community 69 - "Space Fit — Segurança, Autenticação e Autorização"
-Cohesion: 0.05
-Nodes (42): 10. CUSTOMER: permitido e proibido, 11. OWNER, 12. Method security, 13. Ownership e IDOR/BOLA, 14. Mass assignment, 15. PickupCode, 16. AuditLog, 17. Bootstrap do primeiro OWNER (+34 more)
+Cohesion: 0.06
+Nodes (36): 10. CUSTOMER: permitido e proibido, 11. OWNER, 12. Method security, 13. Ownership e IDOR/BOLA, 14. Mass assignment, 15. PickupCode, 16. AuditLog, 17. Bootstrap do primeiro OWNER (+28 more)
 
 ### Community 70 - "CatalogImageStorage"
-Cohesion: 0.14
-Nodes (9): awsbasiccredentials, CategoryImageUploadService, CatalogImageStorage, Override, StoredImageContent, ProductImageUploadService, region, s3clientbuilder (+1 more)
+Cohesion: 0.15
+Nodes (9): CategoryImageUploadService, CategoryImageUploadCommand, Override, CatalogImageStorage, Override, StoredImage, StoredImageContent, CategoryImageUploadServiceTest (+1 more)
 
 ### Community 71 - "4. Catalog"
 Cohesion: 0.29
@@ -831,9 +838,9 @@ Nodes (7): 4. Catalog, API pública interna, Dependências síncronas, Eventos c
 Cohesion: 0.18
 Nodes (4): LabelEntity, Override, LabelRepositoryAdapter, SpringDataLabelRepository
 
-### Community 73 - "Product"
-Cohesion: 0.08
-Nodes (4): Product, ProductApplicationServiceTest, ReliableCatalogEventPublisherTest, CatalogPersistenceMapperTest
+### Community 73 - "ProductApplicationService"
+Cohesion: 0.07
+Nodes (13): PublicCatalogFacetsResponse, PublicColorFacetResponse, PublicImageResponse, CatalogColorCount, CreateProductCommand, ImageUploadCommand, Override, ImageView (+5 more)
 
 ### Community 74 - "Mapa da documentação canônica do Spacefit"
 Cohesion: 0.04
@@ -841,11 +848,11 @@ Nodes (68): Fontes complementares, Leitura, Matriz de rastreabilidade, Rastreabi
 
 ### Community 75 - "size"
 Cohesion: 0.05
-Nodes (28): AddCartItemRequest, UpdateCartItemRequest, CreateCategoryRequest, UpdateCategoryRequest, UpdateVariantRequest, CategoryInput, CreateProductCommand, VariantInput (+20 more)
+Nodes (36): AddCartItemRequest, UpdateCartItemRequest, CategoryStatusRequest, CreateCategoryRequest, StockMovementRequest, UpdateCategoryRequest, CategoryInput, ReplaceUserRolesRequest (+28 more)
 
 ### Community 76 - "CustomerRepository"
-Cohesion: 0.08
-Nodes (15): annotationconfigapplicationcontext, CustomerRegistrationService, Override, CustomerEventIdGenerator, FunctionalInterface, CustomerEventPublisher, FunctionalInterface, CustomerIdGenerator (+7 more)
+Cohesion: 0.10
+Nodes (12): annotationconfigapplicationcontext, CustomerRegistrationService, Override, CustomerEventIdGenerator, FunctionalInterface, CustomerEventPublisher, FunctionalInterface, CustomerIdGenerator (+4 more)
 
 ### Community 77 - "InitialVariantsModal.tsx"
 Cohesion: 0.10
@@ -859,6 +866,10 @@ Nodes (35): Protocolo de cada lote, SF-EC-01 — E-commerce principal — 16 tel
 Cohesion: 0.06
 Nodes (33): MercadoPagoCheckoutAvailability, Decisão do owner — Mercado Pago no checkout do MVP (2026-09-24), Estado e autoridade, Limites da decisão, Relação com o estado encontrado, Trabalho futuro e rastreabilidade, Out of Scope, Boundary and current state (+25 more)
 
+### Community 80 - "CartItem"
+Cohesion: 0.13
+Nodes (5): CartItem, CartQuantity, CartPersistenceMapper, CartTest, 5.3 `CartQuantity`: objeto de valor
+
 ### Community 81 - "Space Fit — Mensageria e Fluxos Orientados a Eventos"
 Cohesion: 0.05
 Nodes (37): 10. Perfis de execução, 11.1 Tentativa assíncrona do Checkout Transparente, 11. Fluxo de checkout, 12. Fluxo de reserva de estoque, 13. Pagamento aprovado, 14. Pagamento recusado, 15. Cancelamento, 16. Retirada (+29 more)
@@ -869,47 +880,51 @@ Nodes (36): 10.1 Rate limiting e protecao contra bypass, 10.2 Custo fixo e custo
 
 ### Community 83 - "Notification Module — Technical Documentation"
 Cohesion: 0.06
-Nodes (34): 10. API pública interna, 11. REST API, 12. DTOs, 14. Segurança, 15. Exceptions, 16. Migrations/testes, 17. Decisões/evoluções, 1. Objetivo (+26 more)
+Nodes (35): 10. API pública interna, 11. REST API, 12. DTOs, 13. Repositories, transações e concorrência, 14. Segurança, 15. Exceptions, 16. Migrations/testes, 17. Decisões/evoluções (+27 more)
 
-### Community 84 - "PaymentApi"
-Cohesion: 0.04
-Nodes (48): Override, OrderCheckoutApplicationService, OrderPaymentService, CheckoutOrderStore, Item, NewCheckout, StoredCheckout, CheckoutOrderView (+40 more)
+### Community 84 - "Payment Module — Technical Documentation"
+Cohesion: 0.06
+Nodes (31): 10. REST API, 12. Repositories, 13. Transações, concorrência e idempotência, 14. Eventos, 15. Segurança, 16. Exceptions, 17. Migrations e testes, 18. Configuração e seleção automática do Mercado Pago (+23 more)
 
 ### Community 85 - "CatalogConflictException"
-Cohesion: 0.09
-Nodes (9): CatalogApplicationException, DuplicateCatalogValueException, CatalogConflictException, CatalogDomainException, CategoryHierarchyException, DuplicateCategoryNameException, ProductVariantConflictException, ReservationConflictException (+1 more)
+Cohesion: 0.15
+Nodes (6): CatalogConflictException, CatalogDomainException, CategoryHierarchyException, DuplicateCategoryNameException, ProductVariantConflictException, ReservationConflictException
 
 ### Community 86 - "StorefrontContentPage.tsx"
-Cohesion: 0.12
-Nodes (29): ContentItem, errorText(), isoFromLocal(), localFromIso(), Notice, previewWarningText(), sectionNames, selectionWindowNames (+21 more)
+Cohesion: 0.11
+Nodes (32): ContentItem, errorText(), isoFromLocal(), localFromIso(), Notice, previewWarningText(), sectionNames, selectionWindowNames (+24 more)
 
 ### Community 87 - "pages/LoginPage.tsx"
-Cohesion: 0.03
-Nodes (69): code_front_apps_storefront_src_assets_images_musa_cleide, code_front_apps_storefront_src_assets_images_musa_isa, code_front_apps_storefront_src_assets_images_musa_laura, code_front_apps_storefront_src_assets_images_musa_maria, code_front_apps_storefront_src_assets_images_musa_sofia, code_front_apps_storefront_src_assets_images_ouse_flow_logo, EditorialImage(), EditorialImageProps (+61 more)
+Cohesion: 0.07
+Nodes (41): code_front_apps_storefront_src_assets_images_musa_cleide, code_front_apps_storefront_src_assets_images_musa_isa, code_front_apps_storefront_src_assets_images_musa_laura, code_front_apps_storefront_src_assets_images_musa_maria, code_front_apps_storefront_src_assets_images_musa_sofia, code_front_apps_storefront_src_assets_images_ouse_flow_logo, continuePendingAction(), safeReturnTo() (+33 more)
 
 ### Community 88 - "admin/tsconfig.json"
 Cohesion: 0.29
 Nodes (6): compilerOptions, jsx, tsBuildInfoFile, extends, include, ../../tsconfig.base.json
 
 ### Community 89 - "Favorites Module — Technical Documentation"
-Cohesion: 0.09
-Nodes (21): 10. API pública interna consumida, 11. REST API, 14. Segurança, privacidade e cache, 15. Falhas e comportamento degradado, 16. Eventos, 17. Exceptions, 18. Banco e migrations, 1. Objetivo (+13 more)
+Cohesion: 0.07
+Nodes (29): 11. REST API, 12. DTOs, 14. Segurança, privacidade e cache, 15. Falhas e comportamento degradado, 16. Eventos, 17. Exceptions, 18. Banco e migrations, 19. Testes (+21 more)
 
 ### Community 90 - "TASK-CANCELLATION-001 — Persistir processo e contrato de Cancellation"
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
 ### Community 91 - ".toDomain"
-Cohesion: 0.08
-Nodes (6): AddressEntity, AddressRepositoryAdapter, Override, CustomerEntity, CustomerPersistenceMapper, CustomerPersistenceAdaptersTest
+Cohesion: 0.13
+Nodes (3): AddressEntity, CustomerEntity, CustomerPersistenceMapper
+
+### Community 92 - "AddressRepositoryAdapter"
+Cohesion: 0.16
+Nodes (3): AddressRepositoryAdapter, Override, CustomerPersistenceAdaptersTest
 
 ### Community 93 - "Reporting Module — Technical Documentation"
 Cohesion: 0.06
 Nodes (30): 10. REST API, 11. DTOs, 12. Repositories, 13. Transações, concorrência e idempotência, 14. Segurança, 15. Exceptions, 16. Migrations e testes, 17. Decisões/evoluções (+22 more)
 
 ### Community 94 - "Identity Module — Technical Documentation"
-Cohesion: 0.07
-Nodes (23): IdentityEvent, 10. REST API, 11. DTOs, 13. Segurança e transações, 14. Eventos, 15. Exceptions, 16. Migrations, 17. Testes (+15 more)
+Cohesion: 0.10
+Nodes (21): 10. REST API, 11. DTOs, 13. Segurança e transações, 15. Exceptions, 16. Migrations, 17. Testes, 18. Decisões e evoluções, 1. Objetivo (+13 more)
 
 ### Community 95 - ".response"
 Cohesion: 0.07
@@ -921,63 +936,63 @@ Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Depend
 
 ### Community 97 - "Customer Module — Technical Documentation"
 Cohesion: 0.08
-Nodes (25): 10. REST API, 12. Repositories e transações, 13. Segurança, 14. Eventos, 15. Exceptions, 17. Decisões/evoluções, 1. Objetivo, 2. Escopo e não escopo (+17 more)
+Nodes (24): 10. REST API, 12. Repositories e transações, 13. Segurança, 14. Eventos, 15. Exceptions, 16.1 Validação em camadas, 16.3 Estratégia de testes, 16. Migrations e testes (+16 more)
 
-### Community 98 - "StorefrontContentMetrics"
-Cohesion: 0.16
-Nodes (9): Cached, InMemoryStorefrontHomeCache, Entry, Override, Override, StorefrontContentMetrics, io.micrometer.core.instrument.Counter, io.micrometer.core.instrument.MeterRegistry (+1 more)
+### Community 98 - "FeaturedCategorySlotEntity"
+Cohesion: 0.19
+Nodes (4): FeaturedCategorySlotEntity, FeaturedCategorySlotRepositoryAdapter, Override, SpringDataFeaturedCategoryRepository
 
 ### Community 99 - "Phase 15 — Sprint Planning Report"
 Cohesion: 0.07
 Nodes (27): 10. Quality Gate Analysis, 11. Security Analysis, 12. Pending Decision Analysis, 13. Risk Analysis, 14. Sprint Goal, 15. Sprint Backlog Summary, 16. GitHub Mapping Proposal, 17. Remote Changes Requiring Approval (+19 more)
 
 ### Community 100 - "IdentityAuthenticationProvider.java"
-Cohesion: 0.12
-Nodes (15): badcredentialsexception, bcryptpasswordencoder, charbuffer, IdentityAuthenticationProvider, Override, PasswordEncoderConfiguration, Override, PasswordHashingAdapter (+7 more)
+Cohesion: 0.15
+Nodes (13): badcredentialsexception, charbuffer, IdentityAuthenticationProvider, Override, Override, PasswordHashingAdapter, disabledexception, lockedexception (+5 more)
 
-### Community 101 - "CustomerAlreadyExistsException"
-Cohesion: 0.14
-Nodes (5): CustomerAccessDeniedException, CustomerAlreadyExistsException, CustomerApplicationException, CustomerNotFoundException, UnauthenticatedCustomerException
+### Community 101 - "CustomerNotFoundException"
+Cohesion: 0.17
+Nodes (4): CustomerAccessDeniedException, CustomerApplicationException, CustomerNotFoundException, UnauthenticatedCustomerException
 
 ### Community 102 - ".id"
-Cohesion: 0.19
-Nodes (4): CustomerSelfServiceTest, SuppressWarnings, CustomerAddressTest, CustomerPersistenceMapperTest
+Cohesion: 0.15
+Nodes (5): CustomerQueryService, Override, CustomerQueryAndAdminServiceTest, CustomerSelfServiceTest, SuppressWarnings
 
 ### Community 103 - "BrazilianState"
-Cohesion: 0.05
-Nodes (40): BrazilianState, AC, AL, AM, AP, BA, CE, DF (+32 more)
+Cohesion: 0.07
+Nodes (28): BrazilianState, AC, AL, AM, AP, BA, CE, DF (+20 more)
 
 ### Community 104 - "S3StorefrontMediaStorage.java"
-Cohesion: 0.15
-Nodes (13): bufferedimage, bytearrayinputstream, CatalogImageStorageException, Override, S3CatalogImageStorage, getobjectrequest, getobjectresponse, imageio (+5 more)
+Cohesion: 0.05
+Nodes (31): awsbasiccredentials, bufferedimage, bytearrayinputstream, CatalogImageStorageException, Override, S3CatalogImageStorage, StorefrontMediaStorageException, Cached (+23 more)
 
-### Community 105 - "DomainValidationException"
-Cohesion: 0.06
-Nodes (11): FeaturedCategory, FeaturedCategorySlot, DomainValidationException, InvalidSectionOrderException, InvalidContentLinkException, InvalidPublicationWindowException, FeaturedCategorySlotEntity, FeaturedCategorySlotRepositoryAdapter (+3 more)
+### Community 105 - "FeaturedCategorySlot"
+Cohesion: 0.09
+Nodes (4): SetFeaturedCategoriesCommand, FeaturedCategorySlot, StorefrontHomeApplicationServiceTest, FeaturedCategorySlotTest
 
 ### Community 106 - "SPACE FIT — Frontend Design System"
 Cohesion: 0.08
 Nodes (26): 11.1 Colunas, 11.2 Cabeçalho da coleção, 11.3 Comportamento de imagens, 11. Product Grid e listagem, 15.1 Ícone e estados, 15.2 Lista de favoritos, 15. Favoritos, 17.1 Visual (+18 more)
 
-### Community 107 - "JdbcOrderWebhookInbox"
-Cohesion: 0.44
-Nodes (3): Claim, Override, JdbcOrderWebhookInbox
+### Community 107 - "PaymentDatabaseMigrationTest"
+Cohesion: 0.19
+Nodes (5): Claim, Override, JdbcOrderWebhookInbox, PaymentDatabaseMigrationTest, org.junit.jupiter.api.BeforeAll
 
 ### Community 108 - "Sales Module — Technical Documentation"
 Cohesion: 0.08
-Nodes (24): 10. DTOs, 11. Repositories e transações, 12. Eventos, 13. Segurança/auditoria, 14. Exceptions, 15. Migrations/testes, 1. Objetivo, 2. Decisão Online versus POS (+16 more)
+Nodes (25): 10. DTOs, 11. Repositories e transações, 12. Eventos, 13. Segurança/auditoria, 14. Exceptions, 15. Migrations/testes, 16. Decisões/evoluções, 1. Objetivo (+17 more)
 
 ### Community 109 - "Space Fit — Módulos e Dependências"
-Cohesion: 0.05
-Nodes (44): 13. Shared, 14. Matriz de dependências síncronas, 15. Matriz de dados externos armazenados, 16. Regras de evolução, 1. Objetivo, 2. Regras globais, 3. Visão resumida, 5. Identity (+36 more)
+Cohesion: 0.18
+Nodes (11): 13. Shared, 14. Matriz de dependências síncronas, 15. Matriz de dados externos armazenados, 16. Regras de evolução, 1. Objetivo, 2. Regras globais, 3. Visão resumida, Conteúdo proibido (+3 more)
 
 ### Community 110 - "EPIC-COMPLETION — Selos verificáveis de conclusão"
 Cohesion: 0.08
 Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Dependents, EPIC-COMPLETION — Selos verificáveis de conclusão, Epic ID (+18 more)
 
 ### Community 111 - "AttemptInstructionCipher"
-Cohesion: 0.14
-Nodes (11): bytebuffer, cipher, AttemptInstructionCipher, Encrypted, Override, JdbcAttemptInstructionStore, Stored, AttemptInstructionCipherTest (+3 more)
+Cohesion: 0.12
+Nodes (13): bytebuffer, cipher, AttemptInstructionCipher, Encrypted, Override, JdbcAttemptInstructionStore, Stored, AttemptInstructionCipherTest (+5 more)
 
 ### Community 112 - "What You Must Do When Invoked"
 Cohesion: 0.08
@@ -987,73 +1002,73 @@ Nodes (24): For /graphify add and --watch, For /graphify query, For the commit h
 Cohesion: 0.08
 Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Dependents, EPIC-EXCHANGE — Processo de troca, Epic ID (+18 more)
 
-### Community 114 - "StorefrontHomeResponse"
-Cohesion: 0.24
-Nodes (10): FeaturedCategoriesPayload, Hero, HeroPayload, Musa, MusaFitPayload, NewArrivalsPayload, Payload, Section (+2 more)
+### Community 114 - "StorefrontHomeView"
+Cohesion: 0.10
+Nodes (23): FeaturedCategoriesPayload, Hero, HeroPayload, Musa, MusaFitPayload, NewArrivalsPayload, Payload, Section (+15 more)
 
 ### Community 115 - "EPIC-IDENTITY-HARDENING — Identity Public Endpoint and Session Hardening"
 Cohesion: 0.08
 Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Dependents, Epic ID, EPIC-IDENTITY-HARDENING — Identity Public Endpoint and Session Hardening (+18 more)
 
-### Community 116 - "StorefrontHomeApplicationServiceTest.java"
-Cohesion: 0.08
-Nodes (16): chronounit, Override, NewArrivalsApplicationService, NewArrivalsRepository, NewArrivalsSelectionWindow, LAST_30_DAYS, LAST_7_DAYS, LAST_90_DAYS (+8 more)
+### Community 116 - "StorefrontProductView"
+Cohesion: 0.11
+Nodes (12): chronounit, Override, NewArrivalsApplicationService, NewArrivalsRepository, NewArrivalsSelectionWindow, LAST_30_DAYS, LAST_7_DAYS, LAST_90_DAYS (+4 more)
 
 ### Community 117 - ".identity"
-Cohesion: 0.09
-Nodes (24): AdminUserControllerTest, org.springframework.web.method.support.HandlerMethodArgumentResolver, 11. API REST — referência rápida, 1. Visão geral: para que serve o módulo, 2. Onde o código vive, 4.1 Domínio, 4.2 Aplicação, portas e infraestrutura, 4. Diagrama de classes (+16 more)
+Cohesion: 0.14
+Nodes (16): AdminUserControllerTest, org.springframework.web.method.support.HandlerMethodArgumentResolver, 1. Visão geral: para que serve o módulo, 2. Onde o código vive, 3. Arquitetura em camadas (hexagonal), 5. Passeio guiado pelos pacotes, 6.1 Criação do Customer a partir do cadastro (assíncrono, via Identity), 6.2 Cliente atualiza o próprio perfil (`PUT /api/v1/customers/me`) (+8 more)
 
-### Community 118 - "Storefront — Checkout Transparente assíncrono"
-Cohesion: 0.06
-Nodes (29): CheckoutPage(), submit(), checkoutRequestId(), pendingCheckout(), Administração, Aplicações, Autenticação, Autoatendimento do cliente (+21 more)
-
-### Community 119 - ".items"
-Cohesion: 0.25
-Nodes (3): CartApplicationServiceTest, Fixtures, SuppressWarnings
+### Community 118 - "tools.jackson.databind.JsonNode"
+Cohesion: 0.05
+Nodes (39): AttemptRequest, InvalidAttemptRequestException, AttemptRequestTest, Administração, Aplicações, Autenticação, Autoatendimento do cliente, Catálogo público (+31 more)
 
 ### Community 120 - "IdentityExceptionHandler.java"
-Cohesion: 0.24
+Cohesion: 0.26
 Nodes (16): jakarta.validation.ConstraintViolationException, loggerfactory, org.slf4j.Logger, org.springframework.dao.DataIntegrityViolationException, org.springframework.dao.OptimisticLockingFailureException, org.springframework.http.converter.HttpMessageNotReadableException, org.springframework.http.HttpStatus, org.springframework.security.access.AccessDeniedException (+8 more)
 
 ### Community 121 - ".error"
-Cohesion: 0.08
-Nodes (15): InvalidCheckoutRequestException, OrderPaymentExceptionHandler, UnauthenticatedOrderException, OrderNotFoundException, OrderPaymentConflictException, PaymentApiException, 23.1 Contexto, 23.2 Mapeamento de domínio para interface (+7 more)
+Cohesion: 0.07
+Nodes (16): OrderPaymentExceptionHandler, UnauthenticatedOrderException, OrderNotFoundException, OrderPaymentConflictException, PaymentNotFoundException, PaymentDomainException, PaymentApiException, 23.1 Contexto (+8 more)
 
 ### Community 122 - "6. Componentes fundamentais"
 Cohesion: 0.09
 Nodes (23): 6.10 Drawer, 6.11 Toast, 6.12 Tooltip, 6.13 Skeleton, 6.14 Breadcrumb, 6.15 Pagination, 6.16 Tabs, 6.17 Accordion (+15 more)
 
 ### Community 123 - "Catalog Module — Technical Documentation"
-Cohesion: 0.04
-Nodes (45): 10. StockMovement, 11. Label, 12. Relacionamentos, 13. UML, 14. Casos de uso, 16. REST API, 17. DTOs, 18. Repositories/transações/concorrência (+37 more)
+Cohesion: 0.05
+Nodes (38): 10. StockMovement, 11. Label, 12. Relacionamentos, 13. UML, 14. Casos de uso, 16. REST API, 17. DTOs, 18. Repositories/transações/concorrência (+30 more)
 
 ### Community 124 - "TASK-PASSWORD-RECOVERY-007 — Definir e aplicar fronteira segura de suporte/admin no recovery"
 Cohesion: 0.15
 Nodes (13): Acceptance criteria, Affected components, Definition of Done, Dependencies / blockers / PENDs, Epic / Source, Objective, Out of scope, Risks (+5 more)
 
+### Community 125 - "StockReservationEntity"
+Cohesion: 0.15
+Nodes (3): SpringDataStockReservationRepository, StockReservationEntity, StockReservationItemEntity
+
 ### Community 126 - "CustomerSelfService"
-Cohesion: 0.11
-Nodes (7): CustomerSelfService, AddressView, AddressRepository, CustomerEndpointSecurityTest, CustomerAddressControllerTest, CustomerEndpointSecurityTest.TestConfiguration, 13. Glossário
+Cohesion: 0.08
+Nodes (9): CustomerActorAuthorization, CustomerAdminService, CustomerSelfService, AddressView, CustomerProfileView, CustomerEndpointSecurityTest, CustomerAddressControllerTest, CustomerProfileControllerTest (+1 more)
 
 ### Community 127 - "dashboard-model.ts"
 Cohesion: 0.07
 Nodes (27): Decisões canônicas, Divergências de contrato, Rotas e referências principais, SPACE FIT Admin — reconciliação Stitch/API, MOCK_ADMIN_NOTIFICATIONS, AdminNotification, AdminNotificationTone, notificationRepository (+19 more)
 
 ### Community 128 - "OrderPaymentEventIntegrationTest"
-Cohesion: 0.10
-Nodes (13): OrderPaymentEventService, OrderPaymentTransitionStore, PaymentOrder, OrderPaymentEventListener, PaymentResultApplicationService, Fixture, OrderPaymentEventIntegrationTest, org.springframework.modulith.events.ApplicationModuleListener (+5 more)
+Cohesion: 0.16
+Nodes (13): Fixture, OrderPaymentEventIntegrationTest, org.springframework.modulith.events.FailedEventPublications, 8. Checkout, Consulta pelo storefront, Delivery fee, Request confiável, Sequência transacional (+5 more)
 
 ### Community 129 - "Requisitos funcionais"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (21): Devoluções e trocas, Escopo e estado, FR-001 — Fulfillment simplificado do pedido, FR-002 — Cancelamento pré-envio, FR-003 — Aceite das condições de entrega, FR-004 — Solicitação e acompanhamento de Return, FR-005 — Recebimento físico, inspeção e resolução, FR-006 — Processo de troca (+13 more)
 
 ### Community 130 - "Storefront Content Module — Technical Documentation"
-Cohesion: 0.08
-Nodes (23): 10. Lançamentos, 11. Relacionamentos, 12. UML, 14. API pública interna, 16. DTOs, 17. Repositories, transações e concorrência, 18. Segurança e auditoria, 19. Cache, disponibilidade e observabilidade (+15 more)
+Cohesion: 0.09
+Nodes (21): 10. Lançamentos, 11. Relacionamentos, 12. UML, 16. DTOs, 17. Repositories, transações e concorrência, 18. Segurança e auditoria, 19. Cache, disponibilidade e observabilidade, 1. Objetivo (+13 more)
 
-### Community 131 - "CartQuantity"
-Cohesion: 0.07
-Nodes (20): CartQuantity, CartPersistenceMapper, CartQuantityTest, 10. Cart-Integration, 11. Cart-Definition of Done, 1. Cart-Domain, 2. Cart-Application, 3. Cart-Infrastructure (+12 more)
+### Community 131 - "Cart Module — Implementation Tasks"
+Cohesion: 0.15
+Nodes (12): 10. Cart-Integration, 11. Cart-Definition of Done, 1. Cart-Domain, 2. Cart-Application, 3. Cart-Infrastructure, 4. Cart-API, 5. Cart-Database, 6. Cart-Events (+4 more)
 
 ### Community 132 - "EPIC-INFRASTRUCTURE-READINESS — Ambientes e infraestrutura verificável"
 Cohesion: 0.08
@@ -1063,9 +1078,9 @@ Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Depend
 Cohesion: 0.08
 Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Dependents, Epic ID, EPIC-MESSAGING-RELIABILITY — Durable Messaging Boundaries and Recovery (+18 more)
 
-### Community 134 - "org.junit.jupiter.api.AfterEach"
-Cohesion: 0.09
-Nodes (11): applicationeventpublisher, CustomerCreatedEvent, CustomerCreatedPayload, Override, Override, SpringSessionCurrentCustomer, SpringCustomerEventPublisherTest, SpringSessionCurrentCustomerTest (+3 more)
+### Community 134 - ".publish"
+Cohesion: 0.22
+Nodes (3): Override, CustomerEventContractTest, SpringCustomerEventPublisherTest
 
 ### Community 135 - "EPIC-NOTIFICATION — Durable Notifications and Authorized Operational Contact"
 Cohesion: 0.08
@@ -1080,24 +1095,24 @@ Cohesion: 0.05
 Nodes (36): 10. API REST, 11. Persistência e banco de dados, 12. Transações e concorrência, 13. Segurança, auditoria e privacidade, 14. Eventos e integrações, 15. Imagens, 16. Erros, 17.1 Ordem de leitura recomendada (+28 more)
 
 ### Community 138 - "org.springframework.security.access.prepost.PreAuthorize"
-Cohesion: 0.04
-Nodes (30): AddImageRequest, AdminCategoryController, AdminCategoryResponse, AdminImageController, AdminImageResponse, AdminMovementResponse, AdminProductController, AdminProductResponse (+22 more)
+Cohesion: 0.06
+Nodes (20): AddImageRequest, AdminCategoryController, AdminCategoryResponse, AdminImageController, AdminImageResponse, AdminLabelResponse, AdminMovementResponse, AdminStockResponse (+12 more)
 
 ### Community 139 - "EPIC-OPERATIONS-READINESS — Operação, observabilidade e recuperação"
 Cohesion: 0.08
 Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Dependents, Epic ID, EPIC-OPERATIONS-READINESS — Operação, observabilidade e recuperação (+18 more)
 
 ### Community 140 - "jakarta.servlet.http.HttpServletRequest"
-Cohesion: 0.32
+Cohesion: 0.31
 Nodes (4): ApiErrorResponse, CustomerExceptionHandler, FieldErrorResponse, jakarta.servlet.http.HttpServletRequest
 
 ### Community 141 - "EPIC-ORDER-ALIGNMENT — Canonical Order Fulfillment and Delivery Alignment"
 Cohesion: 0.08
 Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Dependents, Epic ID, EPIC-ORDER-ALIGNMENT — Canonical Order Fulfillment and Delivery Alignment (+18 more)
 
-### Community 142 - "CatalogSalesApi"
-Cohesion: 0.10
-Nodes (18): CatalogInventoryMovement, CatalogSalesApi, CatalogSalesItem, CounterSaleApplicationService, Override, CounterSaleStore, Item, NewSale (+10 more)
+### Community 142 - "CatalogItemRequest"
+Cohesion: 0.07
+Nodes (24): CartSnapshot, CartSnapshotItem, MovementView, CatalogInventoryMovement, CatalogItemRequest, CatalogOrderQuote, CatalogReservationResult, CatalogSalesApi (+16 more)
 
 ### Community 143 - "compilerOptions"
 Cohesion: 0.11
@@ -1108,28 +1123,28 @@ Cohesion: 0.11
 Nodes (18): 10. Broken References, 11. Missing Documentation for Phase 9, 12. Pending Decisions, 13. Risks / Technical Debt, 14. Validation Performed, 15. Git Diff Summary, 16. Phase 8 Conclusion, 1. Summary (+10 more)
 
 ### Community 145 - "Módulo Storefront Content - Especificação Técnica Detalhada"
-Cohesion: 0.08
-Nodes (24): 10.1 Upload, 10.2 Leitura e remoção, 10. Mídia e armazenamento, 11. Cache, ETag e consistência, 12.1 Catálogo, 12. Integração com outros módulos, 14. Segurança e auditoria, 15.1 Mapeamento JPA (+16 more)
+Cohesion: 0.09
+Nodes (23): 10.1 Upload, 10.2 Leitura e remoção, 10. Mídia e armazenamento, 12.1 Catálogo, 12. Integração com outros módulos, 14. Segurança e auditoria, 15.1 Mapeamento JPA, 15. Persistência e banco de dados (+15 more)
 
 ### Community 146 - "TASK-CANCELLATION-002 — Garantir decisão atômica cancel × ship"
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
-### Community 147 - "IdentityInfrastructureProperties"
-Cohesion: 0.10
-Nodes (10): Override, IdentityInfrastructureConfiguration, BootstrapOwner, IdentityInfrastructureProperties, Override, Login, FirstOwnerBootstrapRunnerTest, org.springframework.boot.ApplicationArguments (+2 more)
+### Community 147 - ".bootstrap"
+Cohesion: 0.11
+Nodes (8): OwnerBootstrapCommand, Override, BootstrapOwner, Override, BootstrapFirstOwnerTest, Context, FirstOwnerBootstrapRunnerTest, org.springframework.boot.ApplicationArguments
 
 ### Community 148 - "EPIC-PASSWORD-RECOVERY — Secure Password Recovery by Email Code"
 Cohesion: 0.08
 Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Dependents, Epic ID, EPIC-PASSWORD-RECOVERY — Secure Password Recovery by Email Code (+18 more)
 
 ### Community 149 - "Space Fit — Arquitetura do Backend"
-Cohesion: 0.06
-Nodes (35): 10.1 Princípios, 10.2 Estoque, 10.3 Optimistic locking, 10. Transações e concorrência, 11. Persistência, 12. Segurança, 13. API REST, 14. Tratamento de erros (+27 more)
+Cohesion: 0.08
+Nodes (25): 10.1 Princípios, 10.2 Estoque, 10.3 Optimistic locking, 10. Transações e concorrência, 11. Persistência, 12. Segurança, 13. API REST, 14. Tratamento de erros (+17 more)
 
 ### Community 150 - "Cart Module — Technical Documentation"
 Cohesion: 0.08
-Nodes (22): 10. REST API, 11. DTOs, 13. Transações e concorrência, 14. Segurança, 15. Eventos, 16. Exceptions, 18. Decisões/evoluções, 1. Objetivo (+14 more)
+Nodes (24): 10. REST API, 11. DTOs, 12. Repositories e queries, 13. Transações e concorrência, 14. Segurança, 15. Eventos, 16. Exceptions, 18. Decisões/evoluções (+16 more)
 
 ### Community 151 - "Phase 6 — Registro de decisões"
 Cohesion: 0.12
@@ -1144,12 +1159,12 @@ Cohesion: 0.12
 Nodes (17): ApiErrorResponse por mÃ³dulo, Registro de dÃ­vida tÃ©cnica, TD-002 â€” Envelopes HTTP de erro divergentes, TD-003 â€” Cobertura semÃ¢ntica SQL limitada no Graphify, tree_sitter_sql indisponÃ­vel, InventÃ¡rio canÃ´nico da API atual, Phase 9 â€” Missing Documentation Report, graphify update . (+9 more)
 
 ### Community 154 - "Favorites Module — Implementation Tasks"
-Cohesion: 0.12
-Nodes (15): 10. Frontend Contracts and Client, 11. Frontend Storefront, 12. Tests, 13. Architecture Documentation, 14. Integration, 15. Definition of Done, 1. Domain, 2. Application (+7 more)
+Cohesion: 0.13
+Nodes (14): 10. Frontend Contracts and Client, 11. Frontend Storefront, 12. Tests, 13. Architecture Documentation, 14. Integration, 15. Definition of Done, 1. Domain, 2. Application (+6 more)
 
 ### Community 155 - "6. Catálogo de tabelas"
-Cohesion: 0.12
-Nodes (13): AuthorizationDomainTest, 6.10 Notification, 6.11 Shared/Modulith, 6.1 Catalog, 6.2 Storefront Content, 6.3 Identity, 6.4 Customer, 6.5 Cart (+5 more)
+Cohesion: 0.20
+Nodes (10): 6.10 Notification, 6.11 Shared/Modulith, 6.2 Storefront Content, 6.4 Customer, 6.5 Cart, 6.6 Order, 6.7 Payment, 6.8 Sales (+2 more)
 
 ### Community 156 - "EPIC-QUALITY-GATE — Backend Test Health and Release Evidence"
 Cohesion: 0.08
@@ -1159,13 +1174,13 @@ Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Depend
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
-### Community 158 - ".csrf"
-Cohesion: 0.18
-Nodes (5): CatalogProductCreateContractTest.TestConfiguration, CatalogProductCreateContractTest, SuppressWarnings, StorefrontContentApiTest, StorefrontContentApiTest.TestConfiguration
+### Community 158 - "Storefront Content Module — Implementation Tasks"
+Cohesion: 0.12
+Nodes (16): 10. Frontend Admin, 11. Frontend Storefront, 12. Tests, 13. Architecture Documentation, 14. Integration, 15. Definition of Done, 1. Domain, 2. Application (+8 more)
 
 ### Community 159 - "IdentityDomainException"
-Cohesion: 0.16
-Nodes (5): InvalidAuditMetadataException, InactiveRoleException, IdentityDomainException, UserInactiveException, UserLockedException
+Cohesion: 0.14
+Nodes (6): InvalidAuditMetadataException, InactiveRoleException, IdentityDomainException, LastOwnerException, UserInactiveException, UserLockedException
 
 ### Community 160 - "EPIC-REFUND — Refund Obligation Ledger, Execution and Reconciliation"
 Cohesion: 0.08
@@ -1188,7 +1203,7 @@ Cohesion: 0.08
 Nodes (26): ADRs, Business Rules, Conflicts, Current State, Dependencies, Dependents, Epic ID, EPIC-STOCK-COMPENSATION — Causal Stock Compensation and Reinstatement (+18 more)
 
 ### Community 165 - "FakePaymentProvider"
-Cohesion: 0.16
+Cohesion: 0.18
 Nodes (10): FakePaymentMode, ALWAYS_APPROVE, ALWAYS_REJECT, ALWAYS_RETRYABLE_ERROR, FAIL_ONCE_THEN_APPROVE, Entry, FakePaymentProvider, Fingerprint (+2 more)
 
 ### Community 166 - "front/package.json"
@@ -1204,8 +1219,8 @@ Cohesion: 0.13
 Nodes (15): Estado, Monitoramento e alertas, NFR-007 â€” Monitoramento de trabalho durÃ¡vel, Monitoramento de outbox, inbox, DLQ e leases, Parâmetros pendentes, PEND-OPS-001 â€” Thresholds operacionais, Política de alertas, Monitoramento de Refund e Attempts (+7 more)
 
 ### Community 169 - ".toDomain"
-Cohesion: 0.17
-Nodes (4): CartEntity, CartItemEntity, Override, 11. Persistência e banco
+Cohesion: 0.14
+Nodes (7): CartStatus, ACTIVE, CONVERTED, CartEntity, CartItemEntity, Override, 11. Persistência e banco
 
 ### Community 170 - "Space Fit — Arquitetura de Banco de Dados"
 Cohesion: 0.11
@@ -1220,32 +1235,36 @@ Cohesion: 0.14
 Nodes (13): 10. Integration, 11. Mercado Pago no MVP — Checkout Transparente, 12. Definition of Done, 1. Domain, 2. Application, 3. Infrastructure, 4. API, 5. Database (+5 more)
 
 ### Community 173 - "Módulo Cart — Especificação Técnica Detalhada"
-Cohesion: 0.08
-Nodes (24): 10. API REST, 12. Transações e concorrência, 13. Segurança, 14. Erros, 16. Glossário, 1. Visão geral, 2.1 O que pertence ao Cart, 2.2 O que não pertence ao Cart (+16 more)
+Cohesion: 0.06
+Nodes (31): 10. API REST, 12. Transações e concorrência, 13. Segurança, 14. Erros, 1. Visão geral, 2.1 O que pertence ao Cart, 2.2 O que não pertence ao Cart, 2. Limites e responsabilidades (+23 more)
 
 ### Community 174 - "28. Audit Report"
 Cohesion: 0.14
 Nodes (14): 28. Audit Report, ADRs, Architecture, Current State, Decisions, Documentation, Features, Infrastructure (+6 more)
 
 ### Community 175 - "Phase 10 — Cross-Validation Report"
-Cohesion: 0.05
-Nodes (35): applicationmodules, ArchitectureVerificationTest, Limites e validação, Architecture Validation, Business rules, Business Rules / Use Cases Validation, CONF-012 determination, Configuration Validation (+27 more)
+Cohesion: 0.08
+Nodes (24): CONF-012 determination, Configuration Validation, Conflict Review, Current execution, Data Validation, Documentation Corrections, Financial Flow Validation, Git Diff Summary (+16 more)
+
+### Community 176 - "CartModuleIntegrationTest"
+Cohesion: 0.38
+Nodes (3): CartCheckoutApi, CartModuleIntegrationTest, 17. Migrations e testes
 
 ### Community 177 - "TASK-COMPLETION-001 — Resolver checklists canônicos de Completion"
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
 ### Community 178 - "Phase 14 — GitHub Project Setup Report"
-Cohesion: 0.08
-Nodes (24): Classification and Authority, Phase 14 — Proposed GitHub Issue Manifest, Published Task Issues, Validation, 10. Security Gates, 11. Workflows and Automation, 12. Reconciliation and Cleanup, 13. Remote Validation Evidence (+16 more)
+Cohesion: 0.10
+Nodes (20): 10. Security Gates, 11. Workflows and Automation, 12. Reconciliation and Cleanup, 13. Remote Validation Evidence, 14. Graphify, 15. Git and Local Artifact Policy, 16. Cold Handoff, 17. Input for Phase 15 (+12 more)
 
 ### Community 179 - "CatalogImageStorageProperties"
-Cohesion: 0.26
-Nodes (3): CatalogImageStorageConfiguration, CatalogImageStorageProperties, CatalogImageStoragePropertiesTest
+Cohesion: 0.12
+Nodes (4): CatalogImageStorageConfiguration, CatalogImageStorageProperties, S3, CatalogImageStoragePropertiesTest
 
-### Community 180 - "MercadoPagoCheckoutConfiguration.java"
-Cohesion: 0.15
-Nodes (13): CheckoutEnabled, Override, MercadoPagoCheckoutConfiguration, org.springframework.context.annotation.Condition, org.springframework.context.annotation.Conditional, org.springframework.context.annotation.ConditionContext, org.springframework.core.type.AnnotatedTypeMetadata, Execução (+5 more)
+### Community 180 - ".mercadoPagoCheckoutAvailability"
+Cohesion: 0.12
+Nodes (16): CheckoutEnabled, Override, MercadoPagoCheckoutConfiguration, Override, PaymentAttemptRequestedHandler, org.springframework.context.annotation.Condition, org.springframework.context.annotation.Conditional, org.springframework.context.annotation.ConditionContext (+8 more)
 
 ### Community 181 - "auth/package.json"
 Cohesion: 0.14
@@ -1259,17 +1278,13 @@ Nodes (12): dependencies, @space-fit/contracts, exports, @space-fit/contracts, n
 Cohesion: 0.15
 Nodes (13): CONF-001 â€” Estados de Order e PickupCode, CONF-002 â€” Cancelamento integral nÃ£o implementado, CONF-005 â€” Refund ledger nÃ£o implementado, CONF-006 â€” Movimentos de estoque ausentes, CONF-007 â€” Return e Exchange nÃ£o implementados, CONF-008 â€” Password recovery ausente, CONF-009 â€” Capacidade de revogaÃ§Ã£o de sessÃµes, CONF-010 â€” Controles de password recovery ausentes (+5 more)
 
-### Community 184 - "Mercado Pago — Checkout Transparente assíncrono"
-Cohesion: 0.18
-Nodes (11): 1. Criar a aplicação de teste, 2. Preparar infraestrutura e URL HTTPS, 3. Fluxo assíncrono, 4. Configurar o webhook, 5. Variáveis locais e AWS, 6. Cartão, 7. Pix, 8. Checklist antes de produção (+3 more)
-
 ### Community 185 - "Threat model dos endpoints públicos de Identity"
-Cohesion: 0.18
-Nodes (11): Ativos, Atores, Cenários de teste requeridos, Conclusão e handoff, Decisões e dependências preservadas, Fronteiras de confiança, Inventário e classificação da superfície, Objetivo e limites (+3 more)
+Cohesion: 0.17
+Nodes (12): Ativos, Atores, Cenários de teste requeridos, Conclusão e handoff, Decisões e dependências preservadas, Fontes e classificação, Fronteiras de confiança, Inventário e classificação da superfície (+4 more)
 
-### Community 186 - ".register"
-Cohesion: 0.12
-Nodes (5): Override, Messages, Sessions, Users, RegisterCustomerAccountTest
+### Community 186 - "Override"
+Cohesion: 0.18
+Nodes (3): Override, Sessions, Users
 
 ### Community 187 - "Notification Module — Implementation Tasks"
 Cohesion: 0.15
@@ -1292,24 +1307,24 @@ Cohesion: 0.17
 Nodes (12): 26. Technical Audit Process, Phase 10 — Cross-Validation, Phase 11 — Final Audit, Phase 1 — Discovery, Phase 2 — Inventory, Phase 3 — Documentation Audit, Phase 4 — Gap Analysis, Phase 5 — Pending Decisions (+4 more)
 
 ### Community 192 - "StorefrontMediaStorageProperties"
-Cohesion: 0.17
-Nodes (4): StorefrontMediaStorageProperties, StorefrontMediaStoragePropertiesTest, org.springframework.boot.context.properties.ConfigurationProperties, org.springframework.util.unit.DataSize
+Cohesion: 0.07
+Nodes (11): S3, StorefrontMediaStorageProperties, InMemoryStorefrontHomeCacheTest, StorefrontHomeCacheInvalidationListenerTest, SpringStorefrontTechnicalContextTest, StorefrontMediaStoragePropertiesTest, SpringAfterCommitExecutorTest, org.springframework.util.unit.DataSize (+3 more)
 
 ### Community 193 - "TASK-COMPLETION-002 — Persistir visão causal de Completion"
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
 ### Community 194 - "org.springframework.data.jpa.repository.EntityGraph"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (8): Override, PostgresLabelSequence, SpringDataRoleRepository, SpringDataUserRepository, Override, UserRepositoryAdapter, jakarta.persistence.EntityManager, org.springframework.data.jpa.repository.EntityGraph
 
-### Community 195 - "FavoriteExceptionHandler"
+### Community 195 - "FavoriteExceptionHandler.java"
 Cohesion: 0.24
 Nodes (3): FavoriteExceptionHandler, FavoriteProductNotFoundException, UnauthenticatedFavoriteException
 
 ### Community 196 - "admin/src/app/App.tsx"
-Cohesion: 0.29
-Nodes (6): App(), AppProviders(), AppRouter(), container, code_front_apps_admin_src_styles_admin, code_front_packages_design_tokens_src_admin
+Cohesion: 0.18
+Nodes (9): App(), AppProviders(), AppRouter(), container, code_front_apps_admin_src_styles_admin, App(), container, code_front_packages_design_tokens_src_admin (+1 more)
 
 ### Community 197 - "TASK-COMPLETION-003 — Aplicar conclusão idempotente e reconciliável"
 Cohesion: 0.08
@@ -1336,8 +1351,8 @@ Cohesion: 0.17
 Nodes (12): ADR-007 â€” EstratÃ©gia operacional de backup, Backup e restauraÃ§Ã£o segura, Snapshot do host, NFR-009 â€” Backups recuperÃ¡veis e testados, PEND-DATA-001 â€” RetenÃ§Ã£o e descarte, PEND-OPS-002 â€” Tecnologia, agenda, retenÃ§Ã£o, RPO e RTO, ReconciliaÃ§Ã£o pÃ³s-restore, Checklist seguro de restore (+4 more)
 
 ### Community 203 - "Home do storefront"
-Cohesion: 0.33
-Nodes (5): Cadastro de musas no admin, Conteúdo e integrações, Home do storefront, Newsletter, Organização
+Cohesion: 0.29
+Nodes (6): Cadastro de musas no admin, Conteúdo e integrações, Home do storefront, Limites e validação, Newsletter, Organização
 
 ### Community 204 - "TASK-EXCHANGE-002 — Reservar estoque de reposição concorrentemente"
 Cohesion: 0.08
@@ -1395,6 +1410,10 @@ Nodes (10): ADR-006 — Recuperação de senha por código temporário enviado p
 Cohesion: 0.18
 Nodes (10): ADR-007 — Prontidão para produção e recuperação financeira, Alternativas consideradas, Consequências, Contexto, Data, Decisão, Estado, Justificativa (+2 more)
 
+### Community 219 - "MessageHandlerInvoker.java"
+Cohesion: 0.22
+Nodes (7): MessageHandlerInvoker, ProcessedMessageEntity, Override, ProcessedMessageId, ProcessedMessageRepository, jakarta.persistence.Embeddable, serializable
+
 ### Community 220 - "13. Product Detail Page"
 Cohesion: 0.18
 Nodes (11): 13.10 Mobile, 13.1 Desktop, 13.2 Ordem das informações, 13.3 Galeria, 13.4 Preço, 13.5 Cor, 13.6 Tamanho e guia de medidas, 13.7 Quantidade (+3 more)
@@ -1408,28 +1427,28 @@ Cohesion: 0.18
 Nodes (10): 1. Product identity, 2. Color tokens, 3. Typography, 4. Shape and elevation, 5. Spacing and layout, 6. Component language, 7. Content language, 8. Accessibility and interaction (+2 more)
 
 ### Community 223 - "Phase 7 — Relatório de consolidação das decisões"
-Cohesion: 0.20
-Nodes (9): Artefatos produzidos, Avaliação da recuperação de senha, Conclusão consolidada, Conflitos materiais identificados, Lacuna confirmada, Phase 7 — Relatório de consolidação das decisões, Próxima fase segura, Resultado (+1 more)
+Cohesion: 0.18
+Nodes (10): Artefatos produzidos, Avaliação da recuperação de senha, Capacidade atual confirmada, Conclusão consolidada, Conflitos materiais identificados, Lacuna confirmada, Phase 7 — Relatório de consolidação das decisões, Próxima fase segura (+2 more)
 
 ### Community 224 - "mvnw"
 Cohesion: 0.38
 Nodes (8): mvnw script, clean(), die(), exec_maven(), hash_string(), set_java_home(), trim(), verbose()
 
 ### Community 225 - "CatalogDatabaseMigrationTest"
-Cohesion: 0.14
-Nodes (11): CatalogDatabaseMigrationTest, Acceptance and Residual Risk, Cold Handoff, Environment, Files Changed, Graphify, Identification, Readiness (+3 more)
+Cohesion: 0.07
+Nodes (28): CatalogDatabaseMigrationTest, Quality Gates, API Validation, Alterações e validação de segurança, Catalog 403 × 400 — correção focal após Phase 18 (2026-09-24), Causa reproduzida, Escopo e proveniência, Estado operacional (+20 more)
 
 ### Community 226 - "Phase 18 — Release Readiness do MVP (2026-09-24)"
 Cohesion: 0.09
 Nodes (23): Atualização posterior à Phase 18 — Catalog (2026-09-24), Backup and Recovery, Data and Migration Readiness, Evidence, Git Status, GitHub / Documentation Reconciliation, Infrastructure and Staging, Legal and Operational Readiness (+15 more)
 
 ### Community 227 - "Favorite"
-Cohesion: 0.20
-Nodes (5): FavoriteListResponse, FavoriteResponse, FavoritePage, Favorite, 4. Favorite
+Cohesion: 0.13
+Nodes (8): FavoriteListResponse, FavoriteResponse, FavoritePage, Favorite, Override, JdbcFavoriteRepository, java.sql.ResultSet, 4. Favorite
 
-### Community 228 - "org.springframework.jdbc.core.JdbcTemplate"
-Cohesion: 0.04
-Nodes (63): argumentmatchers, assertinstanceof, assertnotnull, atleastonce, autowired, BooleanSupplier, callable, CartSnapshot (+55 more)
+### Community 228 - "org.springframework.transaction.annotation.Transactional"
+Cohesion: 0.05
+Nodes (106): argumentmatchers, assertinstanceof, assertions, assertnotnull, atleastonce, autowired, base64, callable (+98 more)
 
 ### Community 229 - "design-tokens/package.json"
 Cohesion: 0.20
@@ -1455,21 +1474,17 @@ Nodes (9): 2. Fundamental Rule, CONFIRMED, CONFLICTING, DECIDED, NOT IMPLEMENTED
 Cohesion: 0.08
 Nodes (7): Override, NewArrivalsRepositoryAdapter, ProductProjectionBuilder, NewArrivalRowProjection, SpringDataNewArrivalsRepository, StorefrontCategoryRowProjection, org.springframework.data.repository.Repository
 
-### Community 235 - ".upload"
-Cohesion: 0.40
-Nodes (3): CategoryImageUploadCommand, Override, CategoryImageUploadServiceTest
+### Community 236 - "Sprint 03 — Baseline integral de qualidade backend"
+Cohesion: 0.15
+Nodes (13): Candidate analysis e adiamentos, Definition of Done da Sprint, Dependencies, Fontes, Goal, Pending Decisions e riscos, Results, carry-over e discovered work, Scope control (+5 more)
 
-### Community 236 - "TASK-QUALITY-GATE-003 — evidência de execução da Phase 16 (2026-09-25)"
-Cohesion: 0.25
-Nodes (8): Aceite, segurança e risco residual, Determinação normativa, Execuções locais, Mudança focal desta Task, Origem e revisão da correção focal, Proveniência e limite, Sincronização GitHub, TASK-QUALITY-GATE-003 — evidência de execução da Phase 16 (2026-09-25)
+### Community 237 - "ProductCreatedEvent"
+Cohesion: 0.14
+Nodes (15): ProductCreatedEvent, ProductCreatedPayload, CatalogEventContractTest, 8.1 Criação de produto, 8.2 Consulta da vitrine, 8.3 Reserva para pedido online, 8.4 Movimento administrativo, 8.5 Upload de imagem (+7 more)
 
-### Community 237 - "CatalogInventoryApi"
-Cohesion: 0.08
-Nodes (27): CatalogInventoryApi, ProductCreatedEvent, 8. Checkout, Consulta pelo storefront, Delivery fee, Request confiável, Sequência transacional, Tentativa de pagamento assíncrona (+19 more)
-
-### Community 238 - "S3StorefrontMediaStorage"
-Cohesion: 0.30
-Nodes (4): StorefrontMediaStorageException, Override, S3StorefrontMediaStorage, ValidatedImage
+### Community 238 - "Customer Module — Implementation Tasks"
+Cohesion: 0.17
+Nodes (11): 10. Customer-Integration, 11. Customer-Definition of Done, 2. Customer-Application, 3. Customer-Infrastructure, 4. Customer-API, 5. Customer-Database, 6. Customer-Events, 7. Customer-Security (+3 more)
 
 ### Community 239 - "14. Decision-Making Process"
 Cohesion: 0.25
@@ -1492,24 +1507,20 @@ Cohesion: 0.22
 Nodes (9): 1. O Design System respeita o Brand Guide?, 27. Revisão final de alinhamento, 2. O azul `#13243A` permanece como principal assinatura visual?, 3. A interface transmite boutique de moda fitness?, 4. A fotografia continua sendo protagonista?, 5. O design evita aparência de SaaS/dashboard?, 6. Mobile-first está documentado?, 7. Estados e acessibilidade foram considerados? (+1 more)
 
 ### Community 244 - "TASK-QUALITY-GATE-005 — Investigar e resolver failure do cookie CSRF"
-Cohesion: 0.11
-Nodes (18): Acceptance criteria, Definition of Done, Dependencies / blockers / PENDs, Epic / Source, Objective, Out of scope, Risks, Scope (+10 more)
+Cohesion: 0.15
+Nodes (13): Acceptance criteria, Affected components, Definition of Done, Dependencies / blockers / PENDs, Epic / Source, Objective, Out of scope, Risks (+5 more)
 
 ### Community 245 - "Spacefit MVP — Visão da solução para apresentação ao cliente"
 Cohesion: 0.22
 Nodes (8): Acordo de entrega, Antes da produção, Devoluções e trocas, Limites importantes, O que o sistema oferecerá, Recuperação de conta, Refunds, Spacefit MVP — Visão da solução para apresentação ao cliente
 
-### Community 247 - "MercadoPagoPixOrderClient"
-Cohesion: 0.15
-Nodes (7): AttemptRequest, InvalidAttemptRequestException, MercadoPagoPixOrderClient, PixOrderCreation, AttemptRequestTest, MercadoPagoPixOrderClientTest, tools.jackson.databind.JsonNode
-
-### Community 248 - "CatalogEndpointSecurityTest"
-Cohesion: 0.12
-Nodes (13): CatalogEndpointSecurityTest.TestConfiguration, CatalogEndpointSecurityTest, Quality Gates, 23. Phase 17 — Sprint Review & Reconciliation (2026-09-24), Carry-over e condição para seguir, Resultado frente ao plano, Segurança, desvios e trabalho descoberto, Testes, gates e evidências (+5 more)
+### Community 248 - "23. Phase 17 — Sprint Review & Reconciliation (2026-09-24)"
+Cohesion: 0.40
+Nodes (5): 23. Phase 17 — Sprint Review & Reconciliation (2026-09-24), Carry-over e condição para seguir, Resultado frente ao plano, Segurança, desvios e trabalho descoberto, Testes, gates e evidências
 
 ### Community 249 - "org.springframework.data.jpa.repository.Query"
 Cohesion: 0.08
-Nodes (19): SpringDataCartRepository, SpringDataStockRepository, SpringDataStockReservationRepository, SpringDataAddressRepository, SpringDataCustomerRepository, SpringDataAuditLogRepository, SpringDataPaymentRepository, SpringDataHeroRepository (+11 more)
+Nodes (15): SpringDataCartRepository, SpringDataCategoryRepository, SpringDataStockRepository, SpringDataAddressRepository, SpringDataCustomerRepository, SpringDataAuditLogRepository, SpringDataMusaFitRepository, lockmodetype (+7 more)
 
 ### Community 250 - "58. Sprint Result Classification"
 Cohesion: 0.29
@@ -1521,7 +1532,7 @@ Nodes (10): 11. Identity-Definition of Done, 1. Identity-Domain, 3. Identity-Inf
 
 ### Community 252 - "uuid"
 Cohesion: 0.02
-Nodes (55): arraylist, bigdecimal, cart, CartItemResponse, CartItemView, CartView, CartAlreadyConvertedException, CartSelectionMismatchException (+47 more)
+Nodes (63): arraylist, bigdecimal, CartItemResponse, CartConcurrentUpdateException, CartItemView, CartAlreadyConvertedException, CartSelectionMismatchException, QuoteView (+55 more)
 
 ### Community 253 - "3. Personalidade"
 Cohesion: 0.25
@@ -1564,8 +1575,8 @@ Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
 ### Community 266 - "CatalogModuleApi"
-Cohesion: 0.20
-Nodes (6): CatalogModuleApi, Override, CatalogProductSnapshot, CatalogReservationResult, CatalogStockSnapshot, CatalogVariantSnapshot
+Cohesion: 0.15
+Nodes (6): CatalogModuleApi, Override, CatalogItemNotFoundException, CatalogProductSnapshot, CatalogStockSnapshot, CatalogVariantSnapshot
 
 ### Community 267 - "TASK-IDENTITY-HARDENING-003 — Endurecer registration e login contra enumeração e abuso"
 Cohesion: 0.08
@@ -1588,16 +1599,12 @@ Cohesion: 0.29
 Nodes (7): 1.1 Posicionamento, 1.2 Ideia central, 1.3 Promessa, 1.4 Sentimento desejado, 1.5 Personalidade em uma frase, 1.6 Referência cultural da marca, 1. Essência da marca
 
 ### Community 273 - "CatalogModuleIntegrationTest"
-Cohesion: 0.15
-Nodes (8): CatalogModuleIntegrationTest, Seed, org.springframework.security.test.context.support.WithMockUser, Backend regression suite, Commands and Results, Directed baseline before the change, Directed validation after the change, Environment dependency
+Cohesion: 0.24
+Nodes (3): CatalogModuleIntegrationTest, Seed, org.springframework.security.test.context.support.WithMockUser
 
 ### Community 274 - "Backup e restauração segura"
-Cohesion: 0.29
-Nodes (7): Backup e restauração segura, Checklist antes do restore, Checklist de validação após restore, Estado, Evidência obrigatória do exercício, Não definido nesta fase, Requisitos mínimos do backup
-
-### Community 275 - "CatalogColorCount"
-Cohesion: 0.33
-Nodes (3): PublicCatalogFacetsResponse, PublicColorFacetResponse, CatalogColorCount
+Cohesion: 0.09
+Nodes (18): Backup e restauração segura, Checklist antes do restore, Checklist de validação após restore, Estado, Evidência obrigatória do exercício, Não definido nesta fase, Requisitos mínimos do backup, Condições de escalação obrigatória (+10 more)
 
 ### Community 276 - "ui/tsconfig.json"
 Cohesion: 0.33
@@ -1622,10 +1629,6 @@ Nodes (7): 7.1 Princípio, 7.2 Announcement bar, 7.3 Desktop, 7.4 Sticky e scrol
 ### Community 281 - "Google Stitch MCP — configuração para o SPACE FIT"
 Cohesion: 0.29
 Nodes (6): Ativar no Codex Desktop no Windows, Diagnóstico, Estado atual, Google Stitch MCP — configuração para o SPACE FIT, Primeiro uso no projeto, Remover a chave
-
-### Community 282 - "PaymentDomainException"
-Cohesion: 0.32
-Nodes (3): PaymentNotFoundException, PaymentReferenceConflictException, PaymentDomainException
 
 ### Community 284 - "11. Reporting"
 Cohesion: 0.29
@@ -1655,29 +1658,25 @@ Nodes (11): Acceptance criteria and Definition of Done, Baseline and readiness, 
 Cohesion: 0.11
 Nodes (16): NewArrivalsIntegrationTest, Acceptance and Completion Gate, Baseline and Reproduction, Change, Cold Handoff, Complete backend suite, Decisions, Risks and Open Gates, Directed validation after the change (+8 more)
 
-### Community 291 - "DomainValidationException"
-Cohesion: 0.11
-Nodes (3): DomainValidationException, Prices, ProductImage
-
-### Community 292 - "EventEnvelope"
+### Community 292 - "MessageHandler"
 Cohesion: 0.09
-Nodes (16): EventEnvelope, InboundMessageProcessor, MessageHandlerInvoker, ProcessedMessageEntity, Override, ProcessedMessageId, ProcessedMessageRepository, Override (+8 more)
+Nodes (13): AwsSqsMessagePoller, InboundMessageProcessor, Override, LocalMessageTransport, MessageHandler, ExpiredAttemptInstructionCleanup, MessageHandlerInvokerTest, deletemessagerequest (+5 more)
 
-### Community 293 - "Runbook operacional mínimo"
+### Community 293 - "7. Cart"
 Cohesion: 0.29
-Nodes (7): Condições de escalação obrigatória, Estado e limites, Fluxo de resposta, Princípios de segurança, Registro mínimo do incidente, Runbook operacional mínimo, Triagem
+Nodes (7): 7. Cart, API pública interna, Dependências síncronas, Eventos consumidos, Eventos publicados, Ownership, Responsabilidade
 
-### Community 296 - ".id"
-Cohesion: 0.16
-Nodes (3): AuditAndRoleApplicationServiceTest, Context, UserManagementServiceTest
+### Community 294 - ".hydratedCurrentCustomerForUpdate"
+Cohesion: 0.19
+Nodes (3): CustomerTest, CustomerValueObjectsTest, CustomerPersistenceMapperTest
 
-### Community 298 - "tools.jackson.databind.ObjectMapper"
-Cohesion: 0.06
-Nodes (52): assertions, atomicinteger, atomicreference, base64, PaymentProviderIdempotencyConflictException, PaymentProviderTemporaryException, PaymentProvider, ProviderOrderSnapshot (+44 more)
+### Community 296 - "PageRequest"
+Cohesion: 0.15
+Nodes (7): PageResponse, AuditSearchCriteria, PageRequest, PageResult, UserSearchCriteria, Override, AuditAndRoleApplicationServiceTest
 
 ### Community 299 - "CartCatalogIntegrationTest"
-Cohesion: 0.22
-Nodes (8): CartCatalogIntegrationTest, Seed, CartPersistenceMapperTest, 15.1 Mapa de testes existente, 15.2 Como alterar uma regra, 15.3 Checklist para uma nova operação, 15.4 Armadilhas comuns, 15. Testes e manutenção
+Cohesion: 0.15
+Nodes (9): CartCatalogIntegrationTest, Seed, CartQuantityTest, CartPersistenceMapperTest, 15.1 Mapa de testes existente, 15.2 Como alterar uma regra, 15.3 Checklist para uma nova operação, 15.4 Armadilhas comuns (+1 more)
 
 ### Community 300 - "TASK-IDENTITY-HARDENING-004 — Revogar ou revalidar sessões após redução de privilégios"
 Cohesion: 0.08
@@ -1843,6 +1842,18 @@ Nodes (4): Answer, Outcome, Q: Quais provedores, modalidades e orcamentos atende
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: Qual e o custo e quais sao os trade-offs da Hostinger para a arquitetura economica da Space Fit?, Source Nodes
 
+### Community 341 - "8. Order"
+Cohesion: 0.29
+Nodes (7): 8. Order, API pública interna, Dependências síncronas, Eventos consumidos, Eventos publicados, Ownership, Responsabilidade
+
+### Community 342 - "9. Payment"
+Cohesion: 0.29
+Nodes (7): 9. Payment, API pública interna, Dependências síncronas, Eventos consumidos, Eventos publicados, Ownership, Responsabilidade
+
+### Community 343 - "9. StockReservation"
+Cohesion: 0.29
+Nodes (7): 9. StockReservation, Consume, Header, Item, Operações, Release, Reserve
+
 ### Community 344 - "auth/src/index.ts"
 Cohesion: 0.38
 Nodes (6): hasAnyRole(), hasEveryPermission(), hasPermission(), hasRole(), code_front_packages_contracts_src_index_authsessionresponse, code_front_packages_contracts_src_index_rolecode
@@ -1852,8 +1863,8 @@ Cohesion: 0.33
 Nodes (6): Adendo — decisão do owner e revisão da Phase 17 (2026-09-24), Entrega e limites, Estado operacional, Identificação e readiness, TASK-SECURITY-VALIDATION-001 — evidência de execução, Validação documental
 
 ### Community 346 - "Payment — operação e rollout Fake/Mercado Pago"
-Cohesion: 0.29
-Nodes (7): Decisão de produto e estado da implementação, Ensaio FAKE — gate atual, Gate de seleção local e validação externa, Monitoramento e resposta, Payment — operação e rollout Fake/Mercado Pago, Preparação de cada ambiente, Reversão segura
+Cohesion: 0.25
+Nodes (8): Decisão de produto e estado da implementação, Ensaio FAKE — gate atual, Estado atual do runtime, Gate de seleção local e validação externa, Monitoramento e resposta, Payment — operação e rollout Fake/Mercado Pago, Preparação de cada ambiente, Reversão segura
 
 ### Community 347 - "12. Filtros"
 Cohesion: 0.50
@@ -1863,21 +1874,13 @@ Nodes (4): 12.1 Desktop, 12.2 Mobile, 12.3 Dados e URL, 12. Filtros
 Cohesion: 0.50
 Nodes (4): 18.1 Visual, 18.2 Conteúdo, 18.3 Responsividade, 18. Footer
 
-### Community 349 - "TASK-QUALITY-GATE-005 — evidência de execução da Phase 16 (2026-09-27)"
-Cohesion: 0.25
-Nodes (8): Aceite, rastreabilidade e limites, Causa raiz e classificação, Correção e prova de segurança, Execução após a correção, Graphify, GitHub e revisão, Proveniência e escopo, Reprodução antes da alteração, TASK-QUALITY-GATE-005 — evidência de execução da Phase 16 (2026-09-27)
-
-### Community 350 - "Space Fit — AWS Messaging"
-Cohesion: 0.40
-Nodes (4): Checkout Transparente, Deploy de desenvolvimento, Recuperação de Payment, Space Fit — AWS Messaging
-
-### Community 351 - ".api"
-Cohesion: 0.18
-Nodes (5): SalesItemView, CatalogModuleApiTest, SuppressWarnings, 4. Arquitetura em camadas, 3. Arquitetura em camadas (hexagonal)
+### Community 349 - "ArchitectureVerificationTest"
+Cohesion: 0.33
+Nodes (4): applicationmodules, ArchitectureVerificationTest, Architecture Validation, Executive Summary
 
 ### Community 352 - "org.springframework.http.ResponseEntity"
-Cohesion: 0.06
-Nodes (25): CartController, CartResponse, CustomerCorrelationId, AddressRequestMapper, AddressResponse, CustomerAddressController, CustomerProfileController, CustomerProfileResponse (+17 more)
+Cohesion: 0.11
+Nodes (12): CartController, CartResponse, FavoriteController, FavoriteStatusResponse, AdminHeroController, AdminMusaFitController, HeroAdminResponse, ExpectedVersionRequest (+4 more)
 
 ### Community 353 - "api-client/tsconfig.json"
 Cohesion: 0.50
@@ -1919,10 +1922,6 @@ Nodes (3): extends, include, ../../tsconfig.base.json
 Cohesion: 0.50
 Nodes (4): 3.1 Breakpoints mobile-first, 3.2 Containers, 3.3 Comportamento responsivo, 3. Grid e responsividade
 
-### Community 364 - "Status"
-Cohesion: 0.29
-Nodes (7): Status, APPROVED, CANCELLED, EXPIRED, PENDING, REJECTED, UNSUPPORTED
-
 ### Community 366 - "TASK-PAYMENT-CHECKOUT-003 — Comprovar jornada ponta a ponta do checkout SPACE-FIT"
 Cohesion: 0.15
 Nodes (13): Acceptance criteria, Affected components, Definition of Done, Dependencies / blockers / PENDs, Epic / Source, Objective, Out of scope, Risks (+5 more)
@@ -1939,6 +1938,10 @@ Nodes (5): CartSelectionItemNotFoundException, DuplicateCartSelectionItemExcepti
 Cohesion: 0.67
 Nodes (3): Backblaze B2, Backup criptografado de PostgreSQL e WAL, PostgreSQL autogerenciado na VPS
 
+### Community 377 - "CustomerCorrelationId"
+Cohesion: 0.10
+Nodes (10): CustomerCorrelationId, AddressRequestMapper, AddressResponse, CreateAddressRequest, CustomerAddressController, CustomerProfileController, CustomerProfileResponse, UpdateAddressRequest (+2 more)
+
 ### Community 378 - "graphify reference: query, path, explain"
 Cohesion: 0.33
 Nodes (5): For /graphify explain, For /graphify path, graphify reference: query, path, explain, Step 0 — Constrained query expansion (REQUIRED before traversal), Step 1 — Traversal
@@ -1951,25 +1954,33 @@ Nodes (4): Status, ALREADY_EXISTS, CREATED, DISABLED
 Cohesion: 0.29
 Nodes (7): Baseline e fontes, Dependências e gates preservados, Divergências e reconciliação documental, Limites e integridade, Phase 17 — Sprint 2 Review & Reconciliation (2026-09-27), Review individual e classificação, Validação adicional específica da Phase 17
 
-### Community 382 - "12. DTOs"
-Cohesion: 0.40
-Nodes (5): 12. DTOs, `FavoriteItemResponse`, `FavoriteListResponse`, `FavoriteResponse`, `FavoriteStatusResponse`
+### Community 382 - "5. Identity"
+Cohesion: 0.33
+Nodes (6): 5. Identity, Dependências síncronas, Eventos consumidos, Eventos publicados, Ownership, Responsabilidade
 
-### Community 383 - "19. Testes"
-Cohesion: 0.50
-Nodes (4): 19. Testes, API/security, Domain/application, Integration
+### Community 383 - "6. Customer"
+Cohesion: 0.33
+Nodes (6): 6. Customer, Dependências síncronas, Eventos consumidos, Eventos publicados, Ownership, Responsabilidade
 
-### Community 384 - "org.springframework.stereotype.Component"
-Cohesion: 0.06
-Nodes (33): accessdeniedexception, CatalogTechnicalContext, Override, CorrelationIdResolver, BootstrapFirstOwner, OwnerBootstrapCommand, FunctionalInterface, UuidGenerator (+25 more)
+### Community 384 - "CorrelationContext"
+Cohesion: 0.03
+Nodes (55): accessdeniedexception, CatalogEventIdGenerator, FunctionalInterface, CatalogTechnicalContext, Override, AddAddressCommand, AddressInput, UpdateAddressCommand (+47 more)
 
 ### Community 385 - "8. Hero"
 Cohesion: 0.40
 Nodes (5): 8.1 Conteúdo de referência, 8.2 Desktop, 8.3 Mobile, 8.4 Contraste e conteúdo, 8. Hero
 
+### Community 386 - "Phase 15 — reentrada e publicação da Sprint 03 (2026-09-27)"
+Cohesion: 0.33
+Nodes (6): Baseline confirmada, Escolha e limite, Inventário reconciliado, Phase 15 — reentrada e publicação da Sprint 03 (2026-09-27), Publicação operacional, Validação e limites
+
 ### Community 388 - "6. Modelo de domínio"
 Cohesion: 0.22
 Nodes (8): 6.1 Configuração da home, 6.2 Hero, 6.3 Musa Fit, 6.4 Ciclo de publicação, 6.5 Janela de publicação, 6.6 CTA seguro, 6.7 Imagem e acessibilidade, 6. Modelo de domínio
+
+### Community 413 - "AdminProductController"
+Cohesion: 0.06
+Nodes (14): AdminCatalogSummaryResponse, AdminProductController, AdminProductResponse, AdminVariantResponse, CreateProductRequest, CreateVariantRequest, DuplicateProductRequest, ProductFeaturedRequest (+6 more)
 
 ### Community 414 - "CustomerDomainException"
 Cohesion: 0.28
@@ -1979,21 +1990,21 @@ Nodes (3): AddressOwnershipException, InactiveCustomerException, CustomerDomainE
 Cohesion: 0.67
 Nodes (3): Arquivos existentes preservados, Conflitos entre o estado atual e a baseline da Phase 6, Objetivo
 
-### Community 416 - "CustomerRegistrationStatus"
-Cohesion: 0.14
-Nodes (9): CustomerRegistrationResponse, CustomerRegistrationView, CustomerRegistrationStatus, ACTIVE, FAILED, NOT_APPLICABLE, PENDING, CustomerRegistrationOutcomeHandler (+1 more)
+### Community 416 - "AuthController"
+Cohesion: 0.18
+Nodes (5): AuthController, AuthSessionResponse, CsrfResponse, CustomerRegistrationResponse, org.springframework.security.web.csrf.CsrfToken
 
 ### Community 417 - "Escopo do MVP do Spacefit"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (7): Alerta sobre a implementação atual, Condições para liberação, Escopo do MVP do Spacefit, Expressamente fora do MVP, Incluído no MVP, Jornada canônica do cliente, Objetivo do produto
 
-### Community 418 - "Registro de dívida técnica"
-Cohesion: 0.67
-Nodes (3): Critério, Itens deliberadamente não classificados como dívida, Registro de dívida técnica
+### Community 418 - "11. API REST — referência rápida"
+Cohesion: 0.27
+Nodes (6): 11. API REST — referência rápida, 4.1 Domínio, 4.2 Aplicação, portas e infraestrutura, 4. Diagrama de classes, Administrativa (somente leitura), Self-service (cliente autenticado)
 
-### Community 419 - ".Fixture"
-Cohesion: 0.10
-Nodes (11): SetFeaturedCategoriesCommand, StorefrontCachingControllerTest, StorefrontHomeApplicationServiceTest, StorefrontSecurityPolicyTest, InMemoryStorefrontHomeCacheTest, StorefrontHomeCacheInvalidationListenerTest, SpringAfterCommitExecutorTest, 18.1 Domínio (+3 more)
+### Community 419 - "StorefrontContentProperties"
+Cohesion: 0.07
+Nodes (12): StorefrontHomeCacheEntryMatcher, Override, StorefrontMediaUploadCommand, Override, StoredMedia, StoredMediaContent, StorefrontContentProperties, StorefrontCachingControllerTest (+4 more)
 
 ### Community 420 - "17. Configuração e observabilidade"
 Cohesion: 0.67
@@ -2035,9 +2046,17 @@ Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / 
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
+### Community 431 - "3. Estilo arquitetural"
+Cohesion: 0.40
+Nodes (5): 3.1 Decisão, 3.2 Justificativa, 3.3 Diagrama de contexto, 3.4 Diagrama de módulos, 3. Estilo arquitetural
+
 ### Community 432 - "phase-14-github-publication.ps1"
 Cohesion: 0.30
 Nodes (19): Assert-ReusableIssue(), Compact-Text(), Ensure-Labels(), Get-AllIssues(), Get-CanonicalId(), Get-CanonicalInventory(), Get-CanonicalTitle(), Get-ExistingById() (+11 more)
+
+### Community 433 - "5. Estrutura interna padrão"
+Cohesion: 0.40
+Nodes (5): 5. Estrutura interna padrão, `api`, `application`, `domain`, `infrastructure`
 
 ### Community 434 - "TASK-INFRASTRUCTURE-READINESS-004 — Configurar secrets, providers, webhooks e dados sintéticos"
 Cohesion: 0.08
@@ -2055,6 +2074,10 @@ Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / 
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
+### Community 438 - "3. Baseline"
+Cohesion: 0.40
+Nodes (5): 3. Baseline, Evidência de qualidade, Git e repositório, Graphify, Inventário canônico e projeção remota
+
 ### Community 439 - "TASK-MESSAGING-RELIABILITY-003 — Padronizar claim, lease, inbox e recovery duráveis"
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
@@ -2067,25 +2090,21 @@ Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / 
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
-### Community 443 - "PaymentAttemptStatus"
-Cohesion: 0.11
-Nodes (17): AttemptResponse, PaymentAdminResponse, Attempt, PaymentAdminDetail, Claim, PaymentAttemptRecoveryQueue, PaymentAttemptStatus, APPROVED (+9 more)
-
 ### Community 444 - "TASK-NOTIFICATION-001 — Estabelecer boundary e contratos canônicos de Notification"
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
-### Community 445 - "clock"
+### Community 445 - "org.springframework.stereotype.Component"
 Cohesion: 0.03
-Nodes (86): anonymousauthenticationtoken, clock, AuditLogResponse, RoleResponse, AuditApplicationService, AuthenticationService, IdentityAuditApiAdapter, Override (+78 more)
+Nodes (50): anonymousauthenticationtoken, applicationeventpublisher, SpringCustomerEventPublisher, CorrelationIdResolver, AuditApplicationService, BootstrapFirstOwner, IdentityAuditApiAdapter, Override (+42 more)
 
-### Community 446 - "Identity Abuse Protection"
-Cohesion: 0.33
-Nodes (6): Account enumeration and login abuse, Control-state matrix, Endpoint exposure, Identity Abuse Protection, Registration abuse answers, Security Validation
+### Community 447 - "8. Explicitly Deferred Tasks"
+Cohesion: 0.50
+Nodes (4): 8. Explicitly Deferred Tasks, `BLOCKED`, `READY` adiadas apesar da prioridade, `READY WITH OPEN DEPENDENCIES` não selecionadas
 
-### Community 448 - "4. Modelo de domínio"
-Cohesion: 0.29
-Nodes (7): 4.1 User, 4.2 Role, 4.3 Permission, 4.4 AuditLog, 4.5 Sessão, 4.6 Value Objects e enums, 4. Modelo de domínio
+### Community 448 - "NormalizedEmail"
+Cohesion: 0.06
+Nodes (31): AuthenticationService, AuthSessionView, AuthenticationPort, SessionPort, Override, NormalizedEmail, AuthenticationManagerAdapter, Override (+23 more)
 
 ### Community 449 - "TASK-NOTIFICATION-002 — Processar notificações pós-venda de forma idempotente"
 Cohesion: 0.08
@@ -2275,13 +2294,25 @@ Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / 
 Cohesion: 0.08
 Nodes (25): Acceptance Criteria, API Impact, Blocking Conditions, Concurrency / Idempotency Considerations, Current State, Data / Migration Impact, Definition of Done, Dependencies (+17 more)
 
-### Community 497 - "CategoryTreeView"
-Cohesion: 0.40
+### Community 496 - "Phase 14 — Proposed GitHub Issue Manifest"
+Cohesion: 0.50
+Nodes (4): Classification and Authority, Phase 14 — Proposed GitHub Issue Manifest, Published Task Issues, Validation
+
+### Community 497 - ".treeNode"
+Cohesion: 0.25
 Nodes (3): AdminCategoryTreeResponse, PublicCategoryTreeResponse, CategoryTreeView
 
+### Community 499 - "7. Passeio pelos pacotes"
+Cohesion: 0.50
+Nodes (4): 7.1 `domain`, 7.2 `application`, 7.3 `api`, 7. Passeio pelos pacotes
+
 ### Community 500 - "IdentitySecurityErrorWriter"
-Cohesion: 0.12
-Nodes (13): Override, IdentityAccessDeniedHandler, Override, IdentityAuthenticationEntryPoint, Override, IdentitySecurityErrorWriter, TestConfiguration, jakarta.servlet.FilterChain (+5 more)
+Cohesion: 0.18
+Nodes (10): IdentityAccessDeniedHandler, Override, IdentityAuthenticationEntryPoint, Override, IdentitySecurityErrorWriter, jakarta.servlet.http.HttpServletResponse, org.springframework.security.core.AuthenticationException, org.springframework.security.web.access.AccessDeniedHandler (+2 more)
+
+### Community 501 - "2. Status"
+Cohesion: 0.67
+Nodes (3): 2. Status, Baseline de planejamento — 2026-09-22, Fotografia ao fim da execução — verificada em 2026-09-24
 
 ### Community 502 - "13. API REST"
 Cohesion: 0.33
@@ -2303,6 +2334,18 @@ Nodes (6): 15. REST API, Admin Hero, Admin Home, Admin Media, Admin Musa Fit, P�
 Cohesion: 0.12
 Nodes (17): Candidate analysis e adiamentos, Controle de escopo e handoff, Definition of Done da Sprint, Dependencies e blockers, Dependências, segurança e carry-over, Fontes, Goal, Pending Decisions e riscos (+9 more)
 
+### Community 508 - "Business rules"
+Cohesion: 0.67
+Nodes (3): Business rules, Business Rules / Use Cases Validation, Use cases
+
+### Community 510 - "Requirements Validation Matrix"
+Cohesion: 0.67
+Nodes (3): Functional requirements, Non-functional requirements, Requirements Validation Matrix
+
+### Community 511 - "14. API pública interna"
+Cohesion: 0.67
+Nodes (3): 14. API pública interna, API fornecida: `StorefrontContentQueryApi`, Dependência consumida: `CatalogStorefrontApi`
+
 ### Community 513 - "Global Task Index — Phase 13"
 Cohesion: 0.40
 Nodes (5): Global Task Index — Phase 13, Purpose, Status Summary, Task Inventory, Usage Rules
@@ -2320,16 +2363,16 @@ Cohesion: 0.40
 Nodes (5): 13. Casos de uso, Hero, Home, Media, Musa Fit
 
 ### Community 521 - "IdentityPrincipal"
-Cohesion: 0.13
-Nodes (5): IdentityPrincipal, Override, Override, SpringSessionAdapter, SpringSessionAdapterTest
+Cohesion: 0.10
+Nodes (11): IdentityPrincipal, Override, Override, Override, SpringSessionAdapter, SuppressWarnings, SpringSessionAdapterTest, org.springframework.security.core.GrantedAuthority (+3 more)
 
 ### Community 531 - "23. Testes"
 Cohesion: 0.50
 Nodes (4): 23. Testes, API/security, Domain/application, Integration
 
 ### Community 532 - "StorefrontContentInfrastructureConfiguration.java"
-Cohesion: 0.05
-Nodes (30): CategoriesChangedEvent, CategoryDeletedEvent, ProductDeletedEvent, SpringCustomerEventPublisher, StorefrontHomeContentChanged, AfterCommitExecutor, FeaturedCategorySlotRepository, StorefrontContentEventPublisher (+22 more)
+Cohesion: 0.06
+Nodes (39): CatalogStorefrontApi, CategoriesChangedEvent, CategoryDeletedEvent, ProductDeletedEvent, StorefrontHomeContentChanged, AfterCommitExecutor, FeaturedCategorySlotRepository, HeroBannerRepository (+31 more)
 
 ### Community 537 - "5. Diagrama de classes"
 Cohesion: 0.67
@@ -2340,9 +2383,9 @@ Cohesion: 0.67
 Nodes (3): 2. Escopo e não escopo, Incluído, Não incluído
 
 ## Knowledge Gaps
-- **4635 isolated node(s):** `init-s3.sh script`, `com.spacefit:spacefit`, `ACTIVE`, `CONVERTED`, `LAST_7_DAYS` (+4630 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5381 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **60 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4652 isolated node(s):** `init-s3.sh script`, `com.spacefit:spacefit`, `ACTIVE`, `CONVERTED`, `LAST_7_DAYS` (+4647 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5398 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **64 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Work-memory lessons
 
@@ -2361,17 +2404,17 @@ Nodes (3): 2. Escopo e não escopo, Incluído, Não incluído
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AddressSnapshot` connect `OrderCheckoutApplicationService.java` to `Customer Module — Technical Documentation`, `CustomerAdminService`, `org.springframework.jdbc.core.JdbcTemplate`, `BrazilianState`, `org.junit.jupiter.api.Test`, `StorefrontContentApiTest.java`, `PaymentApi`, `Order Module — Technical Documentation`, `uuid`, `Customer`, `CustomerSelfService`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
-- **Why does `4.6 Enums e value objects` connect `Order Module — Technical Documentation` to `ref_react`, `OrderCheckoutApplicationService.java`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+- **Why does `4.6 Enums e value objects` connect `Order Module — Technical Documentation` to `ref_react`, `uuid`?**
+  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+- **Why does `AddressSnapshot` connect `uuid` to `CorrelationContext`, `org.springframework.transaction.annotation.Transactional`, `.id`, `PaymentReferenceType`, `EventEnvelope`, `CatalogItemRequest`, `instant`, `Order Module — Technical Documentation`, `Address`, `Customer`?**
+  _High betweenness centrality (0.091) - this node is a cross-community bridge._
 - **Why does `OrderStatus` connect `ref_react` to `Order Module — Technical Documentation`, `dashboard-model.ts`?**
-  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **What connects `init-s3.sh script`, `com.spacefit:spacefit`, `ACTIVE` to the rest of the system?**
-  _4635 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _4652 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `UUID` be split into smaller, more focused modules?**
-  _Cohesion score 0.021116668129039805 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.021630201363169524 - nodes in this community are weakly interconnected._
 - **Should `ref_react` be split into smaller, more focused modules?**
-  _Cohesion score 0.030135026379325764 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03046716316858497 - nodes in this community are weakly interconnected._
 - **Should `PaymentRepositoryIntegrationTest` be split into smaller, more focused modules?**
-  _Cohesion score 0.10649350649350649 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11586452762923351 - nodes in this community are weakly interconnected._

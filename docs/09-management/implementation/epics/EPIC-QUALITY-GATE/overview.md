@@ -30,7 +30,7 @@ A execução da Phase 10 terminou com 553 testes: 514 passed, 1 failed e 38 erro
 
 ## Current State
 
-`PARTIALLY IMPLEMENTED`: Maven, JUnit/Spring, Testcontainers e uma base extensa de testes existem. Trinta e três errors decorrem de slices JPA sem a migration de Payment, cinco de contextos modulares sem `event_publication` e um teste de segurança Catalog falha sem causa normativa determinada. O frontend está green no escopo executado.
+`PARTIALLY IMPLEMENTED`: Maven, JUnit/Spring, Testcontainers e uma base extensa de testes existem. Os 33 errors de slices JPA e cinco errors de contextos modulares são históricos e foram tratados em QG-001/002. O contrato Catalog foi formalizado em QG-003 e a regressão de cookie CSRF foi corrigida na fixture de teste em QG-005. A Phase 17 da Sprint 2 executou 32 testes focais/adjacentes verdes no mesmo HEAD; a suíte backend integral do HEAD atual ainda não foi executada e pertence a QG-004. O frontend green permanece evidência histórica no escopo então executado.
 
 ## Target State
 
@@ -82,7 +82,7 @@ Nenhum PEND canônico bloqueia a decomposição. A causa normativa do `403 × 40
 ## Risks
 
 - RISK-SEC-007 — cobertura de autorização administrativa;
-- riscos de falso sinal de qualidade quando contextos não sobem ou testes verdes não cobrem invariantes futuras.
+- riscos de falso sinal de qualidade quando testes focais verdes são confundidos com o gate backend integral ou não cobrem invariantes futuras.
 
 ## Technical Debt
 
@@ -111,7 +111,7 @@ Todos os Epics dependem desta capacidade como `SOFT IMPLEMENTATION DEPENDENCY` e
 
 Execução reproduzível das suites afetadas e da suíte obrigatória; zero failure/error não explicado; evidência preservada com escopo e ambiente; confirmação de que a solução não ocultou testes nem alterou contratos sem decisão.
 
-Na reentrada focal de 2026-09-25, a correção Catalog posterior à Phase 18 foi persistida e teve 9 testes dirigidos verdes; QG-003 ainda requer aceite formal. A execução mais ampla identificou failure distinto de cookie CSRF, agora QG-005. QG-004 continua bloqueada e a suíte integral não foi reexecutada nesta reentrada.
+Na reentrada focal de 2026-09-25, a correção Catalog posterior à Phase 18 foi persistida e teve 9 testes dirigidos verdes; QG-003 ainda requeria aceite formal naquele snapshot. A execução mais ampla identificou failure distinto de cookie CSRF, posteriormente tratado por QG-005. Após a Sprint 2, QG-003/005 estão DONE, QG-004 está READY e foi committed na Sprint 3 para executar a suíte integral em Phase 16 futura.
 
 ## Tasks
 

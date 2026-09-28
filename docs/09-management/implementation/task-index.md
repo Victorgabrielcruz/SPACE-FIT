@@ -8,15 +8,17 @@ This index provides the Phase 13 execution inventory. Each linked local Task Mar
 
 | Status | Count |
 | --- | ---: |
-| READY | 5 |
+| READY | 3 |
 | READY WITH OPEN DEPENDENCIES | 16 |
-| BLOCKED | 53 |
-| DONE | 5 |
+| BLOCKED | 52 |
+| DONE | 8 |
 | **Total** | **79** |
 
 READY WITH OPEN DEPENDENCIES means work can start only within the boundary stated by the Task; its completion, validation, or release may still depend on an explicit PEND, external validation, another Task, or an environment.
 
 Reentrada focal das Phases 12–13 em 2026-09-25: cinco Tasks novas (`PAYMENT-CHECKOUT-001–003`, `QUALITY-GATE-005`, `PASSWORD-RECOVERY-007`) e um Epic novo. Naquele snapshot, `QUALITY-GATE-003` passou a READY porque a fonte normativa do 403 foi localizada e a correção focal estava persistida; ainda não havia execução/aceite formal da Task nem atribuição de Sprint. Os cinco DONE da Sprint 1 permanecem históricos. A reconciliação focal autorizada da Phase 14 publicou o delta no [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5): 16 Epics, 79 Tasks e 140 dependências HARD nativas sem ciclos. O snapshot da Phase 14 era 5 Done, 5 Ready, 16 Backlog (`READY WITH OPEN DEPENDENCIES`) e 53 Blocked. A Sprint 2 atribuiu QG-003/005 e PAYMENT-CHECKOUT-001; as três foram concluídas na Phase 16, com evidência própria. Os status e especificações locais continuam canônicos.
+
+Na reentrada da Phase 15 após a Sprint 2, o inventário corrente da tabela abaixo e o Project concordam: **79 Tasks, 8 DONE, 3 READY, 16 READY WITH OPEN DEPENDENCIES e 52 BLOCKED**. Somente `TASK-QUALITY-GATE-004` foi committed na [Sprint 3](../sprints/sprint-03.md); compromisso não altera seu status `READY` nem executa seu gate.
 
 ## Task Inventory
 

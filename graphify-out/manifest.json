@@ -7746,9 +7746,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/overview.md": {
-    "mtime": 1790550892.2817898,
-    "seen": 1790551029.1684473,
-    "ast_hash": "874d87aedb6c16348e1892202f5270dd",
+    "mtime": 1790562993.3570244,
+    "seen": 1790563040.569539,
+    "ast_hash": "eef0015d52da7715bc6cdccc66b48f8e",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-REFUND/overview.md": {
@@ -8094,9 +8094,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md": {
-    "mtime": 1790544593.5730174,
-    "seen": 1790544692.044746,
-    "ast_hash": "008ce120b79d4c24749fe3e47e99bea6",
+    "mtime": 1790563006.0575397,
+    "seen": 1790563040.5698729,
+    "ast_hash": "b925c17df7c16842d0d9abaada2fd6c8",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-001-validate-mercado-pago-refund-contract.md": {
@@ -8238,9 +8238,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790557015.4293995,
-    "seen": 1790557065.803639,
-    "ast_hash": "3b0b8f61eebd781b8f91b6af80ce6669",
+    "mtime": 1790562852.87066,
+    "seen": 1790563040.5723152,
+    "ast_hash": "8ac561493aec0258dfaf4d1d26ecdf60",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8412,9 +8412,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790354144.9861007,
-    "seen": 1790365244.9023762,
-    "ast_hash": "dea6ba8256fcfc1a58c3758922e3f227",
+    "mtime": 1790562865.512851,
+    "seen": 1790563040.5727267,
+    "ast_hash": "164af38f59f54b62a7e7557e5722e2a6",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8460,9 +8460,21 @@
     "semantic_hash": ""
   },
   "support/evidence/testing/phase-17-sprint-02-2026-09-27.md": {
-    "mtime": 1790560812.5785592,
-    "seen": 1790560836.5873122,
-    "ast_hash": "e8c9c123c8b06080e74bae035bc0f281",
+    "mtime": 1790561088.5981488,
+    "seen": 1790563040.5792239,
+    "ast_hash": "9eef45a80ed97b594b1c99e31f7bdd58",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-03.md": {
+    "mtime": 1790562915.0303383,
+    "seen": 1790563040.572725,
+    "ast_hash": "3fadc529af5cb2be7ece0ab58975c60b",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-15-sprint-03-planning-report.md": {
+    "mtime": 1790562953.626362,
+    "seen": 1790563040.5780697,
+    "ast_hash": "c47cc7e37fe2f1dc8fd4bd5cef640a13",
     "semantic_hash": ""
   }
 }
