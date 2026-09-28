@@ -16,6 +16,7 @@
 *.nar
 *.ear
 *.zip
+!support/evidence/testing/task-quality-gate-004-surefire-2026-09-28.zip
 *.tar.gz
 *.rar
 

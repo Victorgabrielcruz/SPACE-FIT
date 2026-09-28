@@ -9,6 +9,8 @@
 
 Nenhum teste da aplicação foi executado na Phase 9. O inventário abaixo foi obtido por inspeção do repositório.
 
+Na Sprint 3 / Phase 16, a [evidência de QG-004](../../support/evidence/testing/task-quality-gate-004-2026-09-28.md) registra execução integral posterior: `mvn test`, 595 testes, 0 failures, 0 errors e 0 skipped no SHA `bc2f660`. Isso valida a suíte backend implementada naquele ambiente; não substitui os gates de segurança, staging ou release abaixo.
+
 ## Base implementada
 
 | Área | Evidência existente | Estado |
