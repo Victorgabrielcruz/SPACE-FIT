@@ -7212,9 +7212,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/pending-decisions.md": {
-    "mtime": 1790597677.5253873,
-    "seen": 1790601385.6224477,
-    "ast_hash": "86fccdafc611402e2de80f7ff2f1edeb",
+    "mtime": 1790690946.054829,
+    "seen": 1790690987.992078,
+    "ast_hash": "34c68e29b69c5948cb85ef71bfdc4893",
     "semantic_hash": ""
   },
   "docs/10-client/design-system.md": {
@@ -8553,6 +8553,12 @@
     "mtime": 1790688434.447403,
     "seen": 1790688476.9428878,
     "ast_hash": "dd7ba1051229fb8809bf24d15baa68c2",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/pend-tech-010-decision-preparation-2026-09-29.md": {
+    "mtime": 1790690945.5431926,
+    "seen": 1790690987.9981067,
+    "ast_hash": "f9fc612b5770fc05b087b0f1d6082187",
     "semantic_hash": ""
   }
 }

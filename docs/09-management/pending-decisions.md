@@ -25,6 +25,8 @@ A Phase 6 foi encerrada. Os itens abaixo não reabrem a entrevista de produto: s
 | PEND-SEC-001 | Segurança financeira | OPEN / RELEASE BLOCKER | Concluir SEC-WO-001 com modelo de ameaças, controles, implementação, testes, evidências e risco residual. | Liberação de Refund. |
 | PEND-SEC-002 | Segurança de Identity / suporte | PENDING | Owner deve decidir a fronteira do suporte/admin em password recovery: apenas orientação para o fluxo comum ou ação administrativa restrita, com autoridade, auditoria e ausência de acesso/reuso do segredo. O threat model `ID-THR-18` e a lacuna `IDENT-A12` não autorizam criar bypass. | Bloqueia `TASK-PASSWORD-RECOVERY-007` e a validação integral de `SEC-IDENT-001`; não altera a decisão já tomada sobre recovery por código de e-mail. |
 
+Preparação para decisão de `PEND-TECH-010`: [inventário, matriz proposta e perguntas ao owner](../../support/assessments/audit/pend-tech-010-decision-preparation-2026-09-29.md). A decisão permanece `PENDING`.
+
 ### PEND-SEC-002 — fronteira de suporte/admin no password recovery
 
 - **Categoria / estado / prioridade:** segurança de Identity; `PENDING`; `CRITICAL` para liberar o recovery do MVP, sem criar novo gate para as demais capacidades.
