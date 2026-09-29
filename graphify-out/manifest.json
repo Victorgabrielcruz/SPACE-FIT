@@ -7734,9 +7734,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/overview.md": {
-    "mtime": 1790648657.0796463,
-    "seen": 1790649777.9874513,
-    "ast_hash": "c7bd0fd516b2ed2f411e12b66839b049",
+    "mtime": 1790683795.946856,
+    "seen": 1790683889.8276403,
+    "ast_hash": "7e0b385bc56176a16a4d8ec2604298d1",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/overview.md": {
@@ -8388,9 +8388,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md": {
-    "mtime": 1790608910.4862494,
-    "seen": 1790608962.5008948,
-    "ast_hash": "88326da732506adad5e117d80a7ec511",
+    "mtime": 1790683795.446468,
+    "seen": 1790683889.8290389,
+    "ast_hash": "3f066936966fbedd572688939fe503f2",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md": {
@@ -8412,9 +8412,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790624009.7152097,
-    "seen": 1790624473.2011986,
-    "ast_hash": "5bd63934920addfe3d686040c9813fb8",
+    "mtime": 1790683794.9152873,
+    "seen": 1790683889.8324616,
+    "ast_hash": "cc3febe852f8ec738709ee7be5e627a2",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8490,9 +8490,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-04.md": {
-    "mtime": 1790649736.1470146,
-    "seen": 1790649777.9918342,
-    "ast_hash": "64ec8919192f9efaa3fd3851216abb75",
+    "mtime": 1790683794.4263332,
+    "seen": 1790683889.8324594,
+    "ast_hash": "7b5cca2b07661eae6d88e9c72cec1527",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-04-planning-report.md": {
@@ -8541,6 +8541,12 @@
     "mtime": 1790650636.685104,
     "seen": 1790650728.4061053,
     "ast_hash": "000dbabf0056f9c5d05e28d307a87b4e",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-04-2026-09-29.md": {
+    "mtime": 1790684340.5608175,
+    "seen": 1790684367.8029928,
+    "ast_hash": "ecaebe98735d6f558eff6455af49b6be",
     "semantic_hash": ""
   }
 }

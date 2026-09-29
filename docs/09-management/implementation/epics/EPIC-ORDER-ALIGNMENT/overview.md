@@ -127,6 +127,6 @@ Testes de transição, ownership, concorrência cancel×ship, compatibilidade de
 | [TASK-ORDER-ALIGNMENT-004](tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md) | Registrar aceite versionado da entrega externa | READY WITH OPEN DEPENDENCIES | EXTERNAL/RELEASE: legal validation; SOFT: ORDER-ALIGNMENT-003. | Engineering pode registrar versão; conteúdo/release bloqueados pelos PENDs legais. |
 | [TASK-ORDER-ALIGNMENT-005](tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md) | Alinhar consumidores e validar regressão integrada de Order | BLOCKED | HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001. | Bloqueada até data/transition/fee/acceptance existirem. |
 
-+## Completion Outcome
+## Completion Outcome
 
 Order representa o ciclo aprovado e a entrega externa sem incorporar custo; Cancellation e Return recebem estados/timestamps autoritativos para seus próprios processos.

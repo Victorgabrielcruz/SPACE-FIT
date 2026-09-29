@@ -14,7 +14,7 @@ Preservar prova versionada de que a aplicação SPACE-FIT, e não apenas um clie
 
 ## Scope
 
-Jornadas storefront → `POST /api/v1/checkout` → PaymentAttempt `202` → worker/provider → webhook/lookup → GET da Order, com cartão e Pix de teste; estado `Order PAID` somente após confirmação reconciliada; isolamento de customer, reenvio de `clientRequestId`, falha/retomada e reversão de novas seleções sem abandonar tentativas antigas. Registrar divergências de fulfillment/`delivery_fee` como blockers de `EPIC-ORDER-ALIGNMENT`, sem mudá-las aqui.
+Jornadas storefront → `POST /api/v1/checkout` → PaymentAttempt `202` → worker/provider → webhook/lookup → GET da Order, com cartão e Pix de teste; novos Orders chegam a `IN_PREPARATION` somente após confirmação reconciliada (`PAID` permanece estado histórico); isolamento de customer, reenvio de `clientRequestId`, falha/retomada e reversão de novas seleções sem abandonar tentativas antigas. Registrar eventuais divergências de fulfillment/`delivery_fee` como blockers de `EPIC-ORDER-ALIGNMENT`, sem mudá-las aqui.
 
 ## Out of scope
 
