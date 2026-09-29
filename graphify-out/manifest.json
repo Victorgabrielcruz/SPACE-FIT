@@ -8412,9 +8412,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790683794.9152873,
-    "seen": 1790683889.8324616,
-    "ast_hash": "cc3febe852f8ec738709ee7be5e627a2",
+    "mtime": 1790701330.9821038,
+    "seen": 1790701601.4517107,
+    "ast_hash": "857c25d5d9b88d15ff21923795443d2e",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8565,6 +8565,24 @@
     "mtime": 1790697909.5181868,
     "seen": 1790698329.68557,
     "ast_hash": "6631bfa8e3a1950953ce3f13fb13ebc5",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-05.md": {
+    "mtime": 1790701500.1209438,
+    "seen": 1790701601.4517035,
+    "ast_hash": "64213292eac631a9626737c877ecf492",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-15-sprint-05-planning-report-2026-09-29.md": {
+    "mtime": 1790701500.6255677,
+    "seen": 1790701601.4583297,
+    "ast_hash": "9005b5e1abce19763d9e82c8189a50f5",
+    "semantic_hash": ""
+  },
+  "support/drafts/messaging/completed-registry-publications-cleanup-task-proposal.md": {
+    "mtime": 1790701330.4881864,
+    "seen": 1790701601.459063,
+    "ast_hash": "f9e043a08cdab56f529762aeab59c7d1",
     "semantic_hash": ""
   }
 }
