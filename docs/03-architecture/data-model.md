@@ -176,6 +176,22 @@ Endereço usa colunas explícitas para validação/consulta. Pedido faz snapshot
 
 ### 6.6 Order
 
+**Implementação atual (Sprint 4, Task 001):** `orders.checkout_order` e
+`orders.checkout_order_item` são as tabelas Flyway existentes. A migration
+`V202609281900__order_canonical_lifecycle.sql` adiciona `IN_PREPARATION`,
+`SHIPPED`, `DELIVERED`, timestamps, IDs de ator e correlação por transição.
+O evento Payment aprovado, sob lock da linha, grava `IN_PREPARATION` e
+`payment_resolved_at`; o rejeitado grava `CANCELLED`. `PAID` e `CANCELLED`
+anteriores são identificados por `legacy_lifecycle=true` e não recebem
+timestamps/atores fabricados. Orders pendentes anteriores seguem o fluxo novo
+quando seu Payment for resolvido. O histórico `PAID` fica legível, sem ser
+reclassificado automaticamente como enviado ou entregue. O rollback de
+aplicação exige binário compatível com os estados novos ou roll-forward;
+reverter a migration destrutivamente não é seguro após novas transições.
+Transições autorizadas de envio/entrega e projeções finais pertencem às
+Tasks 002/005. A tabela de desenho abaixo permanece NEEDS REVIEW onde seus
+nomes/colunas divergem das migrations executáveis.
+
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
 | `orders.customer_order` | id, order_number, customer_id, payment_id, status, payment_status, fulfillment_type, subtotal, discount, delivery_fee, total, cost_total_snapshot, created_at, updated_at, completed_at, version | unique number/payment; checks money/status; idx customer/date,status/date |

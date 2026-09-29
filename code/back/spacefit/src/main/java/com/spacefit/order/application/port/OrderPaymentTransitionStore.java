@@ -8,8 +8,8 @@ import java.util.UUID;
 /** Serialized state changes for Payment events; shares the Catalog transaction. */
 public interface OrderPaymentTransitionStore {
 	Optional<PaymentOrder> lock(UUID orderId);
-	void markPaid(UUID orderId, Instant resolvedAt);
-	void markCancelled(UUID orderId, Instant resolvedAt);
+	void markInPreparation(UUID orderId, Instant resolvedAt, UUID actorId, UUID correlationId);
+	void markCancelled(UUID orderId, Instant resolvedAt, UUID actorId, UUID correlationId);
 
 	record PaymentOrder(UUID orderId, UUID paymentId, UUID reservationId,
 			BigDecimal total, String status, String paymentStatus) { }

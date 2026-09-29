@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE
 
 ## Priority
 
@@ -82,18 +82,18 @@ Domain, migration, persistence, transition e compatibility.
 
 ## Acceptance Criteria
 
-- [ ] Estados/timestamps representáveis
-- [ ] Dados existentes têm estratégia
-- [ ] Payment inicia estado correto
-- [ ] Transições inválidas rejeitadas.
+- [x] Estados/timestamps representáveis
+- [x] Dados existentes têm estratégia
+- [x] Payment inicia estado correto
+- [x] Transições inválidas rejeitadas.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
@@ -102,4 +102,8 @@ Migration PostgreSQL e tests de domínio/persistência.
 ## Handoff Notes
 
 Usar ADR-001/CONF-001 e SQL direto.
+
+## Completion Evidence
+
+[Phase 16 / Task 001](../../../../../../support/evidence/testing/task-order-alignment-001-2026-09-28.md): migration PostgreSQL sobre dados pré-existentes, 21 testes backend dirigidos e 598 testes backend integrais, 70 testes frontend e typecheck verdes. `ORDER-ALIGNMENT-002/004/005` e os gates de release permanecem fora deste escopo.
 

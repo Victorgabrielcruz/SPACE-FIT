@@ -66,7 +66,7 @@ class OrderPaymentEndToEndIntegrationTest {
     @MockitoBean CatalogModuleApi catalog;
 
     @Test
-    void checkoutToPaidOrderIsOwnedIdempotentAndConsumesReservationOnce() throws Exception {
+    void checkoutToPreparingOrderIsOwnedIdempotentAndConsumesReservationOnce() throws Exception {
         UUID customerId = UUID.randomUUID();
         UUID cartId = UUID.randomUUID();
         UUID cartItemId = UUID.randomUUID();
@@ -109,12 +109,13 @@ class OrderPaymentEndToEndIntegrationTest {
                 .findFirst().orElseThrow();
 
         localTransport.send(envelope);
-        awaitOrderStatus(order.orderId(), "PAID");
+        awaitOrderStatus(order.orderId(), "IN_PREPARATION");
+        assertEquals("IN_PREPARATION", orderPayments.get(order.orderId(), customerId).order().status());
         assertEquals(PaymentStatus.APPROVED, payments.findById(order.paymentId()).orElseThrow().status());
         assertEquals(PaymentAttemptState.APPROVED,
                 orderPayments.get(order.orderId(), customerId).attempt().status());
         localTransport.send(envelope);
-        assertEquals("PAID", orderStatus(order.orderId()));
+        assertEquals("IN_PREPARATION", orderStatus(order.orderId()));
         verify(catalog, times(1)).consumeReservation(eq("ORDER"), eq(order.orderId()), any(), any());
         assertEquals(1, jdbc.queryForObject("select count(*) from payment.payment_attempt where payment_id = ?",
                 Integer.class, order.paymentId()));

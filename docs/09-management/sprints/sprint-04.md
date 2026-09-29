@@ -2,7 +2,7 @@
 
 ## Status
 
-`PLANNED — PHASE 15 PUBLISHED`. A [view Sprint 4 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/14) compromete somente as duas Tasks abaixo, ambas `Ready`; nenhuma foi executada nesta Phase 15. A fonte canônica de escopo, Acceptance Criteria e Definition of Done permanece cada Task. Não há duração, assignee, estimativa ou velocity decidida.
+`IN PROGRESS — PHASE 16`. A [view Sprint 4 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/14) compromete somente as duas Tasks abaixo. `ORDER-ALIGNMENT-001` está Done; `ORDER-ALIGNMENT-003` permanece Ready. Na Phase 15, ambas estavam Ready e nenhuma havia sido executada. A fonte canônica de escopo, Acceptance Criteria e Definition of Done permanece cada Task. Não há duração, assignee, estimativa ou velocity decidida.
 
 ## Goal
 
@@ -50,7 +50,7 @@ As duas Tasks satisfazem individualmente todos os Acceptance Criteria e Definiti
 
 ## Results, carry-over e discovered work
 
-Pendente da Phase 16 e da Phase 17. Nenhuma Task foi executada ou adicionada retroativamente nesta Phase 15.
+Na Phase 16, `ORDER-ALIGNMENT-001` foi concluída com [evidência canônica](../../../support/evidence/testing/task-order-alignment-001-2026-09-28.md): 598 testes backend e 70 frontend verdes, além de typecheck. `ORDER-ALIGNMENT-003` continua committed e pendente. A dependência HARD de 001 foi satisfeita para `ORDER-ALIGNMENT-002`, mas sua dependência arquitetural de `MESSAGING-RELIABILITY-001` e `PEND-TECH-010` continuam abertas; nenhuma Task adicional entrou na Sprint. A revisão da Phase 17 permanece pendente.
 
 ## Scope control
 
