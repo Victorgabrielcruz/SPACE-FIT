@@ -16,7 +16,6 @@ import com.spacefit.payment.CreatePendingPaymentCommand;
 import com.spacefit.payment.PaymentApi;
 import com.spacefit.payment.PaymentReferenceType;
 import com.spacefit.payment.PaymentStatus;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,20 +38,14 @@ public class OrderCheckoutApplicationService implements OrderCheckoutApi {
 	private final CartCheckoutApi carts;
 	private final CatalogInventoryApi catalog;
 	private final PaymentApi payments;
-	private final BigDecimal deliveryFee;
 
 	public OrderCheckoutApplicationService(CheckoutOrderStore orders, CustomerQueryApi customers,
-			CartCheckoutApi carts, CatalogInventoryApi catalog, PaymentApi payments,
-			@Value("${spacefit.order.delivery-fee:0.00}") BigDecimal deliveryFee) {
+			CartCheckoutApi carts, CatalogInventoryApi catalog, PaymentApi payments) {
 		this.orders = orders;
 		this.customers = customers;
 		this.carts = carts;
 		this.catalog = catalog;
 		this.payments = payments;
-		if (deliveryFee == null || deliveryFee.signum() < 0 || deliveryFee.scale() > 2) {
-			throw new IllegalArgumentException("Invalid server-side delivery fee");
-		}
-		this.deliveryFee = deliveryFee;
 	}
 
 	@Override
@@ -96,9 +89,8 @@ public class OrderCheckoutApplicationService implements OrderCheckoutApi {
 		BigDecimal subtotal = snapshots.stream().map(item -> item.unitPrice()
 				.multiply(BigDecimal.valueOf(item.quantity())))
 				.reduce(BigDecimal.ZERO, BigDecimal::add);
-		BigDecimal fee = command.fulfillmentType() == FulfillmentType.DELIVERY
-				? deliveryFee : BigDecimal.ZERO;
-		BigDecimal total = subtotal.add(fee).setScale(2);
+		BigDecimal fee = BigDecimal.ZERO.setScale(2);
+		BigDecimal total = subtotal.setScale(2);
 		if (total.signum() <= 0) throw new IllegalStateException("Checkout total must be positive");
 		UUID orderId = UUID.randomUUID();
 		var reservation = catalog.reserve("ORDER", orderId, items, command.actorId(),
@@ -122,11 +114,11 @@ public class OrderCheckoutApplicationService implements OrderCheckoutApi {
 		orders.save(new CheckoutOrderStore.NewCheckout(orderId, command.requestId(), fingerprint,
 				command.customerId(), cart.cartId(), cart.version(), payment.paymentId(),
 				reservation.reservationId(), number, command.fulfillmentType(), address,
-				subtotal.setScale(2), fee.setScale(2), total, snapshots));
+				subtotal.setScale(2), fee, total, snapshots));
 		carts.convertSelection(command.customerId(), cart.cartId(), cart.version(), orderId,
 				command.cartItemIds());
 		return new CheckoutOrderView(orderId, number, command.customerId(), payment.paymentId(),
-				reservation.reservationId(), subtotal.setScale(2), fee.setScale(2), total,
+				reservation.reservationId(), subtotal.setScale(2), fee, total,
 				command.fulfillmentType(), "PENDING_PAYMENT");
 	}
 

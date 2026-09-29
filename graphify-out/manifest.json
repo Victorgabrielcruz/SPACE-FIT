@@ -6354,9 +6354,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/application/OrderCheckoutApplicationService.java": {
-    "mtime": 1790597676.8238945,
-    "seen": 1790601385.6032364,
-    "ast_hash": "aa6d789a0f78a4ae6b46571a9dc22ce6",
+    "mtime": 1790647293.1478703,
+    "seen": 1790648607.9414608,
+    "ast_hash": "cf5bfdcd3416d0b514626bd724e820d8",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/application/port/CheckoutOrderStore.java": {
@@ -6372,9 +6372,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/order/OrderCheckoutPaymentIntegrationTest.java": {
-    "mtime": 1790597677.0344093,
-    "seen": 1790601385.6114924,
-    "ast_hash": "0a5d15efaf26a38cd6bd7ed5428e5dd0",
+    "mtime": 1790648735.41148,
+    "seen": 1790649777.9557865,
+    "ast_hash": "45822edb80dc5a8fdb1c3be7292b0c9f",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/api/AttemptRequest.java": {
@@ -6576,9 +6576,9 @@
     "semantic_hash": ""
   },
   "code/front/apps/storefront/src/pages/CheckoutPage.tsx": {
-    "mtime": 1790597677.1667154,
-    "seen": 1790601385.617225,
-    "ast_hash": "e8bfc1333f4c389c581ae7586bc96b26",
+    "mtime": 1790647390.5222054,
+    "seen": 1790648607.9897382,
+    "ast_hash": "f2430b5f007fd4ae11235b8b2074d93c",
     "semantic_hash": ""
   },
   "code/front/apps/storefront/src/pages/OrderPaymentPage.tsx": {
@@ -6606,9 +6606,9 @@
     "semantic_hash": ""
   },
   "code/front/packages/contracts/src/checkout/index.ts": {
-    "mtime": 1790597677.2297678,
-    "seen": 1790601385.619053,
-    "ast_hash": "8672d35dd1a539b9cba338a35818b369",
+    "mtime": 1790647391.5235255,
+    "seen": 1790648607.9937623,
+    "ast_hash": "debcb575f720e9d8d3a3d3212057c99c",
     "semantic_hash": ""
   },
   "code/front/apps/storefront/src/features/payment/CardPaymentBrick.tsx": {
@@ -6936,9 +6936,9 @@
     "semantic_hash": ""
   },
   "code/front/apps/storefront/src/pages/CartPage.tsx": {
-    "mtime": 1790597677.1652155,
-    "seen": 1790601385.617222,
-    "ast_hash": "16c532148969510de0bf5d651bf30a46",
+    "mtime": 1790647391.0344808,
+    "seen": 1790648607.989649,
+    "ast_hash": "3ec5f800cbda79dc846b385912e6cb3e",
     "semantic_hash": ""
   },
   "code/front/apps/storefront/src/pages/FavoritesPage.tsx": {
@@ -7146,9 +7146,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/data-model.md": {
-    "mtime": 1790628188.2819445,
-    "seen": 1790628267.042805,
-    "ast_hash": "d268c5867b3da83669360072e3876b44",
+    "mtime": 1790648328.417138,
+    "seen": 1790648607.9987657,
+    "ast_hash": "524aeadf2fb6d71cfa22483954ae24ff",
     "semantic_hash": ""
   },
   "docs/03-architecture/events.md": {
@@ -7200,9 +7200,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/conflicts.md": {
-    "mtime": 1790628189.7840276,
-    "seen": 1790628267.0438282,
-    "ast_hash": "e8928a07129981a8d480036060a8aed7",
+    "mtime": 1790647741.2442317,
+    "seen": 1790648607.9998393,
+    "ast_hash": "ed3d8e937c1ad8ded156f56ad0e45d4c",
     "semantic_hash": ""
   },
   "docs/09-management/decisions/phase-6-decision-register.md": {
@@ -7488,15 +7488,15 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/module-status.md": {
-    "mtime": 1790628188.7948632,
-    "seen": 1790628267.0430207,
-    "ast_hash": "d60d66303824cd1c453223b428d8665e",
+    "mtime": 1790647740.5827677,
+    "seen": 1790648607.998992,
+    "ast_hash": "21b9380171b299aba074dc6455c722c2",
     "semantic_hash": ""
   },
   "docs/04-api/api.md": {
-    "mtime": 1790628189.3007238,
-    "seen": 1790628267.043022,
-    "ast_hash": "515aaa3e64b2a4dc586f4a5ae2e78b0b",
+    "mtime": 1790648700.5490384,
+    "seen": 1790649777.9825923,
+    "ast_hash": "38b89b7d59098d8a39171521f0a0752c",
     "semantic_hash": ""
   },
   "docs/06-quality/security-evidence-matrix.md": {
@@ -7734,9 +7734,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/overview.md": {
-    "mtime": 1790632365.8507717,
-    "seen": 1790632416.9933715,
-    "ast_hash": "df458298e3d28404aec1ae3fe54e05d8",
+    "mtime": 1790648657.0796463,
+    "seen": 1790649777.9874513,
+    "ast_hash": "c7bd0fd516b2ed2f411e12b66839b049",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/overview.md": {
@@ -8022,9 +8022,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md": {
-    "mtime": 1790597677.4181345,
-    "seen": 1790601385.6223838,
-    "ast_hash": "c827e19ea7782588cd121e7703019720",
+    "mtime": 1790649735.7178812,
+    "seen": 1790649777.987614,
+    "ast_hash": "a95561eeff15721ea21c809c070d7449",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md": {
@@ -8238,9 +8238,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790632589.8157594,
-    "seen": 1790632638.5961652,
-    "ast_hash": "0fa81107e6c7b5e2ff20b3e2528d77c2",
+    "mtime": 1790648647.7570212,
+    "seen": 1790649777.991381,
+    "ast_hash": "62c4bc56f169058c0e0de3ab394a927d",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8490,9 +8490,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-04.md": {
-    "mtime": 1790632373.7692087,
-    "seen": 1790632417.0002723,
-    "ast_hash": "5ea29fe87420cf9cf30f663157f97ccf",
+    "mtime": 1790649736.1470146,
+    "seen": 1790649777.9918342,
+    "ast_hash": "64ec8919192f9efaa3fd3851216abb75",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-04-planning-report.md": {
@@ -8523,6 +8523,18 @@
     "mtime": 1790632600.3525639,
     "seen": 1790632638.605502,
     "ast_hash": "dfd4cc6bff59ab143c16f72b4e0a300e",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/order/OrderDeliveryFinanceMigrationTest.java": {
+    "mtime": 1790647363.7706192,
+    "seen": 1790648607.9726048,
+    "ast_hash": "1d1908ac4c3faded40a0891187901d7c",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/task-order-alignment-003-2026-09-28.md": {
+    "mtime": 1790649735.2725177,
+    "seen": 1790649777.9975991,
+    "ast_hash": "b8ddcd5a8ced05a574ca7fcba809c2af",
     "semantic_hash": ""
   }
 }

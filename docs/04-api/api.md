@@ -64,7 +64,7 @@ checkout continua em `PENDING_PAYMENT`, e a rejeição de Payment continua em
 timestamps/ator de transições de fulfillment ainda não são expostos no contrato
 HTTP (Tasks `ORDER-ALIGNMENT-002/005`).
 
-O checkout atual e seu `delivery_fee` estão em conflito com FR-003/ADR-005; este inventário descreve a implementação, não aprova o comportamento (CONF-003).
+Após `TASK-ORDER-ALIGNMENT-003`, novos checkouts `PICKUP` e `DELIVERY` calculam `subtotal = total` somente com os itens cotados pelo servidor; o `Payment` pendente recebe esse mesmo valor. `POST /api/v1/checkout` não aceita preço, total ou custo de entrega do cliente. O campo de resposta `deliveryFee` continua por compatibilidade e vale `0.00` para novos Orders. Replay do checkout histórico devolve o `deliveryFee` e o `total` persistidos; `GET /api/v1/orders/{orderId}` continua retornando o `total` persistido, sem campo `deliveryFee`. Nenhum histórico foi recalculado. Aceite versionado de condições de entrega e validação legal são responsabilidade de `ORDER-ALIGNMENT-004` e PEND-LEGAL-001/002, sem autorização de cobrança real por esta mudança.
 
 ### Administração autenticada
 

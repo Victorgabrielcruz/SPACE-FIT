@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE
 
 ## Priority
 
@@ -82,18 +82,18 @@ Calculation, API, migration, frontend e tampering.
 
 ## Acceptance Criteria
 
-- [ ] Novos cálculos excluem entrega
-- [ ] Histórico interpretável
-- [ ] Cliente não altera charge
-- [ ] Compatibilidade testada.
+- [x] Novos cálculos excluem entrega
+- [x] Histórico interpretável
+- [x] Cliente não altera charge
+- [x] Compatibilidade testada.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
@@ -102,4 +102,8 @@ Migration/API/frontend tests e cálculo before/after.
 ## Handoff Notes
 
 Começar por CONF-003 e migration V202609131300.
+
+## Completion Evidence
+
+[Phase 16 / Task 003](../../../../../../support/evidence/testing/task-order-alignment-003-2026-09-28.md): migration aditiva sobre taxa histórica, 10 testes backend dirigidos, 600 testes backend integrais, 70 testes frontend e typechecks verdes. Aceite versionado/legal e Refund permanecem fora do escopo.
 

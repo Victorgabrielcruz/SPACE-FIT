@@ -8,10 +8,10 @@ This index provides the Phase 13 execution inventory. Each linked local Task Mar
 
 | Status | Count |
 | --- | ---: |
-| READY | 1 |
+| READY | 0 |
 | READY WITH OPEN DEPENDENCIES | 16 |
 | BLOCKED | 52 |
-| DONE | 10 |
+| DONE | 11 |
 | **Total** | **79** |
 
 READY WITH OPEN DEPENDENCIES means work can start only within the boundary stated by the Task; its completion, validation, or release may still depend on an explicit PEND, external validation, another Task, or an environment.
@@ -21,6 +21,8 @@ Reentrada focal das Phases 12–13 em 2026-09-25: cinco Tasks novas (`PAYMENT-CH
 Na reentrada da Phase 15 após a Sprint 2, o inventário era **79 Tasks, 8 DONE, 3 READY, 16 READY WITH OPEN DEPENDENCIES e 52 BLOCKED**. Na Phase 16 da [Sprint 3](../sprints/sprint-03.md), somente `TASK-QUALITY-GATE-004` foi executada e concluída; a [Phase 17](../../../support/evidence/testing/phase-17-sprint-03-2026-09-28.md) confirmou **79 Tasks, 9 DONE, 2 READY, 16 READY WITH OPEN DEPENDENCIES e 52 BLOCKED**. Nenhuma Task adicional ficou Ready por QG-004 isoladamente.
 
 Na Phase 16 da Sprint 4, `TASK-ORDER-ALIGNMENT-001` foi concluída. O inventário atual é **79 Tasks, 10 DONE, 1 READY (`ORDER-ALIGNMENT-003`), 16 READY WITH OPEN DEPENDENCIES e 52 BLOCKED**. A dependência HARD da 001 foi satisfeita para 002/005, RETURN-002 e STOCK-COMPENSATION-002, mas permanecem os demais predecessores e blockers de cada uma; nenhuma Task adicional passou a READY por 001 isoladamente.
+
+Depois da conclusão de `TASK-ORDER-ALIGNMENT-003`, o inventário atual passou a **79 Tasks, 11 DONE, 0 READY, 16 READY WITH OPEN DEPENDENCIES e 52 BLOCKED**. A relação SOFT com `ORDER-ALIGNMENT-004` foi satisfeita, mas PEND-LEGAL-001/002 e validação externa permanecem; `ORDER-ALIGNMENT-005` ainda depende de 002/004 e `MESSAGING-RELIABILITY-001`. Nenhuma Task adicional ficou READY por 003 isoladamente.
 
 ## Task Inventory
 
@@ -64,7 +66,7 @@ Na Phase 16 da Sprint 4, `TASK-ORDER-ALIGNMENT-001` foi concluída. O inventári
 | [TASK-OPERATIONS-READINESS-005](epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents.md) | [EPIC-OPERATIONS-READINESS](epics/EPIC-OPERATIONS-READINESS/overview.md) | Exercitar rollout, rollback, incidentes e providers | BLOCKED | HIGH | HARD: OPERATIONS-READINESS-002, INFRASTRUCTURE-READINESS-005; EXTERNAL:… | Blocked until staging/alerts/provider config and owners exist. | Staging / production / operations |
 | [TASK-ORDER-ALIGNMENT-001](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Evoluir o lifecycle persistente canônico de Order | DONE | CRITICAL | SOFT: Payment approved event; QUALITY-GATE. | Evidência: `support/evidence/testing/task-order-alignment-001-2026-09-28.md`; fulfillment posterior permanece separado. | Financial flow / post-sale / release |
 | [TASK-ORDER-ALIGNMENT-002](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Implementar transições autorizadas de envio e entrega | READY WITH OPEN DEPENDENCIES | CRITICAL | HARD: ORDER-ALIGNMENT-001; ARCH: MESSAGING-RELIABILITY-001. | Event completion depende PEND-TECH-010; core transitions podem iniciar. | Financial flow / post-sale / release |
-| [TASK-ORDER-ALIGNMENT-003](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Remover delivery_fee da autoridade financeira com compatibilidade | READY | CRITICAL | SOFT: ORDER-ALIGNMENT-001; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Nenhum para analysis; release depende external validation. | Financial flow / post-sale / release |
+| [TASK-ORDER-ALIGNMENT-003](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Remover delivery_fee da autoridade financeira com compatibilidade | DONE | CRITICAL | SOFT: ORDER-ALIGNMENT-001; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Evidência: `support/evidence/testing/task-order-alignment-003-2026-09-28.md`; gates legais e aceite permanecem. | Financial flow / post-sale / release |
 | [TASK-ORDER-ALIGNMENT-004](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Registrar aceite versionado da entrega externa | READY WITH OPEN DEPENDENCIES | HIGH | EXTERNAL/RELEASE: legal validation; SOFT: ORDER-ALIGNMENT-003. | Engineering pode registrar versão; conteúdo/release bloqueados pelos PE… | Financial flow / post-sale / release |
 | [TASK-ORDER-ALIGNMENT-005](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Alinhar consumidores e validar regressão integrada de Order | BLOCKED | HIGH | HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001. | Bloqueada até data/transition/fee/acceptance existirem. | Financial flow / post-sale / release |
 | [TASK-PAYMENT-CHECKOUT-001](epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md) | [EPIC-PAYMENT-CHECKOUT](epics/EPIC-PAYMENT-CHECKOUT/overview.md) | Habilitar provider real para novos Payments de Order | DONE | CRITICAL | Sem HARD; infraestrutura, staging e QG são gates posteriores. | Seleção local validada; implantação produtiva continua bloqueada. | Checkout MVP / Payment / release |

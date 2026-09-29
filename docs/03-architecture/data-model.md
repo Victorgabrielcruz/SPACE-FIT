@@ -192,6 +192,17 @@ Transições autorizadas de envio/entrega e projeções finais pertencem às
 Tasks 002/005. A tabela de desenho abaixo permanece NEEDS REVIEW onde seus
 nomes/colunas divergem das migrations executáveis.
 
+**Finanças de entrega (Task 003):** a migration aditiva
+`V202609282000__order_delivery_finance_compatibility.sql` mantém a coluna
+`delivery_fee` e o `total` anteriores. Ela marca linhas com taxa positiva como
+`legacy_delivery_fee=true` e exige taxa zero quando esse marcador é falso.
+Novos checkouts não escrevem o marcador: persistem `delivery_fee=0.00` e
+`total=subtotal` para `PICKUP` e `DELIVERY`; Payment recebe o mesmo total.
+Linhas históricas não são reprecificadas. A constraint anterior
+`total=subtotal+delivery_fee` permanece válida e protege ambos os formatos.
+Rollback para binário que volta a cobrar taxa quebraria a nova constraint;
+roll-forward ou binário compatível é necessário antes de reativar escrita.
+
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
 | `orders.customer_order` | id, order_number, customer_id, payment_id, status, payment_status, fulfillment_type, subtotal, discount, delivery_fee, total, cost_total_snapshot, created_at, updated_at, completed_at, version | unique number/payment; checks money/status; idx customer/date,status/date |

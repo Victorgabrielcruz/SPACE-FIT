@@ -51,6 +51,7 @@ export interface CheckoutResponse {
   paymentId: UUID;
   reservationId: UUID;
   subtotal: Decimal;
+  /** Retained for legacy checkout responses; always zero for new Orders. */
   deliveryFee: Decimal;
   total: Decimal;
   fulfillmentType: FulfillmentType;
