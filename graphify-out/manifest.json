@@ -7068,9 +7068,9 @@
     "semantic_hash": ""
   },
   "docs/02-requirements/functional-requirements.md": {
-    "mtime": 1790597677.242288,
-    "seen": 1790601385.6222608,
-    "ast_hash": "c51d9c2452ed454213a6aef030d71531",
+    "mtime": 1790688203.753883,
+    "seen": 1790688382.288006,
+    "ast_hash": "0b1dd9361b280783014a2ca80062f682",
     "semantic_hash": ""
   },
   "docs/02-requirements/non-functional-requirements.md": {
@@ -7080,9 +7080,9 @@
     "semantic_hash": ""
   },
   "docs/02-requirements/traceability-matrix.md": {
-    "mtime": 1790597677.2437892,
-    "seen": 1790601385.6222646,
-    "ast_hash": "0073d363cda24bf6f716be39f5053956",
+    "mtime": 1790688204.2922323,
+    "seen": 1790688382.2880979,
+    "ast_hash": "7753cbac38bdbce2a5af548b1727dadf",
     "semantic_hash": ""
   },
   "docs/03-architecture/adr/ADR-001-simplified-order-and-post-sale-model.md": {
@@ -8547,6 +8547,12 @@
     "mtime": 1790684340.5608175,
     "seen": 1790684367.8029928,
     "ast_hash": "ecaebe98735d6f558eff6455af49b6be",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/phase-15-post-sprint-04-backlog-unlock-2026-09-29.md": {
+    "mtime": 1790688434.447403,
+    "seen": 1790688476.9428878,
+    "ast_hash": "dd7ba1051229fb8809bf24d15baa68c2",
     "semantic_hash": ""
   }
 }
