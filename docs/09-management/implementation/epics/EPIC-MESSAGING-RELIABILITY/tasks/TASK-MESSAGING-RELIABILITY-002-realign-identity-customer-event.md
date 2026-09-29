@@ -50,7 +50,7 @@ HARD: TASK-MESSAGING-RELIABILITY-001; QUALITY-GATE-002.
 
 ## Blocking Conditions
 
-Bloqueada até mecanismo canônico da publicação ser decidido.
+Mecanismo interno por Registry decidido em `PEND-TECH-010` (2026-09-29); permanece BLOCKED pelo predecessor HARD `MESSAGING-RELIABILITY-001`, ainda não DONE. Preservar mensagens/rows em trânsito na migração.
 
 ## Implementation Notes
 

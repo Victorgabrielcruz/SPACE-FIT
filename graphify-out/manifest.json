@@ -7152,9 +7152,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/events.md": {
-    "mtime": 1790597677.2588303,
-    "seen": 1790601385.6222875,
-    "ast_hash": "7bf593a8c69446b327c4d1b3805e93ae",
+    "mtime": 1790698280.1613815,
+    "seen": 1790698329.6855733,
+    "ast_hash": "1d73654a72f90d1097cae6601e9dde83",
     "semantic_hash": ""
   },
   "docs/03-architecture/frontend/storefront-home.md": {
@@ -7164,9 +7164,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/messaging.md": {
-    "mtime": 1790597677.26283,
-    "seen": 1790601385.62229,
-    "ast_hash": "a8bf72aa65969dace0dc0ca8408eb72d",
+    "mtime": 1790698049.7191176,
+    "seen": 1790698329.6856537,
+    "ast_hash": "bf9422dfd408d6e578d3c36f2c921bf0",
     "semantic_hash": ""
   },
   "docs/05-security/security-architecture.md": {
@@ -7200,9 +7200,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/conflicts.md": {
-    "mtime": 1790647741.2442317,
-    "seen": 1790648607.9998393,
-    "ast_hash": "ed3d8e937c1ad8ded156f56ad0e45d4c",
+    "mtime": 1790697942.2731502,
+    "seen": 1790698329.6865504,
+    "ast_hash": "c3b67ee0be7e783219e49de80e1fb99f",
     "semantic_hash": ""
   },
   "docs/09-management/decisions/phase-6-decision-register.md": {
@@ -7212,9 +7212,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/pending-decisions.md": {
-    "mtime": 1790690946.054829,
-    "seen": 1790690987.992078,
-    "ast_hash": "34c68e29b69c5948cb85ef71bfdc4893",
+    "mtime": 1790697941.7892811,
+    "seen": 1790698329.6941385,
+    "ast_hash": "970db2f841731fe0d6f06f07a8c9f36b",
     "semantic_hash": ""
   },
   "docs/10-client/design-system.md": {
@@ -7488,9 +7488,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/module-status.md": {
-    "mtime": 1790647740.5827677,
-    "seen": 1790648607.998992,
-    "ast_hash": "21b9380171b299aba074dc6455c722c2",
+    "mtime": 1790698197.1554458,
+    "seen": 1790698329.685656,
+    "ast_hash": "f16fcc5df5c5abf95be3cd392a6690a7",
     "semantic_hash": ""
   },
   "docs/04-api/api.md": {
@@ -7530,9 +7530,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/risks.md": {
-    "mtime": 1790597677.5268886,
-    "seen": 1790601385.62245,
-    "ast_hash": "97b79b35ac9f5a33bd912f0efda94c7b",
+    "mtime": 1790697942.9049919,
+    "seen": 1790698329.6942148,
+    "ast_hash": "bdccea4c16d5d961928e147debdf1b4a",
     "semantic_hash": ""
   },
   "docs/09-management/technical-debt.md": {
@@ -7680,9 +7680,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epic-roadmap.md": {
-    "mtime": 1790624028.889936,
-    "seen": 1790624473.1833532,
-    "ast_hash": "3ce0bd1ec44dd02ae2b50101d1e81d4b",
+    "mtime": 1790699064.9316788,
+    "seen": 1790699099.4670305,
+    "ast_hash": "8e49892b322cc14beea04e356b593831",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-CANCELLATION/overview.md": {
@@ -7716,15 +7716,15 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/overview.md": {
-    "mtime": 1790597677.3334856,
-    "seen": 1790601385.6223555,
-    "ast_hash": "a285f431acb4d380b445271f9c716218",
+    "mtime": 1790699065.4073918,
+    "seen": 1790699099.47168,
+    "ast_hash": "edc86b4b72ad167ddc0d93e4f16d3e3a",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-NOTIFICATION/overview.md": {
-    "mtime": 1790597677.3470502,
-    "seen": 1790601385.6223626,
-    "ast_hash": "443d973f03ce5701cb30f1b9453b7bd7",
+    "mtime": 1790698372.9247184,
+    "seen": 1790698616.8553596,
+    "ast_hash": "28461f51e87c5a3b0b6d082136a5bdb4",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/overview.md": {
@@ -7920,21 +7920,21 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md": {
-    "mtime": 1790597677.335999,
-    "seen": 1790601385.6223562,
-    "ast_hash": "9d5e18bb465c0d492394f42f2b878dfe",
+    "mtime": 1790698444.086022,
+    "seen": 1790698616.8549302,
+    "ast_hash": "2779413d06905646e9fe76e6688f7e60",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md": {
-    "mtime": 1790597677.339023,
-    "seen": 1790601385.622358,
-    "ast_hash": "f20be86aca5bea98b62a041be0d202a0",
+    "mtime": 1790698001.692226,
+    "seen": 1790698329.6889477,
+    "ast_hash": "aaf9bed6e443bb11d201c81385a4db9d",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md": {
-    "mtime": 1790597677.340529,
-    "seen": 1790601385.6223588,
-    "ast_hash": "8437224d2bd6d5d8720622a899bd6f58",
+    "mtime": 1790698002.2063696,
+    "seen": 1790698329.688949,
+    "ast_hash": "e3759d94581f904c8b7600317ad5499c",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md": {
@@ -7950,9 +7950,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md": {
-    "mtime": 1790597677.3480499,
-    "seen": 1790601385.6223645,
-    "ast_hash": "d65d86b89bd826b48798938d7a2daf6d",
+    "mtime": 1790698003.2905354,
+    "seen": 1790698329.689128,
+    "ast_hash": "db883f36ab6ea5ba71f5d8aace902f64",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-002-process-post-sale-notifications.md": {
@@ -8016,9 +8016,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md": {
-    "mtime": 1790597677.4156268,
-    "seen": 1790601385.6223826,
-    "ast_hash": "4a166f350fda3ae3f09d1e604094d93d",
+    "mtime": 1790698002.7670524,
+    "seen": 1790698329.6901276,
+    "ast_hash": "e21eff50f1d37c3521e25832f5462357",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md": {
@@ -8238,9 +8238,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790648647.7570212,
-    "seen": 1790649777.991381,
-    "ast_hash": "62c4bc56f169058c0e0de3ab394a927d",
+    "mtime": 1790698690.3846738,
+    "seen": 1790699099.4842594,
+    "ast_hash": "025eab23d97a1e8cbc3d7805ebe86917",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8559,6 +8559,12 @@
     "mtime": 1790690945.5431926,
     "seen": 1790690987.9981067,
     "ast_hash": "f9fc612b5770fc05b087b0f1d6082187",
+    "semantic_hash": ""
+  },
+  "docs/03-architecture/event-publication-decisions.md": {
+    "mtime": 1790697909.5181868,
+    "seen": 1790698329.68557,
+    "ast_hash": "6631bfa8e3a1950953ce3f13fb13ebc5",
     "semantic_hash": ""
   }
 }

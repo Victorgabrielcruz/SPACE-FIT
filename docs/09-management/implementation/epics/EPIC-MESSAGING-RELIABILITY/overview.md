@@ -18,7 +18,7 @@ Durable Messaging Boundaries and Recovery
 
 ## Task Breakdown Readiness
 
-`READY WITH OPEN DEPENDENCIES`
+`READY` para `MESSAGING-RELIABILITY-001`; implementação do Epic ainda depende das demais Tasks
 
 ## Objective
 
@@ -26,11 +26,11 @@ Aplicar a fronteira decidida entre eventos internos Spring Modulith e transporte
 
 ## Why This Epic Exists
 
-Primitivas de Modulith, `event_publication`, outbox, processed messages, SNS/SQS e DLQs existem, mas a alocação por publicação não está consolidada. Identity→Customer usa outbox para fluxo interno e cinco contexts modulares não sobem por ausência de `event_publication`. CONF-011/RISK-ARCH-001 permanecem abertos.
+Primitivas de Modulith, `event_publication`, outbox, processed messages, SNS/SQS e DLQs existem. O owner aprovou a alocação por publicação em `PEND-TECH-010`, mas Identity→Customer e Catalog→Reporting ainda usam outbox para destino interno, e a limpeza de links Catalog→Storefront ainda não usa Registry. `CONF-011`/`RISK-ARCH-001` permanecem abertos. Os antigos erros de bootstrap de `event_publication` foram corrigidos por `QUALITY-GATE-002`; não são blocker atual deste Epic.
 
 ## Current State
 
-`PARTIALLY IMPLEMENTED / CONFLICTING`: transporte e alguns controles existem; não há matriz comprovando um mecanismo por publicação, recovery/ordering variam e infraestrutura não está comprovadamente provisionada.
+`PARTIALLY IMPLEMENTED / CONFLICTING`: transporte e alguns controles existem; a [matriz decidida](../../../../03-architecture/event-publication-decisions.md) identifica os desvios, mas recovery/ordering variam e infraestrutura não está comprovadamente provisionada.
 
 ## Target State
 
@@ -74,9 +74,9 @@ Cada publicação tem owner, semântica, mecanismo único, idempotency/deduplica
 - SEC-WO-001 para replay, duplicate handling, webhook/recovery e crash/restart;
 - SEC-IDENT-001 quando a entrega de recovery utilizar transporte durável.
 
-## Pending Decisions
+## Decisions and Pending Decisions
 
-- PEND-TECH-010 — bloqueia alocação final/DLQ/recovery por publicação;
+- PEND-TECH-010 — DECIDED em 2026-09-29 na [matriz canônica](../../../../03-architecture/event-publication-decisions.md); implementação e validação continuam pendentes;
 - PEND-OPS-001 — bloqueia thresholds finais, não a arquitetura base.
 
 ## Conflicts
@@ -119,9 +119,9 @@ Testes de um mecanismo por publicação, redelivery, duplicate suppression, rest
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-MESSAGING-RELIABILITY-001](tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md) | Definir matriz canônica de publicação e entrega | READY WITH OPEN DEPENDENCIES | DECISION: PEND-TECH-010; capability Epics fornecem eventos futuros. | Conclusão depende de decisão arquitetural explícita; inventário pode iniciar. |
-| [TASK-MESSAGING-RELIABILITY-002](tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md) | Realinhar Identity→Customer ao mecanismo interno aprovado | BLOCKED | HARD: TASK-MESSAGING-RELIABILITY-001; QUALITY-GATE-002. | Bloqueada até mecanismo canônico da publicação ser decidido. |
-| [TASK-MESSAGING-RELIABILITY-003](tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md) | Padronizar claim, lease, inbox e recovery duráveis | BLOCKED | HARD: MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-006 para Refund-specific semantics. | Bloqueada para semântica final até matriz/lease policies aplicáveis aprovadas. |
+| [TASK-MESSAGING-RELIABILITY-001](tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md) | Definir matriz canônica de publicação e entrega | READY | PEND-TECH-010 DECIDED; capability Epics fornecem eventos futuros. | Requer execução/revisão da Task, critérios e evidência antes de DONE. |
+| [TASK-MESSAGING-RELIABILITY-002](tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md) | Realinhar Identity→Customer ao mecanismo interno aprovado | BLOCKED | HARD: TASK-MESSAGING-RELIABILITY-001; QUALITY-GATE-002 DONE. | Boundary decidido; aguarda 001 DONE e migração segura. |
+| [TASK-MESSAGING-RELIABILITY-003](tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md) | Padronizar claim, lease, inbox e recovery duráveis | BLOCKED | HARD: MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-006 para Refund-specific semantics. | Matriz decidida; 001 não DONE e lease/claim de Refund continuam pendentes. |
 | [TASK-MESSAGING-RELIABILITY-004](tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md) | Implementar DLQ, recovery e observabilidade por publicação | BLOCKED | HARD: MESSAGING-RELIABILITY-001/003; INFRASTRUCTURE-READINESS; OPERATIONS-READINESS. | Bloqueada para validation real até staging/provisioning e PEND-OPS-001; implementação versiona… |
 | [TASK-MESSAGING-RELIABILITY-005](tasks/TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md) | Validar redelivery, restart e fronteiras de mensageria | BLOCKED | HARD: MESSAGING-RELIABILITY-002/003/004; QUALITY-GATE-004; capability publications. | Bloqueada até mechanisms/handlers existirem; staging evidence depende PEND-INFRA-001. |
 

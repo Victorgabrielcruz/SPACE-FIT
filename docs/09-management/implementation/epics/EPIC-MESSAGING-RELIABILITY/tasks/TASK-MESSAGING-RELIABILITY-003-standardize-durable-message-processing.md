@@ -50,7 +50,7 @@ HARD: MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-006 para Refund-specific se
 
 ## Blocking Conditions
 
-Bloqueada para semântica final até matriz/lease policies aplicáveis aprovadas.
+`PEND-TECH-010` decidiu a matriz de boundaries; permanece BLOCKED pelo predecessor HARD `MESSAGING-RELIABILITY-001` e pelas políticas de claim/lease de Refund em `PEND-TECH-006` quando esse fluxo for tratado. A decisão não implementa as primitivas.
 
 ## Implementation Notes
 

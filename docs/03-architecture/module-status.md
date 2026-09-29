@@ -13,7 +13,7 @@ Inventário verificado em 2026-09-21. Contagens representam arquivos Java encont
 | `customer` | IMPLEMENTED para perfil, endereços e consulta admin atual | 73 fontes; 22 testes; migrations próprias | `support/references/backend/modules/customer/` |
 | `favorites` | IMPLEMENTED, com evidência de teste limitada | 16 fontes; 1 teste; API do cliente e migration própria | `support/references/backend/modules/favorites/` |
 | `identity` | IMPLEMENTED para registro, login, sessão, usuários, roles e auditoria; password recovery NOT IMPLEMENTED | 117 fontes; 24 testes; Spring Security e Spring Session JDBC | referências antigas em `support/legacy-docs/backend/modules/identity/` |
-| `messaging` | PARTIAL / NEEDS REVIEW | 27 fontes; 5 testes; outbox e transporte existem; alocação semântica Modulith/outbox permanece em PEND-TECH-010/CONF-011 | sem referência modular canônica independente |
+| `messaging` | PARTIAL / NEEDS REVIEW | 27 fontes; 5 testes; outbox e transporte existem; [PEND-TECH-010 foi decidido](event-publication-decisions.md), mas migrações Identity/Customer, Catalog/Reporting e Catalog/Storefront, recovery e validação ainda pendem; CONF-011 continua aberto | sem referência modular canônica independente |
 | `newsletter` | IMPLEMENTED para assinatura atual | 5 fontes; 2 testes; endpoint público e migration própria | sem referência modular canônica independente |
 | `order` | IMPLEMENTED para checkout, consulta e tentativas de pagamento; PARTIAL para o ciclo canônico: Payment aprovado inicia `IN_PREPARATION`; novos totais/Payment excluem entrega; envio/entrega autorizados, aceite e projeções finais ainda pendentes | migrations de checkout/pagamento, lifecycle e finanças de entrega; testes de Order das Tasks 001/003 | desenho anterior em `support/legacy-docs/backend/modules/order/`; CONF-001–CONF-003 |
 | `payment` | IMPLEMENTED para cobrança atual e webhook do Mercado Pago; Refund ledger NOT IMPLEMENTED | 89 fontes; 22 testes; migrations de cobrança e attempts | `support/references/backend/modules/payment/`; CONF-004/CONF-005 |
@@ -29,7 +29,7 @@ Inventário verificado em 2026-09-21. Contagens representam arquivos Java encont
 | Return | NOT IMPLEMENTED | FR-004/FR-005/FR-013; ADR-003; CONF-007 |
 | Exchange | NOT IMPLEMENTED | FR-006; ADR-003; CONF-007 |
 | Refund ledger, Attempts de Refund, allocations e reconciliação | NOT IMPLEMENTED | FR-007/FR-008/FR-012; ADR-002; CONF-005 |
-| Notification para os novos fluxos | NOT IMPLEMENTED | FR-009; PEND-TECH-003/PEND-TECH-010 |
+| Notification para os novos fluxos | NOT IMPLEMENTED | FR-009; PEND-TECH-003 ainda pendente; PEND-TECH-010 decidiu boundary interno/externo, sem implementar módulo |
 | Reporting como módulo autônomo | NOT IMPLEMENTED / não aprovado como boundary | nenhum módulo no código; drafts históricos não definem arquitetura |
 | Recuperação de senha por código de e-mail | NOT IMPLEMENTED | FR-011; ADR-006; CONF-008–CONF-010 |
 

@@ -50,7 +50,7 @@ HARD: ORDER-ALIGNMENT-001; ARCH: MESSAGING-RELIABILITY-001.
 
 ## Blocking Conditions
 
-Event completion depende PEND-TECH-010; core transitions podem iniciar.
+`PEND-TECH-010` decidiu o boundary interno; para cumprir o AC de publicação ainda é necessária a matriz/evidência formal de `MESSAGING-RELIABILITY-001`, que não está DONE. Core transitions são analisáveis, mas o DoD completo continua com dependência arquitetural aberta.
 
 ## Implementation Notes
 

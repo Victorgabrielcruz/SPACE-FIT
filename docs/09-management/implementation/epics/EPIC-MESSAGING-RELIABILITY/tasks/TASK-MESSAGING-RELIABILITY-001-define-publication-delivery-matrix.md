@@ -2,7 +2,7 @@
 
 ## Status
 
-READY WITH OPEN DEPENDENCIES
+READY
 
 ## Priority
 
@@ -22,7 +22,7 @@ CONF-011/PEND-TECH-010 registram possível dupla entrega e ausência de matriz.
 
 ## Current State
 
-PARTIALLY IMPLEMENTED / CONFLICTING: primitives existem, alocação final não.
+PARTIALLY IMPLEMENTED / CONFLICTING: primitives existem e o owner aprovou a [alocação canônica](../../../../../03-architecture/event-publication-decisions.md) em 2026-09-29; implementação ainda diverge. A Task permanece por executar/revisar, sem evidência de DoD aceita.
 
 ## Target State
 
@@ -46,11 +46,11 @@ docs/03-architecture/events.md/messaging.md; Spring Modulith listeners; Business
 
 ## Dependencies
 
-DECISION: PEND-TECH-010; capability Epics fornecem eventos futuros.
+DECISION: PEND-TECH-010 (DECIDED em 2026-09-29); capability Epics fornecem eventos futuros, sem criar contratos antes de suas Tasks.
 
 ## Blocking Conditions
 
-Conclusão depende de decisão arquitetural explícita; inventário pode iniciar.
+Decisão arquitetural aprovada na [matriz](../../../../../03-architecture/event-publication-decisions.md). Não há predecessor HARD ou decisão pendente que impeça esta Task documental; execução, revisão dos critérios e evidência de Task ainda não ocorreram.
 
 ## Implementation Notes
 
@@ -101,5 +101,5 @@ Matriz aprovada e links aos eventos/capabilities.
 
 ## Handoff Notes
 
-Esta Task desbloqueia implementações de messaging; não é Sprint planning.
+Esta Task desbloqueia implementações de messaging somente após DONE com matriz/evidência formal. A decisão do owner não executou a Task nem a atribuiu a Sprint.
 
