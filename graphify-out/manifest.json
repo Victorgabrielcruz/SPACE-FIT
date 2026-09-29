@@ -7950,9 +7950,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md": {
-    "mtime": 1790698003.2905354,
-    "seen": 1790698329.689128,
-    "ast_hash": "db883f36ab6ea5ba71f5d8aace902f64",
+    "mtime": 1790711538.9105034,
+    "seen": 1790711659.6551864,
+    "ast_hash": "7a3e1a92d74585ce4d5cb96c1ea0138e",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-002-process-post-sale-notifications.md": {
@@ -8412,9 +8412,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790701330.9821038,
-    "seen": 1790701601.4517107,
-    "ast_hash": "857c25d5d9b88d15ff21923795443d2e",
+    "mtime": 1790711540.0868156,
+    "seen": 1790711659.665639,
+    "ast_hash": "7002e3d5b7379be59743505705aa2a9c",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8562,15 +8562,15 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/event-publication-decisions.md": {
-    "mtime": 1790709714.2655656,
-    "seen": 1790710125.506851,
-    "ast_hash": "7d5317e569c9d17308df42dbd0fc1dfa",
+    "mtime": 1790711538.3932178,
+    "seen": 1790711659.6501894,
+    "ast_hash": "6f6515c79d75a781f77f10945002ab28",
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-05.md": {
-    "mtime": 1790709940.1561847,
-    "seen": 1790710125.5167005,
-    "ast_hash": "9baedef535c661ada40df50df314c556",
+    "mtime": 1790711539.5491939,
+    "seen": 1790711659.6656363,
+    "ast_hash": "291ba5d05ec094e1d4374c5f57333f35",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-05-planning-report-2026-09-29.md": {
@@ -8589,6 +8589,12 @@
     "mtime": 1790710015.7098534,
     "seen": 1790710125.5225341,
     "ast_hash": "7f700ee41c3998fab2474d39a4b922e1",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-05-2026-09-29.md": {
+    "mtime": 1790711618.1032584,
+    "seen": 1790711659.674422,
+    "ast_hash": "b4988e16752717fbc9f96a96eb53557a",
     "semantic_hash": ""
   }
 }

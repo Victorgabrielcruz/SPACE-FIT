@@ -50,7 +50,7 @@ DECISION: MESSAGING-RELIABILITY-001/PEND-TECH-010; provider PEND-TECH-003.
 
 ## Blocking Conditions
 
-`PEND-TECH-010` decidiu Notification interno via Registry e envio a provedor externo por publicação distinta/outbox. `MESSAGING-RELIABILITY-001` ainda não está DONE e `PEND-TECH-003` continua aberto para provider/canal/política de recovery; contrato final e DoD continuam condicionados.
+`PEND-TECH-010` decidiu Notification interno via Registry e envio a provedor externo por publicação distinta/outbox. `MESSAGING-RELIABILITY-001` está DONE, mas `PEND-TECH-003` continua aberto para provider/canal/política de recovery; contrato final e DoD continuam condicionados. O status permanece `READY WITH OPEN DEPENDENCIES`.
 
 ## Implementation Notes
 

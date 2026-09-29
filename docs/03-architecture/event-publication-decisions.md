@@ -114,7 +114,7 @@ Spring Modulith **2.1.1** é a versão declarada em `code/back/spacefit/pom.xml`
 
 ## Rastreabilidade e estado
 
-- `PEND-TECH-010`: **DECIDED** para as publicações e boundaries conhecidos por Q1–Q4. A matriz é canônica; `MESSAGING-RELIABILITY-001` ainda precisa de execução/revisão/evidência para ficar Done. Novos eventos requerem classificação quando suas Tasks forem executadas.
+- `PEND-TECH-010`: **DECIDED** para as publicações e boundaries conhecidos por Q1–Q4. A matriz é canônica e `MESSAGING-RELIABILITY-001` está DONE após revisão documental e evidência própria da Sprint 5; as migrações de runtime continuam pendentes. Novos eventos requerem classificação quando suas Tasks forem executadas.
 - `CONF-011`: **PARCIALMENTE ALINHADO / OPEN**. Regra e matriz agora aprovadas; Identity/Customer e Catalog/Reporting atuais ainda divergem, Catalog delete ainda não é durável. Fechar só após migrações, compatibilidade e testes da publicação única.
 - `RISK-ARCH-001`: **OPEN**. A decisão reduz ambiguidade, não prova ausência de perda/duplicação em crash, replay ou instâncias concorrentes. `MESSAGING-RELIABILITY-002–005`, trabalho Catalog/Storefront e validação operacional são evidências futuras.
 - `PEND-TECH-003/006`, `PEND-OPS-001`, `PEND-DATA-001` e infraestrutura/staging conservam seus escopos; esta decisão não altera a Phase 18 histórica **RELEASE NOT READY**.

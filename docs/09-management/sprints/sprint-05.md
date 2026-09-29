@@ -2,7 +2,7 @@
 
 ## Status
 
-`ACTIVE — PHASE 16`. A [view Sprint 5 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/15) contém somente [TASK-MESSAGING-RELIABILITY-001](../implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md) / [Issue #121](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/121), agora `DONE` após revisão documental. O Project é o controle de execução; a especificação da Task permanece a fonte de escopo, Acceptance Criteria e Definition of Done. A Phase 17 ainda precisa revisar a Sprint. Não há duração, capacidade quantitativa ou assignee definidos.
+`COMPLETED — PHASE 17 RECONCILED`. A [view Sprint 5 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/15) contém somente [TASK-MESSAGING-RELIABILITY-001](../implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md) / [Issue #121](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/121), `Closed as completed / Done / Sprint 5`. O Project é o controle de execução; a especificação da Task permanece a fonte de escopo, Acceptance Criteria e Definition of Done. A [Phase 17](../../../support/evidence/testing/phase-17-sprint-05-2026-09-29.md) revisou a Sprint sem alterar o escopo committed. Não há duração, capacidade quantitativa ou assignee definidos.
 
 ## Sprint Goal
 
@@ -49,6 +49,10 @@ Validar inventário por fonte direta e Graphify, um mecanismo por publicação, 
 ## Results, carry-over e discovered work
 
 Phase 16: `MESSAGING-RELIABILITY-001` concluiu a revisão documental de 19 tipos/publicações implementados ou emitidos e separou efeitos futuros reservados. A [matriz](../../03-architecture/event-publication-decisions.md#inventário-verificado-para-messaging-reliability-001) registra produtor, consumer, transação, payload/identidade, mecanismo atual e canônico, retry, dedup, DLQ, recovery, observabilidade e owner. A [evidência da Task](../../../support/evidence/architecture/task-messaging-reliability-001-2026-09-29.md) classifica cada AC/DoD, os 18 testes focais executados e os limites. **1 committed, 1 DONE, 0 Partial/Blocked** na execução; isso ainda não é a review formal da Sprint. `CONF-011` e `RISK-ARCH-001` seguem abertos. Nenhuma migration ou mudança funcional ocorreu. `MESSAGING-RELIABILITY-002` e `ORDER-ALIGNMENT-002` passaram a READY apenas para planejamento futuro; não entram nesta Sprint. A proposta de cleanup permanece fora do backlog aprovado.
+
+## Phase 17 — Sprint Review & Reconciliation
+
+A [review canônica](../../../support/evidence/testing/phase-17-sprint-05-2026-09-29.md) confirma **1 Task committed, 1 COMPLETED/DONE, 0 PARTIAL, 0 BLOCKED, 0 FAILED VALIDATION** no escopo committed. O Sprint Goal documental foi cumprido; a Sprint 5 está formalmente concluída. A matriz define o destino, mas as migrações e provas operacionais continuam pendentes. O backlog reconciliado contém 79 Tasks: 12 Done, 2 Ready, 14 Ready with open dependencies e 51 Blocked. `CONF-011` e `RISK-ARCH-001` permanecem OPEN; a Phase 18 histórica permanece `RELEASE NOT READY`.
 
 ## Fontes
 
