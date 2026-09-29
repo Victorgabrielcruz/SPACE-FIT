@@ -50,7 +50,7 @@ HARD: TASK-MESSAGING-RELIABILITY-001; QUALITY-GATE-002.
 
 ## Blocking Conditions
 
-Mecanismo interno por Registry decidido em `PEND-TECH-010` (2026-09-29). Os predecessores HARD `MESSAGING-RELIABILITY-001` e `QUALITY-GATE-002` estão DONE; a migração compatível de mensagens/rows em trânsito, idempotência e testes são o próprio trabalho desta Task, ainda não executado. Nenhuma Sprint foi atribuída.
+Mecanismo interno por Registry decidido em `PEND-TECH-010` (2026-09-29). Os predecessores HARD `MESSAGING-RELIABILITY-001` e `QUALITY-GATE-002` estão DONE; a migração compatível de mensagens/rows em trânsito, idempotência e testes são o próprio trabalho desta Task, ainda não executado. Committed exclusivamente na [Sprint 6](../../../../sprints/sprint-06.md), com status READY até a Phase 16.
 
 ## Implementation Notes
 
