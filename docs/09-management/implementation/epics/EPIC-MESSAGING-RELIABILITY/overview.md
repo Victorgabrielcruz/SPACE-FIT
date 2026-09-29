@@ -18,7 +18,7 @@ Durable Messaging Boundaries and Recovery
 
 ## Task Breakdown Readiness
 
-`READY` para `MESSAGING-RELIABILITY-001`; implementação do Epic ainda depende das demais Tasks
+`MESSAGING-RELIABILITY-001` DONE; `002` READY; implementação do Epic ainda depende das demais Tasks
 
 ## Objective
 
@@ -119,9 +119,9 @@ Testes de um mecanismo por publicação, redelivery, duplicate suppression, rest
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-MESSAGING-RELIABILITY-001](tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md) | Definir matriz canônica de publicação e entrega | READY | PEND-TECH-010 DECIDED; capability Epics fornecem eventos futuros. | Requer execução/revisão da Task, critérios e evidência antes de DONE. |
-| [TASK-MESSAGING-RELIABILITY-002](tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md) | Realinhar Identity→Customer ao mecanismo interno aprovado | BLOCKED | HARD: TASK-MESSAGING-RELIABILITY-001; QUALITY-GATE-002 DONE. | Boundary decidido; aguarda 001 DONE e migração segura. |
-| [TASK-MESSAGING-RELIABILITY-003](tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md) | Padronizar claim, lease, inbox e recovery duráveis | BLOCKED | HARD: MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-006 para Refund-specific semantics. | Matriz decidida; 001 não DONE e lease/claim de Refund continuam pendentes. |
+| [TASK-MESSAGING-RELIABILITY-001](tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md) | Definir matriz canônica de publicação e entrega | DONE | PEND-TECH-010 DECIDED; capability Epics fornecem eventos futuros. | Matriz revisada com [evidência própria](../../../../../support/evidence/architecture/task-messaging-reliability-001-2026-09-29.md); não migra runtime. |
+| [TASK-MESSAGING-RELIABILITY-002](tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md) | Realinhar Identity→Customer ao mecanismo interno aprovado | READY | HARD: TASK-MESSAGING-RELIABILITY-001 e QUALITY-GATE-002 DONE. | Migração segura com compatibilidade in-flight e testes ainda não executados. |
+| [TASK-MESSAGING-RELIABILITY-003](tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md) | Padronizar claim, lease, inbox e recovery duráveis | BLOCKED | HARD: MESSAGING-RELIABILITY-001 DONE; DECISION: PEND-TECH-006 para Refund-specific semantics. | Matriz concluída; lease/claim de Refund ainda pendentes no escopo canônico. |
 | [TASK-MESSAGING-RELIABILITY-004](tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md) | Implementar DLQ, recovery e observabilidade por publicação | BLOCKED | HARD: MESSAGING-RELIABILITY-001/003; INFRASTRUCTURE-READINESS; OPERATIONS-READINESS. | Bloqueada para validation real até staging/provisioning e PEND-OPS-001; implementação versiona… |
 | [TASK-MESSAGING-RELIABILITY-005](tasks/TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md) | Validar redelivery, restart e fronteiras de mensageria | BLOCKED | HARD: MESSAGING-RELIABILITY-002/003/004; QUALITY-GATE-004; capability publications. | Bloqueada até mechanisms/handlers existirem; staging evidence depende PEND-INFRA-001. |
 

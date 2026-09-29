@@ -2,7 +2,7 @@
 
 ## Status
 
-BLOCKED
+READY
 
 ## Priority
 
@@ -50,7 +50,7 @@ HARD: TASK-MESSAGING-RELIABILITY-001; QUALITY-GATE-002.
 
 ## Blocking Conditions
 
-Mecanismo interno por Registry decidido em `PEND-TECH-010` (2026-09-29); permanece BLOCKED pelo predecessor HARD `MESSAGING-RELIABILITY-001`, ainda não DONE. Preservar mensagens/rows em trânsito na migração.
+Mecanismo interno por Registry decidido em `PEND-TECH-010` (2026-09-29). Os predecessores HARD `MESSAGING-RELIABILITY-001` e `QUALITY-GATE-002` estão DONE; a migração compatível de mensagens/rows em trânsito, idempotência e testes são o próprio trabalho desta Task, ainda não executado. Nenhuma Sprint foi atribuída.
 
 ## Implementation Notes
 

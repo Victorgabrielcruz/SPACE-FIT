@@ -2,7 +2,7 @@
 
 ## Status
 
-`PLANNED — PHASE 15`. A [view Sprint 5 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/15) contém somente [TASK-MESSAGING-RELIABILITY-001](../implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md) / [Issue #121](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/121), `READY` no planejamento. O Project é o controle de execução; a especificação da Task permanece a fonte de escopo, Acceptance Criteria e Definition of Done. Não há duração, capacidade quantitativa ou assignee definidos.
+`ACTIVE — PHASE 16`. A [view Sprint 5 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/15) contém somente [TASK-MESSAGING-RELIABILITY-001](../implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md) / [Issue #121](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/121), agora `DONE` após revisão documental. O Project é o controle de execução; a especificação da Task permanece a fonte de escopo, Acceptance Criteria e Definition of Done. A Phase 17 ainda precisa revisar a Sprint. Não há duração, capacidade quantitativa ou assignee definidos.
 
 ## Sprint Goal
 
@@ -48,7 +48,7 @@ Validar inventário por fonte direta e Graphify, um mecanismo por publicação, 
 
 ## Results, carry-over e discovered work
 
-Preencher na Phase 16/17. Esta Phase 15 não executou a Task, testes de aplicação, migration ou implementação. Nenhum carry-over foi criado; a proposta de cleanup permanece fora do backlog aprovado.
+Phase 16: `MESSAGING-RELIABILITY-001` concluiu a revisão documental de 19 tipos/publicações implementados ou emitidos e separou efeitos futuros reservados. A [matriz](../../03-architecture/event-publication-decisions.md#inventário-verificado-para-messaging-reliability-001) registra produtor, consumer, transação, payload/identidade, mecanismo atual e canônico, retry, dedup, DLQ, recovery, observabilidade e owner. A [evidência da Task](../../../support/evidence/architecture/task-messaging-reliability-001-2026-09-29.md) classifica cada AC/DoD, os 18 testes focais executados e os limites. **1 committed, 1 DONE, 0 Partial/Blocked** na execução; isso ainda não é a review formal da Sprint. `CONF-011` e `RISK-ARCH-001` seguem abertos. Nenhuma migration ou mudança funcional ocorreu. `MESSAGING-RELIABILITY-002` e `ORDER-ALIGNMENT-002` passaram a READY apenas para planejamento futuro; não entram nesta Sprint. A proposta de cleanup permanece fora do backlog aprovado.
 
 ## Fontes
 

@@ -7506,9 +7506,9 @@
     "semantic_hash": ""
   },
   "docs/06-quality/testing-strategy.md": {
-    "mtime": 1790601329.256802,
-    "seen": 1790601385.6223016,
-    "ast_hash": "9f328880e62da481d78e2551a66916d4",
+    "mtime": 1790709925.3237886,
+    "seen": 1790710125.507592,
+    "ast_hash": "7bf5cdb714cfaef7ea59c21ce029456b",
     "semantic_hash": ""
   },
   "docs/08-operations/backup-restore.md": {
@@ -7716,9 +7716,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/overview.md": {
-    "mtime": 1790699065.4073918,
-    "seen": 1790699099.47168,
-    "ast_hash": "edc86b4b72ad167ddc0d93e4f16d3e3a",
+    "mtime": 1790710079.2699776,
+    "seen": 1790710125.510801,
+    "ast_hash": "e7a4d54a9f064a043d9875bd540b05ef",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-NOTIFICATION/overview.md": {
@@ -7734,9 +7734,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/overview.md": {
-    "mtime": 1790683795.946856,
-    "seen": 1790683889.8276403,
-    "ast_hash": "7e0b385bc56176a16a4d8ec2604298d1",
+    "mtime": 1790710080.2741609,
+    "seen": 1790710125.511992,
+    "ast_hash": "d115750e97ab09aa90ec77b778a7aa5f",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/overview.md": {
@@ -7920,21 +7920,21 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md": {
-    "mtime": 1790698444.086022,
-    "seen": 1790698616.8549302,
-    "ast_hash": "2779413d06905646e9fe76e6688f7e60",
+    "mtime": 1790709869.946842,
+    "seen": 1790710125.5108025,
+    "ast_hash": "921adddfd89ad8760120daedcddcb779",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md": {
-    "mtime": 1790698001.692226,
-    "seen": 1790698329.6889477,
-    "ast_hash": "aaf9bed6e443bb11d201c81385a4db9d",
+    "mtime": 1790709890.334041,
+    "seen": 1790710125.5108037,
+    "ast_hash": "0c616acaac7bf9ab2eef1f5a580fb99a",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md": {
-    "mtime": 1790698002.2063696,
-    "seen": 1790698329.688949,
-    "ast_hash": "e3759d94581f904c8b7600317ad5499c",
+    "mtime": 1790710078.7915397,
+    "seen": 1790710125.5108047,
+    "ast_hash": "823a8f1d352612043b90800f87cc423d",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md": {
@@ -8016,9 +8016,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md": {
-    "mtime": 1790698002.7670524,
-    "seen": 1790698329.6901276,
-    "ast_hash": "e21eff50f1d37c3521e25832f5462357",
+    "mtime": 1790709890.8062298,
+    "seen": 1790710125.5120804,
+    "ast_hash": "ed505a895060af22e217adbbcb8df145",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md": {
@@ -8238,9 +8238,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790698690.3846738,
-    "seen": 1790699099.4842594,
-    "ast_hash": "025eab23d97a1e8cbc3d7805ebe86917",
+    "mtime": 1790710079.7872798,
+    "seen": 1790710125.516165,
+    "ast_hash": "f95669c29ae6edd057dd77ce345ac7be",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8562,15 +8562,15 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/event-publication-decisions.md": {
-    "mtime": 1790697909.5181868,
-    "seen": 1790698329.68557,
-    "ast_hash": "6631bfa8e3a1950953ce3f13fb13ebc5",
+    "mtime": 1790709714.2655656,
+    "seen": 1790710125.506851,
+    "ast_hash": "7d5317e569c9d17308df42dbd0fc1dfa",
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-05.md": {
-    "mtime": 1790701500.1209438,
-    "seen": 1790701601.4517035,
-    "ast_hash": "64213292eac631a9626737c877ecf492",
+    "mtime": 1790709940.1561847,
+    "seen": 1790710125.5167005,
+    "ast_hash": "9baedef535c661ada40df50df314c556",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-05-planning-report-2026-09-29.md": {
@@ -8583,6 +8583,12 @@
     "mtime": 1790701330.4881864,
     "seen": 1790701601.459063,
     "ast_hash": "f9e043a08cdab56f529762aeab59c7d1",
+    "semantic_hash": ""
+  },
+  "support/evidence/architecture/task-messaging-reliability-001-2026-09-29.md": {
+    "mtime": 1790710015.7098534,
+    "seen": 1790710125.5225341,
+    "ast_hash": "7f700ee41c3998fab2474d39a4b922e1",
     "semantic_hash": ""
   }
 }
