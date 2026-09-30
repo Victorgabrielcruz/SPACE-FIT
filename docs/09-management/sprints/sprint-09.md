@@ -2,7 +2,7 @@
 
 ## Status
 
-IMPLEMENTATION COMPLETED — PHASE 16, 2026-09-30; revisão formal na Phase 17. Autonomous loop autorizado pelo owner; jurídico não bloqueia engenharia/homologação.
+COMPLETED — PHASE 17 RECONCILED, 2026-09-30. Autonomous loop autorizado pelo owner; jurídico não bloqueia engenharia/homologação. Próxima frontier sem Ready, checkpoint técnico material.
 
 ## Goal / Commitment
 
@@ -33,3 +33,11 @@ Publicar Sprint 9 no campo existente; somente #140 committed. Após planning, br
 ORDER-ALIGNMENT-005 / #140 DONE: GET próprio com aceite histórico; contratos/consumidores canônicos, timestamps e refresh de fulfillment; adapters explícitos de PAID/histórico e resumo demonstrativo admin; documentação antiga classificada. Nenhuma migration/produção/novo consumer/decisão de negócio. [Evidência](../../../support/evidence/testing/task-order-alignment-005-2026-09-30.md): 12 focais backend, 633 integrais, 17 frontend PASS; typecheck storefront/admin, lint e UI local PASS. Limitação preexistente da fixture Customer no typecheck geral preservada.
 
 Quatro AC/cinco DoD verificados; Epic Order com cinco Tasks DONE. #140 Closed/completed, Project Done/Sprint 9; #93 Epic Closed/completed, 5/5 filhos; #100 ainda Backlog/sem Sprint com predecessores técnicos atualizados. Todos os 79 IDs reconciliados: 16 Done, 0 Ready, 13 dependências abertas, 50 Blocked. Graphify atualizado; próximos checkpoints técnicos não foram transformados em decisões. Planning commit `371fd77d86e3f1d7d8714ff32b6052602596b0f8`; execução persistida em commit específico antes da Phase 17.
+
+## Phase 17 review / result
+
+**1 committed / 1 COMPLETED / 1 DONE**; Goal cumprido. AC/DoD revisados contra implementação, testes/evidência, documentação, migrations predecessoras, Issue/Project, Git e Graphify. Nenhuma Task parcial/failed/cancelled/carry-over, nenhum requisito/ADR novo. [Relatório independente e consolidado do loop](../../../support/evidence/testing/phase-17-sprint-09-2026-09-30.md).
+
+Execução commit/upstream `b301965f410e516d8d773c02a227871aac70cc20`, limpo antes da revisão. Sprints 1–7 idênticas à baseline, Sprint 8 preservada. Validações pesadas não repetidas por ritual: nenhum código funcional alterado após resultados válidos. Graphify final atualizado após documentos de review; SQL diretamente validado pelos testes predecessores, parser continua limitado.
+
+Frontier recalculada: 79 Tasks / 16 Done / 0 Ready / 13 dependências abertas / 50 Blocked. Epic Order predecessor de Cancellation satisfeito; PEND-TECH-008/009 e outros blockers reais permanecem. Sem Sprint 10/Task/Issue nova. Loop pausado para [checkpoint PEND-TECH-008](../../../support/assessments/audit/pend-tech-008-completion-checkpoint-2026-09-30.md), opções apenas PROPOSED. PENDs jurídicos não causam pausa; RELEASE NOT READY e Phase 18 fora da autorização.

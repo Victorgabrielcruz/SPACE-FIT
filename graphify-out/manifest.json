@@ -7518,9 +7518,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/overview.md": {
-    "mtime": 1790800679.7011342,
-    "seen": 1790801204.1458411,
-    "ast_hash": "7ecc5d08732b435b33bf0998cdc65b2d",
+    "mtime": 1790801652.4529777,
+    "seen": 1790801702.749912,
+    "ast_hash": "e882ebb0e69954f9f9b893aae125c88d",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/overview.md": {
@@ -8022,9 +8022,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790800679.7062235,
-    "seen": 1790801204.1506732,
-    "ast_hash": "8725e34f4f786ab47b9a6fa7e1f6e9fc",
+    "mtime": 1790801651.8586287,
+    "seen": 1790801702.7544029,
+    "ast_hash": "dcf66a9b9d62f1f022e18d96cd0b1874",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8196,9 +8196,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790794228.4655552,
-    "seen": 1790794334.7454004,
-    "ast_hash": "252599b573dc9f98b69536418b7131f6",
+    "mtime": 1790801613.9264882,
+    "seen": 1790801702.7553017,
+    "ast_hash": "595a74a667cf97f4312bfee580ba3107",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8850,9 +8850,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-09.md": {
-    "mtime": 1790800825.1302402,
-    "seen": 1790801204.1517968,
-    "ast_hash": "c69133f94123a9d6b631e530c08dc5b8",
+    "mtime": 1790801613.2444518,
+    "seen": 1790801702.7552996,
+    "ast_hash": "98e1fa8a6b3b48708154a2bb68b8b0bd",
     "semantic_hash": ""
   },
   "code/front/apps/admin/src/features/dashboard/dashboard-payment-adapter.test.ts": {
@@ -8889,6 +8889,12 @@
     "mtime": 1790800679.7267764,
     "seen": 1790801204.1611629,
     "ast_hash": "656488a111792b40588f4d98e2a51e64",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-09-2026-09-30.md": {
+    "mtime": 1790801614.5471592,
+    "seen": 1790801702.762526,
+    "ast_hash": "299bc032ffe107b2a03e2ed06997f0d6",
     "semantic_hash": ""
   }
 }
