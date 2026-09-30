@@ -10,7 +10,7 @@ Em 2026-09-30, o owner [autorizou a baseline atual para engenharia e homologaç�
 
 ### FR-001 — Fulfillment simplificado do pedido
 
-- **Estado:** DECIDED / BACKEND IMPLEMENTED — `ORDER-ALIGNMENT-001/002` implementam lifecycle, comandos autorizados de envio/entrega, audit e consulta própria de timestamps. Interface e consumidores finais permanecem em `ORDER-ALIGNMENT-005`; isso não encerra o Epic nem gates de release.
+- **Estado:** DECIDED / IMPLEMENTED IN ENGINEERING — `ORDER-ALIGNMENT-001–005` concluídas: lifecycle, comandos autorizados, audit, consulta própria e consumidores compatíveis; Payment-to-delivery validado na Sprint 9. Isso não fecha gates globais de release nem cria backend Order administrativo no dashboard demonstrativo.
 - **Prioridade:** MVP
 - **Descrição:** Após a aprovação do pagamento, o pedido entra em `IN_PREPARATION`; um owner autorizado o progride para `SHIPPED` e depois para `DELIVERED`.
 - **Critérios de aceitação:**

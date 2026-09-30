@@ -70,6 +70,7 @@ public class OrderPaymentController {
 				.body(new OrderPaymentResponse(order.orderId(), order.orderNumber(), order.status(),
 						order.total(), payment.currency(), payment.paymentId(), payment.provider().name(),
 						payment.status().name(), order.inPreparationAt(), order.shippedAt(), order.deliveredAt(),
+						order.deliveryAcceptance(),
 						attempt == null ? null : new AttemptResponse(attempt.attemptId(),
 								attempt.method(), attempt.status(), attempt.failureCode(),
 								attempt.expiresAt(), attempt.lastUpdatedAt(),
@@ -85,7 +86,8 @@ public class OrderPaymentController {
 			PaymentAttemptState status, String statusUrl) { }
 	public record OrderPaymentResponse(UUID orderId, String orderNumber, String orderStatus,
 			BigDecimal total, String currency, UUID paymentId, String paymentProvider, String paymentStatus,
-			Instant inPreparationAt, Instant shippedAt, Instant deliveredAt, AttemptResponse attempt) { }
+			Instant inPreparationAt, Instant shippedAt, Instant deliveredAt,
+			com.spacefit.order.DeliveryAcceptanceView deliveryAcceptance, AttemptResponse attempt) { }
 	public record AttemptResponse(UUID attemptId, PaymentAttemptMethod method, PaymentAttemptState status,
 			String failureCode, Instant expiresAt, Instant lastUpdatedAt, PixResponse pix) { }
 	public record PixResponse(String qrCodeBase64, String copyAndPaste, String ticketUrl,

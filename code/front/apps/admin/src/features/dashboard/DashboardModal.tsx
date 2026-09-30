@@ -1,4 +1,5 @@
 import { Button, Modal, StatusBadge } from '@space-fit/ui';
+import { dashboardPaymentBadge } from './dashboard-payment-adapter';
 import type { AdminProductResponse, AdminStockResponse } from '@space-fit/contracts';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -154,8 +155,8 @@ export function OrderDetailsModal({
             </div>
             <div>
               <span>Status</span>
-              <StatusBadge tone={query.data.status === 'PAID' ? 'success' : 'warning'}>
-                {query.data.status === 'PAID' ? 'Pago' : 'Aguardando'}
+              <StatusBadge tone={dashboardPaymentBadge(query.data.status).tone}>
+                {dashboardPaymentBadge(query.data.status).label}
               </StatusBadge>
             </div>
           </div>

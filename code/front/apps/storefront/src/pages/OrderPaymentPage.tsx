@@ -4,7 +4,7 @@ import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { StorefrontHeader } from '../components/layout/StorefrontHeader';
 import { CardPaymentBrick } from '../features/payment/CardPaymentBrick';
 import { canShowPaymentForm, canStartCommercialAttempt, requestIdForAttempt } from '../features/payment/commercialRetry';
-import { isOrderTerminal, isPixExpired, nextPollDelay, orderPaymentDescription } from '../features/payment/orderPaymentView';
+import { isPaymentPollingComplete, isPixExpired, nextPollDelay, orderPaymentDescription, orderFulfillmentFacts } from '../features/payment/orderPaymentView';
 import { checkoutClient } from '../services/checkoutService';
 import { money } from '../utils/format';
 
@@ -53,7 +53,7 @@ export function OrderPaymentPage({ orderId }: { orderId: UUID }) {
         setError('');
         setCheckedAt(Date.now());
         consecutiveRequests += 1;
-        terminal = isOrderTerminal(current);
+        terminal = isPaymentPollingComplete(current);
       } catch {
         if (!disposed && !request.signal.aborted) {
           setError('Não foi possível atualizar o pedido. Tentaremos novamente.');
@@ -75,6 +75,7 @@ export function OrderPaymentPage({ orderId }: { orderId: UUID }) {
 
     function refreshNow() {
       cancel();
+      terminal = false;
       consecutiveRequests = 0;
       void refresh();
     }
@@ -183,6 +184,28 @@ export function OrderPaymentPage({ orderId }: { orderId: UUID }) {
             </div>
             <h2 tabIndex={-1}>Status do pagamento</h2>
             <p className="sf-order-status" aria-live="polite">{orderPaymentDescription(order)}</p>
+            <button className="sf-order-refresh" type="button" onClick={() => refreshRef.current()}>
+              Atualizar pedido
+            </button>
+            {orderFulfillmentFacts(order).length > 0 && (
+              <dl aria-label="Histórico de entrega">
+                {orderFulfillmentFacts(order).map((fact) => <div key={fact.label}>
+                  <dt>{fact.label}</dt><dd><time dateTime={fact.at}>{new Date(fact.at).toLocaleString('pt-BR')}</time></dd>
+                </div>)}
+              </dl>
+            )}
+            {order.deliveryAcceptance && (
+              <section aria-label="Aviso de entrega aceito">
+                <h2>Aviso de entrega aceito</h2>
+                {order.deliveryAcceptance.provisional && <p>Aviso provisório de homologação</p>}
+                <p>{order.deliveryAcceptance.notice}</p>
+                <small>Versão {order.deliveryAcceptance.version} · Aceito em{' '}
+                  <time dateTime={order.deliveryAcceptance.acceptedAt}>
+                    {new Date(order.deliveryAcceptance.acceptedAt).toLocaleString('pt-BR')}
+                  </time>
+                </small>
+              </section>
+            )}
             {canPay && order.paymentProvider === 'MERCADO_PAGO' && (
               <fieldset className="sf-payment-methods">
                 <legend>Forma de pagamento</legend>

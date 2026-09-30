@@ -1,10 +1,11 @@
 import { StatusBadge } from '@space-fit/ui';
+import { dashboardPaymentBadge } from './dashboard-payment-adapter';
 import { Link } from 'react-router-dom';
 import type {
   CriticalStockItem,
   DashboardOrder,
   DashboardSummary,
-  OrderStatus,
+  DashboardPaymentSummaryStatus,
 } from './dashboard-model';
 import { money, formatInstant } from '../../view-models/format';
 
@@ -139,10 +140,10 @@ export function RecentOrders({
 }: {
   orders: DashboardOrder[];
   search: string;
-  status: 'ALL' | OrderStatus;
+  status: 'ALL' | DashboardPaymentSummaryStatus;
   updating: boolean;
   onSearchChange: (value: string) => void;
-  onStatusChange: (value: 'ALL' | OrderStatus) => void;
+  onStatusChange: (value: 'ALL' | DashboardPaymentSummaryStatus) => void;
   onSelect: (order: DashboardOrder) => void;
 }) {
   return (
@@ -172,7 +173,7 @@ export function RecentOrders({
             <select
               aria-label="Filtrar pedidos por status"
               value={status}
-              onChange={(event) => onStatusChange(event.target.value as 'ALL' | OrderStatus)}
+              onChange={(event) => onStatusChange(event.target.value as 'ALL' | DashboardPaymentSummaryStatus)}
             >
               <option value="ALL">Todos</option>
               <option value="PAID">Pagos</option>
@@ -221,8 +222,8 @@ export function RecentOrders({
                   <strong>{money.format(orderTotal(order))}</strong>
                 </td>
                 <td>
-                  <StatusBadge tone={order.status === 'PAID' ? 'success' : 'warning'}>
-                    {order.status === 'PAID' ? 'Pago' : 'Aguardando'}
+                  <StatusBadge tone={dashboardPaymentBadge(order.status).tone}>
+                    {dashboardPaymentBadge(order.status).label}
                   </StatusBadge>
                 </td>
                 <td>
@@ -247,8 +248,8 @@ export function RecentOrders({
           <button key={order.id} className="sf-order-card" onClick={() => onSelect(order)}>
             <span className="sf-order-card-top">
               <strong>#{order.id}</strong>
-              <StatusBadge tone={order.status === 'PAID' ? 'success' : 'warning'}>
-                {order.status === 'PAID' ? 'Pago' : 'Aguardando'}
+              <StatusBadge tone={dashboardPaymentBadge(order.status).tone}>
+                {dashboardPaymentBadge(order.status).label}
               </StatusBadge>
             </span>
             <span className="sf-order-card-customer">

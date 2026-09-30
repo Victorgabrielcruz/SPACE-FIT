@@ -1,8 +1,22 @@
 import type { OrderPaymentResponse } from '@space-fit/contracts';
 
-export function isOrderTerminal(order: OrderPaymentResponse): boolean {
-  return ['PAID', 'IN_PREPARATION', 'SHIPPED', 'DELIVERED', 'CANCELLED']
+/** PAID is historical payment confirmation, never evidence of shipment/delivery. */
+export function isLegacyPaidOrder(order: OrderPaymentResponse): boolean {
+  return order.orderStatus === 'PAID';
+}
+
+/** Ends financial polling; IN_PREPARATION/SHIPPED do not finish the fulfillment lifecycle. */
+export function isPaymentPollingComplete(order: OrderPaymentResponse): boolean {
+  return isLegacyPaidOrder(order) || ['IN_PREPARATION', 'SHIPPED', 'DELIVERED', 'CANCELLED']
     .includes(order.orderStatus);
+}
+
+export function orderFulfillmentFacts(order: OrderPaymentResponse): { label: string; at: string }[] {
+  return [
+    { label: 'Em preparação', at: order.inPreparationAt },
+    { label: 'Enviado', at: order.shippedAt },
+    { label: 'Entregue', at: order.deliveredAt },
+  ].filter((fact): fact is { label: string; at: string } => Boolean(fact.at) && Number.isFinite(Date.parse(fact.at!)));
 }
 
 export function nextPollDelay(consecutiveRequests: number, pixPending: boolean): number {
@@ -23,8 +37,8 @@ export function orderPaymentDescription(order: OrderPaymentResponse): string {
     return 'Pagamento aprovado. Seu pedido foi enviado.';
   if (order.orderStatus === 'IN_PREPARATION')
     return 'Pagamento aprovado. Seu pedido está em preparação.';
-  if (order.orderStatus === 'PAID')
-    return 'Pagamento aprovado. Seu pedido foi confirmado.';
+  if (isLegacyPaidOrder(order))
+    return 'Pagamento aprovado. Seu pedido histórico foi confirmado.';
   if (order.orderStatus === 'CANCELLED' || order.paymentStatus === 'CANCELLED')
     return 'Este pedido foi cancelado.';
   if (order.paymentStatus === 'APPROVED')

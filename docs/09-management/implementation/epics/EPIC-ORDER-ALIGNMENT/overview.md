@@ -10,7 +10,7 @@ Canonical Order Fulfillment and Delivery Alignment
 
 ## Status
 
-`PARTIALLY IMPLEMENTED / CONFLICTING`
+`DONE — ENGINEERING BASELINE`, Sprint 9, 2026-09-30; release gates preservados.
 
 ## Priority
 
@@ -26,11 +26,11 @@ Alinhar checkout e Order ao ciclo canônico `IN_PREPARATION → SHIPPED → DELI
 
 ## Why This Epic Exists
 
-O sistema implementa checkout, consulta e cobrança, mas termina no modelo atual `PENDING_PAYMENT → PAID/CANCELLED`; calcula/persiste/cobra `delivery_fee`. Isso conflita com FR-001/003 e ADR-001/005 e bloqueia Cancellation/Return corretos.
+Contexto histórico da abertura: checkout/consulta/cobrança terminavam em `PENDING_PAYMENT → PAID/CANCELLED` e calculavam/cobravam `delivery_fee`, divergindo de FR-001/003 e ADR-001/005. Tasks 001–005 alinharam essa baseline sem apagar dados históricos.
 
 ## Current State
 
-`PARTIALLY IMPLEMENTED / CONFLICTING`: Order, items, checkout, Payment e ownership de consulta existem e têm testes. A Task 001 persistiu o lifecycle e a 003 retirou a entrega da autoridade financeira de novos Orders. A 002 implementou comandos autorizados de shipment/delivery, locking, audit, fatos internos e consulta própria de timestamps. O schema/API preservam `delivery_fee` histórico. Aceite versionado e interface/consumidores finais permanecem em 004/005; Epic não concluído.
+`CONFIRMED / DONE no escopo de engenharia`: 001–005 concluídas. Lifecycle canônico, transições autorizadas/locking/audit, taxa externa excluída dos novos Orders/Payments, aceite provisório versionado imutável e consumidores/contratos compatíveis. Sprint 9 comprova checkout DELIVERY→Payment aprovado→preparação→envio→entrega, total/aceite histórico, ownership e unicidade de publicação no Registry. `delivery_fee`/PAID históricos conservados com adapters explícitos. Dashboard admin é demonstrativo; Notification/Reporting e processos pós-venda continuam em Epics próprios. [Evidência](../../../../../support/evidence/testing/task-order-alignment-005-2026-09-30.md).
 
 ## Target State
 
@@ -110,8 +110,8 @@ Ownership, autorização server-side, integridade das transições e autoridade 
 
 - Development: foundation do pós-venda;
 - Staging: exige migração/API/frontend integrados;
-- Production/Financial Flow: comportamento atual não atende baseline;
-- Legal/External Gate: aceite e política precisam de validação externa.
+- Production/Financial Flow: baseline deste Epic validada em ambiente isolado; isso não fecha SEC-WO-001, staging/integração real ou gates globais;
+- Legal/External Gate: mecanismo de aceite implementado; conteúdo definitivo e contrato precisam de validação externa, sem bloquear engenharia/homologação.
 
 ## Validation Expectations
 
@@ -125,7 +125,7 @@ Testes de transição, ownership, concorrência cancel×ship, compatibilidade de
 | [TASK-ORDER-ALIGNMENT-002](tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md) | Implementar transições autorizadas de envio e entrega | DONE | HARD/ARCH predecessores DONE. | Sprint 7: backend autorizado, audit imutável, locking/Registry e 623 testes integrais verdes; futuros consumers/Cancellation fora do escopo. |
 | [TASK-ORDER-ALIGNMENT-003](tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md) | Remover delivery_fee da autoridade financeira com compatibilidade | DONE | SOFT: ORDER-ALIGNMENT-001; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Cálculo/Payment dos novos Orders alinhados; aceite e validação legal ainda pendentes. |
 | [TASK-ORDER-ALIGNMENT-004](tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md) | Registrar aceite versionado da entrega externa | DONE | SOFT 003 DONE; jurídico somente release. | Owner autoriza implementação integral/texto provisório; nenhum blocker técnico. |
-| [TASK-ORDER-ALIGNMENT-005](tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md) | Alinhar consumidores e validar regressão integrada de Order | READY | HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001. | 001–004 e matriz arquitetural DONE; nenhum blocker técnico restante. |
+| [TASK-ORDER-ALIGNMENT-005](tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md) | Alinhar consumidores e validar regressão integrada de Order | DONE | HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001, todos DONE. | Sprint 9: 633 backend / 17 frontend PASS, consumidores/contratos e adapters verificados. |
 
 ## Completion Outcome
 

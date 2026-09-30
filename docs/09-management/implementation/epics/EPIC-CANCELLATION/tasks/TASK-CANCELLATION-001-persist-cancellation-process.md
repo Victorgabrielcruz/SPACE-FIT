@@ -50,7 +50,7 @@ HARD EPIC: EPIC-ORDER-ALIGNMENT. DECISION: PEND-TECH-008/009 afetam conclusão e
 
 ## Blocking Conditions
 
-Conclusão permanece bloqueada até contrato de estado e integração com ORDER-ALIGNMENT estarem estáveis.
+Sprint 9: EPIC-ORDER-ALIGNMENT está DONE no escopo de engenharia. PEND-TECH-008/009 continuam PENDING: contrato de estados/resultados de Cancellation e coordenação entre agregados ainda não estão formalmente aprovados. O modelo básico pode ser investigado, mas AC de estados apenas aprovados, duplicate-request e DoD integral não podem ser satisfeitos escolhendo esse contrato por inferência. READY WITH OPEN DEPENDENCIES preservado; jurídico não é blocker. Checkpoint preparado em support/assessments/audit/pend-tech-008-completion-checkpoint-2026-09-30.md, sem nova decisão.
 
 ## Implementation Notes
 
@@ -102,4 +102,3 @@ Migration e testes de persistência/API/ownership; contrato documentado.
 ## Handoff Notes
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
-

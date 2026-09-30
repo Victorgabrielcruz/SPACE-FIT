@@ -1,11 +1,12 @@
 import type { AdminProductResponse, AdminStockResponse } from '@space-fit/contracts';
 
-export type OrderStatus = 'PAID' | 'AWAITING';
+/** Demo-only legacy payment summary. Not the canonical Order lifecycle contract. */
+export type DashboardPaymentSummaryStatus = 'PAID' | 'AWAITING';
 export type OrderChannel = 'COUNTER' | 'ECOMMERCE';
 
 export interface DashboardOrderFilters {
   search?: string;
-  status?: OrderStatus;
+  status?: DashboardPaymentSummaryStatus;
   date: string;
   page: number;
   size: number;
@@ -48,7 +49,7 @@ export interface DashboardOrder {
   customerName: string;
   customerEmail: string;
   channel: OrderChannel;
-  status: OrderStatus;
+  status: DashboardPaymentSummaryStatus;
   paymentMethod: string;
   notes: string | null;
   items: DashboardOrderItem[];

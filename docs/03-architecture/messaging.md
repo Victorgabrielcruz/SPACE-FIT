@@ -404,6 +404,8 @@ Somente uma transação confirma. A segunda retorna `409` e seu checkout reverte
 
 ## 13. Pagamento aprovado
 
+**OBSOLETE como contrato de Order:** o diagrama histórico abaixo conserva `PAID → CONFIRMED`, `OrderConfirmed` e pickup-code. O fluxo atual comprovado na Sprint 9 é PaymentApproved via Registry → Order `IN_PREPARATION`, consumo único da reserva e, por comandos autorizados, `SHIPPED → DELIVERED`. Eventos de envio/entrega têm `eventId/orderId/actorId/correlationId/occurredAt`, sem outbox/SQS interno. O teste integrado verifica listeners de teste duráveis no Registry, sem afirmar que Notification/Reporting produtivos existem. [Evidência](../../support/evidence/testing/task-order-alignment-005-2026-09-30.md) e [matriz canônica](event-publication-decisions.md).
+
 ```plantuml
 @startuml
 title Pagamento aprovado e confirmação
@@ -492,6 +494,8 @@ Order --> Actor : 200/204
 No primeiro MVP, cancelamento após pagamento aprovado pode ser limitado ao OWNER até refund estar implementado. Não fingir refund automático.
 
 ## 16. Retirada
+
+**OBSOLETE / OUT OF MVP:** fluxo histórico de PickupCode, sem endpoint/consumer ativo. BR-032 e o fulfillment canônico prevalecem; o diagrama é preservado como histórico e não autoriza implementação.
 
 ```plantuml
 @startuml

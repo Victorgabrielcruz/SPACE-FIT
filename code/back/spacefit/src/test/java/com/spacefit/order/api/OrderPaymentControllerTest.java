@@ -73,4 +73,27 @@ class OrderPaymentControllerTest {
 		assertEquals("000201", response.getBody().attempt().pix().copyAndPaste());
 		assertFalse(mapper.writeValueAsString(response.getBody()).contains("externalOrderId"));
 	}
+
+	@Test
+	void exposesHistoricalDeliveryFactsAndAcceptanceWithoutPrivateAuditFields() {
+		when(customer.findCustomerId()).thenReturn(Optional.of(customerId));
+		Instant prepared = Instant.parse("2026-09-30T10:00:00Z");
+		Instant shipped = prepared.plusSeconds(60), delivered = shipped.plusSeconds(60);
+		var acceptance = new com.spacefit.order.DeliveryAcceptanceView("external-store-delivery", "historical-v1",
+				"Original notice", true, prepared.minusSeconds(60));
+		var order = new CheckoutOrderView(orderId, "SF-1", customerId, paymentId, UUID.randomUUID(),
+				BigDecimal.TEN, BigDecimal.ZERO, BigDecimal.TEN, FulfillmentType.DELIVERY, "DELIVERED",
+				prepared, shipped, delivered, acceptance);
+		var payment = new PaymentView(paymentId, PaymentReferenceType.ORDER, orderId, PaymentProviderType.FAKE,
+				PaymentStatus.APPROVED, BigDecimal.TEN, "BRL", null, prepared, delivered, 0);
+		when(service.get(orderId, customerId)).thenReturn(new OrderPaymentService.OrderPaymentSnapshot(order, payment, null, null));
+		var body = controller.get(orderId).getBody();
+		assertEquals("DELIVERED", body.orderStatus());
+		assertEquals(delivered, body.deliveredAt());
+		assertEquals(acceptance, body.deliveryAcceptance());
+		String json = mapper.writeValueAsString(body);
+		assertFalse(json.contains("actorId"));
+		assertFalse(json.contains("correlationId"));
+		assertTrue(json.contains("historical-v1"));
+	}
 }

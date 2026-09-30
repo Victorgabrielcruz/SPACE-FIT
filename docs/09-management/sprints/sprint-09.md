@@ -2,7 +2,7 @@
 
 ## Status
 
-PLANNED — PHASE 15, 2026-09-30. Autonomous loop autorizado pelo owner; jurídico não bloqueia engenharia/homologação.
+IMPLEMENTATION COMPLETED — PHASE 16, 2026-09-30; revisão formal na Phase 17. Autonomous loop autorizado pelo owner; jurídico não bloqueia engenharia/homologação.
 
 ## Goal / Commitment
 
@@ -27,3 +27,9 @@ Quatro AC/cinco DoD da Task, evidência/API/events docs, Graphify, Issue/Project
 ## Branch / publicação
 
 Publicar Sprint 9 no campo existente; somente #140 committed. Após planning, branch `feat/sprint-09` conforme padrão. Sem merge em main/force/deploy. Resultados entram nas Phases 16–17 sem apagar este planning.
+
+## Phase 16 outcome
+
+ORDER-ALIGNMENT-005 / #140 DONE: GET próprio com aceite histórico; contratos/consumidores canônicos, timestamps e refresh de fulfillment; adapters explícitos de PAID/histórico e resumo demonstrativo admin; documentação antiga classificada. Nenhuma migration/produção/novo consumer/decisão de negócio. [Evidência](../../../support/evidence/testing/task-order-alignment-005-2026-09-30.md): 12 focais backend, 633 integrais, 17 frontend PASS; typecheck storefront/admin, lint e UI local PASS. Limitação preexistente da fixture Customer no typecheck geral preservada.
+
+Quatro AC/cinco DoD verificados; Epic Order com cinco Tasks DONE. #140 Closed/completed, Project Done/Sprint 9; #93 Epic Closed/completed, 5/5 filhos; #100 ainda Backlog/sem Sprint com predecessores técnicos atualizados. Todos os 79 IDs reconciliados: 16 Done, 0 Ready, 13 dependências abertas, 50 Blocked. Graphify atualizado; próximos checkpoints técnicos não foram transformados em decisões. Planning commit `371fd77d86e3f1d7d8714ff32b6052602596b0f8`; execução persistida em commit específico antes da Phase 17.

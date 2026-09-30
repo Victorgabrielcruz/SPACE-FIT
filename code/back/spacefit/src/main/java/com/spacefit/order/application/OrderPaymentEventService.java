@@ -83,6 +83,7 @@ public class OrderPaymentEventService {
 	}
 
 	private static boolean paymentAlreadyApplied(OrderLifecycle status, String paymentStatus) {
+		// Historical PAID is a read/replay compatibility case, not a target for new Orders.
 		return "APPROVED".equals(paymentStatus) && (status == OrderLifecycle.PAID
 				|| status == OrderLifecycle.IN_PREPARATION || status == OrderLifecycle.SHIPPED
 				|| status == OrderLifecycle.DELIVERED || status == OrderLifecycle.CANCELLED);

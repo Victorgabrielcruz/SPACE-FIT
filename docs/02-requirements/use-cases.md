@@ -11,7 +11,7 @@ Parâmetros, contratos de API e estados ainda cobertos por decisões pendentes n
 ## UC-001 — Acompanhar e cumprir um pedido pago
 
 - **Estado esperado:** DECIDED
-- **Estado da implementação:** BACKEND IMPLEMENTED nas Tasks ORDER-ALIGNMENT-001/002: pagamento aprovado entra em IN_PREPARATION, ator autorizado confirma SHIPPED/DELIVERED e cliente próprio consulta estado/timestamps. Interface e consumidores finais permanecem em ORDER-ALIGNMENT-005.
+- **Estado da implementação:** IMPLEMENTED IN ENGINEERING nas Tasks ORDER-ALIGNMENT-001–005: pagamento aprovado entra em IN_PREPARATION, ator autorizado confirma SHIPPED/DELIVERED e cliente próprio consulta estado/timestamps/aceite histórico com atualização de fulfillment. Sprint 9 validou cadeia integrada; release gates preservados.
 - **Atores:** cliente proprietário; owner autorizado.
 - **Precondição:** cobrança aprovada e pedido existente.
 - **Fluxo principal:** o pedido entra em `IN_PREPARATION`; o cliente consulta estado e timestamps; o owner autorizado confirma envio e, depois, entrega.
@@ -21,7 +21,7 @@ Parâmetros, contratos de API e estados ainda cobertos por decisões pendentes n
 ## UC-002 — Aceitar condições de entrega externa
 
 - **Estado esperado:** DECIDED
-- **Estado da implementação:** CONFLICTING.
+- **Estado da implementação:** IMPLEMENTED IN ENGINEERING — aviso provisório versionado, checkbox explícito, snapshot imutável com acceptedAt e replay histórico nas Tasks ORDER-ALIGNMENT-004/005. Conteúdo jurídico definitivo permanece pendente como release gate.
 - **Ator:** cliente autenticado em checkout com modalidade `DELIVERY`.
 - **Fluxo principal:** o sistema apresenta a política versionada; o cliente aceita; o pedido preserva versão e `acceptedAt`; eventual custo e condições são combinados fora do Spacefit.
 - **Garantias:** custo externo não compõe Order, Payment ou Refund; o frontend não é autoridade financeira.

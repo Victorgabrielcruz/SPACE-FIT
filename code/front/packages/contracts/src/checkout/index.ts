@@ -34,6 +34,9 @@ export interface UpdateCartItemRequest {
 }
 
 export type FulfillmentType = 'PICKUP' | 'DELIVERY';
+export type CanonicalOrderStatus = 'PENDING_PAYMENT' | 'IN_PREPARATION' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
+/** Read compatibility only. New Orders never transition to PAID. */
+export type OrderReadStatus = CanonicalOrderStatus | 'PAID';
 
 export interface DeliveryPolicyResponse {
   policyId: string;
@@ -60,6 +63,9 @@ export interface CreateCheckoutRequest {
 
 export interface CheckoutResponse {
   deliveryAcceptance?: DeliveryAcceptanceResponse | null;
+  inPreparationAt?: InstantString | null;
+  shippedAt?: InstantString | null;
+  deliveredAt?: InstantString | null;
   orderId: UUID;
   orderNumber: string;
   customerId: UUID;
@@ -70,7 +76,8 @@ export interface CheckoutResponse {
   deliveryFee: Decimal;
   total: Decimal;
   fulfillmentType: FulfillmentType;
-  status: 'PENDING_PAYMENT';
+  /** Initial creation is pending; committed retries can return the persisted later state. */
+  status: OrderReadStatus;
 }
 
 export type PaymentProvider = 'FAKE' | 'MERCADO_PAGO';
@@ -123,13 +130,15 @@ export interface OrderAttemptResponse {
 }
 
 export interface OrderPaymentResponse {
+  /** Immutable original notice; absent/null for legacy or PICKUP, never inferred by the client. */
+  deliveryAcceptance?: DeliveryAcceptanceResponse | null;
   /** Server-recorded fulfillment facts; optional for compatibility with older responses. */
   inPreparationAt?: string | null;
   shippedAt?: string | null;
   deliveredAt?: string | null;
   orderId: UUID;
   orderNumber: string;
-  orderStatus: string;
+  orderStatus: OrderReadStatus;
   total: Decimal;
   currency: 'BRL';
   paymentId: UUID;

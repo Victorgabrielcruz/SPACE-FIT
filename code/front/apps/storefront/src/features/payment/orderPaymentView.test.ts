@@ -1,7 +1,7 @@
 import type { OrderPaymentResponse } from '@space-fit/contracts';
 import { describe, expect, it } from 'vitest';
 
-import { isOrderTerminal, isPixExpired, nextPollDelay, orderPaymentDescription } from './orderPaymentView';
+import { isPaymentPollingComplete, isPixExpired, nextPollDelay, orderPaymentDescription, isLegacyPaidOrder, orderFulfillmentFacts } from './orderPaymentView';
 
 const order = (overrides: Partial<OrderPaymentResponse> = {}): OrderPaymentResponse => ({
   orderId: 'order-1', orderNumber: '1001', orderStatus: 'PENDING_PAYMENT', total: 50,
@@ -10,13 +10,27 @@ const order = (overrides: Partial<OrderPaymentResponse> = {}): OrderPaymentRespo
 });
 
 describe('order payment view', () => {
-  it('keeps polling until the Order reaches a terminal state', () => {
-    expect(isOrderTerminal(order({ paymentStatus: 'APPROVED' }))).toBe(false);
-    expect(isOrderTerminal(order({ orderStatus: 'PAID' }))).toBe(true);
-    expect(isOrderTerminal(order({ orderStatus: 'IN_PREPARATION' }))).toBe(true);
-    expect(isOrderTerminal(order({ orderStatus: 'SHIPPED' }))).toBe(true);
-    expect(isOrderTerminal(order({ orderStatus: 'DELIVERED' }))).toBe(true);
-    expect(isOrderTerminal(order({ orderStatus: 'CANCELLED' }))).toBe(true);
+  it('adapts historical PAID without fabricating fulfillment facts', () => {
+    const legacy = order({ orderStatus: 'PAID', paymentStatus: 'APPROVED' });
+    expect(isLegacyPaidOrder(legacy)).toBe(true);
+    expect(orderFulfillmentFacts(legacy)).toEqual([]);
+    expect(orderPaymentDescription(legacy)).toContain('histórico');
+    expect(orderPaymentDescription(legacy)).not.toContain('entregue');
+  });
+
+  it('presents only server-recorded valid timestamps and keeps delivery distinct from payment approval', () => {
+    expect(orderFulfillmentFacts(order({ inPreparationAt: '2026-09-30T10:00:00Z', shippedAt: 'invalid' })))
+      .toEqual([{ label: 'Em preparação', at: '2026-09-30T10:00:00Z' }]);
+    expect(orderPaymentDescription(order({ orderStatus: 'SHIPPED', paymentStatus: 'APPROVED' }))).toContain('enviado');
+    expect(orderPaymentDescription(order({ orderStatus: 'DELIVERED', paymentStatus: 'APPROVED' }))).toContain('entregue');
+  });
+  it('ends financial polling on confirmation without claiming fulfillment is terminal', () => {
+    expect(isPaymentPollingComplete(order({ paymentStatus: 'APPROVED' }))).toBe(false);
+    expect(isPaymentPollingComplete(order({ orderStatus: 'PAID' }))).toBe(true);
+    expect(isPaymentPollingComplete(order({ orderStatus: 'IN_PREPARATION' }))).toBe(true);
+    expect(isPaymentPollingComplete(order({ orderStatus: 'SHIPPED' }))).toBe(true);
+    expect(isPaymentPollingComplete(order({ orderStatus: 'DELIVERED' }))).toBe(true);
+    expect(isPaymentPollingComplete(order({ orderStatus: 'CANCELLED' }))).toBe(true);
     expect(orderPaymentDescription(order({ orderStatus: 'IN_PREPARATION', paymentStatus: 'APPROVED' })))
       .toContain('em preparação');
     expect(orderPaymentDescription(order({ orderStatus: 'PAID', paymentStatus: 'APPROVED' })))
@@ -38,6 +52,6 @@ describe('order payment view', () => {
     };
     expect(isPixExpired('2026-09-13T12:00:00Z', Date.parse('2026-09-13T12:00:01Z'))).toBe(true);
     expect(orderPaymentDescription(order({ attempt }))).toContain('Ainda estamos processando');
-    expect(isOrderTerminal(order({ attempt }))).toBe(false);
+    expect(isPaymentPollingComplete(order({ attempt }))).toBe(false);
   });
 });

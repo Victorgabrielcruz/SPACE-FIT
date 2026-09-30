@@ -13,7 +13,7 @@ import type {
   DashboardOrder,
   DashboardOrderFilters,
   DashboardSummary,
-  OrderStatus,
+  DashboardPaymentSummaryStatus,
 } from './dashboard-model';
 
 const DEFAULT_DASHBOARD_DATE = '2026-10-24';
@@ -27,7 +27,7 @@ export function DashboardPage() {
   const [goalOpen, setGoalOpen] = useState(false);
   const [orderSearch, setOrderSearch] = useState('');
   const [debouncedOrderSearch, setDebouncedOrderSearch] = useState('');
-  const [orderStatus, setOrderStatus] = useState<'ALL' | OrderStatus>('ALL');
+  const [orderStatus, setDashboardPaymentSummaryStatus] = useState<'ALL' | DashboardPaymentSummaryStatus>('ALL');
   useEffect(() => {
     const timer = globalThis.setTimeout(() => setDebouncedOrderSearch(orderSearch.trim()), 250);
     return () => globalThis.clearTimeout(timer);
@@ -176,7 +176,7 @@ export function DashboardPage() {
             status={orderStatus}
             updating={orders.isFetching}
             onSearchChange={setOrderSearch}
-            onStatusChange={setOrderStatus}
+            onStatusChange={setDashboardPaymentSummaryStatus}
             onSelect={setSelectedOrder}
           />
         )}
