@@ -8022,9 +8022,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790793038.0188327,
-    "seen": 1790793086.0713558,
-    "ast_hash": "4f752c9b492a4b471da50c44e0231356",
+    "mtime": 1790793739.400568,
+    "seen": 1790793772.2979305,
+    "ast_hash": "952e9e57133978d887e6d99b2bf7b74d",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8196,9 +8196,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790793038.025854,
-    "seen": 1790793086.0721068,
-    "ast_hash": "7b39277c9d89afdf1883c326c60bf6bb",
+    "mtime": 1790793739.3955543,
+    "seen": 1790793772.2988498,
+    "ast_hash": "da7784ff98a277f0193fdfb4eb130edf",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8790,57 +8790,63 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-08.md": {
-    "mtime": 1790793038.0243542,
-    "seen": 1790793086.0721054,
-    "ast_hash": "739aa56b0c8e3c0858043ddc0377cf47",
+    "mtime": 1790793739.394054,
+    "seen": 1790793772.2988474,
+    "ast_hash": "59d53d281f629a995b34aea38c45d752",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/DeliveryAcceptanceView.java": {
-    "mtime": 1790789765.519488,
-    "seen": 1790793086.000735,
+    "mtime": 1790793541.5386195,
+    "seen": 1790793772.222488,
     "ast_hash": "9a25cc4dd5eb73eb29c5e8610336b6ec",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/DeliveryPolicy.java": {
-    "mtime": 1790789764.945881,
-    "seen": 1790793086.000737,
+    "mtime": 1790793541.5401242,
+    "seen": 1790793772.2224946,
     "ast_hash": "fb07d7ec6231e18282e8edfd068e9fe2",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/application/InvalidDeliveryAcceptanceException.java": {
-    "mtime": 1790789766.0815635,
-    "seen": 1790793086.0020883,
+    "mtime": 1790793541.541125,
+    "seen": 1790793772.223904,
     "ast_hash": "e8e028158f80aeac15009b551d3063d4",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/order/api/CheckoutAcceptanceEndpointSecurityTest.java": {
-    "mtime": 1790790349.3603158,
-    "seen": 1790793086.0345805,
+    "mtime": 1790793541.5456486,
+    "seen": 1790793772.2569976,
     "ast_hash": "a03f6aaeead22fa6a70a2c9547eef527",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/order/application/DeliveryAcceptanceReplayTest.java": {
-    "mtime": 1790790426.796925,
-    "seen": 1790793086.0349388,
+    "mtime": 1790793541.5471542,
+    "seen": 1790793772.2572906,
     "ast_hash": "bedbc284365f9b0639b395b2513f6782",
     "semantic_hash": ""
   },
   "support/evidence/management/sprint-08-backlog.json": {
-    "mtime": 1790793038.000698,
-    "seen": 1790793086.0582569,
-    "ast_hash": "0ca1c5cb79ab8745aac96c97eafc2429",
+    "mtime": 1790793541.5486534,
+    "seen": 1790793772.2830849,
+    "ast_hash": "af0db6d99f0311d34773bb8b24e68085",
     "semantic_hash": ""
   },
   "support/evidence/testing/sprint-08-ui-harness.mjs": {
-    "mtime": 1790791531.2090132,
-    "seen": 1790793086.058424,
+    "mtime": 1790793541.5501542,
+    "seen": 1790793772.2832937,
     "ast_hash": "38d89bf4527b5306c7d96dbc7af87139",
     "semantic_hash": ""
   },
   "support/evidence/testing/task-order-alignment-004-2026-09-30.md": {
-    "mtime": 1790792930.6883004,
-    "seen": 1790793086.0792527,
+    "mtime": 1790793541.5520072,
+    "seen": 1790793772.3070624,
     "ast_hash": "775c8e71f01cfc697a757dc315598826",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-08-2026-09-30.md": {
+    "mtime": 1790793738.1874504,
+    "seen": 1790793772.3067548,
+    "ast_hash": "2e78daed58b47ea9e193a4c72b00fad4",
     "semantic_hash": ""
   }
 }

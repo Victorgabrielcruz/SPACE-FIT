@@ -132,3 +132,5 @@ A [Phase 17 da Sprint 7](../../../support/evidence/testing/phase-17-sprint-07-20
 ## Sprint 8 — Reconciliação Phase 16
 
 79 Tasks únicas: 15 DONE, 1 READY (ORDER-ALIGNMENT-005), 13 READY WITH OPEN DEPENDENCIES, 50 BLOCKED. ORDER-ALIGNMENT-004 concluída com evidência; 005 promovida somente por todos os predecessores satisfeitos, sem Sprint até a próxima Phase 15. Demais 77 estados preservados. Snapshot individual: support/evidence/management/sprint-08-backlog.json.
+
+A [Phase 17 da Sprint 8](../../../support/evidence/testing/phase-17-sprint-08-2026-09-30.md) confirmou 1 committed / 1 DONE, AC/DoD/Goal, Git/Project/Graphify e o inventário 79 / 15 Done / 1 Ready / 13 dependências abertas / 50 Blocked. Próxima Phase 15 automática para a única frontier plenamente Ready, ORDER-ALIGNMENT-005.
