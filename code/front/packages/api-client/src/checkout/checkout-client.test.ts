@@ -6,6 +6,24 @@ const csrf = () => new Response(JSON.stringify({
 }));
 
 describe('checkout client', () => {
+  it('loads the versioned notice and preserves the same acceptance input across retries', async () => {
+    const fetchFn = vi.fn()
+      .mockResolvedValueOnce(new Response(JSON.stringify({ policyId: 'external-store-delivery', version: 'v1', notice: 'Delivery is agreed with the store', provisional: true })))
+      .mockResolvedValueOnce(csrf())
+      .mockImplementation(async () => new Response(JSON.stringify({ orderId: 'order-1' }), { status: 201 }));
+    const client = createSpaceFitApiClient({ fetchFn }).checkout;
+    const policy = await client.getDeliveryPolicy();
+    const body = { requestId: 'same-request', cartVersion: 3, cartItemIds: ['line-1'],
+      fulfillmentType: 'DELIVERY' as const, addressId: 'address-1', deliveryAccepted: true,
+      deliveryPolicyVersion: policy.version };
+    await client.createCheckout(body);
+    await client.createCheckout(body);
+    expect(fetchFn.mock.calls[0]?.[0]).toBe('/api/v1/checkout/delivery-policy');
+    const writes = fetchFn.mock.calls.filter(([url]) => url === '/api/v1/checkout');
+    expect(writes).toHaveLength(2);
+    expect(writes.map(([, init]) => init?.body)).toEqual([JSON.stringify(body), JSON.stringify(body)]);
+    expect(JSON.parse(writes[0]?.[1]?.body as string)).not.toHaveProperty('acceptedAt');
+  });
   it('adds a selected product variant to the cart', async () => {
     const fetchFn = vi.fn()
       .mockResolvedValueOnce(csrf())

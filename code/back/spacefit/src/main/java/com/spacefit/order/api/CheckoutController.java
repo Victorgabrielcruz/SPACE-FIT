@@ -2,6 +2,7 @@ package com.spacefit.order.api;
 
 import com.spacefit.order.CheckoutCommand;
 import com.spacefit.order.CheckoutOrderView;
+import com.spacefit.order.DeliveryPolicy;
 import com.spacefit.order.FulfillmentType;
 import com.spacefit.order.OrderCheckoutApi;
 import com.spacefit.shared.CorrelationContext;
@@ -11,6 +12,7 @@ import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -46,7 +48,8 @@ public class CheckoutController {
         try {
             command = new CheckoutCommand(request.requestId(), customerId,
                     request.cartVersion(), request.cartItemIds(), request.fulfillmentType(),
-                    request.addressId(), actorId, correlation.correlationId());
+                    request.addressId(), actorId, correlation.correlationId(),
+                    Boolean.TRUE.equals(request.deliveryAccepted()), request.deliveryPolicyVersion());
         } catch (IllegalArgumentException | NullPointerException exception) {
             throw new InvalidCheckoutRequestException();
         }
@@ -55,6 +58,17 @@ public class CheckoutController {
                 .cacheControl(CacheControl.noStore()).body(order);
     }
 
+    @GetMapping("/delivery-policy")
+    @PreAuthorize("hasAuthority('ORDER_CREATE')")
+    public ResponseEntity<DeliveryPolicy.View> deliveryPolicy() {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(DeliveryPolicy.current());
+    }
+
     public record CheckoutRequest(UUID requestId, long cartVersion, List<UUID> cartItemIds,
-            FulfillmentType fulfillmentType, UUID addressId) { }
+            FulfillmentType fulfillmentType, UUID addressId, Boolean deliveryAccepted, String deliveryPolicyVersion) {
+        public CheckoutRequest(UUID requestId, long cartVersion, List<UUID> cartItemIds,
+                FulfillmentType fulfillmentType, UUID addressId) {
+            this(requestId, cartVersion, cartItemIds, fulfillmentType, addressId, false, null);
+        }
+    }
 }

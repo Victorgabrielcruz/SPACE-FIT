@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE
 
 ## Priority
 
@@ -22,7 +22,7 @@ FR-003 exige aceite; estado atual não prova versão/instante.
 
 ## Current State
 
-NOT IMPLEMENTED / CONFLICTING.
+CONFIRMED — implementação validada na Sprint 8.
 
 ## Target State
 
@@ -82,17 +82,17 @@ API validation, persistence/history, replay e frontend.
 
 ## Acceptance Criteria
 
-- [ ] DELIVERY exige aceite válido
-- [ ] Version/time server-controlled e immutable
-- [ ] Conteúdo segue governança do owner: baseline/texto provisório autorizados para homologação, versionáveis e substituíveis; validação jurídica definitiva permanece release gate.
+- [x] DELIVERY exige aceite válido
+- [x] Version/time server-controlled e immutable
+- [x] Conteúdo segue governança do owner: baseline/texto provisório autorizados para homologação, versionáveis e substituíveis; validação jurídica definitiva permanece release gate.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
@@ -101,3 +101,7 @@ Migration/API/E2E tests e policy-version docs.
 ## Handoff Notes
 
 Legal review é release gate, não decisão de engenharia.
+
+## Evidence
+
+[Sprint 8 / implementação e validação](../../../../../../support/evidence/testing/task-order-alignment-004-2026-09-30.md). 632 testes backend PASS; API/PostgreSQL/concorrência/audit/replay e storefront validados. Conteúdo provisório, jurídico apenas release gate.

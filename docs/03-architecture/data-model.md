@@ -358,6 +358,12 @@ Estratégia operacional de backup não é definida por serviço AWS neste escopo
 
 ## 13. Checklist de migration
 
+### Evidência de aceite DELIVERY — Sprint 8
+
+`V202609301500__order_delivery_acceptance.sql` acrescenta snapshot JSONB (`policyId`, `version`, `notice`, `provisional`, `acceptedAt` UTC ISO-8601) e UUIDs de actor/correlation a `orders.checkout_order`, sem FK cross-module. Instante do aceite é gerado pelo `Clock` do backend; timestamp da auditoria canônica permanece TIMESTAMPTZ. Histórico anterior continua NULL, sem backfill de consentimento fictício. Check valida snapshot completo/tipos e trigger exige aceite em novos DELIVERY, impede alteração de evidência/ownership/fulfillment e exclusão de Orders aceitos. Transições de status e dados financeiros legados não reescrevem aceite.
+
+Order, aceite, auditoria `ORDER_DELIVERY_ACCEPTED` e Payment pendente usam a mesma transação. Lock de request serializa retries. `V202609301510__identity_add_delivery_acceptance_audit_action.sql` amplia apenas vocabulário do audit append-only, preservando ações anteriores. Correção futura deve ser aditiva, sem apagar evidência. Reversão de aplicação para versão sem aceite deve suspender novos DELIVERY ou receber correção compatível; manter schema/evidências, nunca remover dados para contornar constraints. Retenção/cleanup permanecem fora desta Task e sob os gates próprios.
+
 - [ ] Version global única e nome com módulo.
 - [ ] Schema owner correto.
 - [ ] PK/FK/unique/check nomeados.

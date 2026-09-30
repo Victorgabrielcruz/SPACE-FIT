@@ -66,6 +66,14 @@ HTTP (Tasks `ORDER-ALIGNMENT-002/005`).
 
 Após `TASK-ORDER-ALIGNMENT-003`, novos checkouts `PICKUP` e `DELIVERY` calculam `subtotal = total` somente com os itens cotados pelo servidor; o `Payment` pendente recebe esse mesmo valor. `POST /api/v1/checkout` não aceita preço, total ou custo de entrega do cliente. O campo de resposta `deliveryFee` continua por compatibilidade e vale `0.00` para novos Orders. Replay do checkout histórico devolve o `deliveryFee` e o `total` persistidos; `GET /api/v1/orders/{orderId}` continua retornando o `total` persistido, sem campo `deliveryFee`. Nenhum histórico foi recalculado. Aceite versionado de condições de entrega e validação legal são responsabilidade de `ORDER-ALIGNMENT-004` e PEND-LEGAL-001/002, sem autorização de cobrança real por esta mudança.
 
+### Aceite versionado da entrega — ORDER-ALIGNMENT-004
+
+`GET /api/v1/checkout/delivery-policy` exige `ORDER_CREATE`, retorna `{policyId, version, notice, provisional}` e `Cache-Control: no-store`. Fonte do conteúdo provisório: `DeliveryPolicy`; versão inicial `homologation-2026-09-30-v1`, id `external-store-delivery`. A interface identifica homologação e exige checkbox explícito.
+
+Para um **novo** checkout `DELIVERY`, `POST /api/v1/checkout` requer `deliveryAccepted: true` e `deliveryPolicyVersion` igual à versão apresentada/vigente. Ausência, recusa ou versão inválida retorna `400 {error: "INVALID_DELIVERY_ACCEPTANCE"}` antes de reserva/Payment. `PICKUP` não envia esses campos. Actor/customer/correlation, conteúdo, instante e classificação provisória vêm do servidor, não do corpo HTTP. CSRF e ownership existentes permanecem.
+
+A resposta de checkout acrescenta `deliveryAcceptance: {policyId, version, notice, provisional, acceptedAt}` ou `null` no legado/retirada. `acceptedAt` é Instant UTC com precisão de microssegundos. Retry idêntico retorna evidência persistida antes de validar a política corrente; versão/conteúdo/instante não são reescritos, e mudança de input com mesmo requestId é rejeitada. O snapshot não calcula frete nem implica validação jurídica/renúncia de direitos. Conteúdo futuro deve receber nova versão, preservando o histórico; [decisão do owner](../09-management/decisions/owner-legal-engineering-decision-2026-09-30.md).
+
 ### Administração autenticada
 
 | Área | Endpoints implementados |

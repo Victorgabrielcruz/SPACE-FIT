@@ -1,6 +1,7 @@
 package com.spacefit.order.infrastructure;
 
 import com.spacefit.order.CheckoutOrderView;
+import com.spacefit.order.DeliveryAcceptanceView;
 import com.spacefit.order.FulfillmentType;
 import com.spacefit.order.application.port.CheckoutOrderStore;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -35,14 +36,17 @@ class JdbcCheckoutOrderStore implements CheckoutOrderStore {
 	public Optional<StoredCheckout> findByRequest(UUID customerId, UUID requestId) {
 		return jdbc.query("""
 				select id, order_number, customer_id, payment_id, reservation_id,
-				       subtotal, delivery_fee, total, fulfillment_type, status, request_fingerprint
+				       subtotal, delivery_fee, total, fulfillment_type, status, request_fingerprint,
+				       in_preparation_at, shipped_at, delivered_at, delivery_acceptance
 				from orders.checkout_order where customer_id = ? and request_id = ?
 				""", (rs, row) -> new StoredCheckout(new CheckoutOrderView(
 				rs.getObject("id", UUID.class), rs.getString("order_number"),
 				rs.getObject("customer_id", UUID.class), rs.getObject("payment_id", UUID.class),
 				rs.getObject("reservation_id", UUID.class), rs.getBigDecimal("subtotal"),
 				rs.getBigDecimal("delivery_fee"), rs.getBigDecimal("total"),
-				FulfillmentType.valueOf(rs.getString("fulfillment_type")), rs.getString("status")),
+				FulfillmentType.valueOf(rs.getString("fulfillment_type")), rs.getString("status"),
+				instant(rs.getTimestamp("in_preparation_at")), instant(rs.getTimestamp("shipped_at")),
+				instant(rs.getTimestamp("delivered_at")), acceptance(rs.getString("delivery_acceptance"))),
 				rs.getString("request_fingerprint")), customerId, requestId).stream().findFirst();
 	}
 
@@ -51,7 +55,7 @@ class JdbcCheckoutOrderStore implements CheckoutOrderStore {
 		return jdbc.query("""
 				select id, order_number, customer_id, payment_id, reservation_id,
 				       subtotal, delivery_fee, total, fulfillment_type, status,
-				       in_preparation_at, shipped_at, delivered_at
+				       in_preparation_at, shipped_at, delivered_at, delivery_acceptance
 				from orders.checkout_order where id = ? and customer_id = ?
 				""", (rs, row) -> new CheckoutOrderView(rs.getObject("id", UUID.class),
 				rs.getString("order_number"), rs.getObject("customer_id", UUID.class),
@@ -59,12 +63,17 @@ class JdbcCheckoutOrderStore implements CheckoutOrderStore {
 				rs.getBigDecimal("subtotal"), rs.getBigDecimal("delivery_fee"),
 				rs.getBigDecimal("total"), FulfillmentType.valueOf(rs.getString("fulfillment_type")),
 				rs.getString("status"), instant(rs.getTimestamp("in_preparation_at")),
-				instant(rs.getTimestamp("shipped_at")), instant(rs.getTimestamp("delivered_at"))),
+				instant(rs.getTimestamp("shipped_at")), instant(rs.getTimestamp("delivered_at")),
+				acceptance(rs.getString("delivery_acceptance"))),
 				orderId, customerId).stream().findFirst();
 	}
 
 	private static java.time.Instant instant(java.sql.Timestamp timestamp) {
 		return timestamp == null ? null : timestamp.toInstant();
+	}
+
+	private DeliveryAcceptanceView acceptance(String json) {
+		return json == null ? null : mapper.readValue(json, DeliveryAcceptanceView.class);
 	}
 
 	@Override
@@ -82,13 +91,17 @@ class JdbcCheckoutOrderStore implements CheckoutOrderStore {
 				insert into orders.checkout_order
 				(id, request_id, request_fingerprint, order_number, customer_id,
 				 cart_id, cart_version, payment_id, reservation_id, fulfillment_type,
-				 address_snapshot, status, subtotal, delivery_fee, total, created_at)
+				 address_snapshot, status, subtotal, delivery_fee, total, created_at,
+				 delivery_acceptance, delivery_acceptance_actor_id, delivery_acceptance_correlation_id)
 				values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, cast(? as jsonb),
-				        'PENDING_PAYMENT', ?, ?, ?, now())
+				        'PENDING_PAYMENT', ?, ?, ?, now(), cast(? as jsonb), ?, ?)
 				""", order.orderId(), order.requestId(), order.requestFingerprint(), order.orderNumber(),
 				order.customerId(), order.cartId(), order.cartVersion(), order.paymentId(),
 				order.reservationId(), order.fulfillmentType().name(), address,
-				order.subtotal(), order.deliveryFee(), order.total());
+				order.subtotal(), order.deliveryFee(), order.total(),
+				order.deliveryAcceptance() == null ? null : mapper.writeValueAsString(order.deliveryAcceptance()),
+				order.deliveryAcceptance() == null ? null : order.actorId(),
+				order.deliveryAcceptance() == null ? null : order.correlationId());
 		for (Item item : order.items()) {
 			jdbc.update("""
 					insert into orders.checkout_order_item

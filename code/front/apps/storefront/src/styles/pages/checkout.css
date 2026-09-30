@@ -63,6 +63,12 @@
   display: flex; align-items: center; justify-content: space-between; gap: 15px;
   padding: 16px 20px; margin-bottom: 20px; background: var(--off-white); line-height: 1.5;
 }
+.sf-checkout-delivery-notice {
+  padding: 16px; border: 1px solid var(--line); background: var(--off-white);
+  font-size: 13px; line-height: 1.6; overflow-wrap: anywhere;
+}
+.sf-checkout-delivery-notice p { margin: 0 0 12px; }
+.sf-checkout-delivery-notice small { display: block; margin-bottom: 12px; }
 .sf-checkout-resume button { width: auto; white-space: nowrap; }
 .sf-checkout-empty { max-width: 600px; }
 .sf-checkout-empty a { width: auto; margin-top: 12px; }

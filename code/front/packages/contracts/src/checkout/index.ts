@@ -35,6 +35,17 @@ export interface UpdateCartItemRequest {
 
 export type FulfillmentType = 'PICKUP' | 'DELIVERY';
 
+export interface DeliveryPolicyResponse {
+  policyId: string;
+  version: string;
+  notice: string;
+  provisional: boolean;
+}
+
+export interface DeliveryAcceptanceResponse extends DeliveryPolicyResponse {
+  acceptedAt: InstantString;
+}
+
 /** requestId survives a retry; no price, quantity, provider or outcome is accepted here. */
 export interface CreateCheckoutRequest {
   requestId: UUID;
@@ -42,9 +53,13 @@ export interface CreateCheckoutRequest {
   cartItemIds: UUID[];
   fulfillmentType: FulfillmentType;
   addressId: UUID | null;
+  /** Required by the server for new DELIVERY; time/content/actor are server-controlled. */
+  deliveryAccepted?: boolean;
+  deliveryPolicyVersion?: string;
 }
 
 export interface CheckoutResponse {
+  deliveryAcceptance?: DeliveryAcceptanceResponse | null;
   orderId: UUID;
   orderNumber: string;
   customerId: UUID;

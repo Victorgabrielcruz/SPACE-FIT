@@ -26,6 +26,11 @@ final class OrderPaymentExceptionHandler {
 		return error(HttpStatus.BAD_REQUEST, "INVALID_CHECKOUT");
 	}
 
+	@ExceptionHandler(com.spacefit.order.application.InvalidDeliveryAcceptanceException.class)
+	ResponseEntity<Map<String, String>> invalidAcceptance() {
+		return error(HttpStatus.BAD_REQUEST, "INVALID_DELIVERY_ACCEPTANCE");
+	}
+
 	@ExceptionHandler(UnauthenticatedOrderException.class)
 	ResponseEntity<Map<String, String>> unauthenticated() {
 		return error(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED");

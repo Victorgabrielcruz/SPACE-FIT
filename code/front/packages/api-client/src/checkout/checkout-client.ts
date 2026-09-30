@@ -2,6 +2,7 @@ import type {
   AddCartItemRequest,
   CartResponse,
   CheckoutResponse,
+  DeliveryPolicyResponse,
   CreateCheckoutRequest,
   CreatePaymentAttemptRequest,
   OrderPaymentResponse,
@@ -14,6 +15,10 @@ import type { HttpClient } from '../core/http-client';
 
 export class CheckoutClient {
   constructor(private readonly http: HttpClient) {}
+
+  getDeliveryPolicy(signal?: AbortSignal): Promise<DeliveryPolicyResponse> {
+    return this.http.request('/checkout/delivery-policy', { signal });
+  }
 
   getCart(signal?: AbortSignal): Promise<CartResponse> {
     return this.http.request('/cart', { signal });

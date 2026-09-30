@@ -2,7 +2,7 @@
 
 ## Status
 
-BLOCKED
+READY
 
 ## Priority
 
@@ -50,7 +50,7 @@ HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001.
 
 ## Blocking Conditions
 
-Bloqueada até data/transition/fee/acceptance existirem.
+Predecessores 001–004 e MESSAGING-RELIABILITY-001 DONE após Sprint 8. READY por reconciliação técnica; sem novo requisito/decisão e sem Sprint atribuída nesta promoção.
 
 ## Implementation Notes
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-PLANNED — PHASE 15, 2026-09-30. Execução automática autorizada; baseline de engenharia/homologação aprovada no [registro do owner](../decisions/owner-legal-engineering-decision-2026-09-30.md). Sem Phase 18/deploy/operação real.
+EXECUTION COMPLETED — PHASE 16; PHASE 17 REVIEW PENDING, 2026-09-30. Execução automática autorizada; baseline de engenharia/homologação aprovada no [registro do owner](../decisions/owner-legal-engineering-decision-2026-09-30.md). Sem Phase 18/deploy/operação real.
 
 ## Goal / Scope / Tasks
 
@@ -27,3 +27,5 @@ DONE exige três AC e cinco DoD da Task, evidência, API/data docs pertinentes, 
 ## Results / Carry-over / Discovered Work
 
 A preencher nas Phases 16–17 sem reescrever planning. Branch de execução `feat/sprint-08`, seguindo padrão estabelecido após publicação da Phase 15.
+
+Execução: 1 committed / 1 DONE; [evidência](../../../support/evidence/testing/task-order-alignment-004-2026-09-30.md), 632 backend PASS, frontend focal/typecheck/UI PASS com limitação preexistente geral registrada. 005 promovida para Ready sem Sprint 8; backlog 15 Done / 1 Ready / 13 dependências abertas / 50 Blocked. Review independente pendente; não executar Phase 18.

@@ -33,7 +33,7 @@ class OrderDeliveryFinanceMigrationTest {
 		UUID historical = insert(jdbc, new BigDecimal("7.50"), new BigDecimal("31.50"));
 
 		Flyway.configure().dataSource(source).locations("classpath:db/migration/order")
-				.load().migrate();
+				.target(MigrationVersion.fromVersion("202609282000")).load().migrate();
 
 		assertEquals(1, jdbc.queryForObject("""
 				select count(*) from orders.checkout_order
@@ -48,6 +48,14 @@ class OrderDeliveryFinanceMigrationTest {
 				""", Integer.class, current));
 		assertThrows(DataIntegrityViolationException.class,
 				() -> insert(jdbc, new BigDecimal("7.50"), new BigDecimal("31.50")));
+		// Apply the later acceptance migration only after seeding historical DELIVERY data.
+		Flyway.configure().dataSource(source).locations("classpath:db/migration/order").load().migrate();
+		assertEquals(2, jdbc.queryForObject("select count(*) from orders.checkout_order where delivery_acceptance is null",
+				Integer.class));
+		assertEquals(new BigDecimal("31.50"), jdbc.queryForObject("select total from orders.checkout_order where id=?",
+				BigDecimal.class, historical));
+		assertThrows(DataIntegrityViolationException.class,
+				() -> insert(jdbc, new BigDecimal("0.00"), new BigDecimal("24.00")));
 	}
 
 	private static UUID insert(JdbcTemplate jdbc, BigDecimal fee, BigDecimal total) {

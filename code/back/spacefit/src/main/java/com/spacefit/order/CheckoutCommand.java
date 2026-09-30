@@ -7,7 +7,13 @@ import java.util.UUID;
 /** Trusted checkout input; prices, quantities and provider choice come from server-side boundaries. */
 public record CheckoutCommand(UUID requestId, UUID customerId, long cartVersion,
 		List<UUID> cartItemIds, FulfillmentType fulfillmentType, UUID addressId,
-		UUID actorId, UUID correlationId) {
+		UUID actorId, UUID correlationId, boolean deliveryAccepted, String deliveryPolicyVersion) {
+	public CheckoutCommand(UUID requestId, UUID customerId, long cartVersion,
+			List<UUID> cartItemIds, FulfillmentType fulfillmentType, UUID addressId,
+			UUID actorId, UUID correlationId) {
+		this(requestId, customerId, cartVersion, cartItemIds, fulfillmentType, addressId,
+				actorId, correlationId, false, null);
+	}
 	public CheckoutCommand {
 		Objects.requireNonNull(requestId, "Checkout request id is required");
 		Objects.requireNonNull(customerId, "Customer id is required");

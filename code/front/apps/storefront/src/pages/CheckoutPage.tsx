@@ -2,6 +2,7 @@ import type {
   AddressResponse,
   CartResponse,
   CreateCheckoutRequest,
+  DeliveryPolicyResponse,
   FulfillmentType,
   UUID,
 } from '@space-fit/contracts';
@@ -45,6 +46,9 @@ export function CheckoutPage() {
   const [selected, setSelected] = useState<UUID[]>([]);
   const [fulfillment, setFulfillment] = useState<FulfillmentType>('PICKUP');
   const [addressId, setAddressId] = useState<UUID>('');
+  const [deliveryPolicy, setDeliveryPolicy] = useState<DeliveryPolicyResponse | null>(null);
+  const [deliveryAccepted, setDeliveryAccepted] = useState(false);
+  const [policyFailed, setPolicyFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [addressesFailed, setAddressesFailed] = useState(false);
   const [error, setError] = useState('');
@@ -83,6 +87,11 @@ export function CheckoutPage() {
     }
     void load();
     void loadAddresses();
+    void checkoutClient.getDeliveryPolicy(controller.signal).then((policy) => {
+      if (!controller.signal.aborted) setDeliveryPolicy(policy);
+    }).catch(() => {
+      if (!controller.signal.aborted) setPolicyFailed(true);
+    });
     return () => controller.abort();
   }, []);
 
@@ -90,7 +99,7 @@ export function CheckoutPage() {
   const estimatedSubtotal = chosen.reduce((sum, item) => sum + item.lineTotal, 0);
   const unavailable = chosen.some((item) => !item.sellable || item.availableQuantity < item.quantity);
   const canSubmit = !loading && !submitting && chosen.length > 0 && !unavailable
-    && (fulfillment === 'PICKUP' || Boolean(addressId));
+    && (fulfillment === 'PICKUP' || Boolean(addressId && deliveryPolicy && deliveryAccepted));
 
   function toggle(itemId: UUID) {
     setSelected((current) => current.includes(itemId)
@@ -107,13 +116,16 @@ export function CheckoutPage() {
     setError('');
     const cartItemIds = chosen.map((item) => item.itemId).sort();
     const selectedAddress = fulfillment === 'DELIVERY' ? addressId : null;
-    const fingerprint = JSON.stringify([cart.version, cartItemIds, fulfillment, selectedAddress]);
+    const deliveryAcceptance = fulfillment === 'DELIVERY'
+      ? { deliveryAccepted: true, deliveryPolicyVersion: deliveryPolicy!.version } : {};
+    const fingerprint = JSON.stringify([cart.version, cartItemIds, fulfillment, selectedAddress, deliveryAcceptance]);
     const request: CreateCheckoutRequest = {
       requestId: checkoutRequestId(fingerprint),
       cartVersion: cart.version,
       cartItemIds,
       fulfillmentType: fulfillment,
       addressId: selectedAddress,
+      ...deliveryAcceptance,
     };
     sessionStorage.setItem(REQUEST_KEY, JSON.stringify({ fingerprint, requestId: request.requestId, request }));
     setPending(request);
@@ -123,7 +135,9 @@ export function CheckoutPage() {
       setPending(null);
       window.location.assign(`/pedidos/${encodeURIComponent(order.orderId)}`);
     } catch (cause) {
-      setError(cause instanceof ApiClientError && cause.status === 409
+      setError(cause instanceof ApiClientError && cause.status === 400
+        ? 'O aviso de entrega precisa ser confirmado na versão vigente. Atualize a página e revise o aviso.'
+        : cause instanceof ApiClientError && cause.status === 409
         ? 'Sua sacola mudou ou um item ficou indisponível. Atualize a página antes de continuar.'
         : 'Não foi possível criar o pedido. Tente novamente; sua solicitação será reutilizada.');
     } finally {
@@ -213,14 +227,28 @@ export function CheckoutPage() {
                 </div>
                 <div className="sf-checkout-options">
                   <label><input type="radio" name="fulfillment" value="PICKUP"
-                    checked={fulfillment === 'PICKUP'} onChange={() => setFulfillment('PICKUP')} />
+                    checked={fulfillment === 'PICKUP'} onChange={() => { setFulfillment('PICKUP'); setDeliveryAccepted(false); }} />
                     Retirar na loja</label>
                   <label><input type="radio" name="fulfillment" value="DELIVERY"
-                    checked={fulfillment === 'DELIVERY'} onChange={() => setFulfillment('DELIVERY')} />
+                    checked={fulfillment === 'DELIVERY'} onChange={() => { setFulfillment('DELIVERY'); setDeliveryAccepted(false); }} />
                     Receber no endereço</label>
                 </div>
                 {fulfillment === 'DELIVERY' && (
                   <div className="sf-checkout-addresses">
+                    {policyFailed && <p role="alert">Não foi possível carregar o aviso de entrega. Atualize a página para continuar.</p>}
+                    {!policyFailed && !deliveryPolicy && <p role="status">Carregando aviso de entrega…</p>}
+                    {deliveryPolicy && (
+                      <div className="sf-checkout-delivery-notice">
+                        {deliveryPolicy.provisional && <p><strong>Aviso provisório para homologação</strong></p>}
+                        <p id="delivery-policy-notice">{deliveryPolicy.notice}</p>
+                        <small>Versão {deliveryPolicy.version}</small>
+                        <label>
+                          <input type="checkbox" checked={deliveryAccepted} aria-describedby="delivery-policy-notice"
+                            onChange={(event) => setDeliveryAccepted(event.target.checked)} />
+                          Li o aviso e estou ciente de que a entrega será combinada diretamente com a loja.
+                        </label>
+                      </div>
+                    )}
                     {addressesFailed && <p>Não foi possível carregar seus endereços.</p>}
                     {!addressesFailed && addresses.length === 0 &&
                       <p>Cadastre um endereço na sua conta para escolher entrega.</p>}

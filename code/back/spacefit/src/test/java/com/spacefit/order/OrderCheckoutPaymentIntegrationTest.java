@@ -156,7 +156,86 @@ class OrderCheckoutPaymentIntegrationTest {
 				Integer.class));
 	}
 
+	@Test
+	void deliveryRejectsMissingFalseAndUnknownVersionBeforeFinancialOrInventoryWork() {
+		Fixture fixture = fixture(FulfillmentType.DELIVERY);
+		for (CheckoutCommand invalid : List.of(withAcceptance(fixture.command(), false, null),
+				withAcceptance(fixture.command(), false, DeliveryPolicy.VERSION),
+				withAcceptance(fixture.command(), true, "forged-or-stale-version"))) {
+			assertThrows(com.spacefit.order.application.InvalidDeliveryAcceptanceException.class,
+					() -> checkout.checkout(invalid));
+		}
+		verify(catalog, never()).reserve(any(), any(), any(), any(), any());
+		assertEquals(0, jdbc.queryForObject("select count(*) from orders.checkout_order where request_id=?",
+				Integer.class, fixture.command().requestId()));
+	}
+
+	@Test
+	void deliveryPersistsServerSnapshotAndSingleAuditAndDatabasePreventsRewritingHistory() {
+		Fixture fixture = fixture(FulfillmentType.DELIVERY);
+		Instant before = Instant.now();
+		var created = checkout.checkout(fixture.command());
+		var acceptance = created.deliveryAcceptance();
+		assertNotNull(acceptance);
+		assertEquals(DeliveryPolicy.ID, acceptance.policyId());
+		assertEquals(DeliveryPolicy.VERSION, acceptance.version());
+		assertEquals(DeliveryPolicy.NOTICE, acceptance.notice());
+		assertTrue(acceptance.provisional());
+		assertFalse(acceptance.acceptedAt().isBefore(before.minusMillis(1)));
+		assertFalse(acceptance.acceptedAt().isAfter(Instant.now()));
+		assertEquals(created, checkout.checkout(fixture.command()));
+		assertEquals(created, orders.findOwned(created.orderId(), fixture.command().customerId()).orElseThrow());
+		assertTrue(orders.findOwned(created.orderId(), UUID.randomUUID()).isEmpty());
+		assertEquals(1, jdbc.queryForObject("""
+				select count(*) from identity.audit_log where action='ORDER_DELIVERY_ACCEPTED'
+				and resource_id=? and user_id=? and correlation_id=? and metadata->>'version'=?
+				""", Integer.class, created.orderId().toString(), fixture.command().actorId(),
+				fixture.command().correlationId(), DeliveryPolicy.VERSION));
+		assertThrows(org.springframework.dao.DataAccessException.class, () -> jdbc.update(
+				"update orders.checkout_order set delivery_acceptance = jsonb_set(delivery_acceptance, '{version}', '\"forged\"') where id=?", created.orderId()));
+		assertThrows(org.springframework.dao.DataAccessException.class, () -> jdbc.update(
+				"update orders.checkout_order set delivery_acceptance=null, delivery_acceptance_actor_id=null, delivery_acceptance_correlation_id=null where id=?", created.orderId()));
+		assertThrows(org.springframework.dao.DataAccessException.class, () -> jdbc.update(
+				"delete from orders.checkout_order where id=?", created.orderId()));
+		assertThrows(IllegalStateException.class, () -> checkout.checkout(withAcceptance(fixture.command(), true, "different-version")));
+	}
+
+	@Test
+	void concurrentDeliveryReplayCreatesOneOrderAndAcceptanceAudit() throws Exception {
+		Fixture fixture = fixture(FulfillmentType.DELIVERY);
+		var start = new java.util.concurrent.CountDownLatch(1);
+		try (var executor = java.util.concurrent.Executors.newFixedThreadPool(2)) {
+			var first = executor.submit(() -> { start.await(); return checkout.checkout(fixture.command()); });
+			var second = executor.submit(() -> { start.await(); return checkout.checkout(fixture.command()); });
+			start.countDown();
+			var result = first.get(30, java.util.concurrent.TimeUnit.SECONDS);
+			assertEquals(result, second.get(30, java.util.concurrent.TimeUnit.SECONDS));
+			assertEquals(1, jdbc.queryForObject("select count(*) from identity.audit_log where action='ORDER_DELIVERY_ACCEPTED' and resource_id=?",
+					Integer.class, result.orderId().toString()));
+			verify(catalog, times(1)).reserve(eq("ORDER"), eq(result.orderId()), any(), any(), any());
+		}
+	}
+
+	@Test
+	void failedDeliveryConversionRollsBackAcceptanceAuditAndFinancialRecord() {
+		Fixture fixture = fixture(FulfillmentType.DELIVERY);
+		int paymentsBefore = jdbc.queryForObject("select count(*) from payment.payment", Integer.class);
+		doThrow(new IllegalStateException("cart changed")).when(carts).convertSelection(
+				eq(fixture.command().customerId()), eq(fixture.cartId()), eq(3L), any(), any());
+		assertThrows(IllegalStateException.class, () -> checkout.checkout(fixture.command()));
+		assertEquals(0, jdbc.queryForObject("select count(*) from orders.checkout_order where request_id=?", Integer.class, fixture.command().requestId()));
+		assertEquals(0, jdbc.queryForObject("select count(*) from identity.audit_log where action='ORDER_DELIVERY_ACCEPTED' and correlation_id=?",
+				Integer.class, fixture.command().correlationId()));
+		assertEquals(paymentsBefore, jdbc.queryForObject("select count(*) from payment.payment", Integer.class));
+	}
+
+	private static CheckoutCommand withAcceptance(CheckoutCommand source, boolean accepted, String version) {
+		return new CheckoutCommand(source.requestId(), source.customerId(), source.cartVersion(), source.cartItemIds(),
+				source.fulfillmentType(), source.addressId(), source.actorId(), source.correlationId(), accepted, version);
+	}
+
 	private Fixture fixture(FulfillmentType fulfillment) {
+
 		UUID customerId = UUID.randomUUID();
 		UUID cartId = UUID.randomUUID();
 		UUID cartItemId = UUID.randomUUID();
@@ -164,7 +243,12 @@ class OrderCheckoutPaymentIntegrationTest {
 		UUID productId = UUID.randomUUID();
 		UUID addressId = fulfillment == FulfillmentType.DELIVERY ? UUID.randomUUID() : null;
 		CheckoutCommand command = new CheckoutCommand(UUID.randomUUID(), customerId, 3,
-				List.of(cartItemId), fulfillment, addressId, UUID.randomUUID(), UUID.randomUUID());
+				List.of(cartItemId), fulfillment, addressId, UUID.randomUUID(), UUID.randomUUID(),
+				fulfillment == FulfillmentType.DELIVERY, fulfillment == FulfillmentType.DELIVERY ? DeliveryPolicy.VERSION : null);
+		jdbc.update("""
+				insert into identity.app_user (id, email, password_hash, active, failed_login_attempts, created_at, updated_at, version)
+				values (?, ?, 'test-only', true, 0, now(), now(), 0)
+				""", command.actorId(), command.actorId() + "@example.invalid");
 		when(customers.getForCheckout(customerId))
 				.thenReturn(new CustomerCheckoutView(customerId, "Customer", null));
 		if (addressId != null) {

@@ -10,8 +10,8 @@ This index provides the Phase 13 execution inventory. Each linked local Task Mar
 | --- | ---: |
 | READY | 1 |
 | READY WITH OPEN DEPENDENCIES | 13 |
-| BLOCKED | 51 |
-| DONE | 14 |
+| BLOCKED | 50 |
+| DONE | 15 |
 | **Total** | **79** |
 
 READY WITH OPEN DEPENDENCIES means work can start only within the boundary stated by the Task; its completion, validation, or release may still depend on an explicit PEND, external validation, another Task, or an environment.
@@ -79,8 +79,8 @@ A [Phase 17 da Sprint 7](../../../support/evidence/testing/phase-17-sprint-07-20
 | [TASK-ORDER-ALIGNMENT-001](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Evoluir o lifecycle persistente canônico de Order | DONE | CRITICAL | SOFT: Payment approved event; QUALITY-GATE. | Evidência: `support/evidence/testing/task-order-alignment-001-2026-09-28.md`; fulfillment posterior permanece separado. | Financial flow / post-sale / release |
 | [TASK-ORDER-ALIGNMENT-002](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Implementar transições autorizadas de envio e entrega | DONE | CRITICAL | HARD: ORDER-ALIGNMENT-001 (DONE); ARCH: MESSAGING-RELIABILITY-001 (DONE). | Sprint 7: AC/DoD comprovados; backend integral 623/0/0/0. Consumers/Cancellation finais em Tasks próprias. | Financial flow / post-sale / release |
 | [TASK-ORDER-ALIGNMENT-003](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Remover delivery_fee da autoridade financeira com compatibilidade | DONE | CRITICAL | SOFT: ORDER-ALIGNMENT-001; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Evidência: `support/evidence/testing/task-order-alignment-003-2026-09-28.md`; gates legais e aceite permanecem. | Financial flow / post-sale / release |
-| [TASK-ORDER-ALIGNMENT-004](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Registrar aceite versionado da entrega externa | READY | HIGH | EXTERNAL/RELEASE: legal validation; SOFT: ORDER-ALIGNMENT-003. | Nenhum blocker técnico; owner autoriza conteúdo provisório e completion técnica. Jurídico somente release. | Financial flow / post-sale / release |
-| [TASK-ORDER-ALIGNMENT-005](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Alinhar consumidores e validar regressão integrada de Order | BLOCKED | HIGH | HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001. | Bloqueada até data/transition/fee/acceptance existirem. | Financial flow / post-sale / release |
+| [TASK-ORDER-ALIGNMENT-004](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Registrar aceite versionado da entrega externa | DONE | HIGH | EXTERNAL/RELEASE: legal validation; SOFT: ORDER-ALIGNMENT-003. | Nenhum blocker técnico; owner autoriza conteúdo provisório e completion técnica. Jurídico somente release. | Financial flow / post-sale / release |
+| [TASK-ORDER-ALIGNMENT-005](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Alinhar consumidores e validar regressão integrada de Order | READY | HIGH | HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001. | 001–004 e matriz arquitetural DONE; nenhum blocker técnico restante. | Financial flow / post-sale / release |
 | [TASK-PAYMENT-CHECKOUT-001](epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md) | [EPIC-PAYMENT-CHECKOUT](epics/EPIC-PAYMENT-CHECKOUT/overview.md) | Habilitar provider real para novos Payments de Order | DONE | CRITICAL | Sem HARD; infraestrutura, staging e QG são gates posteriores. | Seleção local validada; implantação produtiva continua bloqueada. | Checkout MVP / Payment / release |
 | [TASK-PAYMENT-CHECKOUT-002](epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md) | [EPIC-PAYMENT-CHECKOUT](epics/EPIC-PAYMENT-CHECKOUT/overview.md) | Validar integração Mercado Pago em staging | BLOCKED | CRITICAL | HARD: PAYMENT-CHECKOUT-001 (DONE), INFRASTRUCTURE-READINESS-004/005; sandbox autorizado. | PEND-INFRA-001 e ausência de staging/configuração. | Checkout MVP / integration gate |
 | [TASK-PAYMENT-CHECKOUT-003](epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md) | [EPIC-PAYMENT-CHECKOUT](epics/EPIC-PAYMENT-CHECKOUT/overview.md) | Comprovar jornada ponta a ponta do checkout SPACE-FIT | BLOCKED | CRITICAL | HARD: PAYMENT-CHECKOUT-002; staging e conta de teste. | Provider real ainda não ativado/validado. | Checkout MVP / E2E release evidence |
@@ -128,3 +128,7 @@ A [Phase 17 da Sprint 7](../../../support/evidence/testing/phase-17-sprint-07-20
 - Preserve task IDs when publishing GitHub Issues; the local file remains canonical.
 - Status changes must be reflected locally and, after Phase 14 publication, synchronized to the external tracker.
 - No Sprint assignment, estimate, deadline, Issue, Project, or implementation was created in Phase 13.
+
+## Sprint 8 — Reconciliação Phase 16
+
+79 Tasks únicas: 15 DONE, 1 READY (ORDER-ALIGNMENT-005), 13 READY WITH OPEN DEPENDENCIES, 50 BLOCKED. ORDER-ALIGNMENT-004 concluída com evidência; 005 promovida somente por todos os predecessores satisfeitos, sem Sprint até a próxima Phase 15. Demais 77 estados preservados. Snapshot individual: support/evidence/management/sprint-08-backlog.json.

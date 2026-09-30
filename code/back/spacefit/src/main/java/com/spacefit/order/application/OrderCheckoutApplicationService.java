@@ -9,6 +9,8 @@ import com.spacefit.customer.AddressSnapshot;
 import com.spacefit.customer.CustomerQueryApi;
 import com.spacefit.order.CheckoutCommand;
 import com.spacefit.order.CheckoutOrderView;
+import com.spacefit.order.DeliveryAcceptanceView;
+import com.spacefit.order.DeliveryPolicy;
 import com.spacefit.order.FulfillmentType;
 import com.spacefit.order.OrderCheckoutApi;
 import com.spacefit.order.application.port.CheckoutOrderStore;
@@ -16,6 +18,8 @@ import com.spacefit.payment.CreatePendingPaymentCommand;
 import com.spacefit.payment.PaymentApi;
 import com.spacefit.payment.PaymentReferenceType;
 import com.spacefit.payment.PaymentStatus;
+import com.spacefit.shared.AuditApi;
+import com.spacefit.shared.AuditCommand;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +27,8 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.time.Clock;
+import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.HexFormat;
 import java.util.List;
@@ -38,14 +44,19 @@ public class OrderCheckoutApplicationService implements OrderCheckoutApi {
 	private final CartCheckoutApi carts;
 	private final CatalogInventoryApi catalog;
 	private final PaymentApi payments;
+	private final AuditApi audit;
+	private final Clock clock;
 
 	public OrderCheckoutApplicationService(CheckoutOrderStore orders, CustomerQueryApi customers,
-			CartCheckoutApi carts, CatalogInventoryApi catalog, PaymentApi payments) {
+			CartCheckoutApi carts, CatalogInventoryApi catalog, PaymentApi payments,
+			AuditApi audit, Clock clock) {
 		this.orders = orders;
 		this.customers = customers;
 		this.carts = carts;
 		this.catalog = catalog;
 		this.payments = payments;
+		this.audit = audit;
+		this.clock = clock;
 	}
 
 	@Override
@@ -60,6 +71,17 @@ public class OrderCheckoutApplicationService implements OrderCheckoutApi {
 				throw new IllegalStateException("Checkout request id was reused with different input");
 			}
 			return prior.get().view();
+		}
+		DeliveryAcceptanceView acceptance = null;
+		if (command.fulfillmentType() == FulfillmentType.DELIVERY) {
+			if (!command.deliveryAccepted() || !DeliveryPolicy.VERSION.equals(command.deliveryPolicyVersion())) {
+				throw new InvalidDeliveryAcceptanceException();
+			}
+			var policy = DeliveryPolicy.current();
+			acceptance = new DeliveryAcceptanceView(policy.policyId(), policy.version(),
+					policy.notice(), policy.provisional(), clock.instant().truncatedTo(ChronoUnit.MICROS));
+		} else if (command.deliveryAccepted() || command.deliveryPolicyVersion() != null) {
+			throw new InvalidDeliveryAcceptanceException();
 		}
 		var customer = customers.getForCheckout(command.customerId());
 		if (!command.customerId().equals(customer.customerId())) {
@@ -114,12 +136,17 @@ public class OrderCheckoutApplicationService implements OrderCheckoutApi {
 		orders.save(new CheckoutOrderStore.NewCheckout(orderId, command.requestId(), fingerprint,
 				command.customerId(), cart.cartId(), cart.version(), payment.paymentId(),
 				reservation.reservationId(), number, command.fulfillmentType(), address,
-				subtotal.setScale(2), fee, total, snapshots));
+				subtotal.setScale(2), fee, total, snapshots, acceptance, command.actorId(), command.correlationId()));
+		if (acceptance != null) {
+			audit.record(new AuditCommand(command.actorId(), "ORDER_DELIVERY_ACCEPTED",
+					"ORDER", orderId.toString(), command.correlationId(), Map.of("policyId", acceptance.policyId(),
+					"version", acceptance.version(), "acceptedAt", acceptance.acceptedAt().toString())));
+		}
 		carts.convertSelection(command.customerId(), cart.cartId(), cart.version(), orderId,
 				command.cartItemIds());
 		return new CheckoutOrderView(orderId, number, command.customerId(), payment.paymentId(),
 				reservation.reservationId(), subtotal.setScale(2), fee, total,
-				command.fulfillmentType(), "PENDING_PAYMENT");
+				command.fulfillmentType(), "PENDING_PAYMENT", null, null, null, acceptance);
 	}
 
 	private Map<UUID, CatalogOrderQuote> quote(List<CatalogItemRequest> items) {
@@ -154,6 +181,10 @@ public class OrderCheckoutApplicationService implements OrderCheckoutApi {
 		String raw = command.cartVersion() + ":" + command.fulfillmentType() + ":"
 				+ command.addressId() + ":" + command.cartItemIds().stream().sorted()
 						.map(UUID::toString).collect(java.util.stream.Collectors.joining(","));
+		// Keep old fingerprints valid for existing requests with no acceptance evidence.
+		if (command.deliveryAccepted() || command.deliveryPolicyVersion() != null) {
+			raw += ":acceptance:" + command.deliveryAccepted() + ":" + command.deliveryPolicyVersion();
+		}
 		try {
 			return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
 					.digest(raw.getBytes(StandardCharsets.UTF_8)));
