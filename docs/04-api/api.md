@@ -103,9 +103,24 @@ Os códigos de erro específicos permanecem definidos nos exception handlers. A 
 
 | Área | Estado documental |
 |---|---|
-| fulfillment canônico, Cancellation e Completion | EXPECTED / NOT IMPLEMENTED; caminhos HTTP ainda não definidos |
+| Cancellation e Completion | EXPECTED / NOT IMPLEMENTED; caminhos HTTP ainda não definidos |
 | Return e Exchange | EXPECTED / NOT IMPLEMENTED; caminhos/payloads pendem de PEND-TECH-007/008 |
 | Refund e reconciliação | EXPECTED / NOT IMPLEMENTED; contrato do provedor depende de PEND-TECH-005 |
 | password recovery | EXPECTED / NOT IMPLEMENTED; parâmetros e política dependem de PEND-TECH-001–003 |
 
 Nenhum endpoint, payload ou comportamento do Mercado Pago foi criado para essas áreas nesta fase.
+
+## Fulfillment de Order — TASK-ORDER-ALIGNMENT-002
+
+Contrato implementado na Sprint 7:
+
+| Método e caminho | Autorização | Resultado |
+| --- | --- | --- |
+| `POST /api/v1/admin/orders/{orderId}/shipment` | Sessão + CSRF + `ORDER_UPDATE_STATUS` em método e caso de uso | `IN_PREPARATION → SHIPPED` |
+| `POST /api/v1/admin/orders/{orderId}/delivery` | Mesma permissão granular | `SHIPPED → DELIVERED` |
+
+Não há campos de comando no corpo: status, ator, timestamp e correlação são resolvidos pelo backend; parâmetros enviados não concedem autoridade. `200` retorna `{orderId,status,inPreparationAt,shippedAt,deliveredAt}`, com `Cache-Control: no-store`. Order ausente: `404 ORDER_NOT_FOUND`; transição inválida, `PAID` legado ou relógio anterior ao marco precedente: `409 ORDER_FULFILLMENT_CONFLICT`. Ausência da permissão é `403`; autenticação/CSRF conservam a política HTTP existente.
+
+Retry de shipment em SHIPPED/DELIVERED e de delivery em DELIVERED retorna o estado atual sem alterar audit, timestamps, version ou republicar. O lock pessimista na linha de Order e update condicional serializam comandos; cancel × ship é primeiro commit válido, sem implementar o processo Cancellation aqui. Não há autoentrega por previsão.
+
+`GET /api/v1/orders/{orderId}` conserva `ORDER_READ_OWN` e a consulta por customer autenticado: Order de outro cliente retorna `404`. Acrescenta `inPreparationAt`, `shippedAt`, `deliveredAt` como fatos de servidor (nulos quando ausentes), sem expor actor/correlation; contrato TypeScript usa campos opcionais para compatibilidade. Interfaces administrativas/frontend de fulfillment e consumidores pós-venda continuam fora desta Task.

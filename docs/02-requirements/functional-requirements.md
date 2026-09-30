@@ -8,7 +8,7 @@ Os requisitos deste documento derivam de decisões explícitas da Phase 6. `DECI
 
 ### FR-001 — Fulfillment simplificado do pedido
 
-- **Estado:** DECIDED / PARTIALLY IMPLEMENTED — `IN_PREPARATION` após aprovação e persistência/auditoria de lifecycle em `TASK-ORDER-ALIGNMENT-001`; comandos autorizados de `SHIPPED`/`DELIVERED` pendentes em `TASK-ORDER-ALIGNMENT-002`.
+- **Estado:** DECIDED / BACKEND IMPLEMENTED — `ORDER-ALIGNMENT-001/002` implementam lifecycle, comandos autorizados de envio/entrega, audit e consulta própria de timestamps. Interface e consumidores finais permanecem em `ORDER-ALIGNMENT-005`; isso não encerra o Epic nem gates de release.
 - **Prioridade:** MVP
 - **Descrição:** Após a aprovação do pagamento, o pedido entra em `IN_PREPARATION`; um owner autorizado o progride para `SHIPPED` e depois para `DELIVERED`.
 - **Critérios de aceitação:**

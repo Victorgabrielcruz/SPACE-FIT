@@ -30,7 +30,7 @@ O sistema implementa checkout, consulta e cobrança, mas termina no modelo atual
 
 ## Current State
 
-`PARTIALLY IMPLEMENTED / CONFLICTING`: Order, items, checkout, Payment e ownership de consulta existem e têm testes. A Task 001 persistiu os estados/timestamps/ator do lifecycle e a 003 retirou a entrega dos valores financeiros de novos Orders/Payments. O schema/API ainda preservam `delivery_fee` para leitura histórica. Transições autorizadas de envio/entrega, aceite versionado da política de entrega e consumidores finais permanecem pendentes.
+`PARTIALLY IMPLEMENTED / CONFLICTING`: Order, items, checkout, Payment e ownership de consulta existem e têm testes. A Task 001 persistiu o lifecycle e a 003 retirou a entrega da autoridade financeira de novos Orders. A 002 implementou comandos autorizados de shipment/delivery, locking, audit, fatos internos e consulta própria de timestamps. O schema/API preservam `delivery_fee` histórico. Aceite versionado e interface/consumidores finais permanecem em 004/005; Epic não concluído.
 
 ## Target State
 
@@ -122,7 +122,7 @@ Testes de transição, ownership, concorrência cancel×ship, compatibilidade de
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
 | [TASK-ORDER-ALIGNMENT-001](tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md) | Evoluir o lifecycle persistente canônico de Order | DONE | SOFT: Payment approved event; QUALITY-GATE. | Migration, compatibilidade e testes comprovados; envio/entrega continuam em 002. |
-| [TASK-ORDER-ALIGNMENT-002](tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md) | Implementar transições autorizadas de envio e entrega | READY | HARD: ORDER-ALIGNMENT-001 DONE; ARCH: MESSAGING-RELIABILITY-001 DONE. | Boundary e matriz disponíveis; implementação/autorização/testes ainda não executados. |
+| [TASK-ORDER-ALIGNMENT-002](tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md) | Implementar transições autorizadas de envio e entrega | DONE | HARD/ARCH predecessores DONE. | Sprint 7: backend autorizado, audit imutável, locking/Registry e 623 testes integrais verdes; futuros consumers/Cancellation fora do escopo. |
 | [TASK-ORDER-ALIGNMENT-003](tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md) | Remover delivery_fee da autoridade financeira com compatibilidade | DONE | SOFT: ORDER-ALIGNMENT-001; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Cálculo/Payment dos novos Orders alinhados; aceite e validação legal ainda pendentes. |
 | [TASK-ORDER-ALIGNMENT-004](tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md) | Registrar aceite versionado da entrega externa | READY WITH OPEN DEPENDENCIES | EXTERNAL/RELEASE: legal validation; SOFT: ORDER-ALIGNMENT-003. | Engineering pode registrar versão; conteúdo/release bloqueados pelos PENDs legais. |
 | [TASK-ORDER-ALIGNMENT-005](tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md) | Alinhar consumidores e validar regressão integrada de Order | BLOCKED | HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001. | Bloqueada até data/transition/fee/acceptance existirem. |

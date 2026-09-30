@@ -108,6 +108,10 @@ export interface OrderAttemptResponse {
 }
 
 export interface OrderPaymentResponse {
+  /** Server-recorded fulfillment facts; optional for compatibility with older responses. */
+  inPreparationAt?: string | null;
+  shippedAt?: string | null;
+  deliveredAt?: string | null;
   orderId: UUID;
   orderNumber: string;
   orderStatus: string;

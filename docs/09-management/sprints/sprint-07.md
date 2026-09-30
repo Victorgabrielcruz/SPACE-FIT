@@ -2,7 +2,7 @@
 
 ## Status
 
-PLANNED — Phase 15. Ciclo autorizado pelo owner em 2026-09-30 para continuar automaticamente pelas Phases 15–17, sem Phase 18, deploy ou merge em main.
+REVIEW — Phase 16 concluída; reconciliação formal Phase 17 em andamento. Ciclo autorizado pelo owner em 2026-09-30 para continuar automaticamente pelas Phases 15–17, sem Phase 18, deploy ou merge em main.
 
 ## Goal e commitment
 
@@ -26,4 +26,4 @@ Riscos: race cancel × ship, mass assignment, timestamps confiáveis, duplicaç�
 
 ## Results / Carry-over / Discovered Work
 
-Preencher após execução e revisão independente. Nenhuma implementação ou Task Done declarada no planning.
+Phase 16 concluiu somente #137: AC 4/4 e DoD 5/5, [evidência](../../../support/evidence/testing/task-order-alignment-002-2026-09-30.md). Focal 26/0/0/0, migration 8/0/0/0 e backend integral final 623/0/0/0; contratos typecheck e três testes frontend focais PASS. Typecheck frontend geral possui falha preexistente em fixture api-client, explicitamente registrada; não foi corrigida fora do escopo. Nenhuma Task carry-over, PEND decidido ou nova Task/Issue criada. Histórico do planning preservado acima.

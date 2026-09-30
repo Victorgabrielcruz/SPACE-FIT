@@ -8,10 +8,10 @@ This index provides the Phase 13 execution inventory. Each linked local Task Mar
 
 | Status | Count |
 | --- | ---: |
-| READY | 1 |
+| READY | 0 |
 | READY WITH OPEN DEPENDENCIES | 14 |
 | BLOCKED | 51 |
-| DONE | 13 |
+| DONE | 14 |
 | **Total** | **79** |
 
 READY WITH OPEN DEPENDENCIES means work can start only within the boundary stated by the Task; its completion, validation, or release may still depend on an explicit PEND, external validation, another Task, or an environment.
@@ -31,6 +31,8 @@ Na Phase 16 da Sprint 5, a revisão **documental** de `MESSAGING-RELIABILITY-001
 Na Phase 16 da [Sprint 6](../sprints/sprint-06.md), somente `MESSAGING-RELIABILITY-002` foi executada e passou READY → DONE após migração e [evidência](../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md). Inventário reconciliado: **79 Tasks, 13 DONE, 1 READY (`ORDER-ALIGNMENT-002`), 14 READY WITH OPEN DEPENDENCIES e 51 BLOCKED**. `MESSAGING-RELIABILITY-005` recebeu mais um predecessor HARD satisfeito, mas permanece BLOCKED por `003/004`, capabilities e ambiente; `QUALITY-GATE-004` já está DONE; `003` conserva `PEND-TECH-006`, `004` depende de `003` e operação/infraestrutura, e `NOTIFICATION-001` conserva `PEND-TECH-003`. Nenhuma Task nova ficou Ready. A [Phase 17 da Sprint 6](../../../support/evidence/testing/phase-17-sprint-06-2026-09-30.md) confirmou esses totais e o único resultado committed, sem nova transição de Task ou atribuição de Sprint.
 
 ## Task Inventory
+
+Na Phase 16 da [Sprint 7](../sprints/sprint-07.md), somente `ORDER-ALIGNMENT-002` / #137 foi concluída com [evidência](../../../support/evidence/testing/task-order-alignment-002-2026-09-30.md): **79 Tasks, 14 DONE, 0 READY, 14 READY WITH OPEN DEPENDENCIES, 51 BLOCKED**. `CANCELLATION-002` ainda requer 001 e PEND-TECH-009; `STOCK-COMPENSATION-002` ainda requer Stock001/Cancellation002 e decisões; `ORDER-ALIGNMENT-005` ainda requer 004, cujo conteúdo/validação externa é governado por PEND-LEGAL-001/002. Nenhuma promoção legítima adicional. A próxima Phase 15 deve aguardar checkpoint: sem Ready plenamente executável; não atribuir Sprint 8.
 
 | Task | Epic | Title | Status | Priority | Dependencies | Blockers | Release impact |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -71,7 +73,7 @@ Na Phase 16 da [Sprint 6](../sprints/sprint-06.md), somente `MESSAGING-RELIABILI
 | [TASK-OPERATIONS-READINESS-004](epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation.md) | [EPIC-OPERATIONS-READINESS](epics/EPIC-OPERATIONS-READINESS/overview.md) | Executar restore drill e reconciliação pós-restore | BLOCKED | CRITICAL | HARD: OPERATIONS-READINESS-003, INFRASTRUCTURE-READINESS-002/004, capab… | Blocked until backup decision, staging and reconciliation mechanisms ex… | Staging / production / operations |
 | [TASK-OPERATIONS-READINESS-005](epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents.md) | [EPIC-OPERATIONS-READINESS](epics/EPIC-OPERATIONS-READINESS/overview.md) | Exercitar rollout, rollback, incidentes e providers | BLOCKED | HIGH | HARD: OPERATIONS-READINESS-002, INFRASTRUCTURE-READINESS-005; EXTERNAL:… | Blocked until staging/alerts/provider config and owners exist. | Staging / production / operations |
 | [TASK-ORDER-ALIGNMENT-001](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Evoluir o lifecycle persistente canônico de Order | DONE | CRITICAL | SOFT: Payment approved event; QUALITY-GATE. | Evidência: `support/evidence/testing/task-order-alignment-001-2026-09-28.md`; fulfillment posterior permanece separado. | Financial flow / post-sale / release |
-| [TASK-ORDER-ALIGNMENT-002](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Implementar transições autorizadas de envio e entrega | READY | CRITICAL | HARD: ORDER-ALIGNMENT-001 (DONE); ARCH: MESSAGING-RELIABILITY-001 (DONE). | Matriz disponível; implementar e testar os próprios AC em Sprint futura. | Financial flow / post-sale / release |
+| [TASK-ORDER-ALIGNMENT-002](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Implementar transições autorizadas de envio e entrega | DONE | CRITICAL | HARD: ORDER-ALIGNMENT-001 (DONE); ARCH: MESSAGING-RELIABILITY-001 (DONE). | Sprint 7: AC/DoD comprovados; backend integral 623/0/0/0. Consumers/Cancellation finais em Tasks próprias. | Financial flow / post-sale / release |
 | [TASK-ORDER-ALIGNMENT-003](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Remover delivery_fee da autoridade financeira com compatibilidade | DONE | CRITICAL | SOFT: ORDER-ALIGNMENT-001; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Evidência: `support/evidence/testing/task-order-alignment-003-2026-09-28.md`; gates legais e aceite permanecem. | Financial flow / post-sale / release |
 | [TASK-ORDER-ALIGNMENT-004](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Registrar aceite versionado da entrega externa | READY WITH OPEN DEPENDENCIES | HIGH | EXTERNAL/RELEASE: legal validation; SOFT: ORDER-ALIGNMENT-003. | Engineering pode registrar versão; conteúdo/release bloqueados pelos PE… | Financial flow / post-sale / release |
 | [TASK-ORDER-ALIGNMENT-005](epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md) | [EPIC-ORDER-ALIGNMENT](epics/EPIC-ORDER-ALIGNMENT/overview.md) | Alinhar consumidores e validar regressão integrada de Order | BLOCKED | HIGH | HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001. | Bloqueada até data/transition/fee/acceptance existirem. | Financial flow / post-sale / release |

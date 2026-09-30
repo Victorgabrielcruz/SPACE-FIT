@@ -41,6 +41,11 @@ final class OrderPaymentExceptionHandler {
 		return error(HttpStatus.CONFLICT, "ORDER_PAYMENT_CONFLICT");
 	}
 
+	@ExceptionHandler(com.spacefit.order.application.OrderFulfillmentConflictException.class)
+	ResponseEntity<Map<String, String>> fulfillmentConflict() {
+		return error(HttpStatus.CONFLICT, "ORDER_FULFILLMENT_CONFLICT");
+	}
+
 	@ExceptionHandler(PaymentApiException.class)
 	ResponseEntity<Map<String, String>> payment(PaymentApiException exception) {
 		return exception.invalidInput() ? error(HttpStatus.BAD_REQUEST, "INVALID_PAYMENT_ATTEMPT")

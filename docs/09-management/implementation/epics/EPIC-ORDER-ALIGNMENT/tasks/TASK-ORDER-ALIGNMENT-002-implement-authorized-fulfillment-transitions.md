@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE
 
 ## Priority
 
@@ -22,7 +22,7 @@ FR-001 exige ator, estados e acompanhamento; commands não existem.
 
 ## Current State
 
-NOT IMPLEMENTED sobre foundation atual.
+IMPLEMENTED — backend fulfillment, own-order timestamps, immutable audit and internal facts. [Execution evidence](../../../../../../support/evidence/testing/task-order-alignment-002-2026-09-30.md). UI/consumers finais e Cancellation continuam em Tasks próprias.
 
 ## Target State
 
@@ -50,7 +50,7 @@ HARD: ORDER-ALIGNMENT-001; ARCH: MESSAGING-RELIABILITY-001.
 
 ## Blocking Conditions
 
-`PEND-TECH-010` decidiu o boundary interno e `MESSAGING-RELIABILITY-001` concluiu a matriz/evidência formal; o predecessor HARD `ORDER-ALIGNMENT-001` também está DONE. Authorization, lifecycle, concorrência e publicação única pertencem à execução desta Task, ainda não iniciada. Nenhuma Sprint foi atribuída.
+`PEND-TECH-010` DECIDED e predecessores DONE. Sprint 7 comprovou autorização granular, locking PostgreSQL, audit imutável, retry e publicação única. Nenhum PEND foi decidido nesta Task; PEND-TECH-009 permanece para coordenação global de Cancellation e integração final.
 
 ## Implementation Notes
 
@@ -82,18 +82,18 @@ Unit, API authorization, persistence e cancel×ship concurrency.
 
 ## Acceptance Criteria
 
-- [ ] Unauthorized não transita
-- [ ] Retry tem comportamento definido
-- [ ] History imutável
-- [ ] Evento usa um mecanismo.
+- [x] Unauthorized não transita
+- [x] Retry tem comportamento definido
+- [x] History imutável
+- [x] Evento usa um mecanismo.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 

@@ -15,6 +15,8 @@ import java.util.Set;
  * sensíveis ou irrelevantes.</p>
  */
 public enum AuditAction {
+	ORDER_SHIPPED(Set.of("previousStatus", "newStatus", "occurredAt")),
+	ORDER_DELIVERED(Set.of("previousStatus", "newStatus", "occurredAt")),
 	/** Ajuste manual de quantidade em estoque de uma variante de produto. */
 	STOCK_ADJUSTED(Set.of("reason", "previousQuantity", "newQuantity", "productVariantId")),
 	/** Alteração do preço de um produto. */

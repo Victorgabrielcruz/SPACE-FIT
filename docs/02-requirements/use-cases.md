@@ -9,7 +9,7 @@ Parâmetros, contratos de API e estados ainda cobertos por decisões pendentes n
 ## UC-001 — Acompanhar e cumprir um pedido pago
 
 - **Estado esperado:** DECIDED
-- **Estado da implementação:** NOT IMPLEMENTED para o ciclo canônico `IN_PREPARATION → SHIPPED → DELIVERED`; o checkout/pagamento atual usa modelo anterior.
+- **Estado da implementação:** BACKEND IMPLEMENTED nas Tasks ORDER-ALIGNMENT-001/002: pagamento aprovado entra em IN_PREPARATION, ator autorizado confirma SHIPPED/DELIVERED e cliente próprio consulta estado/timestamps. Interface e consumidores finais permanecem em ORDER-ALIGNMENT-005.
 - **Atores:** cliente proprietário; owner autorizado.
 - **Precondição:** cobrança aprovada e pedido existente.
 - **Fluxo principal:** o pedido entra em `IN_PREPARATION`; o cliente consulta estado e timestamps; o owner autorizado confirma envio e, depois, entrega.

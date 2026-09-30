@@ -69,7 +69,7 @@ public class OrderPaymentController {
 		return ResponseEntity.ok().cacheControl(CacheControl.noStore())
 				.body(new OrderPaymentResponse(order.orderId(), order.orderNumber(), order.status(),
 						order.total(), payment.currency(), payment.paymentId(), payment.provider().name(),
-						payment.status().name(),
+						payment.status().name(), order.inPreparationAt(), order.shippedAt(), order.deliveredAt(),
 						attempt == null ? null : new AttemptResponse(attempt.attemptId(),
 								attempt.method(), attempt.status(), attempt.failureCode(),
 								attempt.expiresAt(), attempt.lastUpdatedAt(),
@@ -85,7 +85,7 @@ public class OrderPaymentController {
 			PaymentAttemptState status, String statusUrl) { }
 	public record OrderPaymentResponse(UUID orderId, String orderNumber, String orderStatus,
 			BigDecimal total, String currency, UUID paymentId, String paymentProvider, String paymentStatus,
-			AttemptResponse attempt) { }
+			Instant inPreparationAt, Instant shippedAt, Instant deliveredAt, AttemptResponse attempt) { }
 	public record AttemptResponse(UUID attemptId, PaymentAttemptMethod method, PaymentAttemptState status,
 			String failureCode, Instant expiresAt, Instant lastUpdatedAt, PixResponse pix) { }
 	public record PixResponse(String qrCodeBase64, String copyAndPaste, String ticketUrl,

@@ -50,14 +50,21 @@ class JdbcCheckoutOrderStore implements CheckoutOrderStore {
 	public Optional<CheckoutOrderView> findOwned(UUID orderId, UUID customerId) {
 		return jdbc.query("""
 				select id, order_number, customer_id, payment_id, reservation_id,
-				       subtotal, delivery_fee, total, fulfillment_type, status
+				       subtotal, delivery_fee, total, fulfillment_type, status,
+				       in_preparation_at, shipped_at, delivered_at
 				from orders.checkout_order where id = ? and customer_id = ?
 				""", (rs, row) -> new CheckoutOrderView(rs.getObject("id", UUID.class),
 				rs.getString("order_number"), rs.getObject("customer_id", UUID.class),
 				rs.getObject("payment_id", UUID.class), rs.getObject("reservation_id", UUID.class),
 				rs.getBigDecimal("subtotal"), rs.getBigDecimal("delivery_fee"),
 				rs.getBigDecimal("total"), FulfillmentType.valueOf(rs.getString("fulfillment_type")),
-				rs.getString("status")), orderId, customerId).stream().findFirst();
+				rs.getString("status"), instant(rs.getTimestamp("in_preparation_at")),
+				instant(rs.getTimestamp("shipped_at")), instant(rs.getTimestamp("delivered_at"))),
+				orderId, customerId).stream().findFirst();
+	}
+
+	private static java.time.Instant instant(java.sql.Timestamp timestamp) {
+		return timestamp == null ? null : timestamp.toInstant();
 	}
 
 	@Override
