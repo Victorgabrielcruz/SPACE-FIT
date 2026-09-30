@@ -75,10 +75,10 @@ Eventos autorizados solicitam comunicação idempotente com payload mínimo; ten
 - SEC-WO-001 para outcomes exigidos nos fluxos financeiros;
 - minimização, redaction e abuso serão validados por EPIC-SECURITY-VALIDATION.
 
-## Pending Decisions
+## Decisions and Pending Decisions
 
 - PEND-TECH-003 — provider/canal e política durável;
-- PEND-TECH-010 — mecanismo de publicação/entrega;
+- PEND-TECH-010 — DECIDED: Notification interno via Registry; envio a provedor externo é publicação separada/outbox. Implementação depende das Tasks Messaging;
 - PEND-OPS-001 — sinais e thresholds finais;
 - PEND-DATA-001 — retenção/privacidade como release dependency.
 
@@ -122,7 +122,7 @@ Evidência de idempotência, duplicate delivery, retry/recovery, provider failur
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-NOTIFICATION-001](tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md) | Estabelecer boundary e contratos canônicos de Notification | READY WITH OPEN DEPENDENCIES | DECISION: MESSAGING-RELIABILITY-001/PEND-TECH-010; provider PEND-TECH-003. | Can start contract analysis; final transport/provider-specific contract blocked by PENDs. |
+| [TASK-NOTIFICATION-001](tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md) | Estabelecer boundary e contratos canônicos de Notification | READY WITH OPEN DEPENDENCIES | MESSAGING-RELIABILITY-001 ainda não DONE; PEND-TECH-010 DECIDED; provider PEND-TECH-003 PENDING. | Boundary interno decidido; contrato final permanece condicionado. |
 | [TASK-NOTIFICATION-002](tasks/TASK-NOTIFICATION-002-process-post-sale-notifications.md) | Processar notificações pós-venda de forma idempotente | BLOCKED | HARD: NOTIFICATION-001, MESSAGING-RELIABILITY-001/003 and source capability events. | Blocked until event contracts/source outcomes exist. |
 | [TASK-NOTIFICATION-003](tasks/TASK-NOTIFICATION-003-integrate-recovery-email-provider.md) | Integrar entrega de e-mail de recovery | BLOCKED | HARD: NOTIFICATION-001, PASSWORD-RECOVERY-006, INFRASTRUCTURE-READINESS-004; DECISION: PEND-TE… | Blocked until provider/channel/durable policy approved; fake contract can be prepared. |
 | [TASK-NOTIFICATION-004](tasks/TASK-NOTIFICATION-004-expose-authorized-operational-contact.md) | Expor contato operacional autorizado | BLOCKED | HARD: RETURN-002/003 and NOTIFICATION-001; DECISION/RELEASE: PEND-TECH-007, DATA, LEGAL. | Blocked until Return actor/context fields defined; privacy/legal blocks release. |

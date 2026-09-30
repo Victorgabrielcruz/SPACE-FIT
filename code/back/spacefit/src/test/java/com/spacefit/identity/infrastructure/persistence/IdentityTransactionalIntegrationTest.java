@@ -19,7 +19,6 @@ import com.spacefit.identity.domain.user.LastOwnerException;
 import com.spacefit.identity.domain.user.NormalizedEmail;
 import com.spacefit.identity.domain.user.PasswordHash;
 import com.spacefit.identity.domain.user.User;
-import com.spacefit.messaging.BusinessMessagePublisher;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,10 +52,8 @@ import java.util.concurrent.Future;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.when;
 
 @Testcontainers(disabledWithoutDocker = true)
 @DataJpaTest(properties = {
@@ -89,21 +86,20 @@ class IdentityTransactionalIntegrationTest {
 	@Autowired UserManagementService userManagement;
 	@Autowired UserRepository users;
 	@Autowired RoleRepository roles;
-	@Autowired BusinessMessagePublisher messages;
 	@Autowired SessionPort sessions;
 	@Autowired JdbcTemplate jdbc;
 
 	@AfterEach
 	void cleanDatabaseAndMocks() {
-		reset(messages, sessions);
+		reset(sessions);
 		jdbc.update("""
 				delete from identity.user_role where user_id in
 				(select id from identity.app_user where email in
-				('revocation-target@example.com', 'revocation-other@example.com'))
+				('revocation-target@example.com', 'revocation-other@example.com', 'rollback@example.com'))
 				""");
 		jdbc.update("""
 				delete from identity.app_user where email in
-				('revocation-target@example.com', 'revocation-other@example.com')
+				('revocation-target@example.com', 'revocation-other@example.com', 'rollback@example.com')
 				""");
 	}
 
@@ -129,15 +125,14 @@ class IdentityTransactionalIntegrationTest {
 	}
 
 	@Test
-	void rollsBackUserWhenTransactionalOutboxWriteFails() {
-		when(messages.publish(any(), any(Integer.class), any(), any(), any()))
-				.thenThrow(new IllegalStateException("Outbox write failed"));
+	void registrationPersistsPendingUserWithoutLegacyOutbox() {
+		registration.register(new RegisterCustomerCommand(
+				"rollback@example.com", password(), "Rollback Customer", null, UUID.randomUUID()));
 
-		assertThrows(IllegalStateException.class, () -> registration.register(new RegisterCustomerCommand(
-				"rollback@example.com", password(), "Rollback Customer", null, UUID.randomUUID())));
-
-		assertEquals(0, jdbc.queryForObject(
+		assertEquals(1, jdbc.queryForObject(
 				"select count(*) from identity.app_user where email = 'rollback@example.com'", Integer.class));
+		assertEquals(0, jdbc.queryForObject(
+				"select count(*) from messaging.outbound_message", Integer.class));
 	}
 
 	@Test
@@ -200,10 +195,6 @@ class IdentityTransactionalIntegrationTest {
 
 		@Bean PasswordHashingPort passwordHashing() {
 			return raw -> new PasswordHash("{bcrypt}encoded");
-		}
-
-		@Bean BusinessMessagePublisher messages() {
-			return org.mockito.Mockito.mock(BusinessMessagePublisher.class);
 		}
 
 		@Bean SessionPort sessions() {

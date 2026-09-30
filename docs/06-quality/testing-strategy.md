@@ -48,7 +48,7 @@ Esse bootstrap reutiliza as migrations reais de produção e preserva a validaç
 
 Os testes modulares de Cart, Catalog, New Arrivals, Customer e Identity iniciam o repositório persistente do Spring Modulith enquanto a inicialização automática de schema permanece desabilitada pela configuração da aplicação. Suas locations Flyway devem, portanto, incluir `classpath:db/migration/order`, que contém as migrations reais atualmente responsáveis pelo schema de Order e pela criação de `event_publication` em `V202609131310__order_payment_events.sql`.
 
-Essa composição preserva o comportamento real de publicação e não pode ser substituída por tabela artificial, mock do repositório, remoção de entidades, desabilitação da infraestrutura ou enfraquecimento das assertions. A localização atual da migration não decide o boundary arquitetural final, a matriz de entrega ou os mecanismos de retry/DLQ/recovery: `PEND-TECH-010` e `CONF-011` permanecem abertos. Por `TD-003`, o conteúdo e a ordem dos SQLs devem continuar sendo verificados diretamente.
+Essa composição preserva o comportamento real de publicação e não pode ser substituída por tabela artificial, mock do repositório, remoção de entidades, desabilitação da infraestrutura ou enfraquecimento das assertions. A localização atual da migration não decide o boundary arquitetural final, a matriz de entrega ou os mecanismos de retry/DLQ/recovery: `PEND-TECH-010` foi decidido na [matriz canônica](../03-architecture/event-publication-decisions.md), enquanto `CONF-011` permanece parcialmente alinhado e aberto até migração/validação. Por `TD-003`, o conteúdo e a ordem dos SQLs devem continuar sendo verificados diretamente.
 
 ## Gates obrigatórios ainda sem evidência suficiente
 

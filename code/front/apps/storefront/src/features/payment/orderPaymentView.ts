@@ -1,7 +1,8 @@
 import type { OrderPaymentResponse } from '@space-fit/contracts';
 
 export function isOrderTerminal(order: OrderPaymentResponse): boolean {
-  return order.orderStatus === 'PAID' || order.orderStatus === 'CANCELLED';
+  return ['PAID', 'IN_PREPARATION', 'SHIPPED', 'DELIVERED', 'CANCELLED']
+    .includes(order.orderStatus);
 }
 
 export function nextPollDelay(consecutiveRequests: number, pixPending: boolean): number {
@@ -16,6 +17,12 @@ export function isPixExpired(expiresAt: string | null, now: number): boolean {
 }
 
 export function orderPaymentDescription(order: OrderPaymentResponse): string {
+  if (order.orderStatus === 'DELIVERED')
+    return 'Pagamento aprovado. Seu pedido foi entregue.';
+  if (order.orderStatus === 'SHIPPED')
+    return 'Pagamento aprovado. Seu pedido foi enviado.';
+  if (order.orderStatus === 'IN_PREPARATION')
+    return 'Pagamento aprovado. Seu pedido está em preparação.';
   if (order.orderStatus === 'PAID')
     return 'Pagamento aprovado. Seu pedido foi confirmado.';
   if (order.orderStatus === 'CANCELLED' || order.paymentStatus === 'CANCELLED')

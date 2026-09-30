@@ -1,6 +1,6 @@
 # Space Fit — Catálogo de Eventos
 
-> **Classificação documental:** CANONICAL para convenções e contratos implementados; NEEDS REVIEW nos eventos ligados ao modelo antigo de Order, pickup e `PaymentRefunded`. A baseline aprovada está nos requisitos e ADRs, e as divergências conhecidas estão em [`conflicts.md`](../09-management/conflicts.md).
+> **Classificação documental:** CANONICAL para convenções e contratos implementados; a [matriz PEND-TECH-010](event-publication-decisions.md) aprovada em 2026-09-29 prevalece para o boundary e mecanismo de **cada publicação**. Linhas e seções abaixo que ainda atribuem SNS/SQS a Identity↔Customer ou a Reporting/Notification no mesmo monólito são **OBSOLETE como alvo** e registram o desenho anterior/implementação a migrar. Eventos antigos de Order, pickup e `PaymentRefunded` continuam NEEDS REVIEW; ver [`conflicts.md`](../09-management/conflicts.md).
 
 ## 1. Objetivo
 
@@ -58,7 +58,7 @@ Campos técnicos opcionais de transporte, como trace header, ficam em message at
 | Código | Transporte | Garantia/uso |
 |---|---|---|
 | `INTERNAL` | Spring Modulith event | Reação dentro da mesma aplicação |
-| `EXTERNAL` | SNS → SQS | Reação durável/eventual e comandos assíncronos entre módulos |
+| `EXTERNAL` | Outbox → transporte/consumidor realmente externo | Não usar somente para comunicação entre módulos do mesmo monólito; envio a provedor externo é efeito separado. |
 | `RESERVED` | Contrato documentado, não emitido no MVP | Evolução sem implementar fluxo sem consumidor |
 
 Eventos externalizados são persistidos na outbox na mesma transação da mudança válida. O dispatcher só os publica após commit.
@@ -67,30 +67,30 @@ Eventos externalizados são persistidos na outbox na mesma transação da mudan�
 
 | Evento | Publisher | Consumers ativos | Transporte MVP |
 |---|---|---|---|
-| `identity.customer-registration-requested` | Identity | Customer | EXTERNAL/local |
-| `customer.registered` | Customer | Identity | EXTERNAL/local |
-| `customer.registration-failed` | Customer | Identity | EXTERNAL/local |
+| `identity.customer-registration-requested` | Identity | Customer | INTERNAL/Registry para novos efeitos; outbox somente para drain legado |
+| `customer.registered` | Customer | Identity | INTERNAL/Registry para novos efeitos; outbox somente para outcome de request legado |
+| `customer.registration-failed` | Customer | Identity | INTERNAL/Registry para novos efeitos; outbox somente para outcome de request legado |
 | `CustomerCreated` | Customer | nenhum; Notification futuro | INTERNAL/RESERVED |
-| `OrderCreated` | Order | nenhum externo; fato disponível para evolução | INTERNAL |
-| `OrderConfirmed` | Order | Reporting, Notification | EXTERNAL |
-| `OrderCancelled` | Order | Reporting, Notification | EXTERNAL |
-| `OrderReadyForPickup` | Order | Notification | EXTERNAL |
-| `OrderDelivered` | Order | Reporting, Notification | EXTERNAL |
+| `OrderCreated` | Order | nenhum consumidor obrigatório atual | NOT IMPLEMENTED; INTERNAL/Registry se surgir efeito aprovado |
+| `OrderConfirmed` | Order | Reporting, Notification | CONFLICTING/NOT IMPLEMENTED; marco antigo de Order |
+| `OrderCancelled` | Order | Reporting, Notification | NOT IMPLEMENTED; INTERNAL/Registry se contrato aprovado |
+| `OrderReadyForPickup` | Order | Notification | RESERVED/CONFLICTING com BR-032 |
+| `OrderDelivered` | Order | Reporting, Notification | NOT IMPLEMENTED; INTERNAL/Registry se contrato aprovado |
 | `StockReserved` | Catalog | nenhum listener obrigatório | INTERNAL |
 | `StockReservationFailed` | Catalog/Application | observabilidade futura | RESERVED |
 | `StockReleased` | Catalog | nenhum listener obrigatório | INTERNAL |
-| `StockChanged` | Catalog | Reporting, Notification | EXTERNAL |
-| `PaymentCreated` | Payment | auditoria/processamento Fake local | INTERNAL |
+| `StockChanged` | Catalog | Reporting, Notification | Outbox no HEAD sem handler; INTERNAL/Registry decidido |
+| `PaymentCreated` | Payment | nenhum listener ativo comprovado no HEAD | INTERNAL/RESERVED |
 | `payment.attempt-requested` | Payment | Payment worker | EXTERNAL/local |
 | `PaymentApproved` | Payment | Order | INTERNAL |
 | `PaymentRejected` | Payment | Order | INTERNAL |
 | `PaymentRefunded` | Payment | Order, Reporting futuro | INTERNAL/RESERVED |
-| `SaleCompleted` | Sales | Reporting, Notification | EXTERNAL |
-| `SaleUpdated` | Sales | Reporting | EXTERNAL |
-| `SaleDeleted` | Sales | Reporting | EXTERNAL |
-| `ProductCreated` | Catalog | Reporting | EXTERNAL |
-| `ProductActivated` | Catalog | Reporting | EXTERNAL |
-| `ProductDeactivated` | Catalog | Reporting | EXTERNAL |
+| `SaleCompleted` | Sales | Reporting, Notification | NOT IMPLEMENTED; INTERNAL/Registry se contrato aprovado |
+| `SaleUpdated` | Sales | Reporting | NOT IMPLEMENTED; INTERNAL/Registry se contrato aprovado |
+| `SaleDeleted` | Sales | Reporting | NOT IMPLEMENTED; INTERNAL/Registry se contrato aprovado |
+| `ProductCreated` | Catalog | Reporting | Outbox no HEAD sem handler; INTERNAL/Registry decidido |
+| `ProductActivated` | Catalog | Reporting | Outbox no HEAD sem handler; INTERNAL/Registry decidido |
+| `ProductDeactivated` | Catalog | Reporting | Outbox no HEAD sem handler; INTERNAL/Registry decidido |
 | `storefront-content.home-changed` | Storefront Content | invalidação local da Home; CDN/analytics futuro | INTERNAL/RESERVED |
 
 Não é obrigatório haver listener para todo domain event interno; se um evento não tiver consumidor nem valor de auditoria/teste, sua implementação deve ser adiada. `StockReservationFailed` é explicitamente reservado porque uma transação revertida não pode depender da publicação do próprio evento para registrar falha.
@@ -119,7 +119,7 @@ O evento interno atual é propositalmente mínimo e não é externalizado. A fas
 | `customer.registered` | Customer → Identity | `userId`, `customerId` | Identity ativa o User e vincula o customerId |
 | `customer.registration-failed` | Customer → Identity | `userId`, `reasonCode` | Identity marca o cadastro como `FAILED` |
 
-Todos usam schema version `1`, `aggregateId=userId` e preservam o `correlationId`. Senha, hash e dados de sessão nunca entram no envelope. O request HTTP retorna `202 Accepted`; o cliente acompanha `PENDING`, `ACTIVE` ou `FAILED` em `/api/v1/auth/registrations/{userId}`.
+O contrato lógico das três publicações permanece v1. O caminho novo usa respectivamente `CustomerRegistrationRequestedEvent`, `CustomerRegisteredEvent` e `CustomerRegistrationFailedEvent`; no Registry JDBC, `event_type` é a classe Java serializada. Cada record inclui `eventId`, `correlationId`, `userId` e `occurredAt`; os demais campos estão na tabela acima. Os envelopes legados preservam `eventType` v1, `aggregateId=userId` e a mesma correlação. Senha, hash e dados de sessão nunca entram no payload. O request HTTP retorna `202 Accepted`; o cliente acompanha `PENDING`, `ACTIVE` ou `FAILED` em `/api/v1/auth/registrations/{userId}`. [Estratégia de cutover e prova](../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md).
 
 ### 5.2 CustomerCreated v1
 

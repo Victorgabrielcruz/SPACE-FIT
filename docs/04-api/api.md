@@ -56,7 +56,15 @@ Não existem endpoints implementados de solicitação, validação ou conclusão
 
 Payment decide e persiste o provider ao criar um novo Order no checkout; o cliente não o envia nem o altera. O contrato HTTP dessas rotas não mudou com o gate local de seleção Mercado Pago. Tentativas antigas continuam vinculadas ao provider persistido.
 
-O checkout atual e seu `delivery_fee` estão em conflito com FR-003/ADR-005; este inventário descreve a implementação, não aprova o comportamento (CONF-003).
+Após `TASK-ORDER-ALIGNMENT-001`, a aprovação de Payment altera o `orderStatus`
+retornado por `GET /api/v1/orders/{orderId}` para `IN_PREPARATION`; `PAID`
+permanece possível apenas para histórico anterior à migration. A criação do
+checkout continua em `PENDING_PAYMENT`, e a rejeição de Payment continua em
+`CANCELLED`. O endpoint conserva ownership, estrutura de resposta e códigos;
+timestamps/ator de transições de fulfillment ainda não são expostos no contrato
+HTTP (Tasks `ORDER-ALIGNMENT-002/005`).
+
+Após `TASK-ORDER-ALIGNMENT-003`, novos checkouts `PICKUP` e `DELIVERY` calculam `subtotal = total` somente com os itens cotados pelo servidor; o `Payment` pendente recebe esse mesmo valor. `POST /api/v1/checkout` não aceita preço, total ou custo de entrega do cliente. O campo de resposta `deliveryFee` continua por compatibilidade e vale `0.00` para novos Orders. Replay do checkout histórico devolve o `deliveryFee` e o `total` persistidos; `GET /api/v1/orders/{orderId}` continua retornando o `total` persistido, sem campo `deliveryFee`. Nenhum histórico foi recalculado. Aceite versionado de condições de entrega e validação legal são responsabilidade de `ORDER-ALIGNMENT-004` e PEND-LEGAL-001/002, sem autorização de cobrança real por esta mudança.
 
 ### Administração autenticada
 

@@ -241,7 +241,7 @@ export function CheckoutPage() {
               <h2 id="checkout-summary-heading">Resumo</h2>
               <div><span>{chosen.length} {chosen.length === 1 ? 'peça' : 'peças'}</span>
                 <strong>{money.format(estimatedSubtotal)}</strong></div>
-              <p>Subtotal estimado. Entrega e total são calculados ao criar o pedido.</p>
+              <p>Subtotal estimado dos itens. O servidor confirma o total da compra; entrega é tratada separadamente.</p>
               {unavailable && <p className="sf-checkout-warning">Desmarque os itens indisponíveis.</p>}
               <button type="submit" disabled={!canSubmit}>
                 {submitting ? 'Criando pedido…' : 'Continuar para pagamento'}

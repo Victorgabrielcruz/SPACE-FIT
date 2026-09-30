@@ -32,7 +32,7 @@ class CustomerPersistenceAdaptersTest {
 		when(springData.findByUserIdForUpdate(customer.userId()))
 				.thenReturn(Optional.of(new CustomerEntity(customer)));
 
-		Customer locked = new CustomerRepositoryAdapter(springData)
+		Customer locked = new CustomerRepositoryAdapter(springData, mock(jakarta.persistence.EntityManager.class))
 				.findByUserIdForUpdate(customer.userId()).orElseThrow();
 
 		assertEquals(customer.id(), locked.id());

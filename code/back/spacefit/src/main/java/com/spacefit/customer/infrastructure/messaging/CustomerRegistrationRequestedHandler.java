@@ -14,19 +14,20 @@ import com.spacefit.messaging.MessageHandler;
 import com.spacefit.messaging.RegistrationMessageTypes;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
+import java.util.UUID;
 
 /**
- * Consumidor de mensageria que trata o evento
+ * Consumidor de compatibilidade que drena o envelope histórico
  * {@code identity.customer-registration-requested}, invocando o cadastro
  * idempotente através de {@link CustomerRegistrationApi} e publicando o
  * resultado ({@code customer.registered} em caso de sucesso, ou
  * {@code customer.registration-failed} em caso de validação permanentemente
  * inválida).
  *
- * <p>O transporte concreto (em processo no profile local, ou SNS → SQS no
- * profile {@code aws}) e a garantia de idempotência via outbox/tabela de
- * mensagens processadas são fornecidos pela infraestrutura de mensageria
- * compartilhada ({@code com.spacefit.messaging}).</p>
+ * <p>Somente mensagens criadas antes do cutover percorrem este caminho.
+ * Novos requests e outcomes usam os listeners do Spring Modulith Registry.
+ * O transporte legado local ou SNS/SQS e a tabela de mensagens processadas
+ * permanecem para reconciliação de obrigações históricas.</p>
  */
 @Component
 class CustomerRegistrationRequestedHandler implements MessageHandler {
@@ -93,13 +94,21 @@ class CustomerRegistrationRequestedHandler implements MessageHandler {
 		try {
 			CustomerRegistrationResult result = customers.register(new CustomerRegistrationCommand(
 					payload.userId(), payload.fullName(), payload.phone(), envelope.correlationId()));
-			messages.publish(RegistrationMessageTypes.CUSTOMER_REGISTERED,
-					RegistrationMessageTypes.VERSION, envelope.correlationId(), result.userId(),
-					new CustomerRegisteredPayload(result.userId(), result.customerId()));
-		} catch (DomainValidationException | CustomerAlreadyExistsException permanentFailure) {
+			registered(envelope, result.customerId());
+		} catch (CustomerAlreadyExistsException priorRegistration) {
+			UUID customerId = customers.findCustomerIdByUserId(payload.userId())
+					.orElseThrow(() -> priorRegistration);
+			registered(envelope, customerId);
+		} catch (DomainValidationException permanentFailure) {
 			messages.publish(RegistrationMessageTypes.CUSTOMER_REGISTRATION_FAILED,
 					RegistrationMessageTypes.VERSION, envelope.correlationId(), payload.userId(),
 					new CustomerRegistrationFailedPayload(payload.userId(), "CUSTOMER_DATA_INVALID"));
 		}
+	}
+
+	private void registered(EventEnvelope envelope, java.util.UUID customerId) {
+		messages.publish(RegistrationMessageTypes.CUSTOMER_REGISTERED,
+				RegistrationMessageTypes.VERSION, envelope.correlationId(), envelope.aggregateId(),
+				new CustomerRegisteredPayload(envelope.aggregateId(), customerId));
 	}
 }

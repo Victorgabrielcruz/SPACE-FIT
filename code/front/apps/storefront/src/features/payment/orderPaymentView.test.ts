@@ -13,7 +13,14 @@ describe('order payment view', () => {
   it('keeps polling until the Order reaches a terminal state', () => {
     expect(isOrderTerminal(order({ paymentStatus: 'APPROVED' }))).toBe(false);
     expect(isOrderTerminal(order({ orderStatus: 'PAID' }))).toBe(true);
+    expect(isOrderTerminal(order({ orderStatus: 'IN_PREPARATION' }))).toBe(true);
+    expect(isOrderTerminal(order({ orderStatus: 'SHIPPED' }))).toBe(true);
+    expect(isOrderTerminal(order({ orderStatus: 'DELIVERED' }))).toBe(true);
     expect(isOrderTerminal(order({ orderStatus: 'CANCELLED' }))).toBe(true);
+    expect(orderPaymentDescription(order({ orderStatus: 'IN_PREPARATION', paymentStatus: 'APPROVED' })))
+      .toContain('em preparação');
+    expect(orderPaymentDescription(order({ orderStatus: 'PAID', paymentStatus: 'APPROVED' })))
+      .toContain('confirmado');
     expect(orderPaymentDescription(order({ orderStatus: 'CANCELLED', paymentStatus: 'APPROVED' })))
       .toBe('Este pedido foi cancelado.');
   });

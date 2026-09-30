@@ -2,6 +2,7 @@ package com.spacefit.order.application;
 
 import com.spacefit.catalog.CatalogInventoryApi;
 import com.spacefit.catalog.CatalogReservationResult;
+import com.spacefit.order.OrderLifecycle;
 import com.spacefit.order.application.port.OrderPaymentTransitionStore;
 import com.spacefit.payment.PaymentQueryApi;
 import com.spacefit.payment.PaymentReferenceType;
@@ -45,14 +46,17 @@ public class OrderPaymentEventService {
 		if (payment.status() != PaymentStatus.APPROVED || event.provider() != payment.provider()) {
 			throw new OrderPaymentConflictException();
 		}
-		if ("PAID".equals(order.status()) && "APPROVED".equals(order.paymentStatus())) return;
-		if (!"PENDING_PAYMENT".equals(order.status()) || !"PENDING".equals(order.paymentStatus())) {
+		OrderLifecycle status = OrderLifecycle.valueOf(order.status());
+		if (paymentAlreadyApplied(status, order.paymentStatus())) return;
+		if (!"PENDING".equals(order.paymentStatus())) {
 			throw new OrderPaymentConflictException();
 		}
+		status.requireTransitionTo(OrderLifecycle.IN_PREPARATION);
 		CatalogReservationResult result = catalog.consumeReservation("ORDER", order.orderId(),
 				SYSTEM_ACTOR, event.correlationId());
 		requireReservation(result, order, "CONSUMED");
-		orders.markPaid(order.orderId(), event.occurredAt());
+		orders.markInPreparation(order.orderId(), event.occurredAt(), SYSTEM_ACTOR,
+				event.correlationId());
 	}
 
 	@Transactional
@@ -67,13 +71,21 @@ public class OrderPaymentEventService {
 			throw new OrderPaymentConflictException();
 		}
 		if ("CANCELLED".equals(order.status()) && "REJECTED".equals(order.paymentStatus())) return;
-		if (!"PENDING_PAYMENT".equals(order.status()) || !"PENDING".equals(order.paymentStatus())) {
+		if (!"PENDING".equals(order.paymentStatus())) {
 			throw new OrderPaymentConflictException();
 		}
+		OrderLifecycle.valueOf(order.status()).requireTransitionTo(OrderLifecycle.CANCELLED);
 		CatalogReservationResult result = catalog.releaseReservation("ORDER", order.orderId(),
 				SYSTEM_ACTOR, event.correlationId());
 		requireReservation(result, order, "RELEASED");
-		orders.markCancelled(order.orderId(), event.occurredAt());
+		orders.markCancelled(order.orderId(), event.occurredAt(), SYSTEM_ACTOR,
+				event.correlationId());
+	}
+
+	private static boolean paymentAlreadyApplied(OrderLifecycle status, String paymentStatus) {
+		return "APPROVED".equals(paymentStatus) && (status == OrderLifecycle.PAID
+				|| status == OrderLifecycle.IN_PREPARATION || status == OrderLifecycle.SHIPPED
+				|| status == OrderLifecycle.DELIVERED || status == OrderLifecycle.CANCELLED);
 	}
 
 	private PaymentView payment(UUID paymentId, UUID orderId, UUID expectedPaymentId) {

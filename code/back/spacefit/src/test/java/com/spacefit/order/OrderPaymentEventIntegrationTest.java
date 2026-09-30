@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -59,9 +60,16 @@ class OrderPaymentEventIntegrationTest {
 		when(catalog.consumeReservation(eq("ORDER"), eq(fixture.orderId()), any(), any()))
 				.thenReturn(reservation(fixture, "CONSUMED"));
 		results.approvePayment(fixture.paymentId(), UUID.randomUUID());
-		awaitStatus(fixture.orderId(), "PAID");
+		awaitStatus(fixture.orderId(), "IN_PREPARATION");
 		awaitPublication(fixture.orderId(), "com.spacefit.payment.events.PaymentApprovedEvent");
 		assertEquals("APPROVED", paymentStatus(fixture.orderId()));
+		assertEquals(1, jdbc.queryForObject("""
+				select count(*) from orders.checkout_order
+				where id = ? and in_preparation_at = payment_resolved_at
+				  and in_preparation_actor_id is not null
+				  and in_preparation_correlation_id is not null
+				  and shipped_at is null and delivered_at is null
+				""", Integer.class, fixture.orderId()));
 		var duplicate = new PaymentApprovedEvent(UUID.randomUUID(), UUID.randomUUID(),
 				fixture.paymentId(), PaymentReferenceType.ORDER, fixture.orderId(),
 				com.spacefit.payment.PaymentProviderType.FAKE, new BigDecimal("10.00"), "BRL",
@@ -81,6 +89,12 @@ class OrderPaymentEventIntegrationTest {
 		awaitStatus(fixture.orderId(), "CANCELLED");
 		awaitPublication(fixture.orderId(), "com.spacefit.payment.events.PaymentRejectedEvent");
 		assertEquals("REJECTED", paymentStatus(fixture.orderId()));
+		assertEquals(1, jdbc.queryForObject("""
+				select count(*) from orders.checkout_order
+				where id = ? and cancelled_at = payment_resolved_at
+				  and cancelled_actor_id is not null
+				  and cancelled_correlation_id is not null and not legacy_lifecycle
+				""", Integer.class, fixture.orderId()));
 		var duplicate = new PaymentRejectedEvent(UUID.randomUUID(), UUID.randomUUID(),
 				fixture.paymentId(), PaymentReferenceType.ORDER, fixture.orderId(),
 				com.spacefit.payment.PaymentProviderType.FAKE, PaymentFailureCode.DECLINED,
@@ -104,6 +118,27 @@ class OrderPaymentEventIntegrationTest {
 	}
 
 	@Test
+	void migrationRetainsLegacyPaidWithoutFabricatedAuditAndRejectsInvalidShipment() {
+		Fixture fixture = fixture();
+		jdbc.update("""
+				update orders.checkout_order
+				set status = 'PAID', payment_status = 'APPROVED',
+				    payment_resolved_at = now(), legacy_lifecycle = true
+				where id = ?
+				""", fixture.orderId());
+		assertEquals("PAID", status(fixture.orderId()));
+		assertEquals(0, jdbc.queryForObject("""
+				select count(*) from orders.checkout_order
+				where id = ? and (in_preparation_at is not null or
+				    in_preparation_actor_id is not null or shipped_at is not null)
+				""", Integer.class, fixture.orderId()));
+		assertThrows(DataIntegrityViolationException.class, () -> jdbc.update("""
+				update orders.checkout_order set status = 'SHIPPED' where id = ?
+				""", fixture.orderId()));
+		assertEquals("PAID", status(fixture.orderId()));
+	}
+
+	@Test
 	void failedReservationConsumptionCanBeReplayedFromRegistry() throws Exception {
 		Fixture fixture = fixture();
 		when(catalog.consumeReservation(eq("ORDER"), eq(fixture.orderId()), any(), any()))
@@ -116,7 +151,7 @@ class OrderPaymentEventIntegrationTest {
 		when(catalog.consumeReservation(eq("ORDER"), eq(fixture.orderId()), any(), any()))
 				.thenReturn(reservation(fixture, "CONSUMED"));
 		failedPublications.resubmit(ResubmissionOptions.defaults());
-		awaitStatus(fixture.orderId(), "PAID");
+		awaitStatus(fixture.orderId(), "IN_PREPARATION");
 		awaitPublication(fixture.orderId(), "com.spacefit.payment.events.PaymentApprovedEvent", "COMPLETED");
 		verify(catalog, times(2)).consumeReservation(eq("ORDER"), eq(fixture.orderId()),
 				any(), any());

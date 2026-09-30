@@ -74,7 +74,7 @@ export function CartPage() {
             <strong>{money.format(Number(item.lineTotal))}</strong>
           </article>)}
         </section>
-        <aside className="sf-cart-summary"><span>Resumo do pedido</span><div><small>Subtotal</small><strong>{money.format(Number(cart.subtotal))}</strong></div><p>Entrega e forma de recebimento são calculadas na próxima etapa.</p><a className={cart.items.some((item) => !item.sellable || item.availableQuantity < item.quantity) ? 'is-disabled' : ''} href="/checkout">Ir para o checkout <Icon>arrow_forward</Icon></a><a href="/catalogo">Continuar comprando</a></aside>
+        <aside className="sf-cart-summary"><span>Resumo do pedido</span><div><small>Subtotal</small><strong>{money.format(Number(cart.subtotal))}</strong></div><p>Escolha como receber na próxima etapa. A entrega é tratada separadamente do pagamento dos itens.</p><a className={cart.items.some((item) => !item.sellable || item.availableQuantity < item.quantity) ? 'is-disabled' : ''} href="/checkout">Ir para o checkout <Icon>arrow_forward</Icon></a><a href="/catalogo">Continuar comprando</a></aside>
       </div> : <section className="sf-favorites-empty"><Icon>shopping_bag</Icon><h2>Sua sacola está leve.</h2><p>Descubra peças criadas para acompanhar cada movimento.</p><a href="/catalogo">Explorar a coleção <Icon>arrow_forward</Icon></a></section>}
     </main>
   </>;

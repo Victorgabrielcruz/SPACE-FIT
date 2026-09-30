@@ -10,6 +10,7 @@ import com.spacefit.catalog.CatalogReservationResult;
 import com.spacefit.customer.AddressSnapshot;
 import com.spacefit.customer.CustomerCheckoutView;
 import com.spacefit.customer.application.CustomerQueryService;
+import com.spacefit.order.application.port.CheckoutOrderStore;
 import com.spacefit.payment.PaymentReferenceType;
 import com.spacefit.payment.PaymentStatus;
 import com.spacefit.payment.application.port.PaymentEventPublisher;
@@ -49,6 +50,7 @@ class OrderCheckoutPaymentIntegrationTest {
 
 	@Autowired OrderCheckoutApi checkout;
 	@Autowired PaymentRepository payments;
+	@Autowired CheckoutOrderStore orders;
 	@Autowired JdbcTemplate jdbc;
 	@MockitoBean CustomerQueryService customers;
 	@MockitoBean CartApplicationService carts;
@@ -79,17 +81,41 @@ class OrderCheckoutPaymentIntegrationTest {
 	}
 
 	@Test
-	void deliveryUsesServerFeeAndOwnedAddressSnapshot() {
+	void deliveryExcludesDeprecatedFeeConfigurationAndKeepsOwnedAddressSnapshot() {
 		Fixture fixture = fixture(FulfillmentType.DELIVERY);
 		CheckoutOrderView result = checkout.checkout(fixture.command());
-		assertEquals(new BigDecimal("31.50"), result.total());
-		assertEquals(new BigDecimal("7.50"), result.deliveryFee());
+		assertEquals(new BigDecimal("24.00"), result.subtotal());
+		assertEquals(new BigDecimal("24.00"), result.total());
+		assertEquals(new BigDecimal("0.00"), result.deliveryFee());
 		assertEquals(result.total(), payments.findByReference(PaymentReferenceType.ORDER,
 				result.orderId()).orElseThrow().amount());
 		assertEquals(1, jdbc.queryForObject("""
 				select count(*) from orders.checkout_order
 				where id = ? and address_snapshot->>'addressId' = ?
+				  and delivery_fee = 0 and total = subtotal and not legacy_delivery_fee
 				""", Integer.class, result.orderId(), fixture.command().addressId().toString()));
+		assertEquals(result, checkout.checkout(fixture.command()));
+	}
+
+	@Test
+	void replayAndOwnedReadPreservePersistedHistoricalDeliveryAmounts() {
+		Fixture fixture = fixture(FulfillmentType.DELIVERY);
+		CheckoutOrderView created = checkout.checkout(fixture.command());
+		jdbc.update("""
+				update orders.checkout_order
+				set delivery_fee = 7.50, total = 31.50, legacy_delivery_fee = true
+				where id = ?
+				""", created.orderId());
+		jdbc.update("update payment.payment set amount = 31.50 where id = ?", created.paymentId());
+
+		CheckoutOrderView replay = checkout.checkout(fixture.command());
+		assertEquals(created.orderId(), replay.orderId());
+		assertEquals(new BigDecimal("7.50"), replay.deliveryFee());
+		assertEquals(new BigDecimal("31.50"), replay.total());
+		assertEquals(replay, orders.findOwned(created.orderId(), fixture.command().customerId())
+				.orElseThrow());
+		assertEquals(replay.total(), payments.findByReference(PaymentReferenceType.ORDER,
+				created.orderId()).orElseThrow().amount());
 	}
 
 	@Test

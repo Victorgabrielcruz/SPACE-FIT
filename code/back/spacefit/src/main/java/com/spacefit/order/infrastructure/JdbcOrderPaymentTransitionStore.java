@@ -31,23 +31,33 @@ class JdbcOrderPaymentTransitionStore implements OrderPaymentTransitionStore {
 
 	@Override
 	@Transactional(propagation = Propagation.MANDATORY)
-	public void markPaid(UUID orderId, Instant resolvedAt) {
-		update(orderId, resolvedAt, "PAID", "APPROVED");
+	public void markInPreparation(UUID orderId, Instant resolvedAt, UUID actorId,
+			UUID correlationId) {
+		int changed = jdbc.update("""
+				update orders.checkout_order
+				set status = 'IN_PREPARATION', payment_status = 'APPROVED',
+				    payment_resolved_at = ?, in_preparation_at = ?, in_preparation_actor_id = ?,
+				    in_preparation_correlation_id = ?,
+				    updated_at = now(), version = version + 1
+				where id = ? and status = 'PENDING_PAYMENT' and payment_status = 'PENDING'
+				""", Timestamp.from(resolvedAt), Timestamp.from(resolvedAt), actorId,
+				correlationId, orderId);
+		if (changed != 1) throw new IllegalStateException("Order payment state changed concurrently");
 	}
 
 	@Override
 	@Transactional(propagation = Propagation.MANDATORY)
-	public void markCancelled(UUID orderId, Instant resolvedAt) {
-		update(orderId, resolvedAt, "CANCELLED", "REJECTED");
-	}
-
-	private void update(UUID orderId, Instant resolvedAt, String status, String paymentStatus) {
+	public void markCancelled(UUID orderId, Instant resolvedAt, UUID actorId,
+			UUID correlationId) {
 		int changed = jdbc.update("""
 				update orders.checkout_order
-				set status = ?, payment_status = ?, payment_resolved_at = ?,
+				set status = 'CANCELLED', payment_status = 'REJECTED',
+				    payment_resolved_at = ?, cancelled_at = ?, cancelled_actor_id = ?,
+				    cancelled_correlation_id = ?,
 				    updated_at = now(), version = version + 1
 				where id = ? and status = 'PENDING_PAYMENT' and payment_status = 'PENDING'
-				""", status, paymentStatus, Timestamp.from(resolvedAt), orderId);
+				""", Timestamp.from(resolvedAt), Timestamp.from(resolvedAt), actorId,
+				correlationId, orderId);
 		if (changed != 1) throw new IllegalStateException("Order payment state changed concurrently");
 	}
 }

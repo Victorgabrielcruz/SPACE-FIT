@@ -1,6 +1,6 @@
 # Space Fit — Mensageria e Fluxos Orientados a Eventos
 
-> **Classificação documental:** CANONICAL para mecanismos e fronteiras de mensageria. Fluxos de Order, cancelamento ou retirada que contrariem os ADRs aceitos permanecem CONFLICTING e estão registrados em [`conflicts.md`](../09-management/conflicts.md).
+> **Classificação documental:** o [ADR-004](adr/ADR-004-durable-event-delivery-boundaries.md) e a [matriz PEND-TECH-010 decidida em 2026-09-29](event-publication-decisions.md) são CANONICAL para mecanismos e boundaries. Identity↔Customer passou a Registry para novos efeitos na Sprint 6; suas filas e handlers antigos persistem somente para drenagem/reconciliação legada. As topologias e diagramas de Reporting/Notification/registration abaixo descrevem desenho anterior ou IaC ainda versionada; onde os tratam como consumidores externos, estão **OBSOLETE/CONFLICTING** como alvo e não autorizam implantação nem dupla entrega. Fluxos antigos de Order, cancelamento ou pickup continuam sujeitos a [`conflicts.md`](../09-management/conflicts.md).
 
 ## 1. Objetivo e limite
 
@@ -35,7 +35,7 @@ Usar quando:
 - não é necessário bloquear a resposta original;
 - desacoplamento reduz dependência sem exigir broker externo.
 
-Exemplos: `PaymentCreated` pode disparar Fake provider no profile local; `PaymentApproved` aciona Order.
+Exemplo implementado: `PaymentApproved` aciona Order. Não foi encontrado listener ativo de `PaymentCreated` que acione Fake provider no HEAD atual.
 
 Listeners críticos usam Event Publication Registry para registrar publicação na transação original e permitir resubmission de listeners incompletos.
 
@@ -48,11 +48,11 @@ Usar quando:
 - duplicidade pode ser tratada;
 - falha do consumer não pode bloquear o produtor.
 
-No fluxo implementado, SQS atende também a coordenação assíncrona entre Identity e Customer. O template de mensageria inclui `payment-processing` para tirar o processamento de Payment da request HTTP quando a stack for aplicada e sua URL configurada. Reporting e Notification permanecem consumidores previstos para os respectivos módulos.
+SQS ainda aparece na infraestrutura versionada de Identity ↔ Customer para mensagens históricas em trânsito, mas as três novas publicações internas usam Registry desde `MESSAGING-RELIABILITY-002`. `payment-processing` é um transporte externo distinto e permanece na outbox. Reporting e Notification são módulos internos; não usar SQS somente para comunicação com eles.
 
 ### 2.4 SNS + SQS
 
-Usar quando vários consumers independentes reagem ao mesmo fato. O publisher envia uma vez ao topic; cada subscription entrega para sua queue, com retry e DLQ isolados.
+Usar apenas quando houver consumidores de negócio realmente externos aprovados. Nenhum Reporting/Notification implantado fora do monólito foi identificado. O diagrama abaixo é **OBSOLETE como alvo atual** e preserva o desenho anterior; não provisionar suas filas para comunicação interna.
 
 ```plantuml
 @startuml
@@ -77,7 +77,9 @@ Não criar uma queue por evento. Uma queue representa ownership/ritmo de um cons
 
 ## 3. Topologia AWS
 
-### 3.1 Topologia ativa e alvo
+### 3.1 Inventário do desenho anterior/IaC, não alvo aprovado para módulos internos
+
+As filas de registration e Reporting descritas abaixo não implementam o boundary decidido; Notification nem possui queue no template atual. Somente o transporte de `payment.attempt-requested` preserva justificativa externa identificada. O quadro é histórico e **não** demonstra recursos provisionados.
 
 | Recurso | Tipo | Responsabilidade |
 |---|---|---|
@@ -168,7 +170,9 @@ DLQ não é arquivo morto nem substitui correção.
 - publisher nunca envia entidade JPA;
 - publicação acontece apenas depois do commit de negócio.
 
-### 5.2 Subscriptions
+### 5.2 Subscriptions do desenho anterior
+
+Registration, Reporting e Notification nesta tabela estão **OBSOLETE como alvo de comunicação entre módulos** após PEND-TECH-010; a linha Payment continua aplicável ao transporte externo quando autorizado/configurado. Nenhuma alteração de infraestrutura ocorreu nesta decisão.
 
 | Subscription | Eventos |
 |---|---|
@@ -198,7 +202,7 @@ O módulo `messaging` possui uma outbox própria porque o mesmo contrato atende 
 
 - estado de negócio e mensagem são gravados na mesma transação PostgreSQL;
 - o dispatcher processa lotes limitados e respeita `next_attempt_at`;
-- SNS indisponível não desfaz o cadastro já aceito;
+- novos registros internos não dependem de SNS; somente mensagens legadas e boundaries externos usam esta outbox;
 - o envelope precisa continuar desserializável durante a janela de retry;
 - migrations das tabelas `outbound_message` e `processed_message` são controladas por Flyway;
 - consumers registram `(consumer_name, event_id)` na mesma transação do efeito.
@@ -269,21 +273,21 @@ Payment, Reporting e Notification podem atrasar alguns segundos. Suas APIs retor
 
 ## 10. Perfis de execução
 
-### `local`/Docker Compose
+### `local`/Docker Compose — descrição anterior, não prova de handlers atuais
 
 - SNS/SQS externalization desabilitada;
-- listeners Spring Modulith locais chamam os mesmos application handlers de Reporting/Notification;
+- Reporting/Notification ainda não têm handlers de negócio ativos comprovados; quando implementados no monólito, reações internas duráveis usam Registry;
 - o handler de Payment pode usar transporte local após commit com provider Fake; testes do Mercado Pago usam servidor HTTP simulado;
 - registry ainda pode ser testado;
 - nenhuma credencial AWS é necessária;
 - apenas API e PostgreSQL sobem.
 
-### `aws`
+### `aws` — configuração versionada anterior à migração
 
 - externalizer SNS habilitado;
 - consumers SQS habilitados;
 - o consumer `payment-processing` é o único caminho ativo para chamar Mercado Pago;
-- listeners locais equivalentes de Reporting/Notification desabilitados;
+- a desativação de listeners internos para usar SQS entre módulos contradiz PEND-TECH-010 e requer reconciliação antes de uso;
 - handlers de application são os mesmos;
 - startup falha de forma clara se configuração obrigatória estiver ausente.
 

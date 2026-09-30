@@ -2,7 +2,7 @@
 
 ## Status
 
-READY WITH OPEN DEPENDENCIES
+DONE
 
 ## Priority
 
@@ -22,7 +22,7 @@ CONF-011/PEND-TECH-010 registram possível dupla entrega e ausência de matriz.
 
 ## Current State
 
-PARTIALLY IMPLEMENTED / CONFLICTING: primitives existem, alocação final não.
+Matriz documental executada e revisada na Sprint 5. As primitivas e migrações de runtime continuam PARTIAL / CONFLICTING e pertencem às Tasks posteriores; DONE desta Task não significa mecanismos alinhados no código.
 
 ## Target State
 
@@ -46,11 +46,11 @@ docs/03-architecture/events.md/messaging.md; Spring Modulith listeners; Business
 
 ## Dependencies
 
-DECISION: PEND-TECH-010; capability Epics fornecem eventos futuros.
+DECISION: PEND-TECH-010 (DECIDED em 2026-09-29); capability Epics fornecem eventos futuros, sem criar contratos antes de suas Tasks.
 
 ## Blocking Conditions
 
-Conclusão depende de decisão arquitetural explícita; inventário pode iniciar.
+Decisão arquitetural aprovada na [matriz](../../../../../03-architecture/event-publication-decisions.md). Nenhum blocker residual pertence à revisão documental; gaps de implementação foram atribuídos às Tasks posteriores e preservados na evidência.
 
 ## Implementation Notes
 
@@ -82,24 +82,24 @@ Architecture/event contract review e consistency checks.
 
 ## Acceptance Criteria
 
-- [ ] Toda publicação crítica tem classificação/owner
-- [ ] Nenhuma publicação usa dupla entrega sem decisão
-- [ ] Retry/DLQ/recovery explícitos
-- [ ] PEND-TECH-010 atualizado sem suposição.
+- [x] Toda publicação crítica tem classificação/owner
+- [x] Nenhuma publicação usa dupla entrega sem decisão
+- [x] Retry/DLQ/recovery explícitos
+- [x] PEND-TECH-010 atualizado sem suposição.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo documental aprovado executado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e verificações aplicáveis aprovados.
+- [x] Migrations existentes inspecionadas; contratos e segurança revisados. Nenhuma migration ou API mudou.
+- [x] Documentação/rastreabilidade atualizadas; Graphify atualizado após documentação relevante.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
-Matriz aprovada e links aos eventos/capabilities.
+Matriz aprovada e revisada com links aos eventos/capabilities; [evidência da execução](../../../../../../support/evidence/architecture/task-messaging-reliability-001-2026-09-29.md).
 
 ## Handoff Notes
 
-Esta Task desbloqueia implementações de messaging; não é Sprint planning.
+Esta Task documental concluída satisfaz o predecessor de `MESSAGING-RELIABILITY-002` e a entrada arquitetural de `ORDER-ALIGNMENT-002`. A decisão do owner e esta matriz não executam migrações ou validação operacional.
 

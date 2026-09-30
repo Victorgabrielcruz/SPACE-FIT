@@ -2,7 +2,7 @@
 
 ## Status
 
-READY WITH OPEN DEPENDENCIES
+READY
 
 ## Priority
 
@@ -50,7 +50,7 @@ HARD: ORDER-ALIGNMENT-001; ARCH: MESSAGING-RELIABILITY-001.
 
 ## Blocking Conditions
 
-Event completion depende PEND-TECH-010; core transitions podem iniciar.
+`PEND-TECH-010` decidiu o boundary interno e `MESSAGING-RELIABILITY-001` concluiu a matriz/evidência formal; o predecessor HARD `ORDER-ALIGNMENT-001` também está DONE. Authorization, lifecycle, concorrência e publicação única pertencem à execução desta Task, ainda não iniciada. Nenhuma Sprint foi atribuída.
 
 ## Implementation Notes
 

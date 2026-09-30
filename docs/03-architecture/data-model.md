@@ -176,6 +176,33 @@ Endereço usa colunas explícitas para validação/consulta. Pedido faz snapshot
 
 ### 6.6 Order
 
+**Implementação atual (Sprint 4, Task 001):** `orders.checkout_order` e
+`orders.checkout_order_item` são as tabelas Flyway existentes. A migration
+`V202609281900__order_canonical_lifecycle.sql` adiciona `IN_PREPARATION`,
+`SHIPPED`, `DELIVERED`, timestamps, IDs de ator e correlação por transição.
+O evento Payment aprovado, sob lock da linha, grava `IN_PREPARATION` e
+`payment_resolved_at`; o rejeitado grava `CANCELLED`. `PAID` e `CANCELLED`
+anteriores são identificados por `legacy_lifecycle=true` e não recebem
+timestamps/atores fabricados. Orders pendentes anteriores seguem o fluxo novo
+quando seu Payment for resolvido. O histórico `PAID` fica legível, sem ser
+reclassificado automaticamente como enviado ou entregue. O rollback de
+aplicação exige binário compatível com os estados novos ou roll-forward;
+reverter a migration destrutivamente não é seguro após novas transições.
+Transições autorizadas de envio/entrega e projeções finais pertencem às
+Tasks 002/005. A tabela de desenho abaixo permanece NEEDS REVIEW onde seus
+nomes/colunas divergem das migrations executáveis.
+
+**Finanças de entrega (Task 003):** a migration aditiva
+`V202609282000__order_delivery_finance_compatibility.sql` mantém a coluna
+`delivery_fee` e o `total` anteriores. Ela marca linhas com taxa positiva como
+`legacy_delivery_fee=true` e exige taxa zero quando esse marcador é falso.
+Novos checkouts não escrevem o marcador: persistem `delivery_fee=0.00` e
+`total=subtotal` para `PICKUP` e `DELIVERY`; Payment recebe o mesmo total.
+Linhas históricas não são reprecificadas. A constraint anterior
+`total=subtotal+delivery_fee` permanece válida e protege ambos os formatos.
+Rollback para binário que volta a cobrar taxa quebraria a nova constraint;
+roll-forward ou binário compatível é necessário antes de reativar escrita.
+
 | Tabela | Colunas principais | Constraints/índices essenciais |
 |---|---|---|
 | `orders.customer_order` | id, order_number, customer_id, payment_id, status, payment_status, fulfillment_type, subtotal, discount, delivery_fee, total, cost_total_snapshot, created_at, updated_at, completed_at, version | unique number/payment; checks money/status; idx customer/date,status/date |

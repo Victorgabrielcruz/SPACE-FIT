@@ -30,7 +30,7 @@ O sistema implementa checkout, consulta e cobrança, mas termina no modelo atual
 
 ## Current State
 
-`PARTIALLY IMPLEMENTED / CONFLICTING`: Order, items, checkout, Payment e ownership de consulta atuais existem e têm testes. Fulfillment canônico, timestamps/ator e aceite versionado da política de entrega não existem; schema/API/frontend expõem `delivery_fee`.
+`PARTIALLY IMPLEMENTED / CONFLICTING`: Order, items, checkout, Payment e ownership de consulta existem e têm testes. A Task 001 persistiu os estados/timestamps/ator do lifecycle e a 003 retirou a entrega dos valores financeiros de novos Orders/Payments. O schema/API ainda preservam `delivery_fee` para leitura histórica. Transições autorizadas de envio/entrega, aceite versionado da política de entrega e consumidores finais permanecem pendentes.
 
 ## Target State
 
@@ -121,12 +121,12 @@ Testes de transição, ownership, concorrência cancel×ship, compatibilidade de
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-ORDER-ALIGNMENT-001](tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md) | Evoluir o lifecycle persistente canônico de Order | READY | SOFT: Payment approved event; QUALITY-GATE. | Nenhum PEND técnico; inventário pode revelar dados não mapeáveis a registrar. |
-| [TASK-ORDER-ALIGNMENT-002](tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md) | Implementar transições autorizadas de envio e entrega | READY WITH OPEN DEPENDENCIES | HARD: ORDER-ALIGNMENT-001; ARCH: MESSAGING-RELIABILITY-001. | Event completion depende PEND-TECH-010; core transitions podem iniciar. |
-| [TASK-ORDER-ALIGNMENT-003](tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md) | Remover delivery_fee da autoridade financeira com compatibilidade | READY | SOFT: ORDER-ALIGNMENT-001; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Nenhum para analysis; release depende external validation. |
+| [TASK-ORDER-ALIGNMENT-001](tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md) | Evoluir o lifecycle persistente canônico de Order | DONE | SOFT: Payment approved event; QUALITY-GATE. | Migration, compatibilidade e testes comprovados; envio/entrega continuam em 002. |
+| [TASK-ORDER-ALIGNMENT-002](tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md) | Implementar transições autorizadas de envio e entrega | READY | HARD: ORDER-ALIGNMENT-001 DONE; ARCH: MESSAGING-RELIABILITY-001 DONE. | Boundary e matriz disponíveis; implementação/autorização/testes ainda não executados. |
+| [TASK-ORDER-ALIGNMENT-003](tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md) | Remover delivery_fee da autoridade financeira com compatibilidade | DONE | SOFT: ORDER-ALIGNMENT-001; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Cálculo/Payment dos novos Orders alinhados; aceite e validação legal ainda pendentes. |
 | [TASK-ORDER-ALIGNMENT-004](tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md) | Registrar aceite versionado da entrega externa | READY WITH OPEN DEPENDENCIES | EXTERNAL/RELEASE: legal validation; SOFT: ORDER-ALIGNMENT-003. | Engineering pode registrar versão; conteúdo/release bloqueados pelos PENDs legais. |
 | [TASK-ORDER-ALIGNMENT-005](tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md) | Alinhar consumidores e validar regressão integrada de Order | BLOCKED | HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001. | Bloqueada até data/transition/fee/acceptance existirem. |
 
-+## Completion Outcome
+## Completion Outcome
 
 Order representa o ciclo aprovado e a entrega externa sem incorporar custo; Cancellation e Return recebem estados/timestamps autoritativos para seus próprios processos.

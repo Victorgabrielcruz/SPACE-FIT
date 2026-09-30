@@ -2,7 +2,7 @@
 
 ## Status
 
-`PLANNED — PHASE 15 PUBLISHED`. A [view Sprint 4 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/14) compromete somente as duas Tasks abaixo, ambas `Ready`; nenhuma foi executada nesta Phase 15. A fonte canônica de escopo, Acceptance Criteria e Definition of Done permanece cada Task. Não há duração, assignee, estimativa ou velocity decidida.
+`COMPLETED — PHASE 17 RECONCILED`. A [view Sprint 4 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/14) contém somente as duas Tasks abaixo, ambas Done. Na Phase 15, ambas estavam Ready e nenhuma havia sido executada; a Phase 16 concluiu cada uma e a [Phase 17](../../../support/evidence/testing/phase-17-sprint-04-2026-09-29.md) revisou implementação, validação e dependências. A fonte canônica de escopo, Acceptance Criteria e Definition of Done permanece cada Task. Não há duração, assignee, estimativa ou velocity decidida.
 
 ## Goal
 
@@ -50,7 +50,13 @@ As duas Tasks satisfazem individualmente todos os Acceptance Criteria e Definiti
 
 ## Results, carry-over e discovered work
 
-Pendente da Phase 16 e da Phase 17. Nenhuma Task foi executada ou adicionada retroativamente nesta Phase 15.
+Na Phase 16, `ORDER-ALIGNMENT-001` foi concluída com [evidência canônica](../../../support/evidence/testing/task-order-alignment-001-2026-09-28.md): 598 testes backend e 70 frontend verdes, além de typecheck. `ORDER-ALIGNMENT-003` foi concluída com [evidência canônica](../../../support/evidence/testing/task-order-alignment-003-2026-09-28.md): 600 testes backend e 70 frontend verdes, além de typechecks. A dependência HARD de 001 foi satisfeita para `ORDER-ALIGNMENT-002`, mas sua dependência arquitetural de `MESSAGING-RELIABILITY-001` e `PEND-TECH-010` continuam abertas. A relação SOFT de 003 com 004 foi satisfeita, mas os gates legais permanecem. Nenhuma Task adicional entrou na Sprint ou ficou plenamente READY.
+
+## Phase 17 — Sprint Review & Reconciliation
+
+A [revisão canônica](../../../support/evidence/testing/phase-17-sprint-04-2026-09-29.md) reconciliou Git, Project, especificações, migrations, código, evidências, 156 XML Surefire finais, frontend, documentação e Graphify. Resultado: **2 committed, 2 COMPLETED/DONE, 0 PARTIAL, 0 BLOCKED** no escopo committed; o Sprint Goal foi cumprido e a Sprint 4 está concluída. O último gate backend integral registrado para esta Sprint foi 600/0/0/0, `BUILD SUCCESS`; não houve nova execução de testes nesta review.
+
+O backlog permanece com 79 Tasks: 11 Done, 0 Ready, 16 Ready with open dependencies e 52 Blocked, em acordo com o Project. `ORDER-ALIGNMENT-002/004/005`, Messaging, infraestrutura/staging, PAYMENT-CHECKOUT-002/003, Refund, segurança, operação e gates legais conservam seus requisitos próprios. A especificação futura de PAYMENT-CHECKOUT-003 foi alinhada ao estado `IN_PREPARATION` de novos Orders; `PAID` continua histórico. Nenhum PEND ou risco foi fechado, nenhuma Task foi adicionada à Sprint e a Phase 18 histórica permanece `RELEASE NOT READY`.
 
 ## Scope control
 
