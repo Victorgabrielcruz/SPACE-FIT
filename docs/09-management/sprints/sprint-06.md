@@ -2,7 +2,7 @@
 
 ## Status
 
-`PLANNED — PHASE 15 PUBLISHED`. A [view Sprint 6 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/16) contém exclusivamente `TASK-MESSAGING-RELIABILITY-002` / [Issue #122](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/122). A Issue permanece Open e Ready: atribuição de Sprint não inicia execução. Não há duração, capacidade quantitativa ou assignee presumidos. [Evidência do planning](../../../support/assessments/audit/phase-15-sprint-06-planning-report-2026-09-29.md).
+`PHASE 16 EXECUTED — PENDING PHASE 17 REVIEW`. A [view Sprint 6 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/16) contém exclusivamente `TASK-MESSAGING-RELIABILITY-002` / [Issue #122](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/122). A execução e seus AC/DoD estão na [evidência da Task](../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md); a conclusão formal da Sprint pertence à Phase 17. [Evidência do planning](../../../support/assessments/audit/phase-15-sprint-06-planning-report-2026-09-29.md).
 
 ## Sprint Goal
 
@@ -34,7 +34,7 @@ Migrar com segurança as três publicações internas do cadastro Identity ↔ C
 
 ## Definition of Done da Sprint
 
-Somente após Phase 16 comprovar todos os AC/DoD da Task com testes e evidência de cutover/replay/restart, ausência de obrigações órfãs, mecanismo primário único, segurança/PII e documentação alinhada; Issue/Project reconciliados; Phase 17 revisada posteriormente. Status `PLANNED` não equivale a Done. A Phase 18 histórica continua `RELEASE NOT READY`.
+Phase 16 deve comprovar todos os AC/DoD da Task com testes e evidência de cutover/replay/restart, ausência de obrigações órfãs, mecanismo primário único, segurança/PII e documentação alinhada; Issue/Project reconciliados; Phase 17 revisada posteriormente. O resultado da Task consta na evidência de execução. A Phase 18 histórica continua `RELEASE NOT READY`.
 
 ## Impacto condicional no backlog
 
@@ -42,7 +42,7 @@ Se a 002 futuramente ficar Done, reavaliar `MESSAGING-RELIABILITY-005`, que aind
 
 ## Results, carry-over e discovered work
 
-Ainda não executados. Registrar após Phase 16/17. A proposta de cleanup em `support/drafts/messaging/completed-registry-publications-cleanup-task-proposal.md` permanece `PROPOSED`, sem Task, Issue ou Sprint.
+Phase 16 executou somente `MESSAGING-RELIABILITY-002`, **DONE — AC 4/4 PASS e DoD 5/5 PASS**: 1 Task committed / 1 Done / 0 Partial ou Blocked. Novos registros usam Registry JDBC, mensagens antigas seguem o transporte/outbox de compatibilidade, e `userId` protege o efeito de negócio entre caminhos. Os testes de PostgreSQL cobrem falha, restart, replay, concorrência e outcome tardio; a regressão backend integral terminou 608/0/0/0, `BUILD SUCCESS`. Comandos e resultados estão na [evidência](../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md). A Phase 17 ainda não foi executada; a Sprint não está formalmente concluída. A proposta de cleanup em `support/drafts/messaging/completed-registry-publications-cleanup-task-proposal.md` permanece `PROPOSED`, sem Task, Issue ou Sprint.
 
 ## Fontes
 

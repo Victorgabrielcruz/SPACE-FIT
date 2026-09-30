@@ -78,6 +78,7 @@ public class CustomerRegistrationService implements CustomerRegistrationApi {
 	@Transactional(noRollbackFor = {DomainValidationException.class, CustomerAlreadyExistsException.class})
 	public CustomerRegistrationResult register(CustomerRegistrationCommand command) {
 		Objects.requireNonNull(command, "Customer registration command is required");
+		customers.lockRegistration(command.userId());
 		Instant now = clock.instant();
 		PhoneNumber requestedPhone = optionalPhone(command.phone());
 		Optional<Customer> existing = customers.findByUserId(command.userId());

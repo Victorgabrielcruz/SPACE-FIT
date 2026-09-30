@@ -6,6 +6,7 @@ import com.spacefit.customer.application.model.PageRequest;
 import com.spacefit.customer.application.model.PageResult;
 import com.spacefit.customer.application.port.CustomerRepository;
 import com.spacefit.customer.domain.customer.Customer;
+import jakarta.persistence.EntityManager;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Page;
@@ -34,14 +35,25 @@ import java.util.UUID;
 class CustomerRepositoryAdapter implements CustomerRepository {
 
 	private final SpringDataCustomerRepository customers;
+	private final EntityManager entityManager;
 
 	/**
 	 * Constrói o adapter com o repositório Spring Data subjacente.
 	 *
 	 * @param customers repositório Spring Data de clientes
+	 * @param entityManager executor do lock transacional de registro por userId
 	 */
-	CustomerRepositoryAdapter(SpringDataCustomerRepository customers) {
+	CustomerRepositoryAdapter(SpringDataCustomerRepository customers, EntityManager entityManager) {
 		this.customers = customers;
+		this.entityManager = entityManager;
+	}
+
+	@Override
+	@Transactional
+	public void lockRegistration(UUID userId) {
+		entityManager.createNativeQuery("select pg_advisory_xact_lock(" +
+				"hashtext('spacefit.customer.registration'), hashtext(cast(:userId as text)))")
+				.setParameter("userId", userId.toString()).getSingleResult();
 	}
 
 	/** {@inheritDoc} */

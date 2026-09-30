@@ -18,7 +18,7 @@ Durable Messaging Boundaries and Recovery
 
 ## Task Breakdown Readiness
 
-`MESSAGING-RELIABILITY-001` DONE; `002` READY; implementação do Epic ainda depende das demais Tasks
+`MESSAGING-RELIABILITY-001/002` DONE; implementação do Epic ainda depende das demais Tasks
 
 ## Objective
 
@@ -26,7 +26,7 @@ Aplicar a fronteira decidida entre eventos internos Spring Modulith e transporte
 
 ## Why This Epic Exists
 
-Primitivas de Modulith, `event_publication`, outbox, processed messages, SNS/SQS e DLQs existem. O owner aprovou a alocação por publicação em `PEND-TECH-010`, mas Identity→Customer e Catalog→Reporting ainda usam outbox para destino interno, e a limpeza de links Catalog→Storefront ainda não usa Registry. `CONF-011`/`RISK-ARCH-001` permanecem abertos. Os antigos erros de bootstrap de `event_publication` foram corrigidos por `QUALITY-GATE-002`; não são blocker atual deste Epic.
+Primitivas de Modulith, `event_publication`, outbox, processed messages, SNS/SQS e DLQs existem. O owner aprovou a alocação por publicação em `PEND-TECH-010`; a Sprint 6 migrou os três novos efeitos Identity↔Customer ao Registry com compatibilidade legada. Catalog→Reporting ainda usa outbox para destino interno e a limpeza de links Catalog→Storefront ainda não usa Registry. `CONF-011`/`RISK-ARCH-001` permanecem abertos. Os antigos erros de bootstrap de `event_publication` foram corrigidos por `QUALITY-GATE-002`; não são blocker atual deste Epic.
 
 ## Current State
 
@@ -120,7 +120,7 @@ Testes de um mecanismo por publicação, redelivery, duplicate suppression, rest
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
 | [TASK-MESSAGING-RELIABILITY-001](tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md) | Definir matriz canônica de publicação e entrega | DONE | PEND-TECH-010 DECIDED; capability Epics fornecem eventos futuros. | Matriz revisada com [evidência própria](../../../../../support/evidence/architecture/task-messaging-reliability-001-2026-09-29.md); não migra runtime. |
-| [TASK-MESSAGING-RELIABILITY-002](tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md) | Realinhar Identity→Customer ao mecanismo interno aprovado | READY | HARD: TASK-MESSAGING-RELIABILITY-001 e QUALITY-GATE-002 DONE. | Migração segura com compatibilidade in-flight e testes ainda não executados. |
+| [TASK-MESSAGING-RELIABILITY-002](tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md) | Realinhar Identity→Customer ao mecanismo interno aprovado | DONE | HARD: TASK-MESSAGING-RELIABILITY-001 e QUALITY-GATE-002 DONE. | Registry, compatibilidade in-flight e provas PostgreSQL na [evidência](../../../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md). |
 | [TASK-MESSAGING-RELIABILITY-003](tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md) | Padronizar claim, lease, inbox e recovery duráveis | BLOCKED | HARD: MESSAGING-RELIABILITY-001 DONE; DECISION: PEND-TECH-006 para Refund-specific semantics. | Matriz concluída; lease/claim de Refund ainda pendentes no escopo canônico. |
 | [TASK-MESSAGING-RELIABILITY-004](tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md) | Implementar DLQ, recovery e observabilidade por publicação | BLOCKED | HARD: MESSAGING-RELIABILITY-001/003; INFRASTRUCTURE-READINESS; OPERATIONS-READINESS. | Bloqueada para validation real até staging/provisioning e PEND-OPS-001; implementação versiona… |
 | [TASK-MESSAGING-RELIABILITY-005](tasks/TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md) | Validar redelivery, restart e fronteiras de mensageria | BLOCKED | HARD: MESSAGING-RELIABILITY-002/003/004; QUALITY-GATE-004; capability publications. | Bloqueada até mechanisms/handlers existirem; staging evidence depende PEND-INFRA-001. |

@@ -67,9 +67,9 @@ Eventos externalizados são persistidos na outbox na mesma transação da mudan�
 
 | Evento | Publisher | Consumers ativos | Transporte MVP |
 |---|---|---|---|
-| `identity.customer-registration-requested` | Identity | Customer | Outbox no HEAD; INTERNAL/Registry decidido, migração pendente |
-| `customer.registered` | Customer | Identity | Outbox no HEAD; INTERNAL/Registry decidido, migração pendente |
-| `customer.registration-failed` | Customer | Identity | Outbox no HEAD; INTERNAL/Registry decidido, migração pendente |
+| `identity.customer-registration-requested` | Identity | Customer | INTERNAL/Registry para novos efeitos; outbox somente para drain legado |
+| `customer.registered` | Customer | Identity | INTERNAL/Registry para novos efeitos; outbox somente para outcome de request legado |
+| `customer.registration-failed` | Customer | Identity | INTERNAL/Registry para novos efeitos; outbox somente para outcome de request legado |
 | `CustomerCreated` | Customer | nenhum; Notification futuro | INTERNAL/RESERVED |
 | `OrderCreated` | Order | nenhum consumidor obrigatório atual | NOT IMPLEMENTED; INTERNAL/Registry se surgir efeito aprovado |
 | `OrderConfirmed` | Order | Reporting, Notification | CONFLICTING/NOT IMPLEMENTED; marco antigo de Order |
@@ -119,7 +119,7 @@ O evento interno atual é propositalmente mínimo e não é externalizado. A fas
 | `customer.registered` | Customer → Identity | `userId`, `customerId` | Identity ativa o User e vincula o customerId |
 | `customer.registration-failed` | Customer → Identity | `userId`, `reasonCode` | Identity marca o cadastro como `FAILED` |
 
-Todos usam schema version `1`, `aggregateId=userId` e preservam o `correlationId`. Senha, hash e dados de sessão nunca entram no envelope. O request HTTP retorna `202 Accepted`; o cliente acompanha `PENDING`, `ACTIVE` ou `FAILED` em `/api/v1/auth/registrations/{userId}`.
+O contrato lógico das três publicações permanece v1. O caminho novo usa respectivamente `CustomerRegistrationRequestedEvent`, `CustomerRegisteredEvent` e `CustomerRegistrationFailedEvent`; no Registry JDBC, `event_type` é a classe Java serializada. Cada record inclui `eventId`, `correlationId`, `userId` e `occurredAt`; os demais campos estão na tabela acima. Os envelopes legados preservam `eventType` v1, `aggregateId=userId` e a mesma correlação. Senha, hash e dados de sessão nunca entram no payload. O request HTTP retorna `202 Accepted`; o cliente acompanha `PENDING`, `ACTIVE` ou `FAILED` em `/api/v1/auth/registrations/{userId}`. [Estratégia de cutover e prova](../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md).
 
 ### 5.2 CustomerCreated v1
 

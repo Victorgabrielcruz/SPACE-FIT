@@ -14,6 +14,8 @@ import java.util.UUID;
  * {@code infrastructure.persistence}.
  */
 public interface CustomerRepository {
+	/** Serialize creation attempts for the same Identity user, including legacy redelivery. */
+	void lockRegistration(UUID userId);
 
 	/**
 	 * Localiza um Customer pelo seu identificador comercial.

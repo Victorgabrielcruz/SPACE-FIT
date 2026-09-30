@@ -1,6 +1,6 @@
 # Space Fit — Mensageria e Fluxos Orientados a Eventos
 
-> **Classificação documental:** o [ADR-004](adr/ADR-004-durable-event-delivery-boundaries.md) e a [matriz PEND-TECH-010 decidida em 2026-09-29](event-publication-decisions.md) são CANONICAL para mecanismos e boundaries. As topologias, filas e diagramas de Reporting/Notification/registration abaixo descrevem desenho anterior ou IaC ainda versionada; onde os tratam como consumidores externos, estão **OBSOLETE/CONFLICTING** e não autorizam implantação nem dupla entrega. Fluxos antigos de Order, cancelamento ou pickup continuam sujeitos a [`conflicts.md`](../09-management/conflicts.md).
+> **Classificação documental:** o [ADR-004](adr/ADR-004-durable-event-delivery-boundaries.md) e a [matriz PEND-TECH-010 decidida em 2026-09-29](event-publication-decisions.md) são CANONICAL para mecanismos e boundaries. Identity↔Customer passou a Registry para novos efeitos na Sprint 6; suas filas e handlers antigos persistem somente para drenagem/reconciliação legada. As topologias e diagramas de Reporting/Notification/registration abaixo descrevem desenho anterior ou IaC ainda versionada; onde os tratam como consumidores externos, estão **OBSOLETE/CONFLICTING** como alvo e não autorizam implantação nem dupla entrega. Fluxos antigos de Order, cancelamento ou pickup continuam sujeitos a [`conflicts.md`](../09-management/conflicts.md).
 
 ## 1. Objetivo e limite
 
@@ -48,7 +48,7 @@ Usar quando:
 - duplicidade pode ser tratada;
 - falha do consumer não pode bloquear o produtor.
 
-No HEAD, SQS ainda aparece como transporte de Identity ↔ Customer, mas o owner decidiu migrar as três publicações para Registry interno com compatibilidade de mensagens em trânsito (`MESSAGING-RELIABILITY-002`). `payment-processing` é um transporte externo distinto e permanece na outbox. Reporting e Notification são módulos internos; não usar SQS somente para comunicação com eles.
+SQS ainda aparece na infraestrutura versionada de Identity ↔ Customer para mensagens históricas em trânsito, mas as três novas publicações internas usam Registry desde `MESSAGING-RELIABILITY-002`. `payment-processing` é um transporte externo distinto e permanece na outbox. Reporting e Notification são módulos internos; não usar SQS somente para comunicação com eles.
 
 ### 2.4 SNS + SQS
 
@@ -202,7 +202,7 @@ O módulo `messaging` possui uma outbox própria porque o mesmo contrato atende 
 
 - estado de negócio e mensagem são gravados na mesma transação PostgreSQL;
 - o dispatcher processa lotes limitados e respeita `next_attempt_at`;
-- no HEAD anterior à migração, SNS indisponível não desfaz o cadastro já aceito; após a migração, registration interno não depende de SNS;
+- novos registros internos não dependem de SNS; somente mensagens legadas e boundaries externos usam esta outbox;
 - o envelope precisa continuar desserializável durante a janela de retry;
 - migrations das tabelas `outbound_message` e `processed_message` são controladas por Flyway;
 - consumers registram `(consumer_name, event_id)` na mesma transação do efeito.

@@ -1,6 +1,5 @@
 package com.spacefit.identity.infrastructure.messaging;
 
-import com.spacefit.identity.application.port.UserRepository;
 import com.spacefit.identity.domain.user.User;
 import com.spacefit.messaging.CustomerRegisteredPayload;
 import com.spacefit.messaging.CustomerRegistrationFailedPayload;
@@ -10,7 +9,6 @@ import com.spacefit.messaging.RegistrationMessageTypes;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
-import java.time.Clock;
 
 /**
  * Adaptador de mensageria que consome os resultados assíncronos do cadastro de clientes,
@@ -28,23 +26,19 @@ import java.time.Clock;
 @Component
 class CustomerRegistrationOutcomeHandler implements MessageHandler {
 
-	private final UserRepository users;
+	private final CustomerRegistrationOutcomeService outcomes;
 	private final ObjectMapper mapper;
-	private final Clock clock;
 
 	/**
 	 * Cria o handler de resultado de cadastro de cliente.
 	 *
-	 * @param users porta de persistência de usuários usada para localizar e atualizar o
-	 *        {@link User} associado ao evento recebido
+	 * @param outcomes serviço compartilhado com o listener Registry para aplicar o resultado
 	 * @param mapper serializador/desserializador JSON usado para converter o payload bruto do
 	 *        envelope em objetos tipados
-	 * @param clock relógio usado para carimbar o instante de conclusão/falha do registro
 	 */
-	CustomerRegistrationOutcomeHandler(UserRepository users, ObjectMapper mapper, Clock clock) {
-		this.users = users;
+	CustomerRegistrationOutcomeHandler(CustomerRegistrationOutcomeService outcomes, ObjectMapper mapper) {
+		this.outcomes = outcomes;
 		this.mapper = mapper;
-		this.clock = clock;
 	}
 
 	/**
@@ -96,19 +90,13 @@ class CustomerRegistrationOutcomeHandler implements MessageHandler {
 		if (RegistrationMessageTypes.CUSTOMER_REGISTERED.equals(envelope.eventType())) {
 			CustomerRegisteredPayload payload = mapper.treeToValue(envelope.payload(), CustomerRegisteredPayload.class);
 			requireMatchingAggregate(envelope, payload.userId());
-			User user = users.findById(payload.userId())
-					.orElseThrow(() -> new IllegalStateException("Registration user does not exist"));
-			user.completeCustomerRegistration(payload.customerId(), clock.instant());
-			users.save(user);
+			outcomes.registered(payload.userId(), payload.customerId());
 			return;
 		}
 		CustomerRegistrationFailedPayload payload = mapper.treeToValue(
 				envelope.payload(), CustomerRegistrationFailedPayload.class);
 		requireMatchingAggregate(envelope, payload.userId());
-		User user = users.findById(payload.userId())
-				.orElseThrow(() -> new IllegalStateException("Registration user does not exist"));
-		user.failCustomerRegistration(clock.instant());
-		users.save(user);
+		outcomes.failed(payload.userId());
 	}
 
 	/**

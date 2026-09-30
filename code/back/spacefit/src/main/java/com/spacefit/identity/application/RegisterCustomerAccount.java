@@ -11,9 +11,8 @@ import com.spacefit.identity.domain.authorization.RoleCode;
 import com.spacefit.identity.domain.user.NormalizedEmail;
 import com.spacefit.identity.domain.user.PasswordHash;
 import com.spacefit.identity.domain.user.User;
-import com.spacefit.messaging.BusinessMessagePublisher;
-import com.spacefit.messaging.CustomerRegistrationRequestedPayload;
-import com.spacefit.messaging.RegistrationMessageTypes;
+import com.spacefit.messaging.CustomerRegistrationRequestedEvent;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,7 +32,7 @@ public class RegisterCustomerAccount {
 	private final UserRepository users;
 	private final RoleRepository roles;
 	private final PasswordHashingPort passwordHashing;
-	private final BusinessMessagePublisher messages;
+	private final ApplicationEventPublisher events;
 	private final UuidGenerator uuidGenerator;
 	private final Clock clock;
 
@@ -43,17 +42,16 @@ public class RegisterCustomerAccount {
 	 * @param users           porta de persistência de usuários
 	 * @param roles           porta de persistência de papéis (roles)
 	 * @param passwordHashing porta responsável por gerar o hash seguro da senha
-	 * @param messages        publicador de mensagens de negócio usado para
-	 *                        notificar outros módulos sobre o novo registro
+	 * @param events          publicador de eventos internos registrados pelo Modulith
 	 * @param uuidGenerator   gerador de identificadores únicos
 	 * @param clock           relógio utilizado para carimbar os instantes de criação
 	 */
 	public RegisterCustomerAccount(UserRepository users, RoleRepository roles, PasswordHashingPort passwordHashing,
-			BusinessMessagePublisher messages, UuidGenerator uuidGenerator, Clock clock) {
+			ApplicationEventPublisher events, UuidGenerator uuidGenerator, Clock clock) {
 		this.users = users;
 		this.roles = roles;
 		this.passwordHashing = passwordHashing;
-		this.messages = messages;
+		this.events = events;
 		this.uuidGenerator = uuidGenerator;
 		this.clock = clock;
 	}
@@ -95,9 +93,8 @@ public class RegisterCustomerAccount {
 		Instant now = clock.instant();
 		User user = User.registerCustomerPending(uuidGenerator.generate(), email, passwordHash, customerRole, now);
 		users.save(user);
-		messages.publish(RegistrationMessageTypes.CUSTOMER_REGISTRATION_REQUESTED,
-				RegistrationMessageTypes.VERSION, command.correlationId(), user.id(),
-				new CustomerRegistrationRequestedPayload(user.id(), command.fullName(), command.phone()));
+		events.publishEvent(new CustomerRegistrationRequestedEvent(UUID.randomUUID(),
+				command.correlationId(), user.id(), command.fullName(), command.phone(), now));
 		return new CustomerRegistrationView(user.id(), user.id(), null, user.customerRegistrationStatus());
 	}
 
