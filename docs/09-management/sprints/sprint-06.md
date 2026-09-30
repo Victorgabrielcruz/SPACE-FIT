@@ -2,7 +2,7 @@
 
 ## Status
 
-`PHASE 16 EXECUTED — PENDING PHASE 17 REVIEW`. A [view Sprint 6 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/16) contém exclusivamente `TASK-MESSAGING-RELIABILITY-002` / [Issue #122](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/122). A execução e seus AC/DoD estão na [evidência da Task](../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md); a conclusão formal da Sprint pertence à Phase 17. [Evidência do planning](../../../support/assessments/audit/phase-15-sprint-06-planning-report-2026-09-29.md).
+`COMPLETED — PHASE 17 RECONCILED`. A [view Sprint 6 — Execution](https://github.com/users/Victorgabrielcruz/projects/5/views/16) contém exclusivamente `TASK-MESSAGING-RELIABILITY-002` / [Issue #122](https://github.com/Victorgabrielcruz/SPACE-FIT/issues/122). A execução e seus AC/DoD estão na [evidência da Task](../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md); a [review canônica da Phase 17](../../../support/evidence/testing/phase-17-sprint-06-2026-09-30.md) confirmou o Goal e concluiu formalmente a Sprint em 2026-09-30. [Evidência do planning](../../../support/assessments/audit/phase-15-sprint-06-planning-report-2026-09-29.md).
 
 ## Sprint Goal
 
@@ -42,7 +42,13 @@ Se a 002 futuramente ficar Done, reavaliar `MESSAGING-RELIABILITY-005`, que aind
 
 ## Results, carry-over e discovered work
 
-Phase 16 executou somente `MESSAGING-RELIABILITY-002`, **DONE — AC 4/4 PASS e DoD 5/5 PASS**: 1 Task committed / 1 Done / 0 Partial ou Blocked. Novos registros usam Registry JDBC, mensagens antigas seguem o transporte/outbox de compatibilidade, e `userId` protege o efeito de negócio entre caminhos. Os testes de PostgreSQL cobrem falha, restart, replay, concorrência e outcome tardio; a regressão backend integral terminou 608/0/0/0, `BUILD SUCCESS`. Comandos e resultados estão na [evidência](../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md). A Phase 17 ainda não foi executada; a Sprint não está formalmente concluída. A proposta de cleanup em `support/drafts/messaging/completed-registry-publications-cleanup-task-proposal.md` permanece `PROPOSED`, sem Task, Issue ou Sprint.
+Phase 16 executou somente `MESSAGING-RELIABILITY-002`, **DONE — AC 4/4 PASS e DoD 5/5 PASS**: 1 Task committed / 1 Done / 0 Partial ou Blocked. Novos registros usam Registry JDBC, mensagens antigas seguem o transporte/outbox de compatibilidade, e `userId` protege o efeito de negócio entre caminhos. Os testes de PostgreSQL cobrem falha, restart, replay, concorrência e outcome tardio; a regressão backend integral terminou 608/0/0/0, `BUILD SUCCESS`. Comandos e resultados estão na [evidência](../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md). A Phase 17 confirmou independentemente o resultado e concluiu formalmente a Sprint; a evidência original da Phase 16 permanece preservada. A proposta de cleanup em `support/drafts/messaging/completed-registry-publications-cleanup-task-proposal.md` permanece `PROPOSED`, sem Task, Issue ou Sprint.
+
+## Phase 17 — Sprint Review & Reconciliation
+
+A [review canônica](../../../support/evidence/testing/phase-17-sprint-06-2026-09-30.md) confrontou Task, código, SQL/configuração, testes e logs existentes, Git, Graphify e Project. Resultado: **1 committed, 1 COMPLETED/DONE, 0 PARTIAL, 0 BLOCKED, 0 FAILED VALIDATION**, AC 4/4 PASS e DoD 5/5 PASS. O Goal foi cumprido no boundary Identity↔Customer: Registry primário para novos efeitos, legado reconciliável e proteção por `userId`. Restart de contexto PostgreSQL não prova deployment operacional; Catalog, claim/lease/inbox globais, operação e retenção continuam trabalhos futuros. Não houve nova execução de testes nem alteração funcional nesta review.
+
+Sem desvio de escopo, carry-over de Task, nova Task, bug/blocker novo ou PEND decidido nesta Phase. `CONF-011` e `RISK-ARCH-001` permanecem OPEN. Backlog confirmado: **79 Tasks, 13 Done, 1 Ready, 14 Ready with open dependencies, 51 Blocked**; nenhum estado adicional mudou na review. #137 permanece Open/Ready/sem Sprint. Sprints 1–5 intactas; Phase 18 histórica `RELEASE NOT READY`. A próxima fase é reentrada na Phase 15 para planejamento futuro em autorização própria; ela não foi executada.
 
 ## Fontes
 

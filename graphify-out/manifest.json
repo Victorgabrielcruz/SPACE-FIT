@@ -7710,9 +7710,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md": {
-    "mtime": 1790770016.7043812,
-    "seen": 1790770697.1166801,
-    "ast_hash": "6d441aeee95459187e15bc47ed654155",
+    "mtime": 1790773694.5238528,
+    "seen": 1790774151.8814259,
+    "ast_hash": "ffeabe57776e76769bd93a7b0d0523f9",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md": {
@@ -8022,9 +8022,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790737176.740995,
-    "seen": 1790738894.3927917,
-    "ast_hash": "c632db80640c10178715693374f90a2b",
+    "mtime": 1790773694.514846,
+    "seen": 1790774151.8883345,
+    "ast_hash": "1158d26e5edfd08bfba33ddf821a4cb3",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8196,9 +8196,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790738683.688355,
-    "seen": 1790738894.3928041,
-    "ast_hash": "ab5749eb02d13e3034d5e15d7f13f99c",
+    "mtime": 1790773694.504321,
+    "seen": 1790774151.8893163,
+    "ast_hash": "08cecf4d1743ea046e9d7413d8a68a22",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8430,9 +8430,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-06.md": {
-    "mtime": 1790770632.2241087,
-    "seen": 1790770697.1300662,
-    "ast_hash": "3c8053d08480234da98b2a1c77b69c99",
+    "mtime": 1790773694.5038178,
+    "seen": 1790774151.8893135,
+    "ast_hash": "49a03e9d707e2b6cbfcdce8da6c9abed",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-06-planning-report-2026-09-29.md": {
@@ -8661,6 +8661,18 @@
     "mtime": 1790769937.2954302,
     "seen": 1790769988.4532685,
     "ast_hash": "344236b5da1cad5729da0e07123b9a32",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-06-validation-2026-09-30.json": {
+    "mtime": 1790773694.4685998,
+    "seen": 1790774151.8741174,
+    "ast_hash": "5cb26c9fc5e8e757214ce32455c31433",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-06-2026-09-30.md": {
+    "mtime": 1790774612.9816587,
+    "seen": 1790774634.4279232,
+    "ast_hash": "59a323dad1b2ac71729c4af1e3c48eeb",
     "semantic_hash": ""
   }
 }

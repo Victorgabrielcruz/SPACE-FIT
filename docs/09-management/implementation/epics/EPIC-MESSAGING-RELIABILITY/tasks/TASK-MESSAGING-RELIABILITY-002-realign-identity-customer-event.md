@@ -2,7 +2,7 @@
 
 ## Status
 
-DONE — Phase 16 da Sprint 6; sujeito à revisão formal da Phase 17.
+DONE — Phase 16 da Sprint 6; confirmado pela Phase 17 em 2026-09-30.
 
 ## Priority
 
@@ -102,6 +102,8 @@ Testes integration e registros outbox/event_publication conforme decisão.
 ## Execution Evidence
 
 [Phase 16 — Sprint 6: cutover, testes e reconciliação](../../../../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md). O status DONE pressupõe a suíte backend integral verde registrada nessa evidência.
+
+[Review independente da Phase 17](../../../../../../support/evidence/testing/phase-17-sprint-06-2026-09-30.md): AC 4/4 PASS e DoD 5/5 PASS, com limites operacionais preservados.
 
 ## Handoff Notes
 
