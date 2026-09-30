@@ -8,6 +8,8 @@ Este registro consolida as decisões explícitas da entrevista técnica. Ele é 
 
 ## Regras de leitura
 
+Reconciliação posterior explícita: [owner em 2026-09-30](owner-legal-engineering-decision-2026-09-30.md) preserva esta baseline e autoriza engenharia/homologação integral sem blocker jurídico; negócio de chargeback/logística decidido na baseline contratual. Validação jurídica definitiva permanece gate de release; a entrevista e registros históricos abaixo não foram reescritos.
+
 - `DECIDED`: decisão explícita da proprietária.
 - `SUPERSEDED`: formulação anterior substituída por decisão posterior.
 - `OBSOLETE / NOT APPLICABLE`: questão que deixou de existir no escopo atual.

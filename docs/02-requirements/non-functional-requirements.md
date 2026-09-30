@@ -71,7 +71,7 @@
 
 - **Estado:** DECIDED
 - Antes de compras reais, políticas, termos, avisos de checkout, privacidade/retenção e limites contratuais afetados devem receber validação jurídica e corresponder ao comportamento implementado.
-- Esse gate não bloqueia documentação técnica, desenvolvimento, staging ou apresentação ao cliente.
+- Esse gate não bloqueia engenharia, Ready/planning, implementação integral/migrations/endpoints/UI, textos provisórios versionáveis, testes, AC/DoD/conclusão técnica ou homologação com cliente. [Decisão explícita do owner em 2026-09-30](../09-management/decisions/owner-legal-engineering-decision-2026-09-30.md); staging/deploy/ações reais continuam exigindo autorização aplicável separada.
 
 ## NFR-012 — Segurança da recuperação de senha
 

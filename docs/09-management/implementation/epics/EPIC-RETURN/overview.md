@@ -130,3 +130,7 @@ Testes de ownership, quantidade concorrente, duplicidade, deliveredAt incerto, t
 +## Completion Outcome
 
 Return mantém verdade própria, física e auditável; nenhuma solicitação implica automaticamente autorização, recebimento, estoque, Exchange ou Refund.
+
+## Legal Gate Reconciliation — 2026-09-30
+
+[Owner decision](../../../decisions/owner-legal-engineering-decision-2026-09-30.md): PEND-LEGAL-001 remains PENDING / RELEASE GATE, NON-BLOCKING FOR DEVELOPMENT AND CLIENT HOMOLOGATION; PEND-LEGAL-002 business/product DECIDED, contractual validation PENDING / RELEASE GATE. Baseline and versioned provisional content authorize technical AC/DoD. All other HARD/TECH/SEC/INFRA/DATA/OPS blockers remain; this note does not promote this Task/Epic or authorize commercial operation.

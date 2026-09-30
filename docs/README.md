@@ -88,6 +88,9 @@ O relatório da Phase 7 é histórico e está preservado em [`support/assessment
 
 ## Cliente e experiência
 
+- [Baseline de cláusulas e responsabilidades contratuais](10-client/legal/contract-responsibility-baseline.md)
+- [Atenções para Owner, Cliente e Validação Jurídica](10-client/legal/owner-legal-attention-register.md)
+- [Decisão do owner sobre engenharia/homologação e gates jurídicos — 2026-09-30](09-management/decisions/owner-legal-engineering-decision-2026-09-30.md)
 - [Visão da solução do MVP](10-client/mvp-solution-overview.md)
 - [Design system](10-client/design-system.md)
 - [Assets oficiais usados pela documentação](10-client/assets/)

@@ -40,3 +40,7 @@ FR-003; BR-024; reformulação da PEND-005.1; CONF-003; PEND-LEGAL-001.
 ## Responsável pela decisão
 
 Proprietária do projeto
+
+## Reconciliação posterior — 2026-09-30
+
+Histórico e decisão de entrega preservados. O [owner autorizou engenharia/homologação integral](../../09-management/decisions/owner-legal-engineering-decision-2026-09-30.md), incluindo aviso provisório versionável e conclusão técnica de aceite, sem exigir validação jurídica final. PEND-LEGAL-001 permanece PENDING / RELEASE GATE. Negócio de PEND-LEGAL-002 agora DECIDED: execução física lojista/operador e software/suporte pela SpaceFit, conforme [baseline contratual](../../10-client/legal/contract-responsibility-baseline.md); redação jurídica definitiva permanece PENDING / RELEASE GATE. Não interpretar a consequência histórica como blocker de implementação nem como exoneração de direitos indisponíveis.

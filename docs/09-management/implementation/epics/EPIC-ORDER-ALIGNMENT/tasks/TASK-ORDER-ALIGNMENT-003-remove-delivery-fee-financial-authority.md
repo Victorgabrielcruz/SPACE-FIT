@@ -107,3 +107,6 @@ Começar por CONF-003 e migration V202609131300.
 
 [Phase 16 / Task 003](../../../../../../support/evidence/testing/task-order-alignment-003-2026-09-28.md): migration aditiva sobre taxa histórica, 10 testes backend dirigidos, 600 testes backend integrais, 70 testes frontend e typechecks verdes. Aceite versionado/legal e Refund permanecem fora do escopo.
 
+## Legal Gate Reconciliation — 2026-09-30
+
+[Owner decision](../../../../decisions/owner-legal-engineering-decision-2026-09-30.md): PEND-LEGAL-001 remains PENDING / RELEASE GATE, NON-BLOCKING FOR DEVELOPMENT AND CLIENT HOMOLOGATION; PEND-LEGAL-002 business/product DECIDED, contractual validation PENDING / RELEASE GATE. Baseline and versioned provisional content authorize technical AC/DoD. All other HARD/TECH/SEC/INFRA/DATA/OPS blockers remain; this note does not promote this Task/Epic or authorize commercial operation.

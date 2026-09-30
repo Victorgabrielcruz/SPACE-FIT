@@ -1,5 +1,7 @@
 # Casos de uso canônicos
 
+Baseline funcional autorizada integralmente para desenvolvimento e homologação pelo [owner em 2026-09-30](../09-management/decisions/owner-legal-engineering-decision-2026-09-30.md). Textos provisórios de aviso/aceite são versionáveis e não juridicamente validados; PEND-LEGAL-001/002 permanecem gates de release, não blockers de AC/DoD técnicos. Outros PENDs/gates permanecem aplicáveis.
+
 ## Escopo e leitura
 
 Estes casos de uso descrevem a baseline funcional aprovada na Phase 6. Eles não afirmam que o comportamento já exista. O campo **Estado da implementação** separa explicitamente `EXPECTED` de `IMPLEMENTED`; conflitos permanecem no [registro de conflitos](../09-management/conflicts.md).

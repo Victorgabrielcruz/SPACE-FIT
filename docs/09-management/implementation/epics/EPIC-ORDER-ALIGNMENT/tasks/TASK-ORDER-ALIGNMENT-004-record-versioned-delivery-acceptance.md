@@ -2,7 +2,7 @@
 
 ## Status
 
-READY WITH OPEN DEPENDENCIES
+READY
 
 ## Priority
 
@@ -34,7 +34,7 @@ Policy id/version, checkout command/API, persistence, audit e client presentatio
 
 ## Out of Scope
 
-Definir texto legal, frete, carrier ou responsabilidade.
+Definir conteúdo jurídico definitivo, frete, carrier ou novas responsabilidades. Texto provisório versionável para homologação está autorizado pelo owner.
 
 ## Traceability
 
@@ -46,15 +46,15 @@ CheckoutController/OrderCheckoutApplicationService; order persistence/migration;
 
 ## Dependencies
 
-EXTERNAL/RELEASE: legal validation; SOFT: ORDER-ALIGNMENT-003.
+SOFT: ORDER-ALIGNMENT-003 (DONE). EXTERNAL/RELEASE: validação jurídica definitiva, sem bloquear engenharia/homologação/AC/DoD.
 
 ## Blocking Conditions
 
-Engineering pode registrar versão; conteúdo/release bloqueados pelos PENDs legais.
+Nenhum blocker técnico atual. [Owner decidiu em 2026-09-30](../../../../decisions/owner-legal-engineering-decision-2026-09-30.md) autorizar baseline e texto provisório versionável para implementação/homologação integral. PEND-LEGAL-001 permanece PENDING / RELEASE GATE, non-blocking para engenharia; negócio de PEND-LEGAL-002 DECIDED, redação jurídica PENDING / RELEASE GATE. Histórica dependência aberta foi reconciliada; não significa validação jurídica ou release.
 
 ## Implementation Notes
 
-Não embutir texto não aprovado como decisão.
+Usar conteúdo provisório versionável dentro da baseline autorizada, identificado como homologação quando apropriado; não rotular como juridicamente validado. Substituição futura preserva evidência do conteúdo/versão aceitos. Não inventar política adicional.
 
 ## Security Considerations
 
@@ -84,7 +84,7 @@ API validation, persistence/history, replay e frontend.
 
 - [ ] DELIVERY exige aceite válido
 - [ ] Version/time server-controlled e immutable
-- [ ] Conteúdo segue governança externa.
+- [ ] Conteúdo segue governança do owner: baseline/texto provisório autorizados para homologação, versionáveis e substituíveis; validação jurídica definitiva permanece release gate.
 
 ## Definition of Done
 
@@ -101,4 +101,3 @@ Migration/API/E2E tests e policy-version docs.
 ## Handoff Notes
 
 Legal review é release gate, não decisão de engenharia.
-

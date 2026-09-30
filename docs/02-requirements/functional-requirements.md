@@ -4,6 +4,8 @@
 
 Os requisitos deste documento derivam de decisões explícitas da Phase 6. `DECIDED` significa comportamento esperado aprovado; não significa que ele já esteja implementado. O alinhamento da implementação é acompanhado em `docs/09-management/conflicts.md`.
 
+Em 2026-09-30, o owner [autorizou a baseline atual para engenharia e homologação](../09-management/decisions/owner-legal-engineering-decision-2026-09-30.md), incluindo textos provisórios versionáveis de entrega/aceite. FR-002–008 e regras anteriores permanecem aprovados. PEND-LEGAL-001/002 não bloqueiam Ready, implementação, AC/DoD ou conclusão técnica; revisão jurídica definitiva/operação comercial permanece gate separado. Outros PENDs e autorização de staging/deploy/ações reais não foram removidos.
+
 ## Pedidos e entrega
 
 ### FR-001 — Fulfillment simplificado do pedido

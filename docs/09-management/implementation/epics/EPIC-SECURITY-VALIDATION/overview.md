@@ -129,3 +129,7 @@ Resultados reproduzíveis de testes funcionais, de segurança, concorrência, re
 +## Completion Outcome
 
 Cada gate de segurança possui evidência rastreável e suficiente para uma decisão explícita; `SEC-WO-001` e `SEC-IDENT-001` somente são fechados quando seus critérios, não apenas a documentação, forem satisfeitos.
+
+## Legal Gate Reconciliation — 2026-09-30
+
+[Owner decision](../../../decisions/owner-legal-engineering-decision-2026-09-30.md): PEND-LEGAL-001 remains PENDING / RELEASE GATE, NON-BLOCKING FOR DEVELOPMENT AND CLIENT HOMOLOGATION; PEND-LEGAL-002 business/product DECIDED, contractual validation PENDING / RELEASE GATE. Baseline and versioned provisional content authorize technical AC/DoD. All other HARD/TECH/SEC/INFRA/DATA/OPS blockers remain; this note does not promote this Task/Epic or authorize commercial operation.

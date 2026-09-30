@@ -124,9 +124,13 @@ Testes de transição, ownership, concorrência cancel×ship, compatibilidade de
 | [TASK-ORDER-ALIGNMENT-001](tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md) | Evoluir o lifecycle persistente canônico de Order | DONE | SOFT: Payment approved event; QUALITY-GATE. | Migration, compatibilidade e testes comprovados; envio/entrega continuam em 002. |
 | [TASK-ORDER-ALIGNMENT-002](tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md) | Implementar transições autorizadas de envio e entrega | DONE | HARD/ARCH predecessores DONE. | Sprint 7: backend autorizado, audit imutável, locking/Registry e 623 testes integrais verdes; futuros consumers/Cancellation fora do escopo. |
 | [TASK-ORDER-ALIGNMENT-003](tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md) | Remover delivery_fee da autoridade financeira com compatibilidade | DONE | SOFT: ORDER-ALIGNMENT-001; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Cálculo/Payment dos novos Orders alinhados; aceite e validação legal ainda pendentes. |
-| [TASK-ORDER-ALIGNMENT-004](tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md) | Registrar aceite versionado da entrega externa | READY WITH OPEN DEPENDENCIES | EXTERNAL/RELEASE: legal validation; SOFT: ORDER-ALIGNMENT-003. | Engineering pode registrar versão; conteúdo/release bloqueados pelos PENDs legais. |
+| [TASK-ORDER-ALIGNMENT-004](tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md) | Registrar aceite versionado da entrega externa | READY | SOFT 003 DONE; jurídico somente release. | Owner autoriza implementação integral/texto provisório; nenhum blocker técnico. |
 | [TASK-ORDER-ALIGNMENT-005](tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md) | Alinhar consumidores e validar regressão integrada de Order | BLOCKED | HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001. | Bloqueada até data/transition/fee/acceptance existirem. |
 
 ## Completion Outcome
 
 Order representa o ciclo aprovado e a entrega externa sem incorporar custo; Cancellation e Return recebem estados/timestamps autoritativos para seus próprios processos.
+
+## Legal Gate Reconciliation — 2026-09-30
+
+[Owner decision](../../../decisions/owner-legal-engineering-decision-2026-09-30.md): PEND-LEGAL-001 remains PENDING / RELEASE GATE, NON-BLOCKING FOR DEVELOPMENT AND CLIENT HOMOLOGATION; PEND-LEGAL-002 business/product DECIDED, contractual validation PENDING / RELEASE GATE. Baseline and versioned provisional content authorize technical AC/DoD. All other HARD/TECH/SEC/INFRA/DATA/OPS blockers remain; this note does not promote this Task/Epic or authorize commercial operation.

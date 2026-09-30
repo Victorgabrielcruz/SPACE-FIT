@@ -19,8 +19,8 @@ A Phase 6 foi encerrada. Os itens abaixo não reabrem a entrevista de produto: s
 | PEND-OPS-001 | Observabilidade | PENDING | Definir limites a partir da operação real, sem números arbitrários, e escolher métricas/alertas existentes que serão reutilizados. | Detecção de pendências críticas. |
 | PEND-OPS-002 | Backup | PENDING | Definir tecnologia, RPO, RTO e retenção conforme a infraestrutura de produção. | Continuidade e restauração segura. |
 | PEND-DATA-001 | Retenção e privacidade | PENDING | Validar períodos e bases de retenção com assessoria jurídica, fiscal e contábil; definir anonimização/pseudonimização por classe. | LGPD, auditoria e histórico. |
-| PEND-LEGAL-001 | Consumidor e legislação | PENDING / RELEASE GATE | Validar política de trocas/devoluções/cancelamentos/refunds, prazo e limite do sétimo dia, avisos de entrega, exceções e não renúncia de direitos. | Compras reais. |
-| PEND-LEGAL-002 | Contrato | PENDING / RELEASE GATE | Validar delimitação de chargeback/contestações e responsabilidade operacional por logística/entrega externa. | Contrato e riscos do lojista. |
+| PEND-LEGAL-001 | Consumidor e legislação | PENDING / RELEASE GATE — NON-BLOCKING FOR DEVELOPMENT AND CLIENT HOMOLOGATION | Validar formalmente política, sete dias/encerramento, avisos, exceções e direitos antes da operação definitiva; baseline atual e textos provisórios autorizados para engenharia/homologação. | Gate jurídico de release; não bloqueia Ready/AC/DoD técnicos. |
+| PEND-LEGAL-002 | Contrato | Business/Product: DECIDED; Contractual Legal Validation: PENDING / RELEASE GATE | Software/conta e operação financeira do lojista, sem custódia/intermediação pela SpaceFit; logística física lojista/operador; defeito do software separado. Redação contratual definitiva exige validação profissional. | Contrato/release; não bloqueia engenharia/homologação. |
 | PEND-INFRA-001 | Staging | PENDING | Selecionar provisionamento e isolamento concreto, incluindo secrets, contas do provedor, webhooks e dados sintéticos. | Validação pré-produção. |
 | PEND-SEC-001 | Segurança financeira | OPEN / RELEASE BLOCKER | Concluir SEC-WO-001 com modelo de ameaças, controles, implementação, testes, evidências e risco residual. | Liberação de Refund. |
 | PEND-SEC-002 | Segurança de Identity / suporte | PENDING | Owner deve decidir a fronteira do suporte/admin em password recovery: apenas orientação para o fluxo comum ou ação administrativa restrita, com autoridade, auditoria e ausência de acesso/reuso do segredo. O threat model `ID-THR-18` e a lacuna `IDENT-A12` não autorizam criar bypass. | Bloqueia `TASK-PASSWORD-RECOVERY-007` e a validação integral de `SEC-IDENT-001`; não altera a decisão já tomada sobre recovery por código de e-mail. |
@@ -35,6 +35,12 @@ A Phase 6 foi encerrada. Os itens abaixo não reabrem a entrevista de produto: s
 - **Impacto:** define controles/procedimento e testes de `TASK-PASSWORD-RECOVERY-007`; ausência de decisão bloqueia seu DONE e a evidência `IDENT-A12` do gate `SEC-IDENT-001`.
 - **Documentos/componentes afetados:** `docs/05-security/security-requirements.md`, `identity-public-endpoint-threat-model.md`, `docs/06-quality/security-evidence-matrix.md`, `EPIC-PASSWORD-RECOVERY`, autorização/auditoria de Identity e runbook de suporte se existir.
 - **Decisão necessária do owner:** quem pode auxiliar, quais ações são permitidas/proibidas, como a autorização e a auditoria são verificadas, e se há algum fluxo administrativo a implementar. Nenhuma opção é aceita por esta linha.
+
+### PEND-LEGAL-001/002 — reconciliação explícita em 2026-09-30
+
+Histórico: ambos eram registrados PENDING / RELEASE GATE; a Phase 17 da Sprint 7 manteve 004 com dependência aberta. O owner agora [aprovou a baseline para engenharia e homologação](decisions/owner-legal-engineering-decision-2026-09-30.md), incluindo textos provisórios versionáveis, implementação integral e conclusão técnica. **PEND-LEGAL-001 NÃO BLOQUEIA ENGENHARIA:** Ready, planning, migrations/endpoints/UI, testes, AC/DoD e homologação não exigem parecer final. Continua PENDING para conteúdo jurídico definitivo/operação comercial e Phase 18.
+
+PEND-LEGAL-002 separa negócio DECIDED de validação contratual PENDING. Decisões permanentes na [baseline contratual](../10-client/legal/contract-responsibility-baseline.md); revisões futuras no [registro de atenção](../10-client/legal/owner-legal-attention-register.md). Não fechar nenhum gate jurídico nem declarar conformidade definitiva. Outros PENDs/gates conservam seu escopo; não promover Task com HARD ou blocker técnico/segurança/infra/dados/operação aberto.
 
 ## Regras
 

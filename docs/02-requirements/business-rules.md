@@ -1,5 +1,7 @@
 # Regras de negócio
 
+BRs anteriores preservadas pela [decisão explícita do owner em 2026-09-30](../09-management/decisions/owner-legal-engineering-decision-2026-09-30.md): baseline pseudo-validada para desenvolvimento/homologação, sem conformidade jurídica definitiva. Responsabilidades comerciais/contratuais decididas ficam na [baseline contratual](../10-client/legal/contract-responsibility-baseline.md); revisão futura no [registro de atenção](../10-client/legal/owner-legal-attention-register.md). Não converter release gate jurídico em blocker de engenharia.
+
 | ID | Estado | Regra |
 |---|---|---|
 | BR-001 | DECIDED | A aprovação do pagamento coloca o Order em `IN_PREPARATION`. |

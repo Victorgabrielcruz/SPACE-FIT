@@ -6870,21 +6870,21 @@
     "semantic_hash": ""
   },
   "docs/02-requirements/business-rules.md": {
-    "mtime": 1790713188.3420038,
-    "seen": 1790738894.3925698,
-    "ast_hash": "761dbc0746811af2d4af59c0a82b41b5",
+    "mtime": 1790788598.5681877,
+    "seen": 1790788645.5888684,
+    "ast_hash": "0d5d06539d6cb63fd237de719ebe90e6",
     "semantic_hash": ""
   },
   "docs/02-requirements/functional-requirements.md": {
-    "mtime": 1790779442.7813053,
-    "seen": 1790779694.9801314,
-    "ast_hash": "ff91d1bcf3cf915624a011787aed1234",
+    "mtime": 1790788598.5691874,
+    "seen": 1790788645.588871,
+    "ast_hash": "fcd685fd19daffdc5bcb964924bd288c",
     "semantic_hash": ""
   },
   "docs/02-requirements/non-functional-requirements.md": {
-    "mtime": 1790713188.3440108,
-    "seen": 1790738894.3925717,
-    "ast_hash": "863ef9bb7548896e9d3a787c93e0e106",
+    "mtime": 1790788598.5696874,
+    "seen": 1790788645.5888734,
+    "ast_hash": "bb8f8405a57640fbf40932b1ebd3b841",
     "semantic_hash": ""
   },
   "docs/02-requirements/traceability-matrix.md": {
@@ -6918,9 +6918,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/adr/ADR-005-delivery-cost-outside-spacefit-finance.md": {
-    "mtime": 1790713188.3505306,
-    "seen": 1790738894.3925786,
-    "ast_hash": "9b683130289357ab64348f3c377959bf",
+    "mtime": 1790788598.5706918,
+    "seen": 1790788645.5895793,
+    "ast_hash": "ba6cf737b9f25149c3d7119b7943f2eb",
     "semantic_hash": ""
   },
   "docs/03-architecture/adr/ADR-006-password-recovery-by-email-code.md": {
@@ -7014,15 +7014,15 @@
     "semantic_hash": ""
   },
   "docs/09-management/decisions/phase-6-decision-register.md": {
-    "mtime": 1790713188.3730595,
-    "seen": 1790738894.3926058,
-    "ast_hash": "dab1f52b2f901c318a4981a263ab05c2",
+    "mtime": 1790788598.5722063,
+    "seen": 1790788645.5917833,
+    "ast_hash": "34a645cbe108e4080be40d62812ccacf",
     "semantic_hash": ""
   },
   "docs/09-management/pending-decisions.md": {
-    "mtime": 1790713188.4619837,
-    "seen": 1790738894.3927934,
-    "ast_hash": "5d7f37cb567667b776b7a84c1e911c10",
+    "mtime": 1790788598.5898669,
+    "seen": 1790788645.5992603,
+    "ast_hash": "61224083587c8a8242c6f0f20f72691a",
     "semantic_hash": ""
   },
   "docs/10-client/design-system.md": {
@@ -7038,9 +7038,9 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1790713188.5050597,
-    "seen": 1790738894.3928082,
-    "ast_hash": "6e3e7764d587f2bb1ac7c50f35e762e0",
+    "mtime": 1790788598.5908666,
+    "seen": 1790788645.6003547,
+    "ast_hash": "353a17382df3a248407d05b184ac104f",
     "semantic_hash": ""
   },
   "support/README.md": {
@@ -7266,9 +7266,9 @@
     "semantic_hash": ""
   },
   "docs/02-requirements/use-cases.md": {
-    "mtime": 1790779443.3677342,
-    "seen": 1790779694.98033,
-    "ast_hash": "fcc0af3542b5da1d45be817741ce5f06",
+    "mtime": 1790788598.5701897,
+    "seen": 1790788645.5889862,
+    "ast_hash": "c79a2d3e037ac32b334c9fa6534b441c",
     "semantic_hash": ""
   },
   "docs/03-architecture/module-status.md": {
@@ -7470,9 +7470,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-CANCELLATION/overview.md": {
-    "mtime": 1790713188.3760574,
-    "seen": 1790738894.39261,
-    "ast_hash": "886b0431bf3d6adb06af62c85d0458c9",
+    "mtime": 1790788598.5732038,
+    "seen": 1790788645.5918684,
+    "ast_hash": "34b9ebfc74108f4d183128b7ff8ca4c8",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-COMPLETION/overview.md": {
@@ -7482,9 +7482,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-EXCHANGE/overview.md": {
-    "mtime": 1790713188.3875585,
-    "seen": 1790738894.392625,
-    "ast_hash": "8fad91f83a075698ca5a5e88861616dd",
+    "mtime": 1790788598.5742035,
+    "seen": 1790788645.5925748,
+    "ast_hash": "b90e42cd5cd49984028a67fba1bb55c5",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/overview.md": {
@@ -7518,9 +7518,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/overview.md": {
-    "mtime": 1790779661.7240527,
-    "seen": 1790779694.9879167,
-    "ast_hash": "829a07a8988f5d52bf0b20c450a9d57c",
+    "mtime": 1790788598.578221,
+    "seen": 1790788645.5953133,
+    "ast_hash": "09ec757ba7826e36111ff43db9081066",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/overview.md": {
@@ -7536,21 +7536,21 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-REFUND/overview.md": {
-    "mtime": 1790713188.4391007,
-    "seen": 1790738894.392763,
-    "ast_hash": "06a6d30f5fe3edaeea01f1703c057f7b",
+    "mtime": 1790788598.5822217,
+    "seen": 1790788645.5971763,
+    "ast_hash": "d80c765f0bfa3f0911da185cbae60c55",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/overview.md": {
-    "mtime": 1790713188.4464412,
-    "seen": 1790738894.3927708,
-    "ast_hash": "7199ab325173effa006eb69615d1894a",
+    "mtime": 1790788598.5832212,
+    "seen": 1790788645.5978122,
+    "ast_hash": "37ca636c886b164e4eae99e20a9a7c4d",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/overview.md": {
-    "mtime": 1790713188.4514418,
-    "seen": 1790738894.3927772,
-    "ast_hash": "ca3f4aff0f2feb4dec4be1541549abb3",
+    "mtime": 1790788598.5873573,
+    "seen": 1790788645.5979881,
+    "ast_hash": "ae8747dbd71b67fa4cd02b8345af32e9",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/overview.md": {
@@ -7620,9 +7620,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-001-persist-authorized-exchange.md": {
-    "mtime": 1790713188.3890579,
-    "seen": 1790738894.3926263,
-    "ast_hash": "3b6a0ecff78760aeff87cff3ab9d1301",
+    "mtime": 1790788598.575209,
+    "seen": 1790788645.5925763,
+    "ast_hash": "e6e0f83bb1c3edb246871661b2f111f9",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-002-reserve-replacement-stock.md": {
@@ -7752,9 +7752,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-004-expose-authorized-operational-contact.md": {
-    "mtime": 1790713188.4115396,
-    "seen": 1790738894.392652,
-    "ast_hash": "c3addb5d892f26b9c25ec2ef550b6627",
+    "mtime": 1790788598.5762146,
+    "seen": 1790788645.5947878,
+    "ast_hash": "fb7086d7d3e88dea405685d5eafc2f54",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-005-validate-notification-reliability.md": {
@@ -7788,9 +7788,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents.md": {
-    "mtime": 1790713188.4175441,
-    "seen": 1790738894.3926585,
-    "ast_hash": "dd556335fbef9f2516939a990c9bdb19",
+    "mtime": 1790788598.5772147,
+    "seen": 1790788645.5953116,
+    "ast_hash": "2dae0a0650c97a4d8e27ba7dcab6cebf",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md": {
@@ -7806,15 +7806,15 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md": {
-    "mtime": 1790713188.4195633,
-    "seen": 1790738894.3927402,
-    "ast_hash": "5319dd6dd869391fa3cc162ca2739f86",
+    "mtime": 1790788598.5792205,
+    "seen": 1790788645.5954974,
+    "ast_hash": "52ab1ece1371f18d91a1d097b86790b4",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md": {
-    "mtime": 1790713188.4205682,
-    "seen": 1790738894.3927414,
-    "ast_hash": "79b0ffdefc857c52e6881fa998c1314b",
+    "mtime": 1790788598.58022,
+    "seen": 1790788645.595499,
+    "ast_hash": "46d0d6aa322aefc95f3563eb542991ab",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md": {
@@ -7926,9 +7926,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-001-resolve-return-state-contract.md": {
-    "mtime": 1790713188.447442,
-    "seen": 1790738894.3927717,
-    "ast_hash": "f14716bf9291fcece4df2ccf08853151",
+    "mtime": 1790788598.584228,
+    "seen": 1790788645.5978138,
+    "ast_hash": "755328b4a0d58a5458128a14673b3e5d",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-002-persist-return-items-and-quantities.md": {
@@ -7938,15 +7938,15 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-003-expose-customer-return-request.md": {
-    "mtime": 1790713188.448941,
-    "seen": 1790738894.3927739,
-    "ast_hash": "c1aed52e60f625e7fbce0444425770b3",
+    "mtime": 1790788598.5847337,
+    "seen": 1790788645.5979016,
+    "ast_hash": "c5e599724e9d6251704d2aff2e221da1",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md": {
-    "mtime": 1790713188.449941,
-    "seen": 1790738894.3927748,
-    "ast_hash": "16e1c615c97389b952f742ac722bbc7e",
+    "mtime": 1790788598.5857382,
+    "seen": 1790788645.5979033,
+    "ast_hash": "1f9c5d17ec4c9cbea4b37a7507936fde",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md": {
@@ -8022,9 +8022,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790783042.6035004,
-    "seen": 1790783169.0955768,
-    "ast_hash": "dbccc797704f87dbb9ab614fe548fe9b",
+    "mtime": 1790788598.588867,
+    "seen": 1790788645.5992582,
+    "ast_hash": "e2f015906c5bf65ef114db54f074563d",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8154,9 +8154,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/overview.md": {
-    "mtime": 1790713188.4305928,
-    "seen": 1790738894.392753,
-    "ast_hash": "0e84993be1a28ae284e7724160581c47",
+    "mtime": 1790788598.580721,
+    "seen": 1790788645.5963073,
+    "ast_hash": "8d6834a7eb32d5cd23ca30d8eb360581",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md": {
@@ -8172,9 +8172,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md": {
-    "mtime": 1790713188.4330995,
-    "seen": 1790738894.3927565,
-    "ast_hash": "a87ff252c283b7bbdd9c288179650bb2",
+    "mtime": 1790788598.5817208,
+    "seen": 1790788645.5965998,
+    "ast_hash": "60ccacb8b2867c7948ca49e3f76b42db",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md": {
@@ -8763,6 +8763,30 @@
     "mtime": 1790783252.8387733,
     "seen": 1790783289.5961626,
     "ast_hash": "8b53a16e87eb930803a5a0e820b86e1d",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/legal-engineering-reconciliation-2026-09-30.json": {
+    "mtime": 1790788121.4092624,
+    "seen": 1790788645.5865576,
+    "ast_hash": "46ac885c539ae46953730dc1f2f69085",
+    "semantic_hash": ""
+  },
+  "docs/09-management/decisions/owner-legal-engineering-decision-2026-09-30.md": {
+    "mtime": 1790788711.894527,
+    "seen": 1790788735.0774121,
+    "ast_hash": "b23de47017deea5301ebbf529d1f6278",
+    "semantic_hash": ""
+  },
+  "docs/10-client/legal/contract-responsibility-baseline.md": {
+    "mtime": 1790788598.593872,
+    "seen": 1790788645.6002724,
+    "ast_hash": "67d4d59669f4badd29f819608a5d2bec",
+    "semantic_hash": ""
+  },
+  "docs/10-client/legal/owner-legal-attention-register.md": {
+    "mtime": 1790788598.5948732,
+    "seen": 1790788645.600274,
+    "ast_hash": "010edc01d1690303babf0a6ca7c061c0",
     "semantic_hash": ""
   }
 }

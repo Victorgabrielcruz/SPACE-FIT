@@ -59,3 +59,7 @@ As três Tasks têm aceite e evidência próprios; a integração real é observ
 | [TASK-PAYMENT-CHECKOUT-001](tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md) | DONE | Seleção segura do provider real para novos Payments de Order, com testes locais. |
 | [TASK-PAYMENT-CHECKOUT-002](tasks/TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md) | BLOCKED | Integração cartão/Pix, webhook, worker e consulta validada em staging/sandbox. |
 | [TASK-PAYMENT-CHECKOUT-003](tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md) | BLOCKED | Jornada ponta a ponta e evidência versionada do checkout original. |
+
+## Legal Gate Reconciliation — 2026-09-30
+
+[Owner decision](../../../decisions/owner-legal-engineering-decision-2026-09-30.md): PEND-LEGAL-001 remains PENDING / RELEASE GATE, NON-BLOCKING FOR DEVELOPMENT AND CLIENT HOMOLOGATION; PEND-LEGAL-002 business/product DECIDED, contractual validation PENDING / RELEASE GATE. Baseline and versioned provisional content authorize technical AC/DoD. All other HARD/TECH/SEC/INFRA/DATA/OPS blockers remain; this note does not promote this Task/Epic or authorize commercial operation.

@@ -53,3 +53,7 @@ Jornadas e testes executados em staging autorizado, resultados revisados, evidê
 ## Traceability / expected evidence
 
 FR-001; BR-001; UC-001; NFR-001/002/003/005/006/010/013; ADR-002/004/007; decisão Mercado Pago de 2026-09-24. Evidência esperada: relatório E2E de cartão/Pix do SPACE-FIT, logs sanitizados e estados correlacionados de Order/Payment/Attempt, resultado de ownership/idempotência/reversão e SHA. Nenhuma execução ocorreu nesta reentrada.
+
+## Legal Gate Reconciliation — 2026-09-30
+
+[Owner decision](../../../../decisions/owner-legal-engineering-decision-2026-09-30.md): PEND-LEGAL-001 remains PENDING / RELEASE GATE, NON-BLOCKING FOR DEVELOPMENT AND CLIENT HOMOLOGATION; PEND-LEGAL-002 business/product DECIDED, contractual validation PENDING / RELEASE GATE. Baseline and versioned provisional content authorize technical AC/DoD. All other HARD/TECH/SEC/INFRA/DATA/OPS blockers remain; this note does not promote this Task/Epic or authorize commercial operation.
