@@ -7518,8 +7518,8 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/overview.md": {
-    "mtime": 1790801652.4529777,
-    "seen": 1790801702.749912,
+    "mtime": 1790801745.3581817,
+    "seen": 1790801833.7012227,
     "ast_hash": "e882ebb0e69954f9f9b893aae125c88d",
     "semantic_hash": ""
   },
@@ -8022,8 +8022,8 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1790801651.8586287,
-    "seen": 1790801702.7544029,
+    "mtime": 1790801745.3596833,
+    "seen": 1790801833.7106364,
     "ast_hash": "dcf66a9b9d62f1f022e18d96cd0b1874",
     "semantic_hash": ""
   },
@@ -8196,8 +8196,8 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790801613.9264882,
-    "seen": 1790801702.7553017,
+    "mtime": 1790801745.3611941,
+    "seen": 1790801833.7120335,
     "ast_hash": "595a74a667cf97f4312bfee580ba3107",
     "semantic_hash": ""
   },
@@ -8850,8 +8850,8 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-09.md": {
-    "mtime": 1790801613.2444518,
-    "seen": 1790801702.7552996,
+    "mtime": 1790801745.3606887,
+    "seen": 1790801833.7120311,
     "ast_hash": "98e1fa8a6b3b48708154a2bb68b8b0bd",
     "semantic_hash": ""
   },
@@ -8886,14 +8886,14 @@
     "semantic_hash": ""
   },
   "support/evidence/testing/task-order-alignment-005-2026-09-30.md": {
-    "mtime": 1790800679.7267764,
-    "seen": 1790801204.1611629,
-    "ast_hash": "656488a111792b40588f4d98e2a51e64",
+    "mtime": 1790801810.9163153,
+    "seen": 1790801833.726802,
+    "ast_hash": "bded39f1f1c12cc5602b56c95c4e739c",
     "semantic_hash": ""
   },
   "support/evidence/testing/phase-17-sprint-09-2026-09-30.md": {
-    "mtime": 1790801614.5471592,
-    "seen": 1790801702.762526,
+    "mtime": 1790801745.3621929,
+    "seen": 1790801833.7259083,
     "ast_hash": "299bc032ffe107b2a03e2ed06997f0d6",
     "semantic_hash": ""
   }

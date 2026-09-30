@@ -23,7 +23,7 @@ Existing PostgreSQL end-to-end test now executes DELIVERY checkout with acceptan
 | Lint altered TS/TSX | PASS |
 | Real local storefront + synthetic tracking API | SHIPPED timestamps/historical provisional v0 notice visible; Atualizar pedido then DELIVERED with recorded delivery time. Initial StrictMode generated two reads; backend test proves IN_PREPARATION independently. |
 
-Commands: Maven `-Dtest=OrderPaymentControllerTest,OrderPaymentEndToEndIntegrationTest test`, then `test`; frontend `corepack pnpm exec vitest run` for the five files, `corepack pnpm --filter @space-fit/storefront typecheck`, equivalent admin command, and eslint scoped to altered files. Exact executed logs retained locally as `sprint-09-focused-backend.log` / `sprint-09-full-backend.log`; summaries verified against Surefire XML. Reusable UI harness `sprint-09-ui-harness.mjs` uses only 127.0.0.1:9199 synthetic data; Vite 5189, no external payment operation.
+Commands: Maven `-Dtest=OrderPaymentControllerTest,OrderPaymentEndToEndIntegrationTest,OrderPaymentEventIntegrationTest,OrderFulfillmentEndpointSecurityTest test`, then `test`; frontend `corepack pnpm exec vitest run` for the five files, `corepack pnpm --filter @space-fit/storefront typecheck`, equivalent admin command, and eslint scoped to altered files. Exact executed logs retained locally as `sprint-09-focused-backend.log` / `sprint-09-full-backend.log`; all four focal classes verified in log and summaries against Surefire XML. Reusable UI harness `sprint-09-ui-harness.mjs` uses only 127.0.0.1:9199 synthetic data; Vite 5189, no external payment operation.
 
 ## Failures / limitations
 
