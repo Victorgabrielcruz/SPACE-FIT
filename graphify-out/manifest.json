@@ -8196,9 +8196,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1790783042.0106819,
-    "seen": 1790783169.0963244,
-    "ast_hash": "75b1279f378ad5aeb3ed21d958a09dd5",
+    "mtime": 1790788923.471377,
+    "seen": 1790789011.830364,
+    "ast_hash": "45106e78f6e13c5948151b5856571e60",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8787,6 +8787,12 @@
     "mtime": 1790788598.5948732,
     "seen": 1790788645.600274,
     "ast_hash": "010edc01d1690303babf0a6ca7c061c0",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-08.md": {
+    "mtime": 1790788922.9080007,
+    "seen": 1790789011.8303607,
+    "ast_hash": "7b97cbbba7e6185c79cd23d18c93eb17",
     "semantic_hash": ""
   }
 }
