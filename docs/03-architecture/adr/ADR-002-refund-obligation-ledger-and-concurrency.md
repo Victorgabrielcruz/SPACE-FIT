@@ -43,3 +43,7 @@ FR-007, FR-008, FR-012; NFR-001–006 e NFR-013; PEND-002 e PEND-005.2; SEC-WO-0
 ## Responsável pela decisão
 
 Proprietária do projeto
+
+## Complemento do owner — 2026-10-27
+
+[PEND-TECH-008/009 DECIDED](../../09-management/decisions/owner-completion-lock-coordination-2026-10-27.md) e [checklist consolidado](../completion-checklists.md): notificação obrigatória satisfeita por intenção durável recuperável, sem aguardar provider. Unidade multiagregado usa Order → Return → Payment → Refund → RefundAttempt → Stock somente quando necessário; reler/revalidar após lock e nunca chamar provider sob lock. Não resolve os demais PENDs de Refund/Return nem comprova runtime.

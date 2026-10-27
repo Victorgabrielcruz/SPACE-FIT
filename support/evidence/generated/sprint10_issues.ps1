@@ -9,7 +9,9 @@ $headers=@{Authorization=('Bearer '+$secret.Substring(9));Accept='application/vn
 $base='https://api.github.com/repos/Victorgabrielcruz/SPACE-FIT'
 $issues=@()
 for($page=1;;$page++){
- $batch=@(Invoke-RestMethod -Uri "$base/issues?state=all&per_page=100&page=$page" -Headers $headers)
+ $response=Invoke-RestMethod -Uri "$base/issues?state=all&per_page=100&page=$page" -Headers $headers
+ $batch=@()
+ foreach($entry in $response){$batch+=$entry}
  $issues+=$batch
  if($batch.Count -lt 100){break}
 }
@@ -17,7 +19,7 @@ $snapshot=Get-Content support/evidence/management/decisions-008-009-backlog-2026
 $mapped=@()
 foreach($task in $snapshot.tasks){
  $match=@($issues|Where-Object {$_.title.StartsWith("[$($task.id)]")})
- if($match.Count -ne 1){throw "Expected one issue for $($task.id)"}
+ if($match.Count -ne 1 -or $match[0].number -is [array]){throw "Expected one scalar issue for $($task.id)"}
  $issue=$match[0]
  $mapped+=@{id=$task.id;issue=$issue.number;state=$issue.state;url=$issue.html_url}
  if($Mode -eq 'Decisions' -and ($task.id -eq 'TASK-COMPLETION-001' -or $task.blockers -match 'PEND-TECH-008|PEND-TECH-009')){
@@ -32,7 +34,7 @@ foreach($task in $snapshot.tasks){
  }
 }
 if($Mode -eq 'Execution'){
- $row=$mapped|Where-Object id -eq 'TASK-COMPLETION-001'
+ $row=$mapped|Where-Object {$_.id -eq 'TASK-COMPLETION-001'}
  if($row.issue -ne 104){throw 'Unexpected Completion issue mapping'}
  $issue=Invoke-RestMethod -Uri "$base/issues/104" -Headers $headers
  $body=@'
@@ -46,7 +48,10 @@ PEND-TECH-008/009 DECIDED by owner 2026-10-27. [Owner decision](https://github.c
 
 Release remains NOT READY. SEC-WO-001, SEC-IDENT-001, CONF-011, RISK-ARCH-001 and legal/operational gates preserved. No new Task, provider action, deployment or Phase 18.
 '@
- $null=Invoke-RestMethod -Method Patch -Uri "$base/issues/104" -Headers $headers -ContentType 'application/json; charset=utf-8' -Body (@{body=$body;state='closed';state_reason='completed'}|ConvertTo-Json)
+ $updated=Invoke-RestMethod -Method Patch -Uri "$base/issues/104" -Headers $headers -ContentType 'application/json; charset=utf-8' -Body (@{body=$body;state='closed';state_reason='completed'}|ConvertTo-Json)
+ if ($updated.state -ne 'closed' -or $updated.state_reason -ne 'completed') {throw 'Completion Issue was not closed as completed'}
+ $row.state=$updated.state
 }
+if (@($mapped|ForEach-Object {$_.issue}|Sort-Object -Unique).Count -ne 79) {throw 'Mappings must have 79 distinct Issue numbers'}
 $mapped|ConvertTo-Json -Depth 8|Set-Content -Encoding utf8 "support/evidence/management/sprint-10-issues-$($Mode.ToLower()).json"
 Write-Output "Verified $($mapped.Count) unique Task/Issue mappings; mode=$Mode; no Issue created."

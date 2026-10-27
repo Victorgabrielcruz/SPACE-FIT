@@ -183,3 +183,7 @@ Em 2026-09-30, o owner [autorizou a baseline atual para engenharia e homologaç�
   - nenhuma conclusão existe com `Refund`, Exchange, estoque, inspeção ou reconciliação obrigatória pendente;
   - notificação obrigatória exige intenção durável recuperável, sem aguardar aceitação/entrega externa; falha do provider não reverte o negócio nem apaga a obrigação (PEND-TECH-008 DECIDED);
   - correções posteriores usam operações compensatórias e auditáveis em vez de reescrever o histórico.
+
+## Rastreabilidade de Completion — Sprint 10
+
+FR-013 / BR-027 / UC-003/010 → [checklist canônico](../03-architecture/completion-checklists.md) → TASK-COMPLETION-001 / #104 / Sprint 10. Revisão documental concluída; runtime NOT IMPLEMENTED nas Tasks COMPLETION-002/003 e capabilities. PEND-TECH-008/009 DECIDED não fecha outros PENDs ou gates.

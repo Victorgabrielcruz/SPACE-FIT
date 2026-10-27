@@ -48,3 +48,7 @@ Esta matriz conecta a baseline esperada às decisões e às evidências atuais. 
 - [dívida técnica](../09-management/technical-debt.md);
 - [conflitos](../09-management/conflicts.md);
 - [decisões pendentes](../09-management/pending-decisions.md).
+
+## Rastreabilidade de Completion — Sprint 10
+
+FR-013 / BR-027 / UC-003/010 → [checklist canônico](../03-architecture/completion-checklists.md) → TASK-COMPLETION-001 / #104 / Sprint 10. Revisão documental concluída; runtime NOT IMPLEMENTED nas Tasks COMPLETION-002/003 e capabilities. PEND-TECH-008/009 DECIDED não fecha outros PENDs ou gates.

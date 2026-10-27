@@ -1,0 +1,476 @@
+[
+  {
+    "issue": 100,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/100",
+    "id": "TASK-CANCELLATION-001",
+    "state": "open"
+  },
+  {
+    "issue": 101,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/101",
+    "id": "TASK-CANCELLATION-002",
+    "state": "open"
+  },
+  {
+    "issue": 102,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/102",
+    "id": "TASK-CANCELLATION-003",
+    "state": "open"
+  },
+  {
+    "issue": 103,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/103",
+    "id": "TASK-CANCELLATION-004",
+    "state": "open"
+  },
+  {
+    "issue": 104,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/104",
+    "id": "TASK-COMPLETION-001",
+    "state": "open"
+  },
+  {
+    "issue": 105,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/105",
+    "id": "TASK-COMPLETION-002",
+    "state": "open"
+  },
+  {
+    "issue": 106,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/106",
+    "id": "TASK-COMPLETION-003",
+    "state": "open"
+  },
+  {
+    "issue": 107,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/107",
+    "id": "TASK-EXCHANGE-001",
+    "state": "open"
+  },
+  {
+    "issue": 108,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/108",
+    "id": "TASK-EXCHANGE-002",
+    "state": "open"
+  },
+  {
+    "issue": 109,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/109",
+    "id": "TASK-EXCHANGE-003",
+    "state": "open"
+  },
+  {
+    "issue": 110,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/110",
+    "id": "TASK-EXCHANGE-004",
+    "state": "open"
+  },
+  {
+    "issue": 111,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/111",
+    "id": "TASK-IDENTITY-HARDENING-001",
+    "state": "closed"
+  },
+  {
+    "issue": 112,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/112",
+    "id": "TASK-IDENTITY-HARDENING-002",
+    "state": "open"
+  },
+  {
+    "issue": 113,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/113",
+    "id": "TASK-IDENTITY-HARDENING-003",
+    "state": "open"
+  },
+  {
+    "issue": 114,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/114",
+    "id": "TASK-IDENTITY-HARDENING-004",
+    "state": "closed"
+  },
+  {
+    "issue": 115,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/115",
+    "id": "TASK-IDENTITY-HARDENING-005",
+    "state": "open"
+  },
+  {
+    "issue": 116,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/116",
+    "id": "TASK-INFRASTRUCTURE-READINESS-001",
+    "state": "open"
+  },
+  {
+    "issue": 117,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/117",
+    "id": "TASK-INFRASTRUCTURE-READINESS-002",
+    "state": "open"
+  },
+  {
+    "issue": 118,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/118",
+    "id": "TASK-INFRASTRUCTURE-READINESS-003",
+    "state": "open"
+  },
+  {
+    "issue": 119,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/119",
+    "id": "TASK-INFRASTRUCTURE-READINESS-004",
+    "state": "open"
+  },
+  {
+    "issue": 120,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/120",
+    "id": "TASK-INFRASTRUCTURE-READINESS-005",
+    "state": "open"
+  },
+  {
+    "issue": 121,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/121",
+    "id": "TASK-MESSAGING-RELIABILITY-001",
+    "state": "closed"
+  },
+  {
+    "issue": 122,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/122",
+    "id": "TASK-MESSAGING-RELIABILITY-002",
+    "state": "closed"
+  },
+  {
+    "issue": 123,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/123",
+    "id": "TASK-MESSAGING-RELIABILITY-003",
+    "state": "open"
+  },
+  {
+    "issue": 124,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/124",
+    "id": "TASK-MESSAGING-RELIABILITY-004",
+    "state": "open"
+  },
+  {
+    "issue": 125,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/125",
+    "id": "TASK-MESSAGING-RELIABILITY-005",
+    "state": "open"
+  },
+  {
+    "issue": 126,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/126",
+    "id": "TASK-NOTIFICATION-001",
+    "state": "open"
+  },
+  {
+    "issue": 127,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/127",
+    "id": "TASK-NOTIFICATION-002",
+    "state": "open"
+  },
+  {
+    "issue": 128,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/128",
+    "id": "TASK-NOTIFICATION-003",
+    "state": "open"
+  },
+  {
+    "issue": 129,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/129",
+    "id": "TASK-NOTIFICATION-004",
+    "state": "open"
+  },
+  {
+    "issue": 130,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/130",
+    "id": "TASK-NOTIFICATION-005",
+    "state": "open"
+  },
+  {
+    "issue": 131,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/131",
+    "id": "TASK-OPERATIONS-READINESS-001",
+    "state": "open"
+  },
+  {
+    "issue": 132,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/132",
+    "id": "TASK-OPERATIONS-READINESS-002",
+    "state": "open"
+  },
+  {
+    "issue": 133,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/133",
+    "id": "TASK-OPERATIONS-READINESS-003",
+    "state": "open"
+  },
+  {
+    "issue": 134,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/134",
+    "id": "TASK-OPERATIONS-READINESS-004",
+    "state": "open"
+  },
+  {
+    "issue": 135,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/135",
+    "id": "TASK-OPERATIONS-READINESS-005",
+    "state": "open"
+  },
+  {
+    "issue": 136,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/136",
+    "id": "TASK-ORDER-ALIGNMENT-001",
+    "state": "closed"
+  },
+  {
+    "issue": 137,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/137",
+    "id": "TASK-ORDER-ALIGNMENT-002",
+    "state": "closed"
+  },
+  {
+    "issue": 138,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/138",
+    "id": "TASK-ORDER-ALIGNMENT-003",
+    "state": "closed"
+  },
+  {
+    "issue": 139,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/139",
+    "id": "TASK-ORDER-ALIGNMENT-004",
+    "state": "closed"
+  },
+  {
+    "issue": 140,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/140",
+    "id": "TASK-ORDER-ALIGNMENT-005",
+    "state": "closed"
+  },
+  {
+    "issue": 141,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/141",
+    "id": "TASK-PASSWORD-RECOVERY-001",
+    "state": "open"
+  },
+  {
+    "issue": 142,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/142",
+    "id": "TASK-PASSWORD-RECOVERY-002",
+    "state": "open"
+  },
+  {
+    "issue": 143,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/143",
+    "id": "TASK-PASSWORD-RECOVERY-003",
+    "state": "open"
+  },
+  {
+    "issue": 144,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/144",
+    "id": "TASK-PASSWORD-RECOVERY-004",
+    "state": "open"
+  },
+  {
+    "issue": 145,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/145",
+    "id": "TASK-PASSWORD-RECOVERY-005",
+    "state": "open"
+  },
+  {
+    "issue": 146,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/146",
+    "id": "TASK-PASSWORD-RECOVERY-006",
+    "state": "open"
+  },
+  {
+    "issue": 181,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/181",
+    "id": "TASK-PASSWORD-RECOVERY-007",
+    "state": "open"
+  },
+  {
+    "issue": 177,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/177",
+    "id": "TASK-PAYMENT-CHECKOUT-001",
+    "state": "closed"
+  },
+  {
+    "issue": 178,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/178",
+    "id": "TASK-PAYMENT-CHECKOUT-002",
+    "state": "open"
+  },
+  {
+    "issue": 179,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/179",
+    "id": "TASK-PAYMENT-CHECKOUT-003",
+    "state": "open"
+  },
+  {
+    "issue": 147,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/147",
+    "id": "TASK-QUALITY-GATE-001",
+    "state": "closed"
+  },
+  {
+    "issue": 148,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/148",
+    "id": "TASK-QUALITY-GATE-002",
+    "state": "closed"
+  },
+  {
+    "issue": 149,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/149",
+    "id": "TASK-QUALITY-GATE-003",
+    "state": "closed"
+  },
+  {
+    "issue": 150,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/150",
+    "id": "TASK-QUALITY-GATE-004",
+    "state": "closed"
+  },
+  {
+    "issue": 180,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/180",
+    "id": "TASK-QUALITY-GATE-005",
+    "state": "closed"
+  },
+  {
+    "issue": 151,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/151",
+    "id": "TASK-REFUND-001",
+    "state": "open"
+  },
+  {
+    "issue": 152,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/152",
+    "id": "TASK-REFUND-002",
+    "state": "open"
+  },
+  {
+    "issue": 153,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/153",
+    "id": "TASK-REFUND-003",
+    "state": "open"
+  },
+  {
+    "issue": 154,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/154",
+    "id": "TASK-REFUND-004",
+    "state": "open"
+  },
+  {
+    "issue": 155,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/155",
+    "id": "TASK-REFUND-005",
+    "state": "open"
+  },
+  {
+    "issue": 156,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/156",
+    "id": "TASK-REFUND-006",
+    "state": "open"
+  },
+  {
+    "issue": 157,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/157",
+    "id": "TASK-REFUND-007",
+    "state": "open"
+  },
+  {
+    "issue": 158,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/158",
+    "id": "TASK-RETURN-001",
+    "state": "open"
+  },
+  {
+    "issue": 159,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/159",
+    "id": "TASK-RETURN-002",
+    "state": "open"
+  },
+  {
+    "issue": 160,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/160",
+    "id": "TASK-RETURN-003",
+    "state": "open"
+  },
+  {
+    "issue": 161,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/161",
+    "id": "TASK-RETURN-004",
+    "state": "open"
+  },
+  {
+    "issue": 162,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/162",
+    "id": "TASK-RETURN-005",
+    "state": "open"
+  },
+  {
+    "issue": 163,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/163",
+    "id": "TASK-SECURITY-VALIDATION-001",
+    "state": "closed"
+  },
+  {
+    "issue": 164,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/164",
+    "id": "TASK-SECURITY-VALIDATION-002",
+    "state": "open"
+  },
+  {
+    "issue": 165,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/165",
+    "id": "TASK-SECURITY-VALIDATION-003",
+    "state": "open"
+  },
+  {
+    "issue": 166,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/166",
+    "id": "TASK-SECURITY-VALIDATION-004",
+    "state": "open"
+  },
+  {
+    "issue": 167,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/167",
+    "id": "TASK-SECURITY-VALIDATION-005",
+    "state": "open"
+  },
+  {
+    "issue": 168,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/168",
+    "id": "TASK-SECURITY-VALIDATION-006",
+    "state": "open"
+  },
+  {
+    "issue": 169,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/169",
+    "id": "TASK-SECURITY-VALIDATION-007",
+    "state": "open"
+  },
+  {
+    "issue": 170,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/170",
+    "id": "TASK-STOCK-COMPENSATION-001",
+    "state": "open"
+  },
+  {
+    "issue": 171,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/171",
+    "id": "TASK-STOCK-COMPENSATION-002",
+    "state": "open"
+  },
+  {
+    "issue": 172,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/172",
+    "id": "TASK-STOCK-COMPENSATION-003",
+    "state": "open"
+  },
+  {
+    "issue": 173,
+    "url": "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/173",
+    "id": "TASK-STOCK-COMPENSATION-004",
+    "state": "open"
+  }
+]

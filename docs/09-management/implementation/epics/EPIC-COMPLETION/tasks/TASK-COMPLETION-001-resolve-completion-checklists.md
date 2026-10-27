@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE — Sprint 10, 2026-10-27
 
 ## Priority
 
@@ -22,7 +22,7 @@ PEND-TECH-008 impede modelar conclusão sem inventar autoridade ou requisito.
 
 ## Current State
 
-DECIDED / consolidação documental ainda não executada. PEND-TECH-008 resolveu a notificação e PEND-TECH-009 resolveu coordenação; esta Task não implementa runtime.
+DOCUMENTED / runtime NOT IMPLEMENTED. Checklist consolidado com base nas decisões aprovadas, sem enums ou efeitos novos.
 
 ## Target State
 
@@ -82,18 +82,18 @@ Document review/traceability consistency.
 
 ## Acceptance Criteria
 
-- [ ] Checklist por processo é explícito e aprovado.
-- [ ] Cada item aponta para authority canônica.
-- [ ] Falha opcional vs obrigatória é não ambígua.
-- [ ] PEND-TECH-008 é atualizado por autoridade.
+- [x] Checklist por processo é explícito e aprovado.
+- [x] Cada item aponta para authority canônica.
+- [x] Falha opcional vs obrigatória é não ambígua.
+- [x] PEND-TECH-008 é atualizado por autoridade.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
@@ -107,3 +107,7 @@ Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual dir
 ## Reconciliação owner — 2026-10-27
 
 PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois IDs são históricas. [Decisão canônica](../../../../decisions/owner-completion-lock-coordination-2026-10-27.md). Permanecem HARDs e demais PENDs/gates da Task, incluindo 004–007 quando aplicáveis; decisão não prova implementação.
+
+## Completion Evidence
+
+[Checklist canônico](../../../../../03-architecture/completion-checklists.md) e [evidência AC/DoD](../../../../../../support/evidence/architecture/task-completion-001-2026-10-27.md). Somente escopo documental concluído; runtime e gates de capabilities permanecem abertos.

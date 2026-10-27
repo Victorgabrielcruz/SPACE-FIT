@@ -16,3 +16,7 @@ Este roadmap registra sequência e condições de entrada; não define datas, du
 | Ciclos seguintes | `PROPOSED`, sem Tasks committed | Frontier após Sprint 9: 16 Done / 0 Ready / 13 dependências abertas / 50 Blocked. Sem Sprint 10 até decisão material; jurídico não bloqueia engenharia. Cleanup continua proposta; staging/deploy/Phase 18 exigem autorização específica. |
 
 Fonte de escopo e status: [task index](../implementation/task-index.md) e planos das [Sprints 01](sprint-01.md), [02](sprint-02.md), [03](sprint-03.md), [04](sprint-04.md), [05](sprint-05.md), [06](sprint-06.md) e [07](sprint-07.md). O [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5) projeta execução; não substitui as Tasks locais.
+
+## Sprint 10 — checklist de Completion
+
+Somente COMPLETION-001 / #104: consolidar predicados/authorities aprovados após decisões 008/009. [Planning e resultado](sprint-10.md). Não planejar Sprint 11 neste run; nenhuma nova Task criada.

@@ -106,3 +106,7 @@ Parâmetros, contratos de API e estados ainda cobertos por decisões pendentes n
 - **Fluxo principal:** sob coordenação transacional, o sistema verifica Refund, Exchange, estoque, inspeção, reconciliação e notificações obrigatórias; cria um selo único e imutável de conclusão somente quando nenhuma obrigação impeditiva permanece.
 - **Garantias:** conclusão prematura é proibida; notificação obrigatória está satisfeita por intenção durável recuperável, independentemente de confirmação externa (PEND-TECH-008 DECIDED). Falha do provider mantém obrigação observável/recuperável sem reverter negócio. Coordenação segue PEND-TECH-009 DECIDED. Correções posteriores são compensatórias e auditáveis.
 - **Rastreabilidade:** FR-013; BR-027; NFR-001–NFR-004, NFR-013; ADR-001–ADR-004, ADR-007; SEC-WO-001; PEND-TECH-008, PEND-TECH-009.
+
+## Rastreabilidade de Completion — Sprint 10
+
+FR-013 / BR-027 / UC-003/010 → [checklist canônico](../03-architecture/completion-checklists.md) → TASK-COMPLETION-001 / #104 / Sprint 10. Revisão documental concluída; runtime NOT IMPLEMENTED nas Tasks COMPLETION-002/003 e capabilities. PEND-TECH-008/009 DECIDED não fecha outros PENDs ou gates.

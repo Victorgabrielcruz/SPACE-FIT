@@ -1,0 +1,725 @@
+{
+  "date": "2026-10-27",
+  "baseline": "3a57985492298cc05cdd282e7530a4c2d91703db",
+  "uniqueIds": 79,
+  "counts": {
+    "DONE": 17,
+    "READY": 0,
+    "READY WITH OPEN DEPENDENCIES": 12,
+    "BLOCKED": 50
+  },
+  "tasks": [
+    {
+      "id": "TASK-CANCELLATION-001",
+      "path": "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "HARD EPIC: EPIC-ORDER-ALIGNMENT. DECISION: PEND-TECH-008/009 afetam conclusão e lock, mas o modelo básico pode iniciar.",
+      "blockers": "Order Alignment DONE e PEND-TECH-008/009 DECIDED. Permanece contrato completo de estados/resultados por efeito de Cancellation ainda não formalizado: a decisão nova define Completion/notificação e locks, não aprova esses enums/transições. AC exige apenas estados aprovados; manter dependências abertas sem inventar contrato. Jurídico não bloqueia engenharia.",
+      "reconciliation": "Order Alignment DONE e PEND-TECH-008/009 DECIDED. Permanece contrato completo de estados/resultados por efeito de Cancellation ainda não formalizado: a decisão nova define Completion/notificação e locks, não aprova esses enums/transições. AC exige apenas estados aprovados; manter dependências abertas sem inventar contrato. Jurídico não bloqueia engenharia."
+    },
+    {
+      "id": "TASK-CANCELLATION-002",
+      "path": "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: CANCELLATION-001 e ORDER-ALIGNMENT-002. DECISION: PEND-TECH-009.",
+      "blockers": "PEND-TECH-009 DECIDED e Order002 DONE; predecessor HARD CANCELLATION-001 ainda aberto. Primeiro commit válido vence e revalidação pós-lock seguem decisão canônica.",
+      "reconciliation": "PEND-TECH-009 DECIDED e Order002 DONE; predecessor HARD CANCELLATION-001 ainda aberto. Primeiro commit válido vence e revalidação pós-lock seguem decisão canônica."
+    },
+    {
+      "id": "TASK-CANCELLATION-003",
+      "path": "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001; ARCHITECTURAL: MESSAGING-RELIABILITY-001/003.",
+      "blockers": "Blocked até contratos consumidores e boundary de entrega PEND-TECH-010 estarem definidos.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-CANCELLATION-004",
+      "path": "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores; RELEASE: OPERATIONS-READINESS.",
+      "blockers": "PEND-TECH-008 DECIDED; permanecem CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores. Confirmação externa da notificação não é predecessor de Completion.",
+      "reconciliation": "COMPLETION-001 DONE; demais HARDs/outcomes de runtime mantêm BLOCKED."
+    },
+    {
+      "id": "TASK-COMPLETION-001",
+      "path": "docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-001-resolve-completion-checklists.md",
+      "previous": "READY",
+      "status": "DONE",
+      "dependencies": "DECISION: PEND-TECH-008/009 DECIDED em 2026-10-27; INPUT: Phase 6, FR-013, BR-027, UC-003/010 e ADRs aceitos. Implementação das capabilities não é HARD desta Task documental.",
+      "blockers": "Nenhum blocker decisório para a consolidação documental: PEND-TECH-008/009 DECIDED, Phase 6/FR/BR/UC/ADRs fornecem predicados. Outcomes de runtime não são predecessores desta revisão documental; nomes/contratos ainda pendentes permanecem reservados sem invenção.",
+      "reconciliation": "Checklist documental concluído, runtime não implementado."
+    },
+    {
+      "id": "TASK-COMPLETION-002",
+      "path": "docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-002-persist-causal-completion-view.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD/DECISION: COMPLETION-001; HARD: outcomes de Cancellation/Return/Refund/Stock/Notification; ARCH: MESSAGING-RELIABILITY.",
+      "blockers": "Checklist COMPLETION-001 DONE; permanecem contracts/outcomes causais das capabilities e mensageria.",
+      "reconciliation": "COMPLETION-001 DONE; demais HARDs/outcomes de runtime mantêm BLOCKED."
+    },
+    {
+      "id": "TASK-COMPLETION-003",
+      "path": "docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-003-enforce-idempotent-completion.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: COMPLETION-002 e todos os checklist effects; DECISION: PEND-TECH-009; RELEASE: OPERATIONS-READINESS.",
+      "blockers": "PEND-TECH-009 DECIDED; permanecem HARD COMPLETION-002 e efeitos obrigatórios implementados, além dos gates próprios de operação.",
+      "reconciliation": "COMPLETION-001 DONE; demais HARDs/outcomes de runtime mantêm BLOCKED."
+    },
+    {
+      "id": "TASK-EXCHANGE-001",
+      "path": "docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-001-persist-authorized-exchange.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: RETURN-004/005; DECISION: PEND-TECH-007; EXTERNAL RELEASE: PEND-LEGAL-001/002.",
+      "blockers": "Blocked até elegibilidade/resolução de Return estarem decididas e implementadas.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-EXCHANGE-002",
+      "path": "docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-002-reserve-replacement-stock.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: EXCHANGE-001 e STOCK-COMPENSATION-001; DECISION: PEND-TECH-009/010.",
+      "blockers": "Blocked até processo Exchange e mecanismo causal/concorrente aprovados.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-EXCHANGE-003",
+      "path": "docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-003-fulfill-exchange-exactly-once.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: EXCHANGE-002 e STOCK-COMPENSATION-004; ARCH: MESSAGING-RELIABILITY-003.",
+      "blockers": "Blocked até reserva e movimentos causais.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-EXCHANGE-004",
+      "path": "docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-004-publish-exchange-outcomes.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: EXCHANGE-003, NOTIFICATION-002, MESSAGING-RELIABILITY-003/004; CONDITIONAL: COMPLETION-002.",
+      "blockers": "Blocked até contracts e publication boundary.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-IDENTITY-HARDENING-001",
+      "path": "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "SOFT: EPIC-PASSWORD-RECOVERY; EXTERNAL: threat/operational evidence.",
+      "blockers": "Nenhum para modelar; parâmetros permanecem pendentes.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-IDENTITY-HARDENING-002",
+      "path": "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: TASK-IDENTITY-HARDENING-001; DECISION: parâmetros; RELEASE: Operations/Infrastructure.",
+      "blockers": "Bloqueada para implementação concreta até parâmetros mínimos e semântica de falha autorizados.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-IDENTITY-HARDENING-003",
+      "path": "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "SECURITY: TASK-IDENTITY-HARDENING-002; DECISION: matriz da Task 001.",
+      "blockers": "Races/constraints podem iniciar; conclusão pública depende da Task 001.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-IDENTITY-HARDENING-004",
+      "path": "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "Nenhuma HARD; password reset é outra decisão.",
+      "blockers": "Nenhum blocker para role/status atuais; ambiguidades novas devem ser registradas.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-IDENTITY-HARDENING-005",
+      "path": "docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "SOFT: Tasks 002-004; RELEASE: TASK-OPERATIONS-READINESS-002.",
+      "blockers": "Thresholds finais bloqueados por PEND-OPS-001; instrumentação pode iniciar.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-INFRASTRUCTURE-READINESS-001",
+      "path": "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "EXTERNAL: owner/cloud access/provider accounts.",
+      "blockers": "Provisionamento bloqueado até PEND-INFRA-001.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-INFRASTRUCTURE-READINESS-002",
+      "path": "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD/DECISION: INFRASTRUCTURE-READINESS-001; ARCH: MESSAGING-RELIABILITY-001.",
+      "blockers": "Blocked until staging decision and authorized cloud access.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-INFRASTRUCTURE-READINESS-003",
+      "path": "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: INFRASTRUCTURE-READINESS-001/002; DECISION: parâmetros threat-model/owner; INPUT: IDENTITY-HARDENING-001.",
+      "blockers": "Blocked até edge escolhido/provisionado e parâmetros aprovados; não inventar valores.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-INFRASTRUCTURE-READINESS-004",
+      "path": "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: INFRASTRUCTURE-READINESS-002; EXTERNAL: provider accounts/contracts. `REFUND-001` é entrada somente para configuração específica de Refund, não para credenciais/webhook/filas da cobrança original de Order; `PEND-TECH-005` não bloqueia a configuração desse checkout.",
+      "blockers": "Blocked por environment/provider access and pending provider validation.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-INFRASTRUCTURE-READINESS-005",
+      "path": "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: INFRASTRUCTURE-READINESS-002-004, QUALITY-GATE-004; OPERATIONS signals. `PAYMENT-CHECKOUT-002/003` consomem o staging validado; esta Task não depende delas, evitando ciclo.",
+      "blockers": "Blocked until staging provisioned/configured.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-MESSAGING-RELIABILITY-001",
+      "path": "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "DECISION: PEND-TECH-010 (DECIDED em 2026-09-29); capability Epics fornecem eventos futuros, sem criar contratos antes de suas Tasks.",
+      "blockers": "Decisão arquitetural aprovada na [matriz](../../../../../03-architecture/event-publication-decisions.md). Nenhum blocker residual pertence à revisão documental; gaps de implementação foram atribuídos às Tasks posteriores e preservados na evidência.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-MESSAGING-RELIABILITY-002",
+      "path": "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "HARD: TASK-MESSAGING-RELIABILITY-001; QUALITY-GATE-002.",
+      "blockers": "Mecanismo interno por Registry decidido em `PEND-TECH-010` (2026-09-29). Os predecessores HARD `MESSAGING-RELIABILITY-001` e `QUALITY-GATE-002` estão DONE. A migração foi executada exclusivamente na [Sprint 6](../../../../sprints/sprint-06.md); envelopes históricos continuam consumíveis pelo caminho legado, sem novas solicitações nesse transporte. As limitações operacionais e o procedimento de recuperação constam na [evidência](../../../../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md).",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-MESSAGING-RELIABILITY-003",
+      "path": "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-006 para Refund-specific semantics.",
+      "blockers": "`PEND-TECH-010` decidiu a matriz de boundaries e o predecessor HARD `MESSAGING-RELIABILITY-001` está DONE. A Task permanece BLOCKED pelas políticas de claim/lease específicas de Refund em `PEND-TECH-006` no escopo canônico atual. A decisão e a matriz não implementam as primitivas.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-MESSAGING-RELIABILITY-004",
+      "path": "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: MESSAGING-RELIABILITY-001/003; INFRASTRUCTURE-READINESS; OPERATIONS-READINESS.",
+      "blockers": "Bloqueada para validation real até staging/provisioning e PEND-OPS-001; implementação versionada após matriz.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-MESSAGING-RELIABILITY-005",
+      "path": "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: MESSAGING-RELIABILITY-002/003/004; QUALITY-GATE-004; capability publications.",
+      "blockers": "Bloqueada até mechanisms/handlers existirem; staging evidence depende PEND-INFRA-001.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-NOTIFICATION-001",
+      "path": "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "DECISION: MESSAGING-RELIABILITY-001/PEND-TECH-010; provider PEND-TECH-003.",
+      "blockers": "`PEND-TECH-010` decidiu Notification interno via Registry e envio a provedor externo por publicação distinta/outbox. `MESSAGING-RELIABILITY-001` está DONE, mas `PEND-TECH-003` continua aberto para provider/canal/política de recovery; contrato final e DoD continuam condicionados. O status permanece `READY WITH OPEN DEPENDENCIES`.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-NOTIFICATION-002",
+      "path": "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-002-process-post-sale-notifications.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: NOTIFICATION-001, MESSAGING-RELIABILITY-001/003 and source capability events.",
+      "blockers": "Blocked until event contracts/source outcomes exist.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-NOTIFICATION-003",
+      "path": "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-003-integrate-recovery-email-provider.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: NOTIFICATION-001, PASSWORD-RECOVERY-006, INFRASTRUCTURE-READINESS-004; DECISION: PEND-TECH-003.",
+      "blockers": "Blocked until provider/channel/durable policy approved; fake contract can be prepared.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-NOTIFICATION-004",
+      "path": "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-004-expose-authorized-operational-contact.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: RETURN-002/003 and NOTIFICATION-001; DECISION/RELEASE: PEND-TECH-007, DATA, LEGAL.",
+      "blockers": "Blocked until Return actor/context fields defined; privacy/legal blocks release.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-NOTIFICATION-005",
+      "path": "docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-005-validate-notification-reliability.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: NOTIFICATION-002/003/004; MESSAGING-RELIABILITY-005; QUALITY-GATE-004.",
+      "blockers": "Blocked until implementations exist and authorized target available.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-OPERATIONS-READINESS-001",
+      "path": "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-001-define-operational-signals-and-ownership.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "DECISION: operational owner; INPUT: capability Epics and infrastructure design.",
+      "blockers": "Final thresholds blocked by PEND-OPS-001/evidence; inventory can start.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-OPERATIONS-READINESS-002",
+      "path": "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-002-implement-actionable-observability.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD/DECISION: OPERATIONS-READINESS-001; INFRASTRUCTURE-READINESS-002; capability instrumentation tasks.",
+      "blockers": "Blocked for final config until signals/thresholds/owners decided and environment exists.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-OPERATIONS-READINESS-003",
+      "path": "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "EXTERNAL/DECISION: owner, legal/privacy for retention, infrastructure capabilities.",
+      "blockers": "Drill design/final configuration blocked until PEND-OPS-002; production release blocked.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-OPERATIONS-READINESS-004",
+      "path": "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: OPERATIONS-READINESS-003, INFRASTRUCTURE-READINESS-002/004, capability reconciliation.",
+      "blockers": "Blocked until backup decision, staging and reconciliation mechanisms exist.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-OPERATIONS-READINESS-005",
+      "path": "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: OPERATIONS-READINESS-002, INFRASTRUCTURE-READINESS-005; EXTERNAL: provider contacts/contracts.",
+      "blockers": "Blocked until staging/alerts/provider config and owners exist.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-ORDER-ALIGNMENT-001",
+      "path": "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "SOFT: Payment approved event; QUALITY-GATE.",
+      "blockers": "Nenhum PEND técnico; inventário pode revelar dados não mapeáveis a registrar.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-ORDER-ALIGNMENT-002",
+      "path": "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "HARD: ORDER-ALIGNMENT-001; ARCH: MESSAGING-RELIABILITY-001.",
+      "blockers": "`PEND-TECH-010` DECIDED e predecessores DONE. Sprint 7 comprovou autorização granular, locking PostgreSQL, audit imutável, retry e publicação única. Nenhum PEND foi decidido nesta Task; PEND-TECH-009 permanece para coordenação global de Cancellation e integração final.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-ORDER-ALIGNMENT-003",
+      "path": "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "SOFT: ORDER-ALIGNMENT-001; EXTERNAL RELEASE: PEND-LEGAL-001/002.",
+      "blockers": "Nenhum para analysis; release depende external validation.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-ORDER-ALIGNMENT-004",
+      "path": "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "SOFT: ORDER-ALIGNMENT-003 (DONE). EXTERNAL/RELEASE: validação jurídica definitiva, sem bloquear engenharia/homologação/AC/DoD.",
+      "blockers": "Nenhum blocker técnico atual. [Owner decidiu em 2026-09-30](../../../../decisions/owner-legal-engineering-decision-2026-09-30.md) autorizar baseline e texto provisório versionável para implementação/homologação integral. PEND-LEGAL-001 permanece PENDING / RELEASE GATE, non-blocking para engenharia; negócio de PEND-LEGAL-002 DECIDED, redação jurídica PENDING / RELEASE GATE. Histórica dependência aberta foi reconciliada; não significa validação jurídica ou release.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-ORDER-ALIGNMENT-005",
+      "path": "docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "HARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001.",
+      "blockers": "Predecessores 001–004 e MESSAGING-RELIABILITY-001 DONE após Sprint 8; promovida legitimamente e committed na Sprint 9. Nenhum blocker técnico próprio restante; PENDs de pós-venda/segurança/infra e jurídico de release permanecem nas Tasks respectivas.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-PASSWORD-RECOVERY-001",
+      "path": "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "EXTERNAL/DECISION: owner e evidência de segurança/usabilidade.",
+      "blockers": "Conclusão depende de decisão autorizada; preparação pode iniciar.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-PASSWORD-RECOVERY-002",
+      "path": "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD/DECISION: TASK-PASSWORD-RECOVERY-001 e PEND-TECH-001.",
+      "blockers": "Bloqueada até estados/parâmetros/concorrência mínimos aprovados.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-PASSWORD-RECOVERY-003",
+      "path": "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: PASSWORD-RECOVERY-002 e IDENTITY-HARDENING-002; ARCH: MESSAGING-RELIABILITY-001; DELIVERY: NOTIFICATION-003.",
+      "blockers": "Bloqueada por PEND-TECH-001 e interface de limiter; provider não bloqueia mock.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-PASSWORD-RECOVERY-004",
+      "path": "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: PASSWORD-RECOVERY-001/002 e IDENTITY-HARDENING-002.",
+      "blockers": "Bloqueada por PEND-TECH-001.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-PASSWORD-RECOVERY-005",
+      "path": "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: PASSWORD-RECOVERY-004; DECISION: PEND-TECH-002.",
+      "blockers": "Bloqueada até política e failure atomicity aprovadas.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-PASSWORD-RECOVERY-006",
+      "path": "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: NOTIFICATION-001/003 e MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-003/010; INFRA sandbox.",
+      "blockers": "Provider real bloqueado por PEND-TECH-003; contract/mock após publication matrix.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-PASSWORD-RECOVERY-007",
+      "path": "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "- **DECISION/HARD:** `PEND-SEC-002` — owner deve decidir se suporte/admin só orienta o usuário no fluxo comum ou possui alguma ação administrativa restrita; nenhum privilégio novo pode ser implementado antes da decisão.\n- **INPUT:** `PASSWORD-RECOVERY-001` e threat model existente; implementação/teste final acompanham o fluxo efetivo de `PASSWORD-RECOVERY-002–006` conforme a decisão.\n- **VALIDATION:** `SECURITY-VALIDATION-003/007` recebem a evidência, sem se tornarem predecessores circulares.\n- **PENDs relacionados:** `PEND-TECH-001/002/003` continuam limitando o recovery público; não são resolvidos por esta Task.\n- **Blocker atual:** modelo de atuação de suporte/admin não decidido e fluxo público ainda não implementado.",
+      "blockers": "",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-PAYMENT-CHECKOUT-001",
+      "path": "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "- **HARD:** nenhum predecessor de implementação; a interface `MercadoPagoCheckoutAvailability` e a integração parcial já existem.\n- **RELEASE:** `TASK-INFRASTRUCTURE-READINESS-004/005`, `TASK-QUALITY-GATE-004`, validação funcional `TASK-PAYMENT-CHECKOUT-002/003`, monitoramento e reversão operacional. Não criar dependência inversa dessas Tasks para `001`.\n- **PEND:** `PEND-INFRA-001` limita validação em staging, mas não o código/teste local; `PEND-TECH-005` é de Refund e não bloqueia esta Task.\n- **Blocker para DONE:** se a disponibilidade não puder ser limitada a uma implantação autorizada sem ativar produção ou impedir a reconciliação antiga, registrar decisão técnica pendente e não declarar DONE.",
+      "blockers": "",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-PAYMENT-CHECKOUT-002",
+      "path": "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "- **HARD:** `TASK-PAYMENT-CHECKOUT-001` (DONE e persistida no Git), `TASK-INFRASTRUCTURE-READINESS-004/005` (BLOCKED); ambiente, conta sandbox e webhook de teste autorizados.\n- **RELEASE:** sinais/alertas e resposta operacional de `OPERATIONS-READINESS-001/002/005`, security validation aplicável e `QUALITY-GATE-004` permanecem gates, sem formar dependência inversa com staging genérico.\n- **PEND:** `PEND-INFRA-001` impede staging até decisão/provisionamento; `PEND-OPS-001` impede declarar monitoramento produtivo. `PEND-TECH-005` continua restrito a Refund.\n- **Blocker atual:** a seleção local foi implementada em `001`, mas não há staging isolado nem configuração efetiva comprovada. `INFRASTRUCTURE-READINESS-004/005` e `PEND-INFRA-001` continuam bloqueando esta Task. Não executar contra produção/contas não autorizadas.",
+      "blockers": "",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-PAYMENT-CHECKOUT-003",
+      "path": "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "- **HARD:** `TASK-PAYMENT-CHECKOUT-002`; staging/conta de teste já validados. O escopo de Order usado na jornada deve estar estável e documentado; correções de lifecycle pertencem a `EPIC-ORDER-ALIGNMENT`.\n- **RELEASE:** `TASK-QUALITY-GATE-004`, `TASK-OPERATIONS-READINESS-005`, validação de segurança e requisitos MVP são gates separados, não predecessores circulares desta prova.\n- **PEND:** `PEND-INFRA-001` impede o ambiente; `PEND-OPS-001` afeta monitoramento/rollback produtivo; `PEND-LEGAL-001/002` continuam gates de compras reais. Nenhum PEND de Refund é resolvido.\n- **Blocker atual:** integração de staging não validada; a admissão local do provider real existe em `PAYMENT-CHECKOUT-001`, mas não há ativação/validação em staging nem prova E2E.",
+      "blockers": "",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-QUALITY-GATE-001",
+      "path": "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "ENVIRONMENT: Docker/Testcontainers.",
+      "blockers": "Nenhum blocker decisório; a solução não pode ocultar mappings.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-QUALITY-GATE-002",
+      "path": "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "SOFT: TASK-MESSAGING-RELIABILITY-001 para boundary futura.",
+      "blockers": "Nenhum blocker para reparar o bootstrap atual.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-QUALITY-GATE-003",
+      "path": "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "Nenhuma decisão normativa aberta para o 403 conhecido; revisar código, teste e evidência focal antes de aceitar esta Task. `QUALITY-GATE-005` é independente e não deve ser incorporada ao escopo Catalog.",
+      "blockers": "Nenhum blocker decisório residual pertence a esta Task concluída. Seu DONE não executa QG-004 nem declara o gate backend integral verde; qualquer conflito novo exige PEND explícito.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-QUALITY-GATE-004",
+      "path": "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "HARD: TASK-QUALITY-GATE-001/002/003/005, todos DONE. QG-003 formalizou o contrato Catalog; QG-005 classificou o failure CSRF como fixture MockMvc e preservou [evidência](../../../../../../support/evidence/testing/task-quality-gate-005-2026-09-27.md). Não transferir correções para esta Task de execução do gate.",
+      "blockers": "Nenhum blocker residual pertence a esta Task. A suíte integral foi executada no SHA `bc2f660`; o commit posterior `70b4178` persistiu apenas documentação/evidência, sem alterar código backend, POM ou testes. Gates de staging, segurança e release continuam independentes.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-QUALITY-GATE-005",
+      "path": "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "- **HARD:** nenhum; código, teste e evidência de reprodução existem.\n- **DOWNSTREAM:** `TASK-QUALITY-GATE-004` depende da resolução/classificação desta falha para produzir gate integral confiável.\n- **PEND:** nenhum PEND existente determina a causa; se a investigação revelar conflito normativo de cookie/CSRF, registrar PEND e interromper mudança comportamental até decisão.\n- **Blocker atual:** nenhum. A causa foi classificada como fixture de MockMvc, com regressão dirigida e adjacente verde.",
+      "blockers": "",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-REFUND-001",
+      "path": "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-001-validate-mercado-pago-refund-contract.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "EXTERNAL: access to official current docs/sandbox; owner authorization for any sandbox action.",
+      "blockers": "Research can start; completion blocked if official product/account context unavailable.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-REFUND-002",
+      "path": "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-002-resolve-refund-model-decisions.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "HARD input: REFUND-001 for provider-specific choices; DECISION: owner/security review.",
+      "blockers": "Can prepare now; completion waits official provider evidence and decision.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-REFUND-003",
+      "path": "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-003-persist-refund-ledger.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD/DECISION: REFUND-002; provider-independent portions do not require REFUND-001.",
+      "blockers": "Blocked until enum/constraint/idempotency decisions approved.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-REFUND-004",
+      "path": "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-004-create-authorized-refund-obligation.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: REFUND-003; source Cancellation/Return contracts; DECISION: PEND-TECH-006/009.",
+      "blockers": "Blocked until ledger and source cause contracts exist.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-REFUND-005",
+      "path": "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-005-execute-refund-provider-attempts.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: REFUND-001/002/003; MESSAGING-RELIABILITY-003; INFRA provider config.",
+      "blockers": "Blocked until official contract and claim/retry decisions approved.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-REFUND-006",
+      "path": "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-006-reconcile-refund-webhooks-and-recovery.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: REFUND-005; MESSAGING-RELIABILITY-003/004; OPERATIONS-READINESS-002; provider contract.",
+      "blockers": "Blocked until provider webhook/query behavior and recovery decisions approved.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-REFUND-007",
+      "path": "docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-007-align-refund-projections-and-legacy-status.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: REFUND-003/004; decision/model from REFUND-002.",
+      "blockers": "Blocked until ledger semantics exist and real legacy data impact analyzed.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-RETURN-001",
+      "path": "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-001-resolve-return-state-contract.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "DECISION: owner e validação legal externa para release; ORDER-ALIGNMENT informa `DELIVERED`/`deliveredAt`.",
+      "blockers": "Implementação subsequente bloqueada até PEND-TECH-007 ser decidida.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-RETURN-002",
+      "path": "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-002-persist-return-items-and-quantities.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD/DECISION: RETURN-001; HARD EPIC: ORDER-ALIGNMENT-001/004.",
+      "blockers": "Blocked até estados e invariantes de PEND-TECH-007.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-RETURN-003",
+      "path": "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-003-expose-customer-return-request.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: RETURN-002 e ORDER-ALIGNMENT-004; EXTERNAL RELEASE: PEND-LEGAL-001/002.",
+      "blockers": "Blocked até modelo e elegibilidade aprovada; validação legal bloqueia release, não necessariamente implementação.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-RETURN-004",
+      "path": "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: RETURN-002; DECISION: RETURN-001; SECURITY: roles/authorities canônicos.",
+      "blockers": "Blocked até PEND-TECH-007 e ator autorizado estarem decididos.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-RETURN-005",
+      "path": "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: RETURN-004, REFUND-004, STOCK-COMPENSATION-003, EXCHANGE-001, NOTIFICATION-001, COMPLETION-001; ARCH: MESSAGING-RELIABILITY.",
+      "blockers": "Blocked até contratos consumidores, checklist e publication boundary aprovados.",
+      "reconciliation": "COMPLETION-001 DONE; demais HARDs/outcomes de runtime mantêm BLOCKED."
+    },
+    {
+      "id": "TASK-SECURITY-VALIDATION-001",
+      "path": "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md",
+      "previous": "DONE",
+      "status": "DONE",
+      "dependencies": "SOFT: todos os capability Epics fornecem ownership dos controles.",
+      "blockers": "Nenhum blocker de início. A conclusão desta Task documental depende da completude e validação da matriz; o fechamento dos work orders depende das implementações e evidências futuras.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-SECURITY-VALIDATION-002",
+      "path": "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: IDENTITY-HARDENING-002/003/005, PASSWORD-RECOVERY-003-006, INFRASTRUCTURE-READINESS-003/005, QUALITY-GATE-004.",
+      "blockers": "Blocked até controles implementados e staging autorizado; thresholds continuam decisão aplicável.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-SECURITY-VALIDATION-003",
+      "path": "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-003-validate-authorization-boundaries.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: capacidades/API implementadas; IDENTITY-HARDENING-004; QUALITY-GATE-004; INFRASTRUCTURE-READINESS-005.",
+      "blockers": "Blocked para fluxos ainda não implementados e staging.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-SECURITY-VALIDATION-004",
+      "path": "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-004-validate-financial-authority-and-replay.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: REFUND-003-007, CANCELLATION-002-004, COMPLETION-003, QUALITY-GATE-004, staging.",
+      "blockers": "Blocked até fluxo implementado e provider sandbox/staging autorizado.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-SECURITY-VALIDATION-005",
+      "path": "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-005-validate-webhook-trust-boundary.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: REFUND-001/006, MESSAGING-RELIABILITY-003/005, INFRASTRUCTURE-READINESS-004/005.",
+      "blockers": "Blocked até contrato oficial validado, secrets/config e ambiente autorizado.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-SECURITY-VALIDATION-006",
+      "path": "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-006-validate-concurrency-fault-reconciliation.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: capability controls, MESSAGING-RELIABILITY-005, COMPLETION-003, OPERATIONS-READINESS-004, staging.",
+      "blockers": "Blocked até fluxos e ambiente representativo.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-SECURITY-VALIDATION-007",
+      "path": "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-007-assess-security-release-evidence.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: SECURITY-VALIDATION-002-006, QUALITY-GATE-004, INFRASTRUCTURE/OPERATIONS evidence.",
+      "blockers": "Blocked até suites e ambiente concluídos; owner decide aceitação/release.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-STOCK-COMPENSATION-001",
+      "path": "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md",
+      "previous": "READY WITH OPEN DEPENDENCIES",
+      "status": "READY WITH OPEN DEPENDENCIES",
+      "dependencies": "DECISION: PEND-TECH-007 for Return resolution details; PEND-TECH-009 for cross-aggregate lock order.",
+      "blockers": "PEND-TECH-009 DECIDED; autorização/resoluções finais de RETURN ainda dependem de PEND-TECH-007. Tipos conhecidos não bastam ao DoD integral.",
+      "reconciliation": "PEND-TECH-009 DECIDED; autorização/resoluções finais de RETURN ainda dependem de PEND-TECH-007. Tipos conhecidos não bastam ao DoD integral."
+    },
+    {
+      "id": "TASK-STOCK-COMPENSATION-002",
+      "path": "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: STOCK-COMPENSATION-001, ORDER-ALIGNMENT-001/002, CANCELLATION-002; DECISION: PEND-TECH-009/010.",
+      "blockers": "PEND-TECH-009/010 DECIDED; permanecem STOCK-COMPENSATION-001 e CANCELLATION-002 (Order001/002 DONE).",
+      "reconciliation": "PEND-TECH-009/010 DECIDED; permanecem STOCK-COMPENSATION-001 e CANCELLATION-002 (Order001/002 DONE)."
+    },
+    {
+      "id": "TASK-STOCK-COMPENSATION-003",
+      "path": "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: STOCK-COMPENSATION-001 and RETURN-004/005; DECISION: PEND-TECH-007/009.",
+      "blockers": "Blocked until inspection/resolution and actor semantics approved.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    },
+    {
+      "id": "TASK-STOCK-COMPENSATION-004",
+      "path": "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md",
+      "previous": "BLOCKED",
+      "status": "BLOCKED",
+      "dependencies": "HARD: STOCK-COMPENSATION-001 and EXCHANGE-001/002; DECISION: PEND-TECH-007/009.",
+      "blockers": "Blocked until Exchange eligibility/state and lock order relevant parts defined.",
+      "reconciliation": "Estado preservado: predecessores/gates próprios ainda aplicáveis; decisões 008/009 não concluem capabilities nem resolvem outros PENDs."
+    }
+  ],
+  "phase": "Sprint 10 Phase 16 / Phase 17"
+}

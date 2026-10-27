@@ -1,0 +1,82 @@
+{
+  "phase": "planning",
+  "baseline": "3a57985492298cc05cdd282e7530a4c2d91703db",
+  "head": "9e33a3323ff184837c8e4e5a8d72e0ad07804ba8",
+  "counts": {
+    "READY WITH OPEN DEPENDENCIES": 12,
+    "BLOCKED": 50,
+    "READY": 1,
+    "DONE": 16
+  },
+  "checks": [
+    {
+      "name": "79 unique canonical Tasks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Expected reconciled counts",
+      "passed": true,
+      "detail": "{'READY WITH OPEN DEPENDENCIES': 12, 'BLOCKED': 50, 'READY': 1, 'DONE': 16}"
+    },
+    {
+      "name": "Index and all Task statuses agree",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "008 and 009 decided; 010 preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Canonical lock order recorded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Notification delivery independent of business completion",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Previous checklists proposal preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Legal artifacts preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Application, infra, contracts, migrations and tests unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Sprints 1 to 9 unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Risk/security/conflict registers preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "All changed Markdown relative file links resolve",
+      "passed": true,
+      "detail": "246 links; []"
+    },
+    {
+      "name": "git diff --check",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "applicationTestsExecuted": 0,
+  "exitCode": 0
+}

@@ -8,10 +8,10 @@ This index provides the Phase 13 execution inventory. Each linked local Task Mar
 
 | Status | Count |
 | --- | ---: |
-| READY | 1 |
+| READY | 0 |
 | READY WITH OPEN DEPENDENCIES | 12 |
 | BLOCKED | 50 |
-| DONE | 16 |
+| DONE | 17 |
 | **Total** | **79** |
 
 READY WITH OPEN DEPENDENCIES means work can start only within the boundary stated by the Task; its completion, validation, or release may still depend on an explicit PEND, external validation, another Task, or an environment.
@@ -44,7 +44,7 @@ A [Phase 17 da Sprint 7](../../../support/evidence/testing/phase-17-sprint-07-20
 | [TASK-CANCELLATION-002](epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md) | [EPIC-CANCELLATION](epics/EPIC-CANCELLATION/overview.md) | Garantir decisão atômica cancel × ship | BLOCKED | CRITICAL | HARD: CANCELLATION-001 e ORDER-ALIGNMENT-002. DECISION: PEND-TECH-009. | PEND-TECH-009 DECIDED e Order002 DONE; predecessor HARD CANCELLATION-001 ainda aberto. Primeiro commit válido vence e revalidação pós-lock seguem decisão canônica. | Financial flow / security / production |
 | [TASK-CANCELLATION-003](epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md) | [EPIC-CANCELLATION](epics/EPIC-CANCELLATION/overview.md) | Originar efeitos causais de Cancellation | BLOCKED | CRITICAL | HARD: CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATIO… | Blocked até contratos consumidores e boundary de entrega PEND-TECH-010 … | Financial flow / security / production |
 | [TASK-CANCELLATION-004](epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md) | [EPIC-CANCELLATION](epics/EPIC-CANCELLATION/overview.md) | Reconciliar e concluir Cancellation | BLOCKED | CRITICAL | HARD: CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores; RELEASE: OPERATIONS-READINESS. | PEND-TECH-008 DECIDED; permanecem CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores. Confirmação externa da notificação não é predecessor de Completion. | Financial flow / security / production |
-| [TASK-COMPLETION-001](epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-001-resolve-completion-checklists.md) | [EPIC-COMPLETION](epics/EPIC-COMPLETION/overview.md) | Resolver checklists canônicos de Completion | READY | CRITICAL | DECISION: PEND-TECH-008/009 DECIDED em 2026-10-27; INPUT: Phase 6, FR-013, BR-027, UC-003/010 e ADRs aceitos. Implementação das capabilities não é HARD desta Task documental. | Nenhum blocker decisório para a consolidação documental: PEND-TECH-008/009 DECIDED, Phase 6/FR/BR/UC/ADRs fornecem predicados. Outcomes de runtime não são predecessores desta revisão documental; nomes/contratos ainda pendentes permanecem reservados sem invenção. | Financial/post-sale release |
+| [TASK-COMPLETION-001](epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-001-resolve-completion-checklists.md) | [EPIC-COMPLETION](epics/EPIC-COMPLETION/overview.md) | Resolver checklists canônicos de Completion | DONE | CRITICAL | DECISION: PEND-TECH-008/009 DECIDED em 2026-10-27; INPUT: Phase 6, FR-013, BR-027, UC-003/010 e ADRs aceitos. Implementação das capabilities não é HARD desta Task documental. | Sprint 10: checklist documental consolidado, 4/4 AC e 5/5 DoD; runtime segue nas Tasks próprias. | Financial/post-sale release |
 | [TASK-COMPLETION-002](epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-002-persist-causal-completion-view.md) | [EPIC-COMPLETION](epics/EPIC-COMPLETION/overview.md) | Persistir visão causal de Completion | BLOCKED | CRITICAL | HARD/DECISION: COMPLETION-001; HARD: outcomes de Cancellation/Return/Re… | Blocked até checklist e contracts causais. | Financial/post-sale release |
 | [TASK-COMPLETION-003](epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-003-enforce-idempotent-completion.md) | [EPIC-COMPLETION](epics/EPIC-COMPLETION/overview.md) | Aplicar conclusão idempotente e reconciliável | BLOCKED | CRITICAL | HARD: COMPLETION-002 e todos os checklist effects; DECISION: PEND-TECH-009; RELEASE: OPERATIONS-READINESS. | PEND-TECH-009 DECIDED; permanecem HARD COMPLETION-002 e efeitos obrigatórios implementados, além dos gates próprios de operação. | Financial/post-sale release |
 | [TASK-EXCHANGE-001](epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-001-persist-authorized-exchange.md) | [EPIC-EXCHANGE](epics/EPIC-EXCHANGE/overview.md) | Persistir Exchange autorizado a partir de Return | BLOCKED | HIGH | HARD: RETURN-004/005; DECISION: PEND-TECH-007; EXTERNAL RELEASE: PEND-L… | Blocked até elegibilidade/resolução de Return estarem decididas e imple… | Post-sale / legal / stock / production |
@@ -143,3 +143,7 @@ ORDER-ALIGNMENT-005 concluída; EPIC-ORDER-ALIGNMENT DONE no escopo de engenhari
 ## Reconciliação 008/009 — antes da Sprint 10
 
 [Owner decidiu em 2026-10-27](../decisions/owner-completion-lock-coordination-2026-10-27.md). 79 IDs reavaliados: 16 Done, 1 Ready (COMPLETION-001), 12 dependências abertas, 50 Blocked. [Snapshot individual](../../../support/evidence/management/decisions-008-009-backlog-2026-10-27.json). Nenhuma Sprint atribuída por esta etapa; nenhum runtime declarado concluído.
+
+## Resultado da Sprint 10
+
+COMPLETION-001 DONE após consolidação documental. 79 Tasks: 17 Done, 0 Ready, 12 dependências abertas, 50 Blocked. [Snapshot final](../../../support/evidence/management/sprint-10-backlog.json). 002/003, CANCELLATION-004 e RETURN-005 receberam checklist definido; continuam bloqueadas pelos outros HARDs/runtime. Nenhuma Ready nova; nenhuma Sprint seguinte planejada.

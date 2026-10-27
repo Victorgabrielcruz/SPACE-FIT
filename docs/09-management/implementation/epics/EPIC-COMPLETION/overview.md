@@ -116,10 +116,14 @@ Evidência de que conclusões prematuras e duplicadas são rejeitadas, todos os 
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-COMPLETION-001](tasks/TASK-COMPLETION-001-resolve-completion-checklists.md) | Resolver checklists canônicos de Completion | READY | PEND-TECH-008/009 DECIDED; fontes aprovadas. | Sem blocker da consolidação documental; runtime permanece nas próximas Tasks. |
+| [TASK-COMPLETION-001](tasks/TASK-COMPLETION-001-resolve-completion-checklists.md) | Resolver checklists canônicos de Completion | DONE | PEND-TECH-008/009 DECIDED; fontes aprovadas. | Sprint 10: checklist documental; runtime 002/003 ainda BLOCKED. |
 | [TASK-COMPLETION-002](tasks/TASK-COMPLETION-002-persist-causal-completion-view.md) | Persistir visão causal de Completion | BLOCKED | HARD/DECISION: COMPLETION-001; HARD: outcomes de Cancellation/Return/Refund/Stock/Notification… | Blocked até checklist e contracts causais. |
 | [TASK-COMPLETION-003](tasks/TASK-COMPLETION-003-enforce-idempotent-completion.md) | Aplicar conclusão idempotente e reconciliável | BLOCKED | HARD: COMPLETION-002 e todos os checklist effects; DECISION: PEND-TECH-009; RELEASE: OPERATION… | Blocked até causal view, lock decision e effects implementados. |
 
 +## Completion Outcome
 
 Cancellation e Return só podem ser marcados como concluídos quando o checklist aprovado estiver integralmente satisfeito e registrado de forma idempotente, concorrente e auditável.
+
+## Sprint 10 — consolidação documental
+
+[Checklist canônico](../../../../03-architecture/completion-checklists.md) concluído em COMPLETION-001. Epic continua NOT IMPLEMENTED para runtime: 1/3 Tasks Done, 002/003 Blocked. Não equivale à implementação de selos ou fechamento de riscos/segurança.

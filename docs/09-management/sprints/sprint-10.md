@@ -2,7 +2,7 @@
 
 ## Status
 
-PLANNED — Phase 15, 2026-10-27. Execução de UMA Sprint por run autorizada; continuar automaticamente às Phases 16 e 17, depois parar. Phase 18 fora do escopo, RELEASE NOT READY.
+REVIEW — Phase 16 concluída, Phase 17 em andamento, 2026-10-27. Execução de UMA Sprint por run autorizada; parar após Phase 17. Phase 18 fora do escopo, RELEASE NOT READY.
 
 ## Starting baseline e decisões
 
@@ -32,4 +32,6 @@ DoD: checklist explícito sustentado por decisões aprovadas, authorities sem du
 
 ## Results / Carry-over
 
-A preencher após Phase 16, preservando este commitment. Após Phase 17, parar mesmo se houver Ready nova; nenhuma Sprint 11 será planejada nesta execução.
+Phase 16: COMPLETION-001 / #104 DONE documental, 4/4 AC e 5/5 DoD. [Checklist](../../03-architecture/completion-checklists.md), [evidência](../../../support/evidence/architecture/task-completion-001-2026-10-27.md) e [snapshot final](../../../support/evidence/management/sprint-10-backlog.json). 13 checks documentais de execução PASS; nenhum teste de aplicação executado por escopo sem código/schema/API. Nenhum carry-over, Task nova, ADR novo, provider ou deployment. Runtime NOT IMPLEMENTED nas Tasks subsequentes.
+
+Backlog: 17 Done / 0 Ready / 12 dependências abertas / 50 Blocked / 79 total. Nenhuma Ready nova. Checklist satisfaz entrada documental para COMPLETION-002, CANCELLATION-004 e RETURN-005; demais HARDs mantêm Blocked. Issue #104 Closed/completed; Project Done / Sprint 10, workflow verificado na review. Graphify AST atualizado e novos documentos incorporados semanticamente; parser SQL continua limitado (46 arquivos), sem migration alterada. Após Phase 17, parar; nenhuma Sprint 11 será planejada.
