@@ -50,7 +50,7 @@ HARD: EXCHANGE-001 e STOCK-COMPENSATION-001; DECISION: PEND-TECH-009/010.
 
 ## Blocking Conditions
 
-Blocked até processo Exchange e mecanismo causal/concorrente aprovados.
+009/010 DECIDED; EXCHANGE-001 e STOCK-COMPENSATION-001 não DONE. AC reserva concorrente e causa exige seus contratos/persistência.
 
 ## Implementation Notes
 
@@ -107,3 +107,7 @@ Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual dir
 ## Reconciliação owner — 2026-10-27
 
 PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois IDs são históricas. [Decisão canônica](../../../../decisions/owner-completion-lock-coordination-2026-10-27.md). Permanecem HARDs e demais PENDs/gates da Task, incluindo 004–007 quando aplicáveis; decisão não prova implementação.
+
+## Reavaliação do backlog — 2026-10-27
+
+Classificação A/E. 009/010 DECIDED; EXCHANGE-001 e STOCK-COMPENSATION-001 não DONE. AC reserva concorrente e causa exige seus contratos/persistência. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.

@@ -46,11 +46,11 @@ Return application/events; Messaging; Payment Refund; Catalog Stock; Exchange; N
 
 ## Dependencies
 
-HARD: RETURN-004, REFUND-004, STOCK-COMPENSATION-003, EXCHANGE-001, NOTIFICATION-001, COMPLETION-001; ARCH: MESSAGING-RELIABILITY.
+HARD: RETURN-004, REFUND-004, NOTIFICATION-001; COMPLETION-001 DONE; ARCH: MESSAGING-RELIABILITY. INPUTS de contrato: STOCK-COMPENSATION-003 e EXCHANGE-001, sem HARD inverso de DONE; consumidores/validação integrada continuam no escopo, conforme Phase 14.
 
 ## Blocking Conditions
 
-Blocked até contratos consumidores, checklist e publication boundary aprovados.
+Checklist001 DONE. HARD Return004, Refund004, Notification001; contrato Exchange001/Stock003 é input de interface, não DONE invertido, conforme Phase14. Runtime integrado e AC efeitos/causalidade continuam exigidos; nenhum consumidor dispensado.
 
 ## Implementation Notes
 
@@ -111,3 +111,7 @@ PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois ID
 ## Dependência satisfeita — Sprint 10
 
 COMPLETION-001 DONE e [checklist definido](../../../../../03-architecture/completion-checklists.md). Permanecem os outros HARDs e contratos/outcomes de runtime da Task. Nenhuma promoção automática para Ready.
+
+## Reavaliação do backlog — 2026-10-27
+
+Classificação A/E/G. Checklist001 DONE. HARD Return004, Refund004, Notification001; contrato Exchange001/Stock003 é input de interface, não DONE invertido, conforme Phase14. Runtime integrado e AC efeitos/causalidade continuam exigidos; nenhum consumidor dispensado. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.

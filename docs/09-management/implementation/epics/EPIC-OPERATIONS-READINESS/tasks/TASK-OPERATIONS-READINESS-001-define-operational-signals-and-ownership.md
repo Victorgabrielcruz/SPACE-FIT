@@ -2,7 +2,7 @@
 
 ## Status
 
-READY WITH OPEN DEPENDENCIES
+READY
 
 ## Priority
 
@@ -46,11 +46,11 @@ docs/08-operations; observability config; capability metrics contracts.
 
 ## Dependencies
 
-DECISION: operational owner; INPUT: capability Epics and infrastructure design.
+INPUT: Phase 6 §8, matriz canônica de publicações e threat models/capability specifications. Owner funcional aprovado: Owner / Technical Operator. PEND-OPS-001 permanece para valores/configuração final nas Tasks posteriores, não como HARD deste inventário/processo.
 
 ## Blocking Conditions
 
-Final thresholds blocked by PEND-OPS-001/evidence; inventory can start.
+Phase 6 §8 e matriz 010 já aprovam sinais proporcionais e Owner / Technical Operator. Escopo/AC exigem inventário, owner ou gap, processo de seleção e redaction, preservando PEND-OPS-001; não exigem escolher thresholds ou implementar alertas. Integralmente executável como documentação.
 
 ## Implementation Notes
 
@@ -103,3 +103,7 @@ Approved signal catalog/decision record.
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
 
+
+## Reavaliação do backlog — 2026-10-27
+
+Classificação A/B/G. Phase 6 §8 e matriz 010 já aprovam sinais proporcionais e Owner / Technical Operator. Escopo/AC exigem inventário, owner ou gap, processo de seleção e redaction, preservando PEND-OPS-001; não exigem escolher thresholds ou implementar alertas. Integralmente executável como documentação. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.

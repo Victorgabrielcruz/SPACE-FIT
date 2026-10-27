@@ -130,3 +130,7 @@ Testes de causa autorizada, duplicate suppression, locks/races, constraints, rol
 +## Completion Outcome
 
 Catalog registra cada compensação, reintegração e fulfillment exatamente uma vez, com causa rastreável e sem expor operações genéricas indevidas aos módulos consumidores.
+
+## Reconciliação administrativa — 2026-10-27
+
+TASK-STOCK-COMPENSATION-001 READY conforme [checkpoint](../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Linhas históricas em sentido contrário são substituídas apenas para essa Task; não altera critérios do Epic, scope/AC/DoD ou release gates. Nenhuma implementação ou nova Sprint nesta execução.

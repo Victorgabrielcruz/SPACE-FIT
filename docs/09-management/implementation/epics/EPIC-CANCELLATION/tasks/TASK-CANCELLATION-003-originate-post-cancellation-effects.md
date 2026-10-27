@@ -50,7 +50,7 @@ HARD: CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001; AR
 
 ## Blocking Conditions
 
-Blocked até contratos consumidores e boundary de entrega PEND-TECH-010 estarem definidos.
+010 e matriz DONE; HARD CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001 e primitives de mensageria ainda abertos. AC origem única exige contratos/consumidores reais.
 
 ## Implementation Notes
 
@@ -103,3 +103,7 @@ Testes integrados/retry e registros causais consultáveis.
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
 
+
+## Reavaliação do backlog — 2026-10-27
+
+Classificação A/E/G. 010 e matriz DONE; HARD CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001 e primitives de mensageria ainda abertos. AC origem única exige contratos/consumidores reais. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.

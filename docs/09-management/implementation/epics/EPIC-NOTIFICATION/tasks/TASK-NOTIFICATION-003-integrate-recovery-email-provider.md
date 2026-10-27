@@ -46,11 +46,11 @@ future Notification provider port/adapter; infra secrets; Password Recovery even
 
 ## Dependencies
 
-HARD: NOTIFICATION-001, PASSWORD-RECOVERY-006, INFRASTRUCTURE-READINESS-004; DECISION: PEND-TECH-003.
+HARD: NOTIFICATION-001 e INFRASTRUCTURE-READINESS-004; DECISION: PEND-TECH-003. INPUT de contrato: PASSWORD-RECOVERY-006, sem exigir seu DONE integral; adapter precede integração do producer, conforme mapeamento acíclico da Phase 14.
 
 ## Blocking Conditions
 
-Blocked until provider/channel/durable policy approved; fake contract can be prepared.
+INPUT contrato producer PASSWORD-RECOVERY-006, não seu DONE integral, conforme Phase 14. HARD NOTIFICATION-001 e INFRASTRUCTURE-READINESS-004; PEND-TECH-003 e provider validation permanecem. Fake não dispensa provider do escopo inteiro.
 
 ## Implementation Notes
 
@@ -103,3 +103,7 @@ Official provider validation, fake/sandbox tests and config evidence.
 
 No real third-party traffic without authorization.
 
+
+## Reavaliação do backlog — 2026-10-27
+
+Classificação C/D/E/G. INPUT contrato producer PASSWORD-RECOVERY-006, não seu DONE integral, conforme Phase 14. HARD NOTIFICATION-001 e INFRASTRUCTURE-READINESS-004; PEND-TECH-003 e provider validation permanecem. Fake não dispensa provider do escopo inteiro. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.

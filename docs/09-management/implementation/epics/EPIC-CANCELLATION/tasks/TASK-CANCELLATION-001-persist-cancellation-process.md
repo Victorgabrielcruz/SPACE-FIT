@@ -2,7 +2,7 @@
 
 ## Status
 
-READY WITH OPEN DEPENDENCIES
+READY
 
 ## Priority
 
@@ -46,11 +46,11 @@ Order aggregate/services/controllers/repositories; novas estruturas de Cancellat
 
 ## Dependencies
 
-HARD EPIC: EPIC-ORDER-ALIGNMENT. DECISION: PEND-TECH-008/009 afetam conclusão e lock, mas o modelo básico pode iniciar.
+HARD SATISFIED: ORDER-ALIGNMENT-001–005 DONE. PEND-TECH-008/009/010 DECIDED. Contrato técnico derivado em docs/03-architecture/cancellation-contract.md; consumidores de runtime não são HARD desta Task.
 
 ## Blocking Conditions
 
-Order Alignment DONE e PEND-TECH-008/009 DECIDED. Permanece contrato completo de estados/resultados por efeito de Cancellation ainda não formalizado: a decisão nova define Completion/notificação e locks, não aprova esses enums/transições. AC exige apenas estados aprovados; manter dependências abertas sem inventar contrato. Jurídico não bloqueia engenharia.
+Order Alignment 5/5 DONE; 008/009/010 DECIDED. Phase 6 §1, FR-002, BR-002–007/027, ADR-001 e contrato técnico derivado bastam aos quatro AC. Nenhuma transição material ausente no escopo; runtime/AC/DoD ainda não executados.
 
 ## Implementation Notes
 
@@ -62,7 +62,7 @@ Ownership/IDOR e autorização server-side são obrigatórios; parâmetros do cl
 
 ## Concurrency / Idempotency Considerations
 
-Persistir chave causal única por Order; política de lock final depende de PEND-TECH-009.
+PEND-TECH-009 DECIDED: Order primeiro, somente locks necessários, IDs ordenados, revalidação após lock. Identidade causal e constraints únicas; confirmação atômica em CANCELLATION-002.
 
 ## Data / Migration Impact
 
@@ -70,7 +70,7 @@ REQUIRED: tabelas/constraints/indexes aditivos; confirmar SQL diretamente por TD
 
 ## API Impact
 
-REQUIRED: contrato autenticado de solicitação/consulta, sem inventar status codes além da documentação aprovada.
+REQUIRED: solicitação/consulta autenticadas e ownership conforme contrato Order. Documentar rotas/DTOs/erros na implementação; distinguir intenção registrada de decisão local e Completion conforme contrato técnico derivado, sem novas permissões.
 
 ## Observability Impact
 
@@ -106,3 +106,9 @@ Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual dir
 ## Reconciliação owner — 2026-10-27
 
 PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois IDs são históricas. [Decisão canônica](../../../../decisions/owner-completion-lock-coordination-2026-10-27.md). Permanecem HARDs e demais PENDs/gates da Task, incluindo 004–007 quando aplicáveis; decisão não prova implementação.
+
+## Reavaliação do backlog — 2026-10-27
+
+Classificação A/B/G. Order Alignment 5/5 DONE; 008/009/010 DECIDED. Phase 6 §1, FR-002, BR-002–007/027, ADR-001 e contrato técnico derivado bastam aos quatro AC. Nenhuma transição material ausente no escopo; runtime/AC/DoD ainda não executados. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.
+
+[Contrato técnico derivado](../../../../../03-architecture/cancellation-contract.md).

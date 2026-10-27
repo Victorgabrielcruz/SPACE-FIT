@@ -50,7 +50,7 @@ SECURITY: TASK-IDENTITY-HARDENING-002; DECISION: matriz da Task 001.
 
 ## Blocking Conditions
 
-Races/constraints podem iniciar; conclusão pública depende da Task 001.
+Threat model 001 DONE; integração com limiter 002 ausente e política de resposta anti-enumeração deve seguir a matriz. AC de integração não se satisfaz com races/constraints isoladas.
 
 ## Implementation Notes
 
@@ -102,3 +102,7 @@ Testes API/race e contrato documentado.
 
 Confirmar código e SQL Identity diretamente.
 
+
+## Reavaliação do backlog — 2026-10-27
+
+Classificação A/E/G. Threat model 001 DONE; integração com limiter 002 ausente e política de resposta anti-enumeração deve seguir a matriz. AC de integração não se satisfaz com races/constraints isoladas. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.

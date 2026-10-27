@@ -1,0 +1,1291 @@
+{
+  "baseline": "0ad69a89cb0126176e3db0254d51be7d4704db6c",
+  "head": "0ad69a89cb0126176e3db0254d51be7d4704db6c",
+  "counts": {
+    "READY": 3,
+    "BLOCKED": 50,
+    "DONE": 17,
+    "READY WITH OPEN DEPENDENCIES": 9
+  },
+  "checks": [
+    {
+      "name": "79 distinct canonical IDs and remote Issues",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-CANCELLATION-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-COMPLETION-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-COMPLETION-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-COMPLETION-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-COMPLETION-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-COMPLETION-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-COMPLETION-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-COMPLETION-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-COMPLETION-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-COMPLETION-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-EXCHANGE-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-IDENTITY-HARDENING-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-INFRASTRUCTURE-READINESS-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-MESSAGING-RELIABILITY-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-NOTIFICATION-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-OPERATIONS-READINESS-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-ORDER-ALIGNMENT-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-006 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-006 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-006 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-007 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-007 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PASSWORD-RECOVERY-007 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PAYMENT-CHECKOUT-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PAYMENT-CHECKOUT-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PAYMENT-CHECKOUT-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PAYMENT-CHECKOUT-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PAYMENT-CHECKOUT-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PAYMENT-CHECKOUT-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PAYMENT-CHECKOUT-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PAYMENT-CHECKOUT-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-PAYMENT-CHECKOUT-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-QUALITY-GATE-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-006 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-006 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-006 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-007 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-007 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-REFUND-007 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-RETURN-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-005 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-005 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-005 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-006 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-006 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-006 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-007 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-007 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-SECURITY-VALIDATION-007 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-001 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-001 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-001 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-002 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-002 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-002 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-003 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-003 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-003 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-004 status matches evidence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-004 scope/out-of-scope unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "TASK-STOCK-COMPENSATION-004 has review, AC and DoD",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Expected inventory",
+      "passed": true,
+      "detail": "{'READY': 3, 'BLOCKED': 50, 'DONE': 17, 'READY WITH OPEN DEPENDENCIES': 9}"
+    },
+    {
+      "name": "Every Acceptance Criterion unchanged",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Every Definition of Done unchanged",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Index status agrees for 79 Tasks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "140 native HARDs remain acyclic",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "All Ready native HARDs satisfied",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Issues Closed/Open match Done/non-Done",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Existing Completion001 remains Done",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Order Alignment remains 5/5 Done",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PEND-TECH-008 remains decided",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PEND-TECH-009 remains decided",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PEND-TECH-010 remains decided",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Application/schema/infra/sprints/legal/security/gates unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Changed Markdown relative links resolve",
+      "passed": true,
+      "detail": "249 links; []"
+    },
+    {
+      "name": "git diff --check",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No Sprint11",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "passed": 254,
+  "failed": 0,
+  "applicationTestsExecuted": 0,
+  "limitations": [
+    "Project API INSUFFICIENT_SCOPES; Project fields not reconciled",
+    "SQL parser limited; migrations inspected directly",
+    "No application tests: documentary scope only",
+    "Graphify explain interrupted; query/path canonical verification used"
+  ]
+}

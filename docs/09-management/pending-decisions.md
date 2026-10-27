@@ -52,3 +52,7 @@ PEND-LEGAL-002 separa negócio DECIDED de validação contratual PENDING. Decis�
 ## PEND-TECH-008/009 — histórico e aplicação
 
 PENDING até o checkpoint da Sprint 9; DECIDED pelo owner em 2026-10-27. A [decisão canônica](decisions/owner-completion-lock-coordination-2026-10-27.md) preserva a proposta anterior e define as obrigações de mensageria e a ordem global. Decisão não comprova runtime nem fecha PEND-TECH-004–007, CONF-011, riscos ou gates de segurança.
+
+## Revisão de classificação — 2026-10-27
+
+[Checkpoint de reconciliação](../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md): 008/009/010 já DECIDED (A); ausência de runtime é E. Cancelamento básico e movimentos causais de estoque são B/G dentro de decisões aprovadas, sem fechar PEND-TECH-004–007. PEND-OPS-001 não bloqueia inventário/processo de thresholds (OPERATIONS-READINESS-001), cujo AC preserva o próprio PEND. Valores/configuração permanecem C/D. E-mail de recovery e Cancellation já é canal aprovado; provider/proteção do conteúdo de recovery em 003 conservam escopo C/D. Gate jurídico permanece F. Nenhuma nova decisão material recebida neste run; detalhes de sessões002 continuam exigindo owner.

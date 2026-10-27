@@ -50,7 +50,7 @@ SOFT: Tasks 002-004; RELEASE: TASK-OPERATIONS-READINESS-002.
 
 ## Blocking Conditions
 
-Thresholds finais bloqueados por PEND-OPS-001; instrumentação pode iniciar.
+Threshold final está fora do escopo/AC. Permanecem limiter e recovery sem implementação para AC cada operação tem outcome; instrumentar só registration/login seria parcial. Não converter SOFT em novo HARD; preservar dependência de cobertura integral.
 
 ## Implementation Notes
 
@@ -102,3 +102,7 @@ Testes de redaction e amostras sanitizadas.
 
 Separar instrumentação de thresholds/alerts de Operations.
 
+
+## Reavaliação do backlog — 2026-10-27
+
+Classificação E/G. Threshold final está fora do escopo/AC. Permanecem limiter e recovery sem implementação para AC cada operação tem outcome; instrumentar só registration/login seria parcial. Não converter SOFT em novo HARD; preservar dependência de cobertura integral. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.

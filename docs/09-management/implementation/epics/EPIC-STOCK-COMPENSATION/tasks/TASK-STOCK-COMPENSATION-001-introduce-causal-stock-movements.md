@@ -2,7 +2,7 @@
 
 ## Status
 
-READY WITH OPEN DEPENDENCIES
+READY
 
 ## Priority
 
@@ -46,11 +46,11 @@ StockMovementType/StockMovement/StockReference; CatalogPersistenceMapper; Invent
 
 ## Dependencies
 
-DECISION: PEND-TECH-007 for Return resolution details; PEND-TECH-009 for cross-aggregate lock order.
+INPUT APROVADO: ADR-003, Phase 6 §1/3/4 e BR-006/017/020–022. PEND-TECH-009 DECIDED. PEND-TECH-007 pertence aos consumidores de inspeção/resolução, não aos tipos/referências/proteção da API genérica desta Task.
 
 ## Blocking Conditions
 
-PEND-TECH-009 DECIDED; autorização/resoluções finais de RETURN ainda dependem de PEND-TECH-007. Tipos conhecidos não bastam ao DoD integral.
+ADR003/Phase6§1/3/4 e BR006/017/020–022 já definem tipos, causas e proteção da API genérica. 009 DECIDED. Escopo não executa inspeção/resolução de Return; quatro AC de mapping/causa/histórico/proteção são implementáveis integralmente sem decidir PEND007.
 
 ## Implementation Notes
 
@@ -62,7 +62,7 @@ Authorization, causal reference integrity and audit.
 
 ## Concurrency / Idempotency Considerations
 
-Unique causal key/constraint to prevent duplicate movement; exact lock order pending.
+Chave/constraint causal única; PEND-TECH-009 DECIDED rege a ordem de locks necessários. Consumidores validam a resolução autorizada sem permitir criação arbitrária pela API genérica.
 
 ## Data / Migration Impact
 
@@ -107,3 +107,7 @@ CONF-006 is baseline; inspect all Catalog migrations directly.
 ## Reconciliação owner — 2026-10-27
 
 PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois IDs são históricas. [Decisão canônica](../../../../decisions/owner-completion-lock-coordination-2026-10-27.md). Permanecem HARDs e demais PENDs/gates da Task, incluindo 004–007 quando aplicáveis; decisão não prova implementação.
+
+## Reavaliação do backlog — 2026-10-27
+
+Classificação A/B/G. ADR003/Phase6§1/3/4 e BR006/017/020–022 já definem tipos, causas e proteção da API genérica. 009 DECIDED. Escopo não executa inspeção/resolução de Return; quatro AC de mapping/causa/histórico/proteção são implementáveis integralmente sem decidir PEND007. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.

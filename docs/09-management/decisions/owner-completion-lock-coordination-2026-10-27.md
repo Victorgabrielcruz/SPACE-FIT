@@ -41,3 +41,7 @@ No máximo UMA nova Sprint por run, Phases 15→16→17; parar após Phase 17 me
 ## Reconciliação antes do planning
 
 79 especificações reavaliadas individualmente por HARDs, blockers reais e AC/DoD no [snapshot](../../../support/evidence/management/decisions-008-009-backlog-2026-10-27.json). COMPLETION-001 passa a READY para consolidação documental sem exigir runtime dos consumidores. Cancellation-001 conserva contrato completo de estados/resultados ainda não aprovado: notificação e locks não inventam esse contrato. Stock001 conserva PEND-TECH-007. Demais Tasks conservam predecessores/gates próprios. Nenhuma Task Done pela mera decisão.
+
+## Correção administrativa posterior — 2026-10-27
+
+A classificação anterior de Cancellation-001 no parágrafo de reconciliação acima é histórica e foi reavaliada por autorização explícita do owner no prompt “Pending Decisions Resolution & Backlog Unlock”. [Contrato derivado](../../03-architecture/cancellation-contract.md) e [checkpoint](../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md): Phase 6/FR/BR/ADRs já aprovam as transições de negócio necessárias a 001; representação de progresso é detalhe técnico, não pendência de aprovação de enums. 001 passa a READY, permanece NOT IMPLEMENTED. Nenhuma cláusula das decisões 008/009/010 foi alterada e nenhum novo comportamento de negócio foi aprovado.

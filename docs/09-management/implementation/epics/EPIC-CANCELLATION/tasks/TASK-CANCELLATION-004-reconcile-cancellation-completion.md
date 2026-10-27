@@ -50,7 +50,7 @@ HARD: CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores; RELEASE: OPER
 
 ## Blocking Conditions
 
-PEND-TECH-008 DECIDED; permanecem CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores. Confirmação externa da notificação não é predecessor de Completion.
+COMPLETION-001 DONE, 008 DECIDED; HARD CANCELLATION-003, COMPLETION-002 e efeitos de negócio não implementados. AC estado causal e crash/restart não se prova com checklist.
 
 ## Implementation Notes
 
@@ -111,3 +111,7 @@ PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois ID
 ## Dependência satisfeita — Sprint 10
 
 COMPLETION-001 DONE e [checklist definido](../../../../../03-architecture/completion-checklists.md). Permanecem os outros HARDs e contratos/outcomes de runtime da Task. Nenhuma promoção automática para Ready.
+
+## Reavaliação do backlog — 2026-10-27
+
+Classificação A/E/G. COMPLETION-001 DONE, 008 DECIDED; HARD CANCELLATION-003, COMPLETION-002 e efeitos de negócio não implementados. AC estado causal e crash/restart não se prova com checklist. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.
