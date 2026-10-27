@@ -597,3 +597,7 @@ Edição e exclusão são exclusivas de CounterSale. `PUT /api/v1/admin/sales/{i
 - OrderConfirmed e SaleCompleted duplicados não enviam dois recibos à loja.
 - StockChanged só envia alerta no cruzamento para estoque baixo e rearma após reposição.
 - Nenhum payload contém PickupCode, senha ou entidade JPA.
+
+## Obrigações de notificação e Completion — PEND-TECH-008 DECIDED
+
+[Decisão do owner](../09-management/decisions/owner-completion-lock-coordination-2026-10-27.md): efeitos obrigatórios de negócio concluídos e intenção durável recuperável bastam para Completion; envio externo é assíncrono e não condiciona commit. Registry interno/outbox externo preservados, um mecanismo primário por boundary. Mensageria responde por causal/correlation identity, dedup/idempotência, retry/restart, tentativas preservadas, estado observável, reconciliação e recuperação operacional. Falha externa não reverte negócio nem elimina obrigação. Publicação sem consumer/obrigação recuperável e sendEmail() síncrono isolado não satisfazem o predicado. Esta obrigação aprovada não afirma que os fluxos pós-venda já estejam implementados.

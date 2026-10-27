@@ -104,5 +104,5 @@ Parâmetros, contratos de API e estados ainda cobertos por decisões pendentes n
 - **Ator:** sistema, após verificação de todos os efeitos obrigatórios.
 - **Precondição:** Cancellation ou Return persistente com resultados estáveis.
 - **Fluxo principal:** sob coordenação transacional, o sistema verifica Refund, Exchange, estoque, inspeção, reconciliação e notificações obrigatórias; cria um selo único e imutável de conclusão somente quando nenhuma obrigação impeditiva permanece.
-- **Garantias:** conclusão prematura é proibida; correções posteriores são compensatórias e auditáveis.
+- **Garantias:** conclusão prematura é proibida; notificação obrigatória está satisfeita por intenção durável recuperável, independentemente de confirmação externa (PEND-TECH-008 DECIDED). Falha do provider mantém obrigação observável/recuperável sem reverter negócio. Coordenação segue PEND-TECH-009 DECIDED. Correções posteriores são compensatórias e auditáveis.
 - **Rastreabilidade:** FR-013; BR-027; NFR-001–NFR-004, NFR-013; ADR-001–ADR-004, ADR-007; SEC-WO-001; PEND-TECH-008, PEND-TECH-009.

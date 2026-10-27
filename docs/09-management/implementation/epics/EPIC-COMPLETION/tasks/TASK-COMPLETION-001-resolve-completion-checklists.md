@@ -2,7 +2,7 @@
 
 ## Status
 
-READY WITH OPEN DEPENDENCIES
+READY
 
 ## Priority
 
@@ -22,7 +22,7 @@ PEND-TECH-008 impede modelar conclusão sem inventar autoridade ou requisito.
 
 ## Current State
 
-PENDING: FR-013/BR-027 exigem Completion, mas checklist formal está aberto.
+DECIDED / consolidação documental ainda não executada. PEND-TECH-008 resolveu a notificação e PEND-TECH-009 resolveu coordenação; esta Task não implementa runtime.
 
 ## Target State
 
@@ -46,11 +46,11 @@ Documentação Completion, Cancellation, Return, Refund, Stock, Notification.
 
 ## Dependencies
 
-DECISION: owner; INPUT: contracts dos Epics consumidores.
+DECISION: PEND-TECH-008/009 DECIDED em 2026-10-27; INPUT: Phase 6, FR-013, BR-027, UC-003/010 e ADRs aceitos. Implementação das capabilities não é HARD desta Task documental.
 
 ## Blocking Conditions
 
-Tasks de persistência/conclusão bloqueadas até PEND-TECH-008.
+Nenhum blocker decisório para a consolidação documental: PEND-TECH-008/009 DECIDED, Phase 6/FR/BR/UC/ADRs fornecem predicados. Outcomes de runtime não são predecessores desta revisão documental; nomes/contratos ainda pendentes permanecem reservados sem invenção.
 
 ## Implementation Notes
 
@@ -62,7 +62,7 @@ Checklist deve impedir bypass/premature completion.
 
 ## Concurrency / Idempotency Considerations
 
-Registrar invariantes; detalhes de lock permanecem PEND-TECH-009.
+PEND-TECH-009 DECIDED: aplicar a ordem canônica; esta Task apenas referencia invariantes, sem implementar locks.
 
 ## Data / Migration Impact
 
@@ -103,3 +103,7 @@ Decisão registrada e documentos rastreáveis.
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
 
+
+## Reconciliação owner — 2026-10-27
+
+PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois IDs são históricas. [Decisão canônica](../../../../decisions/owner-completion-lock-coordination-2026-10-27.md). Permanecem HARDs e demais PENDs/gates da Task, incluindo 004–007 quando aplicáveis; decisão não prova implementação.

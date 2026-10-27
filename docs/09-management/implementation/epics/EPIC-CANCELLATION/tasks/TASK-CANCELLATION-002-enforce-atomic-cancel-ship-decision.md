@@ -50,7 +50,7 @@ HARD: CANCELLATION-001 e ORDER-ALIGNMENT-002. DECISION: PEND-TECH-009.
 
 ## Blocking Conditions
 
-BLOCKED até decisão de lock ordering/controle concorrente e lifecycle canônico do Order.
+PEND-TECH-009 DECIDED e Order002 DONE; predecessor HARD CANCELLATION-001 ainda aberto. Primeiro commit válido vence e revalidação pós-lock seguem decisão canônica.
 
 ## Implementation Notes
 
@@ -103,3 +103,7 @@ Testes concorrentes reproduzíveis e evidência transacional.
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
 
+
+## Reconciliação owner — 2026-10-27
+
+PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois IDs são históricas. [Decisão canônica](../../../../decisions/owner-completion-lock-coordination-2026-10-27.md). Permanecem HARDs e demais PENDs/gates da Task, incluindo 004–007 quando aplicáveis; decisão não prova implementação.

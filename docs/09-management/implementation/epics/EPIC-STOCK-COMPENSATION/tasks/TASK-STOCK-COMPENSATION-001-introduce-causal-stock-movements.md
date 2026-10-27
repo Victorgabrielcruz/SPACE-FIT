@@ -50,7 +50,7 @@ DECISION: PEND-TECH-007 for Return resolution details; PEND-TECH-009 for cross-a
 
 ## Blocking Conditions
 
-Known types can be modeled; final RETURN authorization waits PEND-TECH-007.
+PEND-TECH-009 DECIDED; autorização/resoluções finais de RETURN ainda dependem de PEND-TECH-007. Tipos conhecidos não bastam ao DoD integral.
 
 ## Implementation Notes
 
@@ -103,3 +103,7 @@ Migration/domain/API tests and direct SQL review.
 
 CONF-006 is baseline; inspect all Catalog migrations directly.
 
+
+## Reconciliação owner — 2026-10-27
+
+PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois IDs são históricas. [Decisão canônica](../../../../decisions/owner-completion-lock-coordination-2026-10-27.md). Permanecem HARDs e demais PENDs/gates da Task, incluindo 004–007 quando aplicáveis; decisão não prova implementação.

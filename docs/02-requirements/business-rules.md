@@ -30,7 +30,7 @@ BRs anteriores preservadas pela [decisão explícita do owner em 2026-09-30](../
 | BR-024 | DECIDED | Condições e custos de toda modalidade `DELIVERY` são combinados fora do Spacefit após aceite no checkout e ficam excluídos da automação de Order, Payment e Refund. |
 | BR-025 | DECIDED | O estado do Payment descreve a cobrança original; o resumo de Refund é derivado dos Refunds e os indicadores operacionais permanecem separados. |
 | BR-026 | DECIDED | Uma Return cria no máximo um Refund agregado com alocações imutáveis. |
-| BR-027 | DECIDED | Selos de conclusão são únicos, imutáveis e proibidos enquanto houver efeito obrigatório pendente ou ambíguo. |
+| BR-027 | DECIDED | Selos de conclusão são únicos, imutáveis e proibidos enquanto houver efeito obrigatório de negócio pendente ou ambíguo. Para notificação obrigatória, intenção durável e recuperável satisfaz o predicado; aceitação/entrega externa não condiciona o selo (PEND-TECH-008 DECIDED em 2026-10-27). |
 | BR-028 | DECIDED | Chargeback/restituição com correspondência parcial ou incerta bloqueia novo movimento de Refund no Payment até reconciliação. |
 | BR-029 | DECIDED | Uma solicitação de recuperação de senha retorna resposta pública neutra independentemente da existência ou elegibilidade da conta. |
 | BR-030 | DECIDED | O código de recuperação é temporário, de uso único e inválido após a troca bem-sucedida da senha; somente o backend determina sua validade. |

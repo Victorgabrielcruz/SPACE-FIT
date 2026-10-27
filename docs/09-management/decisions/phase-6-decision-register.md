@@ -165,3 +165,7 @@ O MVP não suporta recebimento ou cancelamento parcial dentro de um mesmo Return
 ## 11. Autoridade e rastreabilidade
 
 As decisões acima vieram de respostas explícitas da proprietária durante a Phase 6. Os requisitos derivados estão em `docs/02-requirements/`; conflitos com o estado atual estão em `docs/09-management/conflicts.md`; pendências remanescentes estão em `docs/09-management/pending-decisions.md`.
+
+## Complemento posterior — PEND-TECH-008/009, 2026-10-27
+
+A [decisão explícita](owner-completion-lock-coordination-2026-10-27.md) substitui apenas a leitura de “notificações em estado terminal permitido” que exigisse confirmação externa: obrigação de notificação duravelmente registrada e recuperável satisfaz o predicado de Completion. Demais efeitos obrigatórios e ausência de ambiguidade permanecem. Ordem global de locks decidida; detalhes de Refund/Return ainda pendentes conservam seu escopo. Linhas históricas acima preservadas.

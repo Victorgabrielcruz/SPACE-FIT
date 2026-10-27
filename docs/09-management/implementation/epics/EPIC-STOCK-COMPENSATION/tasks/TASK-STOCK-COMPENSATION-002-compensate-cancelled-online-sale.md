@@ -50,7 +50,7 @@ HARD: STOCK-COMPENSATION-001, ORDER-ALIGNMENT-001/002, CANCELLATION-002; DECISIO
 
 ## Blocking Conditions
 
-Blocked until cancellation cause/state contract exists; final lock/event semantics pending.
+PEND-TECH-009/010 DECIDED; permanecem STOCK-COMPENSATION-001 e CANCELLATION-002 (Order001/002 DONE).
 
 ## Implementation Notes
 
@@ -103,3 +103,7 @@ Concurrency tests and ledger evidence.
 
 Order owns cancellation; Catalog owns movement.
 
+
+## Reconciliação owner — 2026-10-27
+
+PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois IDs são históricas. [Decisão canônica](../../../../decisions/owner-completion-lock-coordination-2026-10-27.md). Permanecem HARDs e demais PENDs/gates da Task, incluindo 004–007 quando aplicáveis; decisão não prova implementação.

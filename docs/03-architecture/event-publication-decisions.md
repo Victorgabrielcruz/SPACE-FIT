@@ -121,3 +121,7 @@ Spring Modulith **2.1.1** é a versão declarada em `code/back/spacefit/pom.xml`
 - `CONF-011`: **PARCIALMENTE ALINHADO / OPEN**. Identity↔Customer tem Registry para novos efeitos e drenagem legada testada; Catalog→Reporting e Catalog→Storefront ainda divergem ou carecem de consumidor/prova. Fechar só após as demais migrações e validação da publicação única.
 - `RISK-ARCH-001`: **OPEN**. A 002 adiciona provas de rollback, redelivery, reinício de contexto, recuperação e concorrência em Identity↔Customer; o risco global ainda depende de `003–005`, Catalog/Storefront e validação operacional/múltiplas instâncias.
 - `PEND-TECH-003/006`, `PEND-OPS-001`, `PEND-DATA-001` e infraestrutura/staging conservam seus escopos; esta decisão não altera a Phase 18 histórica **RELEASE NOT READY**.
+
+## Atualização explícita PEND-TECH-008/009 — 2026-10-27
+
+A [decisão posterior do owner](../09-management/decisions/owner-completion-lock-coordination-2026-10-27.md) resolve notificação no Completion e ordem global de locks. Nas linhas históricas que citam PEND-TECH-007–009, somente 007 permanece pendente. INTERNAL DURABLE Registry / EXTERNAL outbox permanece PEND-TECH-010 DECIDED; payloads, estados completos de capabilities, claim/lease de Refund e provas de runtime não são criados por esta atualização.

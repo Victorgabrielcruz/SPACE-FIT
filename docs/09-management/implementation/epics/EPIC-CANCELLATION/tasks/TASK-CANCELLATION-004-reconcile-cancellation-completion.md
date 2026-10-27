@@ -50,7 +50,7 @@ HARD: CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores; RELEASE: OPER
 
 ## Blocking Conditions
 
-Blocked por PEND-TECH-008 e conclusão verificável dos efeitos.
+PEND-TECH-008 DECIDED; permanecem CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores. Confirmação externa da notificação não é predecessor de Completion.
 
 ## Implementation Notes
 
@@ -103,3 +103,7 @@ Testes de recovery/reconciliation e trilha de conclusão.
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
 
+
+## Reconciliação owner — 2026-10-27
+
+PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois IDs são históricas. [Decisão canônica](../../../../decisions/owner-completion-lock-coordination-2026-10-27.md). Permanecem HARDs e demais PENDs/gates da Task, incluindo 004–007 quando aplicáveis; decisão não prova implementação.

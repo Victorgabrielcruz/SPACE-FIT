@@ -42,3 +42,7 @@ FR-001, FR-002, FR-004, FR-005, FR-013; BR-001–019; famílias PEND-001 e PEND-
 ## Responsável pela decisão
 
 Proprietária do projeto
+
+## Complemento do owner — 2026-10-27
+
+[PEND-TECH-008/009 DECIDED](../../09-management/decisions/owner-completion-lock-coordination-2026-10-27.md): Completion exige efeitos obrigatórios e obrigação durável recuperável de notificação, sem aguardar provider; Order primeiro e ordem global canônica para transações multiagregado. Primeiro commit válido vence em cancel×ship. Nenhuma integração externa sob lock. Não altera os estados de Order nem cria enums de Cancellation/Return.

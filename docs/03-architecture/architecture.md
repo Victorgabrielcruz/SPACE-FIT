@@ -517,3 +517,7 @@ Estes cenários atravessam módulos e devem existir como testes automatizados de
 - [ ] Nenhuma credencial ou `.env` real está versionada.
 - [ ] Apenas SNS/SQS são usados quando AWS estiver habilitada.
 - [ ] Documentação e decisões permanecem coerentes com o código entregue.
+
+## Coordenação multiagregado decidida em 2026-10-27
+
+[Política canônica](../09-management/decisions/owner-completion-lock-coordination-2026-10-27.md): Order → Return → Payment → Refund → RefundAttempt → Stock, somente recursos necessários, IDs ordenados, releitura/autorização/invariantes após lock. Nenhum provider sob lock; rollback integral e retry transitório limitado/seguro. Aplicável igualmente a HTTP, webhook, consumers, workers e reconciliação. Decisão não afirma migração global de todos os caminhos atuais.

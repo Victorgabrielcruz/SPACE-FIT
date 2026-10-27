@@ -75,8 +75,8 @@ Processos pós-venda devem alcançar conclusão somente por uma transição serv
 
 ## Pending Decisions
 
-- `PEND-TECH-008`: bloqueia o checklist formal de Completion.
-- `PEND-TECH-009`: bloqueia a ordem global de locks e detalhes concorrentes.
+- `PEND-TECH-008`: DECIDED; checklist documental em COMPLETION-001, implementação ainda não comprovada.
+- `PEND-TECH-009`: DECIDED; ordem global canônica, provas concorrentes nas Tasks de implementação.
 - `PEND-TECH-010`: afeta confirmação durável de efeitos assíncronos.
 - `PEND-SEC-001`: bloqueia o release dos fluxos financeiros afetados.
 
@@ -116,7 +116,7 @@ Evidência de que conclusões prematuras e duplicadas são rejeitadas, todos os 
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-COMPLETION-001](tasks/TASK-COMPLETION-001-resolve-completion-checklists.md) | Resolver checklists canônicos de Completion | READY WITH OPEN DEPENDENCIES | DECISION: owner; INPUT: contracts dos Epics consumidores. | Tasks de persistência/conclusão bloqueadas até PEND-TECH-008. |
+| [TASK-COMPLETION-001](tasks/TASK-COMPLETION-001-resolve-completion-checklists.md) | Resolver checklists canônicos de Completion | READY | PEND-TECH-008/009 DECIDED; fontes aprovadas. | Sem blocker da consolidação documental; runtime permanece nas próximas Tasks. |
 | [TASK-COMPLETION-002](tasks/TASK-COMPLETION-002-persist-causal-completion-view.md) | Persistir visão causal de Completion | BLOCKED | HARD/DECISION: COMPLETION-001; HARD: outcomes de Cancellation/Return/Refund/Stock/Notification… | Blocked até checklist e contracts causais. |
 | [TASK-COMPLETION-003](tasks/TASK-COMPLETION-003-enforce-idempotent-completion.md) | Aplicar conclusão idempotente e reconciliável | BLOCKED | HARD: COMPLETION-002 e todos os checklist effects; DECISION: PEND-TECH-009; RELEASE: OPERATION… | Blocked até causal view, lock decision e effects implementados. |
 
