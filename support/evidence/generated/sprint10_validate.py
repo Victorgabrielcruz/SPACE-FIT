@@ -34,6 +34,17 @@ check('Legal artifacts preserved',git('diff','3a57985492298cc05cdd282e7530a4c2d9
 check('Application, infra, contracts, migrations and tests unchanged',git('diff','3a57985492298cc05cdd282e7530a4c2d91703db','--','code','infra')=='')
 check('Sprints 1 to 9 unchanged',git('diff','3a57985492298cc05cdd282e7530a4c2d91703db','--',*[f'docs/09-management/sprints/sprint-{i:02}.md' for i in range(1,10)])=='')
 check('Risk/security/conflict registers preserved',git('diff','3a57985492298cc05cdd282e7530a4c2d91703db','--','docs/09-management/risks.md','docs/09-management/conflicts.md','docs/05-security','docs/09-management/release-readiness.md')=='')
+if args.phase=='review':
+    remote=json.loads((root/'support/evidence/management/sprint-10-issues-inspect.json').read_text(encoding='utf-8-sig'))
+    mapping={r['id']:r for r in remote}
+    check('79 distinct scalar remote Issue IDs',len(mapping)==len({r['issue'] for r in remote})==79)
+    check('All canonical Done/Open states match remote Issues',all(mapping[r['id']]['state']==('closed' if r['status']=='DONE' else 'open') for r in rows))
+    graph=json.loads((root/'graphify-out/graph.json').read_text(encoding='utf-8'))
+    labels={n.get('label') for n in graph['nodes']}
+    check('Graph contains canonical new decision/checklist concepts',{'PEND-TECH-008 DECIDED','PEND-TECH-009 DECIDED','CancellationCompletion','ReturnCompletion'}<=labels)
+    task=(root/'docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-001-resolve-completion-checklists.md').read_text(encoding='utf-8')
+    check('4 AC and 5 DoD checked; no unchecked acceptance item',task.count('- [x]')==9 and '- [ ]' not in task)
+    check('No Sprint 11 planned',(root/'docs/09-management/sprints/sprint-11.md').exists()==False)
 changed=set(git('diff','--name-only','3a57985492298cc05cdd282e7530a4c2d91703db').splitlines())|set(git('ls-files','--others','--exclude-standard').splitlines())
 broken=[];links=0
 for name in sorted(changed):

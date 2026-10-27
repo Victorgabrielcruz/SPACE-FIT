@@ -2,7 +2,7 @@
 
 ## Status
 
-REVIEW — Phase 16 concluída, Phase 17 em andamento, 2026-10-27. Execução de UMA Sprint por run autorizada; parar após Phase 17. Phase 18 fora do escopo, RELEASE NOT READY.
+COMPLETED — PHASE 17 RECONCILED, 2026-10-27. Uma única Sprint executada neste run. STOP obrigatório; nenhuma Sprint 11 planejada. Phase 18 fora do escopo, RELEASE NOT READY.
 
 ## Starting baseline e decisões
 
@@ -35,3 +35,7 @@ DoD: checklist explícito sustentado por decisões aprovadas, authorities sem du
 Phase 16: COMPLETION-001 / #104 DONE documental, 4/4 AC e 5/5 DoD. [Checklist](../../03-architecture/completion-checklists.md), [evidência](../../../support/evidence/architecture/task-completion-001-2026-10-27.md) e [snapshot final](../../../support/evidence/management/sprint-10-backlog.json). 13 checks documentais de execução PASS; nenhum teste de aplicação executado por escopo sem código/schema/API. Nenhum carry-over, Task nova, ADR novo, provider ou deployment. Runtime NOT IMPLEMENTED nas Tasks subsequentes.
 
 Backlog: 17 Done / 0 Ready / 12 dependências abertas / 50 Blocked / 79 total. Nenhuma Ready nova. Checklist satisfaz entrada documental para COMPLETION-002, CANCELLATION-004 e RETURN-005; demais HARDs mantêm Blocked. Issue #104 Closed/completed; Project Done / Sprint 10, workflow verificado na review. Graphify AST atualizado e novos documentos incorporados semanticamente; parser SQL continua limitado (46 arquivos), sem migration alterada. Após Phase 17, parar; nenhuma Sprint 11 será planejada.
+
+## Phase 17 — resultado formal
+
+[Review consolidada](../../../support/evidence/testing/phase-17-sprint-10-2026-10-27.md): **1 committed / 1 COMPLETED / 1 DONE**, 0 Partial/Blocked/Failed Validation/Cancelled/carry-over. Sprint Goal cumprido; 4/4 AC e 5/5 DoD sustentados por fontes aprovadas. Validação independente: 18 checks documentais PASS, 0 failures/errors/skipped, exit 0; 79 Issues e contagens do Project conferidos. Runtime não foi implementado nem declarado validado. Execução publicada em `5febd0e1a32c3a33fa7caa926cb1202e6eaee3c2`; review em commit separado posterior, sem ampliar scope. Gates/CONF/riscos preservados. Encerrar este run; sem próxima Phase 15.
