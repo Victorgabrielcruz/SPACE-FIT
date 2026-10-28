@@ -122,10 +122,10 @@ Testes de causa autorizada, duplicate suppression, locks/races, constraints, rol
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-STOCK-COMPENSATION-001](tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md) | Introduzir movimentos causais de estoque e compatibilidade | READY WITH OPEN DEPENDENCIES | DECISION: PEND-TECH-007 for Return resolution details; PEND-TECH-009 for cross-aggregate lock … | Known types can be modeled; final RETURN authorization waits PEND-TECH-007. |
-| [TASK-STOCK-COMPENSATION-002](tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md) | Compensar venda online cancelada exatamente uma vez | BLOCKED | HARD: STOCK-COMPENSATION-001, ORDER-ALIGNMENT-001/002, CANCELLATION-002; DECISION: PEND-TECH-0… | Blocked until cancellation cause/state contract exists; final lock/event semantics pending. |
-| [TASK-STOCK-COMPENSATION-003](tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md) | Reintegrar estoque somente após Return física vendável | BLOCKED | HARD: STOCK-COMPENSATION-001 and RETURN-004/005; DECISION: PEND-TECH-007/009. | Blocked until inspection/resolution and actor semantics approved. |
-| [TASK-STOCK-COMPENSATION-004](tasks/TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md) | Reservar e cumprir estoque de Exchange uma única vez | BLOCKED | HARD: STOCK-COMPENSATION-001 and EXCHANGE-001/002; DECISION: PEND-TECH-007/009. | Blocked until Exchange eligibility/state and lock order relevant parts defined. |
+| [TASK-STOCK-COMPENSATION-001](tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md) | Introduzir movimentos causais de estoque e compatibilidade | READY | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-STOCK-COMPENSATION-002](tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md) | Compensar venda online cancelada exatamente uma vez | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-STOCK-COMPENSATION-003](tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md) | Reintegrar estoque somente após Return física vendável | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-STOCK-COMPENSATION-004](tasks/TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md) | Reservar e cumprir estoque de Exchange uma única vez | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 
 +## Completion Outcome
 

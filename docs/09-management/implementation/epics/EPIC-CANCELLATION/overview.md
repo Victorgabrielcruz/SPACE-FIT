@@ -120,10 +120,10 @@ Ownership/IDOR, estado permitido, cancel×ship, cancel×cancel, retry/replay, ro
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-CANCELLATION-001](tasks/TASK-CANCELLATION-001-persist-cancellation-process.md) | Persistir processo e contrato de Cancellation | READY WITH OPEN DEPENDENCIES | HARD EPIC: EPIC-ORDER-ALIGNMENT. DECISION: PEND-TECH-008/009 afetam conclusão e lock, mas o mo… | Conclusão permanece bloqueada até contrato de estado e integração com ORDER-ALIGNMENT estarem … |
-| [TASK-CANCELLATION-002](tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md) | Garantir decisão atômica cancel × ship | BLOCKED | HARD: CANCELLATION-001 e ORDER-ALIGNMENT-002. DECISION: PEND-TECH-009. | BLOCKED até decisão de lock ordering/controle concorrente e lifecycle canônico do Order. |
-| [TASK-CANCELLATION-003](tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md) | Originar efeitos causais de Cancellation | BLOCKED | HARD: CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001; ARCHITECTURAL: M… | Blocked até contratos consumidores e boundary de entrega PEND-TECH-010 estarem definidos. |
-| [TASK-CANCELLATION-004](tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md) | Reconciliar e concluir Cancellation | BLOCKED | HARD: CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores; RELEASE: OPERATIONS-READINE… | Blocked por PEND-TECH-008 e conclusão verificável dos efeitos. |
+| [TASK-CANCELLATION-001](tasks/TASK-CANCELLATION-001-persist-cancellation-process.md) | Persistir processo e contrato de Cancellation | READY | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-CANCELLATION-002](tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md) | Garantir decisão atômica cancel × ship | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-CANCELLATION-003](tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md) | Originar efeitos causais de Cancellation | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-CANCELLATION-004](tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md) | Reconciliar e concluir Cancellation | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 
 +## Completion Outcome
 

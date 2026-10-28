@@ -122,11 +122,11 @@ Evidência de idempotência, duplicate delivery, retry/recovery, provider failur
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-NOTIFICATION-001](tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md) | Estabelecer boundary e contratos canônicos de Notification | READY WITH OPEN DEPENDENCIES | MESSAGING-RELIABILITY-001 ainda não DONE; PEND-TECH-010 DECIDED; provider PEND-TECH-003 PENDING. | Boundary interno decidido; contrato final permanece condicionado. |
-| [TASK-NOTIFICATION-002](tasks/TASK-NOTIFICATION-002-process-post-sale-notifications.md) | Processar notificações pós-venda de forma idempotente | BLOCKED | HARD: NOTIFICATION-001, MESSAGING-RELIABILITY-001/003 and source capability events. | Blocked until event contracts/source outcomes exist. |
-| [TASK-NOTIFICATION-003](tasks/TASK-NOTIFICATION-003-integrate-recovery-email-provider.md) | Integrar entrega de e-mail de recovery | BLOCKED | HARD: NOTIFICATION-001, PASSWORD-RECOVERY-006, INFRASTRUCTURE-READINESS-004; DECISION: PEND-TE… | Blocked until provider/channel/durable policy approved; fake contract can be prepared. |
-| [TASK-NOTIFICATION-004](tasks/TASK-NOTIFICATION-004-expose-authorized-operational-contact.md) | Expor contato operacional autorizado | BLOCKED | HARD: RETURN-002/003 and NOTIFICATION-001; DECISION/RELEASE: PEND-TECH-007, DATA, LEGAL. | Blocked until Return actor/context fields defined; privacy/legal blocks release. |
-| [TASK-NOTIFICATION-005](tasks/TASK-NOTIFICATION-005-validate-notification-reliability.md) | Validar idempotência, falhas e observabilidade de Notification | BLOCKED | HARD: NOTIFICATION-002/003/004; MESSAGING-RELIABILITY-005; QUALITY-GATE-004. | Blocked until implementations exist and authorized target available. |
+| [TASK-NOTIFICATION-001](tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md) | Estabelecer boundary e contratos canônicos de Notification | READY WITH OPEN DEPENDENCIES | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-NOTIFICATION-002](tasks/TASK-NOTIFICATION-002-process-post-sale-notifications.md) | Processar notificações pós-venda de forma idempotente | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-NOTIFICATION-003](tasks/TASK-NOTIFICATION-003-integrate-recovery-email-provider.md) | Integrar entrega de e-mail de recovery | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-NOTIFICATION-004](tasks/TASK-NOTIFICATION-004-expose-authorized-operational-contact.md) | Expor contato operacional autorizado | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-NOTIFICATION-005](tasks/TASK-NOTIFICATION-005-validate-notification-reliability.md) | Validar idempotência, falhas e observabilidade de Notification | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 
 +## Completion Outcome
 

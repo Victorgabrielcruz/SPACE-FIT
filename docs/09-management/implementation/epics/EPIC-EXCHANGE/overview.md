@@ -121,10 +121,10 @@ Evidência de estados e transições, ownership/autorização, reserva concorren
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-EXCHANGE-001](tasks/TASK-EXCHANGE-001-persist-authorized-exchange.md) | Persistir Exchange autorizado a partir de Return | BLOCKED | HARD: RETURN-004/005; DECISION: PEND-TECH-007; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Blocked até elegibilidade/resolução de Return estarem decididas e implementadas. |
-| [TASK-EXCHANGE-002](tasks/TASK-EXCHANGE-002-reserve-replacement-stock.md) | Reservar estoque de reposição concorrentemente | BLOCKED | HARD: EXCHANGE-001 e STOCK-COMPENSATION-001; DECISION: PEND-TECH-009/010. | Blocked até processo Exchange e mecanismo causal/concorrente aprovados. |
-| [TASK-EXCHANGE-003](tasks/TASK-EXCHANGE-003-fulfill-exchange-exactly-once.md) | Cumprir Exchange exatamente uma vez | BLOCKED | HARD: EXCHANGE-002 e STOCK-COMPENSATION-004; ARCH: MESSAGING-RELIABILITY-003. | Blocked até reserva e movimentos causais. |
-| [TASK-EXCHANGE-004](tasks/TASK-EXCHANGE-004-publish-exchange-outcomes.md) | Publicar e reconciliar resultados de Exchange | BLOCKED | HARD: EXCHANGE-003, NOTIFICATION-002, MESSAGING-RELIABILITY-003/004; CONDITIONAL: COMPLETION-0… | Blocked até contracts e publication boundary. |
+| [TASK-EXCHANGE-001](tasks/TASK-EXCHANGE-001-persist-authorized-exchange.md) | Persistir Exchange autorizado a partir de Return | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-EXCHANGE-002](tasks/TASK-EXCHANGE-002-reserve-replacement-stock.md) | Reservar estoque de reposição concorrentemente | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-EXCHANGE-003](tasks/TASK-EXCHANGE-003-fulfill-exchange-exactly-once.md) | Cumprir Exchange exatamente uma vez | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-EXCHANGE-004](tasks/TASK-EXCHANGE-004-publish-exchange-outcomes.md) | Publicar e reconciliar resultados de Exchange | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 
 +## Completion Outcome
 

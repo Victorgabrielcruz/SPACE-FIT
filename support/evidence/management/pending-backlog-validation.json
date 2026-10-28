@@ -1,6 +1,6 @@
 {
   "baseline": "0ad69a89cb0126176e3db0254d51be7d4704db6c",
-  "head": "0ad69a89cb0126176e3db0254d51be7d4704db6c",
+  "head": "f5fb4e1323bd598c25c33596613820fdb5a0e4a9",
   "counts": {
     "READY": 3,
     "BLOCKED": 50,
@@ -1266,26 +1266,32 @@
     {
       "name": "Changed Markdown relative links resolve",
       "passed": true,
-      "detail": "249 links; []"
+      "detail": "270 links; []"
     },
     {
       "name": "git diff --check",
       "passed": true,
-      "detail": ""
+      "detail": "warning: in the working copy of 'support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'support/evidence/generated/pending_backlog_validate.py', LF will be replaced by CRLF the next time Git touches it\n"
     },
     {
       "name": "No Sprint11",
       "passed": true,
       "detail": ""
+    },
+    {
+      "name": "Changed Issue notes read back",
+      "passed": true,
+      "detail": ""
     }
   ],
-  "passed": 254,
+  "passed": 255,
   "failed": 0,
   "applicationTestsExecuted": 0,
   "limitations": [
     "Project API INSUFFICIENT_SCOPES; Project fields not reconciled",
     "SQL parser limited; migrations inspected directly",
     "No application tests: documentary scope only",
-    "Graphify explain interrupted; query/path canonical verification used"
+    "Graphify explain interrupted; query/path canonical verification used",
+    "Graphify AST update completed; additional semantic extraction agent write stalled and was interrupted; no semantic fragment merged"
   ]
 }

@@ -63,7 +63,7 @@ check('git diff --check',d.returncode==0,d.stdout+d.stderr)
 check('No Sprint11',not (ROOT/'docs/09-management/sprints/sprint-11.md').exists())
 if '--remote-updated' in sys.argv:
     check('Changed Issue notes read back',all('## Pending backlog reconciliation 2026-10-27' in rmap[r['id']]['body'] and 'Engineering status: '+r['status'] in rmap[r['id']]['body'] for r in rows if r['changed']))
-result=dict(baseline=BASE,head=git('rev-parse','HEAD'),counts=dict(counts),checks=checks,passed=sum(c['passed'] for c in checks),failed=sum(not c['passed'] for c in checks),applicationTestsExecuted=0,limitations=['Project API INSUFFICIENT_SCOPES; Project fields not reconciled','SQL parser limited; migrations inspected directly','No application tests: documentary scope only','Graphify explain interrupted; query/path canonical verification used'])
+result=dict(baseline=BASE,head=git('rev-parse','HEAD'),counts=dict(counts),checks=checks,passed=sum(c['passed'] for c in checks),failed=sum(not c['passed'] for c in checks),applicationTestsExecuted=0,limitations=['Project API INSUFFICIENT_SCOPES; Project fields not reconciled','SQL parser limited; migrations inspected directly','No application tests: documentary scope only','Graphify explain interrupted; query/path canonical verification used','Graphify AST update completed; additional semantic extraction agent write stalled and was interrupted; no semantic fragment merged'])
 (ROOT/'support/evidence/management/pending-backlog-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({k:v for k,v in result.items() if k!='checks'},ensure_ascii=False))
 for c in checks:

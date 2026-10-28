@@ -121,11 +121,11 @@ Testes de ownership, quantidade concorrente, duplicidade, deliveredAt incerto, t
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-RETURN-001](tasks/TASK-RETURN-001-resolve-return-state-contract.md) | Resolver contrato de estados, atores e inspeção de Return | READY WITH OPEN DEPENDENCIES | DECISION: owner e validação legal externa para release; ORDER-ALIGNMENT informa DELIVERED/deli… | Implementação subsequente bloqueada até PEND-TECH-007 ser decidida. |
-| [TASK-RETURN-002](tasks/TASK-RETURN-002-persist-return-items-and-quantities.md) | Persistir Return, itens e quantidades comprometidas | BLOCKED | HARD/DECISION: RETURN-001; HARD EPIC: ORDER-ALIGNMENT-001/004. | Blocked até estados e invariantes de PEND-TECH-007. |
-| [TASK-RETURN-003](tasks/TASK-RETURN-003-expose-customer-return-request.md) | Expor solicitação e acompanhamento de Return | BLOCKED | HARD: RETURN-002 e ORDER-ALIGNMENT-004; EXTERNAL RELEASE: PEND-LEGAL-001/002. | Blocked até modelo e elegibilidade aprovada; validação legal bloqueia release, não necessariam… |
-| [TASK-RETURN-004](tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md) | Processar recebimento, inspeção e resolução autorizados | BLOCKED | HARD: RETURN-002; DECISION: RETURN-001; SECURITY: roles/authorities canônicos. | Blocked até PEND-TECH-007 e ator autorizado estarem decididos. |
-| [TASK-RETURN-005](tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md) | Originar resultados causais de Return | BLOCKED | HARD: RETURN-004, REFUND-004, STOCK-COMPENSATION-003, EXCHANGE-001, NOTIFICATION-001, COMPLETI… | Blocked até contratos consumidores, checklist e publication boundary aprovados. |
+| [TASK-RETURN-001](tasks/TASK-RETURN-001-resolve-return-state-contract.md) | Resolver contrato de estados, atores e inspeção de Return | READY WITH OPEN DEPENDENCIES | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-RETURN-002](tasks/TASK-RETURN-002-persist-return-items-and-quantities.md) | Persistir Return, itens e quantidades comprometidas | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-RETURN-003](tasks/TASK-RETURN-003-expose-customer-return-request.md) | Expor solicitação e acompanhamento de Return | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-RETURN-004](tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md) | Processar recebimento, inspeção e resolução autorizados | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-RETURN-005](tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md) | Originar resultados causais de Return | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 
 +## Completion Outcome
 
