@@ -29,7 +29,7 @@ Fontes: `catalog/domain/stock`, `catalog/infrastructure/persistence/{StockMoveme
 1. Escopo aprovado implementado: intenção e fundação causal; nenhuma decisão cancel×ship, consumidor, Refund, Notification ou Completion antecipada.
 2. Quatro AC por Task aprovados pelas evidências acima e suítes executadas.
 3. Segurança/API/migrations: ownership, authorities existentes, CSRF, payload, no-store, rollback, concorrência, imutabilidade, upgrade histórico e mapping real. SQL revisado diretamente; nenhuma migration anterior alterada.
-4. Contratos API/arquitetura/dados/operação e rastreabilidade atualizados. `graphify update .` exit0: 13.646 nós, 36.980 arestas, 535 comunidades. AST sem custo de API; não significa cobertura semântica completa dos documentos. 49 SQL sem parser `tree_sitter_sql`, suprido para esta entrega por revisão SQL e testes PostgreSQL.
+4. Contratos API/arquitetura/dados/operação e rastreabilidade atualizados. `graphify update .` exit0: 13.646 nós, 36.980 arestas, 535 comunidades. AST sem custo de API; não significa cobertura semântica completa dos documentos. 49 SQL sem parser `tree_sitter_sql`, suprido para esta entrega por revisão SQL e testes PostgreSQL. Diagnóstico:45 self-loops preexistentes, zero endpoints inválidos; grafo utilizável com essa ressalva, sem alegar integridade semântica completa.
 5. Evidências preservadas; riscos/gates explícitos abaixo. Resultado de execução não substitui a reconciliação formal da Phase 17.
 
 ## Validação executada

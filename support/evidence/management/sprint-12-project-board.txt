@@ -1,0 +1,275 @@
+Browser tab: 2016319023, Title: "Phase 13 — Execution · Spacefit — Implementation Control", URL: "https://github.com/users/Victorgabrielcruz/projects/5/views/7".
+1 AXWebArea Phase 13 — Execution · Spacefit — Implementation Control, URL: github.com/users/Victorgabrielcruz/projects/5/views/7
+	2 container
+		3 link Description: Skip to content, Value: github.com/users/Victorgabrielcruz/projects/5/views/7#start-of-content
+		4 container Global navigation menu
+			5 pop up button Open menu
+			6 link Description: Homepage ( g then d ), Value: github.com/
+			7 container Breadcrumbs
+				8 content list
+					9 button (collapsed) Secondary Actions: Expand
+					10 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+			11 button Open quick search dialog, type / to search
+				12 text Type 
+				13 text /
+				14 text  to search
+			15 link Description: Chat with Copilot, Value: github.com/copilot, ID: copilot-chat-header-button
+			272 pop up button (collapsed) Open Copilot menu, ID: global-copilot-agent-button, Secondary Actions: Expand
+			17 pop up button (collapsed) Create new..., Secondary Actions: Expand
+			18 link Description: All issues ( g then i ), Value: github.com/issues
+			19 link Description: All pull requests ( g then p ), Value: github.com/pulls
+			20 link Description: All repositories, Value: github.com/repos
+			21 link Description: You have unread notifications ( g then n ), Value: github.com/notifications
+			22 pop up button Open user navigation menu
+				23 image Victor Gabriel 
+	24 container js-repo-pjax-container
+		25 container memex-root
+			26 container
+				27 container Project
+					28 heading Spacefit — Implementation Control, Value: 1
+						29 text Spacefit — Implementation Control
+					30 button Add status update
+					31 link Description: Insights, Value: github.com/users/Victorgabrielcruz/projects/5/insights
+					32 link Description: Workflows (7 enabled), Value: github.com/users/Victorgabrielcruz/projects/5/workflows
+					33 button Project details
+					34 button View more options
+				35 container memex-project-view-root
+					36 container
+						37 container Select view
+							38 tab group
+								39 tab (settable) Backlog
+									40 container
+										41 text Backlog
+								42 tab (settable) Priority board
+									43 container
+										44 text Priority board
+								45 tab (settable) Team items
+									46 container
+										47 text Team items
+								48 tab (settable) Roadmap
+									49 container
+										50 text Roadmap
+								51 tab (settable) My items
+									52 container
+										53 text My items
+								54 tab (settable) Phase 13 — Epics
+									55 container
+										56 text Phase 13 — Epics
+								57 tab (selected, settable, boolean) Phase 13 — Execution, Value: 1
+Phase 13 — Execution
+								58 tab (settable) Phase 13 — Ready
+									59 container
+										60 text Phase 13 — Ready
+								61 tab (settable) Security & Release
+									62 container
+										63 text Security & Release
+								64 tab (settable) Phase 13 — Blocked
+									65 container
+										66 text Phase 13 — Blocked
+								67 tab (settable) Sprint 1 — Execution
+									68 container
+										69 text Sprint 1 — Execution
+								70 tab (settable) Sprint 2 — Execution
+									71 container
+										72 text Sprint 2 — Execution
+								73 tab (settable) Sprint 3 — Execution
+									74 container
+										75 text Sprint 3 — Execution
+								76 tab (settable) Sprint 4 — Execution
+									77 container
+										78 text Sprint 4 — Execution
+								79 tab (settable) Sprint 5 — Execution
+									80 container
+										81 text Sprint 5 — Execution
+								82 tab (settable) Sprint 6 — Execution
+									83 container
+										84 text Sprint 6 — Execution
+								85 tab (collapsed, settable) New view, Secondary Actions: Expand
+						86 button View options for Phase 13 — Execution
+					87 container project-view:_r_g_
+						88 container View filters
+							89 container Description: Filter, ID: filter-bar-component
+								90 text Filter
+								91 container
+									92 image Search
+									93 combo box (collapsed, settable) Filter, Value: plan-item:TASK, ID: filter-bar-component-input, Secondary Actions: Expand
+									94 container
+										95 text  ( 79 ) matching items
+									96 button Clear filter
+							97 pop up button (collapsed) View, Secondary Actions: Expand
+								98 text View
+						99 container
+							100 container project-items-region
+								101 container Y3Vyc29yOnYyOpLOGEgg96dCYWNrbG9n
+									102 container
+										103 heading Backlog, Value: 2
+											104 text Backlog
+										105 text  (
+										106 text 9
+										107 text )
+									108 pop up button (collapsed) Actions for column: Backlog, Secondary Actions: Expand
+									109 button Add item to Backlog
+									110 text This item hasn't been started
+									111 container
+										112 draggable [TASK-IDENTITY-HARDENING-003] Endurecer registration e login contra enumeração e abuso Open issue SPACE-FIT #113
+											113 image Open issue
+											114 container board-card-header-title-251748318
+												115 text SPACE-FIT  # 113
+											116 pop up button (collapsed) More actions, Secondary Actions: Expand
+											117 button [TASK-IDENTITY-HARDENING-003] Endurecer registration e login contra enumeração e abuso
+												118 heading [TASK-IDENTITY-HARDENING-003] Endurecer registration e login contra enumeração e abuso, Value: 3, ID: board-card-title-251748318
+													119 text [TASK-IDENTITY-HARDENING-003] Endurecer registration e login contra enumeração e abuso
+											120 content list Fields
+											121 text Click a value to filter the view
+										122 draggable [TASK-IDENTITY-HARDENING-005] Instrumentar observabilidade de abuso de Identity Open issue SPACE-FIT #115
+											123 image Open issue
+											124 container board-card-header-title-251748354
+												125 text SPACE-FIT  # 115
+											126 pop up button (collapsed) More actions, Secondary Actions: Expand
+											127 button [TASK-IDENTITY-HARDENING-005] Instrumentar observabilidade de abuso de Identity
+												128 heading [TASK-IDENTITY-HARDENING-005] Instrumentar observabilidade de abuso de Identity, Value: 3, ID: board-card-title-251748354
+													129 text [TASK-IDENTITY-HARDENING-005] Instrumentar observabilidade de abuso de Identity
+											130 content list Fields
+											131 text Click a value to filter the view
+										132 draggable [TASK-INFRASTRUCTURE-READINESS-001] Resolver arquitetura e ownership de staging Open issue SPACE-FIT #116
+											133 image Open issue
+											134 container board-card-header-title-251748373
+												135 text SPACE-FIT  # 116
+											136 pop up button (collapsed) More actions, Secondary Actions: Expand
+											137 button [TASK-INFRASTRUCTURE-READINESS-001] Resolver arquitetura e ownership de staging
+												138 heading [TASK-INFRASTRUCTURE-READINESS-001] Resolver arquitetura e ownership de staging, Value: 3, ID: board-card-title-251748373
+													139 text [TASK-INFRASTRUCTURE-READINESS-001] Resolver arquitetura e ownership de staging
+											140 content list Fields
+											141 text Click a value to filter the view
+										142 draggable (disabled) [TASK-NOTIFICATION-001] Estabelecer boundary e contratos canônicos de Notification Victorgabrielcruz/SPACE-FIT#126
+										143 draggable (disabled) [TASK-OPERATIONS-READINESS-003] Resolver backup, restore, retenção, RPO e RTO Victorgabrielcruz/SPACE-FIT#133
+										144 draggable (disabled) [TASK-PASSWORD-RECOVERY-001] Preparar e registrar decisões de segurança do recovery Victorgabrielcruz/SPACE-FIT#141
+										145 draggable (disabled) [TASK-REFUND-001] Validar contrato oficial Mercado Pago para Refund Victorgabrielcruz/SPACE-FIT#151
+										146 draggable (disabled) [TASK-REFUND-002] Fechar decisões do modelo, transições e recovery de Refund Victorgabrielcruz/SPACE-FIT#152
+										147 draggable (disabled) [TASK-RETURN-001] Resolver contrato de estados, atores e inspeção de Return Victorgabrielcruz/SPACE-FIT#158
+										148 button Add item
+								149 container Y3Vyc29yOnYyOpLOGEgg96VSZWFkeQ==
+									150 container
+										151 heading Ready, Value: 2
+											152 text Ready
+										153 text  (
+										154 text 1
+										155 text )
+									156 pop up button (collapsed) Actions for column: Ready, Secondary Actions: Expand
+									157 button Add item to Ready
+									158 text This is ready to be picked up
+									159 container
+										160 draggable [TASK-CANCELLATION-002] Garantir decisão atômica cancel × ship Open issue SPACE-FIT #101
+											161 image Open issue
+											162 container board-card-header-title-251748095
+												163 text SPACE-FIT  # 101
+											164 pop up button (collapsed) More actions, Secondary Actions: Expand
+											165 button [TASK-CANCELLATION-002] Garantir decisão atômica cancel × ship
+												166 heading [TASK-CANCELLATION-002] Garantir decisão atômica cancel × ship, Value: 3, ID: board-card-title-251748095
+													167 text [TASK-CANCELLATION-002] Garantir decisão atômica cancel × ship
+											168 content list Fields
+											169 text Click a value to filter the view
+										170 button Add item
+								171 container Y3Vyc29yOnYyOpLOGEgg96tJbiBwcm9ncmVzcw==
+									172 container
+										173 heading In progress, Value: 2
+											174 text In progress
+										175 text  (
+										176 text 0
+										177 text )
+									178 pop up button (collapsed) Actions for column: In progress, Secondary Actions: Expand
+									179 button Add item to In progress
+									180 text This is actively being worked on
+									181 button Add item
+								182 container Y3Vyc29yOnYyOpLOGEgg96lJbiByZXZpZXc=
+									183 container
+										184 heading In review, Value: 2
+											185 text In review
+										186 text  (
+										187 text 0
+										188 text )
+									189 pop up button (collapsed) Actions for column: In review, Secondary Actions: Expand
+									190 button Add item to In review
+									191 text This item is in review
+									192 button Add item
+								193 container Y3Vyc29yOnYyOpLOGEgg96REb25l
+									194 container
+										195 heading Done, Value: 2
+											196 text Done
+										197 text  (
+										198 text 20
+										199 text )
+									200 pop up button (collapsed) Actions for column: Done, Secondary Actions: Expand
+									201 button Add item to Done
+									202 text This has been completed
+									203 container
+										204 draggable (disabled) [TASK-CANCELLATION-001] Persistir processo e contrato de Cancellation Victorgabrielcruz/SPACE-FIT#100
+										205 draggable (disabled) [TASK-COMPLETION-001] Resolver checklists canônicos de Completion Victorgabrielcruz/SPACE-FIT#104
+										206 draggable (disabled) [TASK-IDENTITY-HARDENING-001] Modelar ameaças dos endpoints públicos de Identity Victorgabrielcruz/SPACE-FIT#111
+										207 draggable (disabled) [TASK-IDENTITY-HARDENING-004] Revogar ou revalidar sessões após redução de privilégios Victorgabrielcruz/SPACE-FIT#114
+										208 draggable (disabled) [TASK-MESSAGING-RELIABILITY-001] Definir matriz canônica de publicação e entrega Victorgabrielcruz/SPACE-FIT#121
+										209 draggable (disabled) [TASK-MESSAGING-RELIABILITY-002] Realinhar Identity→Customer ao mecanismo interno aprovado Victorgabrielcruz/SPACE-FIT#122
+										210 draggable (disabled) [TASK-OPERATIONS-READINESS-001] Definir sinais, ownership e processo de thresholds Victorgabrielcruz/SPACE-FIT#131
+										211 draggable (disabled) [TASK-ORDER-ALIGNMENT-001] Evoluir o lifecycle persistente canônico de Order Victorgabrielcruz/SPACE-FIT#136
+										212 draggable (disabled) [TASK-ORDER-ALIGNMENT-002] Implementar transições autorizadas de envio e entrega Victorgabrielcruz/SPACE-FIT#137
+										213 draggable (disabled) [TASK-ORDER-ALIGNMENT-003] Remover delivery_fee da autoridade financeira com compatibilidade Victorgabrielcruz/SPACE-FIT#138
+										214 draggable (disabled) [TASK-ORDER-ALIGNMENT-004] Registrar aceite versionado da entrega externa Victorgabrielcruz/SPACE-FIT#139
+										215 draggable (disabled) [TASK-ORDER-ALIGNMENT-005] Alinhar consumidores e validar regressão integrada de Order Victorgabrielcruz/SPACE-FIT#140
+										216 draggable (disabled) [TASK-QUALITY-GATE-001] Alinhar bootstrap de Payment nos JPA test slices Victorgabrielcruz/SPACE-FIT#147
+										217 draggable (disabled) [TASK-QUALITY-GATE-002] Alinhar event registry nos contextos modulares Victorgabrielcruz/SPACE-FIT#148
+										218 draggable (disabled) [TASK-QUALITY-GATE-003] Estabelecer e alinhar o contrato Catalog 403 versus 400 Victorgabrielcruz/SPACE-FIT#149
+										219 draggable (disabled) [TASK-QUALITY-GATE-004] Executar e preservar o gate backend completo Victorgabrielcruz/SPACE-FIT#150
+										220 draggable (disabled) [TASK-SECURITY-VALIDATION-001] Manter matriz threat → control → evidence Victorgabrielcruz/SPACE-FIT#163
+										221 draggable (disabled) [TASK-STOCK-COMPENSATION-001] Introduzir movimentos causais de estoque e compatibilidade Victorgabrielcruz/SPACE-FIT#170
+										222 draggable (disabled) [TASK-PAYMENT-CHECKOUT-001] Habilitar provider real para novos Payments de Order Victorgabrielcruz/SPACE-FIT#177
+										223 draggable (disabled) [TASK-QUALITY-GATE-005] Investigar e resolver failure do cookie CSRF Victorgabrielcruz/SPACE-FIT#180
+										224 button Add item
+								225 container Y3Vyc29yOnYyOpLOGEgg96dUZXN0aW5n
+									226 container
+										227 heading Testing, Value: 2
+											228 text Testing
+										229 text  (
+										230 text 0
+										231 text )
+									232 pop up button (collapsed) Actions for column: Testing, Secondary Actions: Expand
+									233 button Add item to Testing
+									234 button Add item
+								235 container Y3Vyc29yOnYyOpLOGEgg96dCbG9ja2Vk
+									236 container
+										237 heading Blocked, Value: 2
+											238 text Blocked
+										239 text  (
+										240 text 49
+										241 text )
+									242 pop up button (collapsed) Actions for column: Blocked, Secondary Actions: Expand
+									243 button Add item to Blocked
+									244 container
+										245 draggable (disabled) [TASK-CANCELLATION-003] Originar efeitos causais de Cancellation Victorgabrielcruz/SPACE-FIT#102
+										246 draggable (disabled) [TASK-CANCELLATION-004] Reconciliar e concluir Cancellation Victorgabrielcruz/SPACE-FIT#103
+										247 draggable (disabled) [TASK-COMPLETION-002] Persistir visão causal de Completion Victorgabrielcruz/SPACE-FIT#105
+										248 draggable (disabled) [TASK-COMPLETION-003] Aplicar conclusão idempotente e reconciliável Victorgabrielcruz/SPACE-FIT#106
+										249 draggable (disabled) [TASK-EXCHANGE-001] Persistir Exchange autorizado a partir de Return Victorgabrielcruz/SPACE-FIT#107
+										250 draggable (disabled) [TASK-EXCHANGE-002] Reservar estoque de reposição concorrentemente Victorgabrielcruz/SPACE-FIT#108
+										251 draggable (disabled) [TASK-EXCHANGE-003] Cumprir Exchange exatamente uma vez Victorgabrielcruz/SPACE-FIT#109
+										252 draggable (disabled) [TASK-EXCHANGE-004] Publicar e reconciliar resultados de Exchange Victorgabrielcruz/SPACE-FIT#110
+										253 draggable (disabled) [TASK-IDENTITY-HARDENING-002] Implementar rate limiting por identidade normalizada Victorgabrielcruz/SPACE-FIT#112
+										254 draggable (disabled) [TASK-INFRASTRUCTURE-READINESS-002] Versionar e provisionar staging isolado Victorgabrielcruz/SPACE-FIT#117
+										255 draggable (disabled) [TASK-INFRASTRUCTURE-READINESS-003] Configurar rate limiting por IP no edge/proxy Victorgabrielcruz/SPACE-FIT#118
+										256 draggable (disabled) [TASK-INFRASTRUCTURE-READINESS-004] Configurar secrets, providers, webhooks e dados sintéticos Victorgabrielcruz/SPACE-FIT#119
+										257 draggable (disabled) [TASK-INFRASTRUCTURE-READINESS-005] Validar isolamento, deploy e smoke de staging Victorgabrielcruz/SPACE-FIT#120
+										258 draggable (disabled) [TASK-MESSAGING-RELIABILITY-003] Padronizar claim, lease, inbox e recovery duráveis Victorgabrielcruz/SPACE-FIT#123
+										259 draggable (disabled) [TASK-MESSAGING-RELIABILITY-004] Implementar DLQ, recovery e observabilidade por publicação Victorgabrielcruz/SPACE-FIT#124
+										260 draggable (disabled) [TASK-MESSAGING-RELIABILITY-005] Validar redelivery, restart e fronteiras de mensageria Victorgabrielcruz/SPACE-FIT#125
+										261 draggable (disabled) [TASK-NOTIFICATION-002] Processar notificações pós-venda de forma idempotente Victorgabrielcruz/SPACE-FIT#127
+										262 draggable (disabled) [TASK-NOTIFICATION-003] Integrar entrega de e-mail de recovery Victorgabrielcruz/SPACE-FIT#128
+										263 draggable (disabled) [TASK-NOTIFICATION-004] Expor contato operacional autorizado Victorgabrielcruz/SPACE-FIT#129
+										264 draggable (disabled) [TASK-NOTIFICATION-005] Validar idempotência, falhas e observabilidade de Notification Victorgabrielcruz/SPACE-FIT#130
+										265 draggable (disabled) [TASK-OPERATIONS-READINESS-002] Implementar métricas, dashboards e alertas acionáveis Victorgabrielcruz/SPACE-FIT#132
+										266 draggable (disabled) [TASK-OPERATIONS-READINESS-004] Executar restore drill e reconciliação pós-restore Victorgabrielcruz/SPACE-FIT#134
+										267 draggable (disabled) [TASK-OPERATIONS-READINESS-005] Exercitar rollout, rollback, incidentes e providers Victorgabrielcruz/SPACE-FIT#135
+										268 draggable (disabled) [TASK-PASSWORD-RECOVERY-002] Persistir lifecycle seguro de password recovery Victorgabrielcruz/SPACE-FIT#142
+										269 draggable (disabled) [TASK-PASSWORD-RECOVERY-003] Implementar solicitação e reenvio neutros de recovery Victorgabrielcruz/SPACE-FIT#143
+										270 button Add item
+								271 pop up button (collapsed) Add a new column to the board, Secondary Actions: Expand
+
+The focused UI element is 1 AXWebArea Phase 13 — Execution · Spacefit — Implementation Control, URL: github.com/users/Victorgabrielcruz/projects/5/views/7

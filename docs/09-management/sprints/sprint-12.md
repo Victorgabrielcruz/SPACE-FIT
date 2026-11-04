@@ -2,7 +2,7 @@
 
 ## Status
 
-REVIEW — Phase 16 concluída; Phase 17 em reconciliação. Phases 15→16→17 autorizadas em 2026-11-04; parar após Phase 17. RELEASE NOT READY; Phase 18 fora do escopo.
+COMPLETED — PHASE 17 RECONCILED. Phases 15→16→17 concluídas em 2026-11-04; execução encerrada após Phase 17. RELEASE NOT READY; Phase 18 fora do escopo.
 
 ## Baseline / Goal / Commitment
 
@@ -50,4 +50,10 @@ Graphify update exit0: 13.646 nós/36.980 arestas/535 comunidades. Sem refresh s
 
 Reconciliação local: 79 Tasks, **20 Done / 1 Ready / 9 Ready with open dependencies / 49 Blocked**. CANCELLATION-002/#101 é a única recém-Ready, sem Sprint futura atribuída/execução. #108/#171/#172/#173 mantêm blockers restantes. 140 HARDs preservadas, sem ciclos. [Snapshot individual](../../../support/evidence/management/sprint-12-backlog.json).
 
-Gates/PENDs/riscos permanecem conforme plano; nenhum fechamento de SEC-WO-001/SEC-IDENT-001/PEND-SEC-001, CONF-011 ou RISK-ARCH-001. Sem release/deploy. Review formal e readback remoto serão registrados após publicação da implementação.
+Gates/PENDs/riscos permanecem conforme plano; nenhum fechamento de SEC-WO-001/SEC-IDENT-001/PEND-SEC-001, CONF-011 ou RISK-ARCH-001. Sem release/deploy.
+
+## Phase 17 — resultado final
+
+[Review formal](../../../support/evidence/testing/phase-17-sprint-12-2026-11-04.md) em passe separado pelo mesmo agente sobre implementação publicada `51587b7773fb0e47e2c92af480262d1b44941c1d`, sem mudança funcional posterior. **187 checks PASS / 0 FAIL** incluindo readback remoto: 79 Issues e 140 HARDs preservadas/sem ciclos, #100/#170 closed/completed, #101 Ready/open sem Sprint; #108/#171/#172/#173 permanecem Blocked. [Readback](../../../support/evidence/management/sprint-12-remote-done.json). Project atualizado com Done/Sprint12 para as duas entregas, Ready sem Sprint para #101 e README com histórico preservado.
+
+Goal atendido; 2 COMPLETED, 0 partial/blocked/failed validation no commitment. Sem carry-over dessas Tasks. A única próxima Ready permanece sem execução. Parar aqui: nenhuma Sprint 13 ou Phase 18 planejada/executada.

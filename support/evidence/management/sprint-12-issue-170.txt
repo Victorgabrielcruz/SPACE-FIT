@@ -1,0 +1,339 @@
+Browser tab: 2016319023, Title: "[TASK-STOCK-COMPENSATION-001] Introduzir movimentos causais de estoque e compatibilidade · Issue #170 · Victorgabrielcruz/SPACE-FIT", URL: "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/170".
+1 AXWebArea URL: github.com/Victorgabrielcruz/SPACE-FIT/issues/170, [TASK-STOCK-COMPENSATION-001] Introduzir movimentos causais de estoque e compatibilidade · Issue #170 · Victorgabrielcruz/SPACE-FIT
+	2 container
+		3 link Description: Skip to content, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#start-of-content
+		4 container Global navigation menu
+			5 pop up button Open menu
+			6 link Description: Homepage ( g then d ), Value: github.com/
+			7 container Breadcrumbs
+				8 content list
+					9 container
+						10 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					11 container
+						12 link Description: SPACE-FIT, Value: github.com/Victorgabrielcruz/SPACE-FIT
+						13 pop up button (collapsed) Switch repository ( alt shift r ), Secondary Actions: Expand
+			14 button Open quick search dialog, type / to search
+				15 text Type 
+				16 text /
+				17 text  to search
+			18 link Description: Chat with Copilot, Value: github.com/copilot, ID: copilot-chat-header-button
+			260 pop up button (collapsed) Open Copilot menu, ID: global-copilot-agent-button, Secondary Actions: Expand
+			20 pop up button (collapsed) Create new..., Secondary Actions: Expand
+			21 link Description: All issues, Value: github.com/issues
+			22 link Description: All pull requests, Value: github.com/pulls
+			23 link Description: All repositories, Value: github.com/repos
+			24 link Description: You have unread notifications ( g then n ), Value: github.com/notifications
+			25 pop up button Open user navigation menu
+				26 image Victor Gabriel 
+			27 heading Repository navigation, Value: 2
+				28 text Repository navigation
+			29 container Repository
+				30 content list
+					31 link Description: Code, Value: github.com/Victorgabrielcruz/SPACE-FIT
+					32 link Description: Issues  (75), Value: github.com/Victorgabrielcruz/SPACE-FIT/issues
+					33 link Description: Pull requests  (1), Value: github.com/Victorgabrielcruz/SPACE-FIT/pulls
+					34 link Description: Agents, Value: github.com/Victorgabrielcruz/SPACE-FIT/agents?author=Victorgabrielcruz
+					35 link Description: Actions, Value: github.com/Victorgabrielcruz/SPACE-FIT/actions
+					36 link Description: Projects, Value: github.com/Victorgabrielcruz/SPACE-FIT/projects
+					37 link Description: Wiki, Value: github.com/Victorgabrielcruz/SPACE-FIT/wiki
+					38 link Description: Security and quality, Value: github.com/Victorgabrielcruz/SPACE-FIT/security
+					39 link Description: Insights, Value: github.com/Victorgabrielcruz/SPACE-FIT/pulse
+					40 link Description: Settings, Value: github.com/Victorgabrielcruz/SPACE-FIT/settings
+	41 container
+		42 container Header
+			43 heading Value: 1, [TASK-STOCK-COMPENSATION-001] Introduzir movimentos causais de estoque e compatibilidade  #170 Edit issue title
+				44 text [TASK-STOCK-COMPENSATION-001] Introduzir movimentos causais de estoque e compatibilidade
+				45 container
+					46 text #170
+					47 button Edit issue title
+			261 link Description: New issue, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/new/choose
+			49 button Copy link
+		50 image Issue
+		51 text Closed
+		262 image Open
+		263 text Parent:
+		264 link Description: Parent issue: [EPIC-STOCK-COMPENSATION] Causal Stock Compensation and Reinstatement, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/99
+		52 heading Description, Value: 2
+			53 text Description
+		54 link Description: @Victorgabrielcruz's profile, Value: github.com/Victorgabrielcruz
+		55 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+		56 container
+			57 text opened 
+			58 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#issue-5532125990
+		265 pop up button (collapsed) Last edited by Victorgabrielcruz, Secondary Actions: Expand
+		59 pop up button (collapsed) Issue body actions, Secondary Actions: Expand
+		60 container issue-body-viewer
+			266 container
+				267 text Canonical specification: 
+				268 link Description: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md, Value: github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md
+				269 text Status: DONE. Sprint 12. Approved foundation scope only: Cancellation intent persistence/ownership or causal Stock types/references/protected generic API. No cancel-versus-ship decision, Refund, stock consumers, Notification or Completion delivered by these tasks. Sprint and evidence: 
+				270 link Value: github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/sprints/sprint-12.md, Description: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/sprints/sprint-12.md
+				271 text Existing decisions 008/009/010 preserved. SEC-WO-001/SEC-IDENT-001/PEND-SEC-001, CONF-011/RISK-ARCH-001 and legal/operational/provider gates are not closed. RELEASE NOT READY. Stop after Phase 17; no Sprint 13 or Phase 18.
+			272 button Create sub-issue
+			273 pop up button (collapsed) Description: View more sub-issue options, Secondary Actions: Expand
+			274 pop up button (collapsed) Add artifact, Secondary Actions: Expand
+			69 toolbar Reactions
+				70 pop up button (collapsed) React, Secondary Actions: Expand
+		71 heading Activity, Value: 2
+			72 text Activity
+		73 content list Activity, ID: issue-timeline
+			74 container
+				275 container
+					276 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					277 text added a parent issue 
+					278 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-31557364373
+				78 content list
+					79 container
+						80 image Open
+						81 link Description: [EPIC-STOCK-COMPENSATION] Causal Stock Compensation and Reinstatement#99, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/99
+			82 container
+				279 container
+					280 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					281 text added 
+					282 link Description: security-critical Security-critical work traced to canonical security gates., Value: github.com/Victorgabrielcruz/SPACE-FIT/issues?q=state%3Aopen%20label%3A%22security-critical%22
+					283 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-31557364759
+			87 container
+				284 container
+					285 link Description: github-project-automation, Value: github.com/apps/github-project-automation
+					286 text added this to 
+					287 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					288 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-31557529956
+			92 container
+				289 container
+					290 link Description: github-project-automation, Value: github.com/apps/github-project-automation
+					291 text moved this to  Backlog in 
+					292 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					293 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
+			97 container
+				294 container
+					295 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					296 text changed the title [-] [TASK-STOCK-COMPENSATION-001] TASK-STOCK-COMPENSATION-001 — Introduzir movimentos causais de estoque e compatibilidade [/-] [+] [TASK-STOCK-COMPENSATION-001] Introduzir movimentos causais de estoque e compatibilidade [/+]
+					297 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-31570517055
+			105 container
+				298 container
+					299 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					300 text marked this as blocking 4 issues
+					301 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-31570546152
+				109 content list
+					110 container
+						111 image Open
+						112 link Description: [TASK-EXCHANGE-002] Reservar estoque de reposição concorrentemente#108, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/108
+					113 container
+						114 image Open
+						115 link Description: [TASK-STOCK-COMPENSATION-002] Compensar venda online cancelada exatamente uma vez#171, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/171
+					116 container
+						117 image Open
+						118 link Description: [TASK-STOCK-COMPENSATION-003] Reintegrar estoque somente após Return física vendável#172, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/172
+					119 container
+						120 image Open
+						121 link Description: [TASK-STOCK-COMPENSATION-004] Reservar e cumprir estoque de Exchange uma única vez#173, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/173
+			122 container
+				302 container
+					303 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					304 text moved this from Backlog to  No status in 
+					305 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					306 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
+			127 container
+				307 container
+					308 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					309 text moved this to  Backlog in 
+					310 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					311 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
+			132 container
+				312 container
+					313 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					314 text moved this from Backlog to  Ready in 
+					315 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					316 link Description: 4h ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
+			137 container
+				317 container
+					318 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					319 text moved this from Ready to  In progress in 
+					320 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					321 link Description: 15m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
+			142 container
+				322 container
+					323 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					324 text moved this from In progress to  In review in 
+					325 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					326 link Description: 6m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
+			147 container
+				327 container
+					328 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					329 text mentioned this
+					330 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-19850648419
+				151 container Issues mentioned
+					152 content list
+						153 container
+							154 image Open
+							155 link Description: [TASK-EXCHANGE-002] Reservar estoque de reposição concorrentemente#108, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/108
+			156 container
+				331 container
+					332 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					333 text closed this  as 
+					334 link Description: completed, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues?q=is%3Aissue%20state%3Aclosed%20archived%3Afalse%20reason%3Acompleted
+					335 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-35155386246
+			161 container
+				336 container
+					337 link Description: github-project-automation, Value: github.com/apps/github-project-automation
+					338 text moved this from In review to  Done in 
+					339 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					340 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
+			166 container
+				341 container
+					342 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					343 text mentioned this in 3 issues
+					344 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-19850809334
+				170 container Issues mentioned
+					171 content list
+						172 container
+							173 image Open
+							174 link Description: [TASK-STOCK-COMPENSATION-002] Compensar venda online cancelada exatamente uma vez#171, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/171
+						175 container
+							176 image Open
+							177 link Description: [TASK-STOCK-COMPENSATION-003] Reintegrar estoque somente após Return física vendável#172, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/172
+						178 container
+							179 image Open
+							180 link Description: [TASK-STOCK-COMPENSATION-004] Reservar e cumprir estoque de Exchange uma única vez#173, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/173
+		345 container react-issue-comment-composer
+			346 heading Add a comment, Value: 2, ID: comment-composer-heading
+				347 text Add a comment
+			348 container new Comment
+				349 text new Comment
+				350 text Markdown input: edit mode selected.
+				351 container View mode
+					352 tab group View mode
+						353 tab (selected, settable, boolean) Write, Value: 1
+						354 tab (selectable, settable, boolean) Preview, Value: 0
+				355 toolbar Formatting tools
+					356 button Heading
+					357 button Bold ( control b )
+					358 button Italic ( control i )
+					359 button Quote ( control shift right angle bracket )
+					360 button Code ( control e )
+					361 button Link ( control k )
+					362 button Unordered list ( control 8 )
+					363 button Numbered list ( control shift ampersand )
+					364 button Task list ( control shift l )
+					365 button Mention
+					366 button Reference
+					367 button Slash commands
+				368 pop up button (collapsed) Saved replies, Secondary Actions: Expand
+				369 text entry area (settable)
+				370 button Paste, drop, or click to add files
+				371 button Reopen issue
+				372 pop up button (collapsed) More options, Secondary Actions: Expand
+				373 button (disabled) Comment
+		183 heading Metadata, Value: 2
+			184 text Metadata
+		185 container
+			186 heading Assignees, Value: 3
+				187 text Assignees
+			188 button Edit Assignees
+			189 text No one - 
+			190 button Assign yourself
+			191 button Assign to Agent
+		192 container
+			193 heading Labels, Value: 3
+				194 text Labels
+			195 button Edit Labels
+			196 link Description: security-critical Security-critical work traced to canonical security gates., Value: github.com/Victorgabrielcruz/SPACE-FIT/issues?q=state%3Aopen%20label%3A%22security-critical%22
+		197 container
+			374 heading Projects, Value: 3
+				375 text Projects
+			376 button Edit Projects
+			200 content list
+				201 container
+					202 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					203 text Status
+					204 pop up button (collapsed) Status Done, Secondary Actions: Expand
+						205 text Done
+					206 button (expanded) Hide project fields, Secondary Actions: Collapse
+					412 content list
+						413 pop up button (collapsed) Priority CRITICAL, Secondary Actions: Expand
+						414 pop up button (collapsed) Size Choose an option, Secondary Actions: Expand
+						415 button Estimate Enter number…
+							416 text Estimate
+							417 text Enter number…
+						418 pop up button (collapsed) Start date No date, Secondary Actions: Expand
+						419 pop up button (collapsed) Target date No date, Secondary Actions: Expand
+						420 pop up button (collapsed) Epic EPIC-STOCK-COMPENSATION, Secondary Actions: Expand
+						421 pop up button (collapsed) Plan Item TASK, Secondary Actions: Expand
+						422 pop up button (collapsed) Sprint Sprint 12, Secondary Actions: Expand
+		207 container
+			208 heading Milestone, Value: 3
+				209 text Milestone
+			210 button Edit Milestone
+			211 text No milestone
+		377 container
+			378 heading Relationships, Value: 3
+				379 text Relationships
+			380 button Edit Relationships
+			381 content list
+				382 container
+					383 heading Parent issue, Value: 4
+						384 text Parent issue
+					385 content list Parent issue
+						386 link Description: [EPIC-STOCK-COMPENSATION] Causal Stock Compensation and Reinstatement 1 of 4 issues completed, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/99
+				387 container
+					388 heading Is blocking  (4), Value: 4
+						389 text Is blocking  ( )
+					390 content list Is blocking  (4)
+						391 link Description: [TASK-STOCK-COMPENSATION-004] Reservar e cumprir estoque de Exchange uma única vez, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/173
+						392 link Description: [TASK-STOCK-COMPENSATION-003] Reintegrar estoque somente após Return física vendável, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/172
+						393 link Description: [TASK-STOCK-COMPENSATION-002] Compensar venda online cancelada exatamente uma vez, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/171
+						394 button View all
+							395 text View all
+		396 container
+			397 heading Development, Value: 3
+				398 text Development
+			399 button Edit Development
+			400 button Create a branch
+			401 text for this issue or link a pull request.
+		402 container
+			403 heading Notifications, Value: 3, ID: I_kwDOULRGrc8AAAABSb2LJg
+				404 text Notifications
+			405 button Customize
+			406 button Unsubscribe
+			407 text You're receiving notifications because you're subscribed to this thread.
+		408 container
+			409 heading Participants, Value: 3
+				410 text Participants
+			411 link Description: @Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+		225 heading Issue actions, Value: 2
+			226 text Issue actions
+		227 content list
+			228 button Open in GitHub Copilot app
+				229 text Open in GitHub Copilot app
+			230 button Transfer issue
+				231 text Transfer issue
+			232 button Clone issue
+				233 text Clone issue
+			234 button Lock conversation
+				235 text Lock conversation
+			236 button Pin issue
+				237 text Pin issue
+			238 button Delete issue
+				239 text Delete issue
+			240 button Give feedback
+				241 text Give feedback
+	242 container
+		243 heading Footer, Value: 2
+			244 text Footer
+		245 link Description: GitHub Homepage, Value: github.com/
+		246 text © 2026 GitHub, Inc.
+		247 container Footer
+			248 heading Footer navigation, Value: 3, ID: sr-footer-heading
+				249 text Footer navigation
+			250 content list Footer navigation
+				251 link Description: Terms, Value: …
+				252 link Description: Privacy, Value: …
+				253 link Description: Security, Value: github.com/security
+				254 link Description: Status, Value: githubstatus.com/
+				255 link Description: Community, Value: github.community/
+				256 link Description: Docs, Value: …
+				257 link Description: Contact, Value: …
+				258 button Manage cookies
+				259 button Do not share my personal information
+
+The focused UI element is 206 button (expanded) Hide project fields, Secondary Actions: Collapse

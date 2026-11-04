@@ -1,0 +1,310 @@
+Browser tab: 2016319023, Title: "[TASK-CANCELLATION-001] Persistir processo e contrato de Cancellation · Issue #100 · Victorgabrielcruz/SPACE-FIT", URL: "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/100".
+1 AXWebArea URL: github.com/Victorgabrielcruz/SPACE-FIT/issues/100, [TASK-CANCELLATION-001] Persistir processo e contrato de Cancellation · Issue #100 · Victorgabrielcruz/SPACE-FIT
+	2 container
+		3 link Description: Skip to content, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#start-of-content
+		4 container Global navigation menu
+			5 pop up button Open menu
+			6 link Description: Homepage ( g then d ), Value: github.com/
+			7 container Breadcrumbs
+				8 content list
+					9 container
+						10 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					11 container
+						12 link Description: SPACE-FIT, Value: github.com/Victorgabrielcruz/SPACE-FIT
+						13 pop up button (collapsed) Switch repository ( alt shift r ), Secondary Actions: Expand
+			14 button Open quick search dialog, type / to search
+				15 text Type 
+				16 text /
+				17 text  to search
+			18 link Description: Chat with Copilot, Value: github.com/copilot, ID: copilot-chat-header-button
+			236 pop up button (collapsed) Open Copilot menu, ID: global-copilot-agent-button, Secondary Actions: Expand
+			20 pop up button (collapsed) Create new..., Secondary Actions: Expand
+			21 link Description: All issues, Value: github.com/issues
+			22 link Description: All pull requests, Value: github.com/pulls
+			23 link Description: All repositories, Value: github.com/repos
+			24 link Description: You have unread notifications ( g then n ), Value: github.com/notifications
+			25 pop up button Open user navigation menu
+				26 image Victor Gabriel 
+			27 heading Repository navigation, Value: 2
+				28 text Repository navigation
+			29 container Repository
+				30 content list
+					31 link Description: Code, Value: github.com/Victorgabrielcruz/SPACE-FIT
+					32 link Description: Issues  (75), Value: github.com/Victorgabrielcruz/SPACE-FIT/issues
+					33 link Description: Pull requests  (1), Value: github.com/Victorgabrielcruz/SPACE-FIT/pulls
+					34 link Description: Agents, Value: github.com/Victorgabrielcruz/SPACE-FIT/agents?author=Victorgabrielcruz
+					35 link Description: Actions, Value: github.com/Victorgabrielcruz/SPACE-FIT/actions
+					36 link Description: Projects, Value: github.com/Victorgabrielcruz/SPACE-FIT/projects
+					37 link Description: Wiki, Value: github.com/Victorgabrielcruz/SPACE-FIT/wiki
+					38 link Description: Security and quality, Value: github.com/Victorgabrielcruz/SPACE-FIT/security
+					39 link Description: Insights, Value: github.com/Victorgabrielcruz/SPACE-FIT/pulse
+					40 link Description: Settings, Value: github.com/Victorgabrielcruz/SPACE-FIT/settings
+	41 container
+		42 container Header
+			43 heading [TASK-CANCELLATION-001] Persistir processo e contrato de Cancellation  #100 Edit issue title, Value: 1
+				44 text [TASK-CANCELLATION-001] Persistir processo e contrato de Cancellation
+				45 container
+					46 text #100
+					47 button Edit issue title
+			237 link Description: New issue, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/new/choose
+			49 button Copy link
+		50 image Issue
+		51 text Closed
+		238 image Open
+		239 text Parent:
+		240 link Description: Parent issue: [EPIC-CANCELLATION] Durable Pre-Shipment Cancellation, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/85
+		52 heading Description, Value: 2
+			53 text Description
+		54 link Description: @Victorgabrielcruz's profile, Value: github.com/Victorgabrielcruz
+		55 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+		56 container
+			57 text opened 
+			58 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#issue-5532106043
+		241 pop up button (collapsed) Last edited by Victorgabrielcruz, Secondary Actions: Expand
+		59 pop up button (collapsed) Issue body actions, Secondary Actions: Expand
+		60 container issue-body-viewer
+			242 container
+				243 text Canonical specification: 
+				244 link Description: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md, Value: github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md
+				245 text Status: DONE. Sprint 12. Approved foundation scope only: Cancellation intent persistence/ownership or causal Stock types/references/protected generic API. No cancel-versus-ship decision, Refund, stock consumers, Notification or Completion delivered by these tasks. Sprint and evidence: 
+				246 link Value: github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/sprints/sprint-12.md, Description: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/sprints/sprint-12.md
+				247 text Existing decisions 008/009/010 preserved. SEC-WO-001/SEC-IDENT-001/PEND-SEC-001, CONF-011/RISK-ARCH-001 and legal/operational/provider gates are not closed. RELEASE NOT READY. Stop after Phase 17; no Sprint 13 or Phase 18.
+			248 button Create sub-issue
+			249 pop up button (collapsed) Description: View more sub-issue options, Secondary Actions: Expand
+			250 pop up button (collapsed) Add artifact, Secondary Actions: Expand
+			69 toolbar Reactions
+				70 pop up button (collapsed) React, Secondary Actions: Expand
+		71 heading Activity, Value: 2
+			72 text Activity
+		73 content list Activity, ID: issue-timeline
+			74 container
+				251 container
+					252 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					253 text added 
+					254 link Description: security-critical Security-critical work traced to canonical security gates., Value: github.com/Victorgabrielcruz/SPACE-FIT/issues?q=state%3Aopen%20label%3A%22security-critical%22
+					255 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-31557236159
+			79 container
+				256 container
+					257 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					258 text added a parent issue 
+					259 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-31557238174
+				83 content list
+					84 container
+						85 image Open
+						86 link Description: [EPIC-CANCELLATION] Durable Pre-Shipment Cancellation#85, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/85
+			87 container
+				260 container
+					261 link Description: github-project-automation, Value: github.com/apps/github-project-automation
+					262 text added this to 
+					263 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					264 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-31557441606
+			92 container
+				265 container
+					266 link Description: github-project-automation, Value: github.com/apps/github-project-automation
+					267 text moved this to  Backlog in 
+					268 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					269 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
+			97 container
+				270 container
+					271 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					272 text changed the title [-] [TASK-CANCELLATION-001] TASK-CANCELLATION-001 — Persistir processo e contrato de Cancellation [/-] [+] [TASK-CANCELLATION-001] Persistir processo e contrato de Cancellation [/+]
+					273 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-31570477134
+			105 container
+				274 container
+					275 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					276 text marked this as blocking
+					277 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-31570536270
+				109 content list
+					110 container
+						111 image Open
+						112 link Description: [TASK-CANCELLATION-002] Garantir decisão atômica cancel × ship#101, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/101
+			113 container
+				278 container
+					279 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					280 text moved this from Backlog to  No status in 
+					281 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					282 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
+			118 container
+				283 container
+					284 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					285 text moved this to  Backlog in 
+					286 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					287 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
+			123 container
+				288 container
+					289 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					290 text moved this from Backlog to  Ready in 
+					291 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					292 link Description: 4h ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
+			128 container
+				293 container
+					294 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					295 text moved this from Ready to  In progress in 
+					296 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					297 link Description: 4h ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
+			133 container
+				298 container
+					299 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					300 text moved this from In progress to  In review in 
+					301 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					302 link Description: 5m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
+			138 container
+				303 container
+					304 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					305 text closed this  as 
+					306 link Description: completed, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues?q=is%3Aissue%20state%3Aclosed%20archived%3Afalse%20reason%3Acompleted
+					307 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-35155320908
+			143 container
+				308 container
+					309 link Description: github-project-automation, Value: github.com/apps/github-project-automation
+					310 text moved this from In review to  Done in 
+					311 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					312 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
+			148 container
+				313 container
+					314 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+					315 text mentioned this
+					316 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-19850633298
+				152 container Issues mentioned
+					153 content list
+						154 container
+							155 image Open
+							156 link Description: [TASK-CANCELLATION-002] Garantir decisão atômica cancel × ship#101, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/101
+		317 container react-issue-comment-composer
+			318 heading Add a comment, Value: 2, ID: comment-composer-heading
+				319 text Add a comment
+			320 container new Comment
+				321 text new Comment
+				322 text Markdown input: edit mode selected.
+				323 container View mode
+					324 tab group View mode
+						325 tab (selected, settable, boolean) Write, Value: 1
+						326 tab (selectable, settable, boolean) Preview, Value: 0
+				327 toolbar Formatting tools
+					328 button Heading
+					329 button Bold ( control b )
+					330 button Italic ( control i )
+					331 button Quote ( control shift right angle bracket )
+					332 button Code ( control e )
+					333 button Link ( control k )
+					334 button Unordered list ( control 8 )
+					335 button Numbered list ( control shift ampersand )
+					336 button Task list ( control shift l )
+					337 button Mention
+					338 button Reference
+					339 button Slash commands
+				340 pop up button (collapsed) Saved replies, Secondary Actions: Expand
+				341 text entry area (settable)
+				342 button Paste, drop, or click to add files
+				343 button Reopen issue
+				344 pop up button (collapsed) More options, Secondary Actions: Expand
+				345 button (disabled) Comment
+		159 heading Metadata, Value: 2
+			160 text Metadata
+		161 container
+			162 heading Assignees, Value: 3
+				163 text Assignees
+			164 button Edit Assignees
+			165 text No one - 
+			166 button Assign yourself
+			167 button Assign to Agent
+		168 container
+			169 heading Labels, Value: 3
+				170 text Labels
+			171 button Edit Labels
+			172 link Description: security-critical Security-critical work traced to canonical security gates., Value: github.com/Victorgabrielcruz/SPACE-FIT/issues?q=state%3Aopen%20label%3A%22security-critical%22
+		173 container
+			346 heading Projects, Value: 3
+				347 text Projects
+			348 button Edit Projects
+			176 content list
+				177 container
+					178 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
+					179 text Status
+					180 pop up button (collapsed) Status Done, Secondary Actions: Expand
+						181 text Done
+					182 button (expanded) Hide project fields, Secondary Actions: Collapse
+					380 content list
+						381 pop up button (collapsed) Priority CRITICAL, Secondary Actions: Expand
+						382 pop up button (collapsed) Size Choose an option, Secondary Actions: Expand
+						383 button Estimate Enter number…
+							384 text Estimate
+							385 text Enter number…
+						386 pop up button (collapsed) Start date No date, Secondary Actions: Expand
+						387 pop up button (collapsed) Target date No date, Secondary Actions: Expand
+						388 pop up button (collapsed) Epic EPIC-CANCELLATION, Secondary Actions: Expand
+						389 pop up button (collapsed) Plan Item TASK, Secondary Actions: Expand
+						390 pop up button (collapsed) Sprint Sprint 12, Secondary Actions: Expand
+		183 container
+			184 heading Milestone, Value: 3
+				185 text Milestone
+			186 button Edit Milestone
+			187 text No milestone
+		349 container
+			350 heading Relationships, Value: 3
+				351 text Relationships
+			352 button Edit Relationships
+			353 content list
+				354 container
+					355 heading Parent issue, Value: 4
+						356 text Parent issue
+					357 content list Parent issue
+						358 link Description: [EPIC-CANCELLATION] Durable Pre-Shipment Cancellation 1 of 4 issues completed, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/85
+				359 container
+					360 heading Is blocking  (1), Value: 4
+						361 text Is blocking  ( 1 )
+					362 content list Is blocking  (1)
+						363 link Description: [TASK-CANCELLATION-002] Garantir decisão atômica cancel × ship, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/101
+		364 container
+			365 heading Development, Value: 3
+				366 text Development
+			367 button Edit Development
+			368 button Create a branch
+			369 text for this issue or link a pull request.
+		370 container
+			371 heading Notifications, Value: 3, ID: I_kwDOULRGrc8AAAABSb09Ow
+				372 text Notifications
+			373 button Customize
+			374 button Unsubscribe
+			375 text You're receiving notifications because you're subscribed to this thread.
+		376 container
+			377 heading Participants, Value: 3
+				378 text Participants
+			379 link Description: @Victorgabrielcruz, Value: github.com/Victorgabrielcruz
+		201 heading Issue actions, Value: 2
+			202 text Issue actions
+		203 content list
+			204 button Open in GitHub Copilot app
+				205 text Open in GitHub Copilot app
+			206 button Transfer issue
+				207 text Transfer issue
+			208 button Clone issue
+				209 text Clone issue
+			210 button Lock conversation
+				211 text Lock conversation
+			212 button Pin issue
+				213 text Pin issue
+			214 button Delete issue
+				215 text Delete issue
+			216 button Give feedback
+				217 text Give feedback
+	218 container
+		219 heading Footer, Value: 2
+			220 text Footer
+		221 link Description: GitHub Homepage, Value: github.com/
+		222 text © 2026 GitHub, Inc.
+		223 container Footer
+			224 heading Footer navigation, Value: 3, ID: sr-footer-heading
+				225 text Footer navigation
+			226 content list Footer navigation
+				227 link Description: Terms, Value: docs.github.com/site-policy/github-terms/github-terms-of-service
+				228 link Description: Privacy, Value: docs.github.com/site-policy/privacy-policies/github-privacy-statement
+				229 link Description: Security, Value: github.com/security
+				230 link Description: Status, Value: githubstatus.com/
+				231 link Description: Community, Value: github.community/
+				232 link Description: Docs, Value: docs.github.com/
+				233 link Description: Contact, Value: support.github.com/?tags=dotcom-footer
+				234 button Manage cookies
+				235 button Do not share my personal information
+
+The focused UI element is 182 button (expanded) Hide project fields, Secondary Actions: Collapse

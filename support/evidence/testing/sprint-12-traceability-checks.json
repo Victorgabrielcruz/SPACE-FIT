@@ -1,5 +1,5 @@
 {
-  "passed": 184,
+  "passed": 187,
   "failed": 0,
   "graphHealth": {
     "nodes": 13646,
@@ -743,6 +743,18 @@
     },
     {
       "check": "Exactly3 additive migrations",
+      "passed": true
+    },
+    {
+      "check": "Remote79 HARD140 unchanged",
+      "passed": true
+    },
+    {
+      "check": "Remote delivered issues closed completed",
+      "passed": true
+    },
+    {
+      "check": "Remote only2 newly closed",
       "passed": true
     }
   ]
