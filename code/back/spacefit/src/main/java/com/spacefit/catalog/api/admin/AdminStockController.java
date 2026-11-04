@@ -204,8 +204,7 @@ public class AdminStockController {
 	 */
 	@PostMapping("/movements")
 	@ResponseStatus(HttpStatus.CREATED)
-	@PreAuthorize("((#request.type == T(com.spacefit.catalog.domain.stock.StockMovementType).ENTRY || "
-			+ "#request.type == T(com.spacefit.catalog.domain.stock.StockMovementType).RETURN) && "
+    @PreAuthorize("((#request.type == T(com.spacefit.catalog.domain.stock.StockMovementType).ENTRY) && "
 			+ "hasAuthority('STOCK_ENTRY')) || ((#request.type == "
 			+ "T(com.spacefit.catalog.domain.stock.StockMovementType).DAMAGE || #request.type == "
 			+ "T(com.spacefit.catalog.domain.stock.StockMovementType).MANUAL_EXIT) && hasAuthority('STOCK_EXIT'))")

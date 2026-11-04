@@ -1,0 +1,11 @@
+{
+  "tests": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "exitCode": 0,
+  "suites": [
+    "com.spacefit.catalog.infrastructure.persistence.CausalStockMigrationTest",
+    "com.spacefit.order.CancellationIntegrationTest"
+  ]
+}

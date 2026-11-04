@@ -15,6 +15,15 @@ import java.util.Map;
 
 @RestControllerAdvice(basePackages = "com.spacefit.order.api")
 final class OrderPaymentExceptionHandler {
+    @ExceptionHandler(InvalidCancellationRequestException.class)
+    ResponseEntity<Map<String, String>> invalidCancellation() {
+        return error(HttpStatus.BAD_REQUEST, "INVALID_CANCELLATION_REQUEST");
+    }
+
+    @ExceptionHandler(com.spacefit.order.application.CancellationConflictException.class)
+    ResponseEntity<Map<String, String>> cancellationConflict() {
+        return error(HttpStatus.CONFLICT, "ORDER_CANCELLATION_CONFLICT");
+    }
 	@ExceptionHandler({InvalidAttemptRequestException.class,
 			HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
 	ResponseEntity<Map<String, String>> invalid(Exception exception) {

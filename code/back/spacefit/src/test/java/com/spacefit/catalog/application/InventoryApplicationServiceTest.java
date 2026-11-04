@@ -29,6 +29,18 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 class InventoryApplicationServiceTest {
+    @Test
+    void protectedTypesAreRejectedBeforeExistingRequestReplayOrAnyRepositoryLookup() {
+        var stocks=mock(StockRepository.class);
+        var movements=mock(StockMovementRepository.class);
+        var service=service(stocks,movements,mock(CatalogIdGenerator.class));
+        for(var type:java.util.List.of(StockMovementType.RETURN,StockMovementType.ONLINE_SALE_REVERSAL,
+                StockMovementType.EXCHANGE_FULFILLMENT)) {
+            assertThrows(DomainValidationException.class,()->service.record(UUID.randomUUID(),NOW,
+                    UUID.randomUUID(),type,1,"RETURN_ITEM",UUID.randomUUID(),"forged"));
+        }
+        org.mockito.Mockito.verifyNoInteractions(stocks,movements);
+    }
 
 	private static final Instant NOW = Instant.parse("2026-09-03T10:00:00Z");
 

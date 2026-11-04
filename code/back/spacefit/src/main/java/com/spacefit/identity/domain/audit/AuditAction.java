@@ -15,6 +15,7 @@ import java.util.Set;
  * sensíveis ou irrelevantes.</p>
  */
 public enum AuditAction {
+    CANCELLATION_REQUESTED(Set.of("orderId")),
 	ORDER_DELIVERY_ACCEPTED(Set.of("policyId", "version", "acceptedAt")),
 	ORDER_SHIPPED(Set.of("previousStatus", "newStatus", "occurredAt")),
 	ORDER_DELIVERED(Set.of("previousStatus", "newStatus", "occurredAt")),

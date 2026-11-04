@@ -101,3 +101,7 @@ PEND-OPS-001 permanece **PENDING** até a decisão aplicável com evidência; ap
 ## Conclusão documental e dependências restantes
 
 Inventário, ownership funcional/lacunas, processo de thresholds e restrições de dados documentados. [Evidência AC/DoD](../../support/evidence/operations/task-operations-readiness-001-2026-11-04.md). OPERATIONS-READINESS-002 continua BLOCKED: ainda requer infraestrutura/capabilities, valores/roteamento aprovados e prova de alerta; 003–005 mantêm seus próprios gates. CONF-011 PARCIALMENTE ALINHADO / OPEN; RISK-ARCH-001 OPEN; SEC-WO-001/SEC-IDENT-001 e PEND-SEC-001 não são fechados. Jurídico permanece gate de release; **RELEASE NOT READY**. Não há operação produtiva ou Phase 18 nesta entrega.
+
+## Sprint 12 — atualização de disponibilidade
+
+A intenção persistente de Cancellation e os tipos causais do Catalog agora existem; isso não implementa consumidores, decisão cancel×ship, métricas/alertas ou compensação. [Evidência da Sprint 12](../../support/evidence/testing/sprint-12-foundations.md). PEND-OPS-001/002 e demais gaps operacionais permanecem.

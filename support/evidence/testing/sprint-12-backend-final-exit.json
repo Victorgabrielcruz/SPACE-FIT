@@ -1,0 +1,5 @@
+{
+  "command": "mvn -q test",
+  "exitCode": 0,
+  "completedAt": "2026-11-04T14:11:48.7241136-03:00"
+}

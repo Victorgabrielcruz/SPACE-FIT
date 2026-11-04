@@ -33,6 +33,7 @@ class StockMovementEntity {
 	@Column(name = "new_reserved_quantity", nullable = false) private long newReservedQuantity;
 	@Column(name = "reference_type", length = 64) private String referenceType;
 	@Column(name = "reference_id") private UUID referenceId;
+    @Column(name = "original_movement_id") private UUID originalMovementId;
 	@Column(length = 500) private String reason;
 	@Column(name = "created_by") private UUID createdBy;
 	@Column(name = "created_at", nullable = false, updatable = false) private Instant createdAt;
@@ -40,7 +41,7 @@ class StockMovementEntity {
 	/** Construtor exigido pelo provedor JPA. */
 	protected StockMovementEntity() {}
 	/** @param movement movimentação de domínio a persistir */
-	StockMovementEntity(StockMovement movement) { id = movement.id(); productVariantId = movement.productVariantId(); type = movement.type(); quantity = movement.quantity(); previousQuantity = movement.previousQuantity(); newQuantity = movement.newQuantity(); previousReservedQuantity = movement.previousReservedQuantity(); newReservedQuantity = movement.newReservedQuantity(); referenceType = movement.referenceType(); referenceId = movement.referenceId(); reason = movement.reason(); createdBy = movement.createdBy(); createdAt = movement.createdAt(); }
+    StockMovementEntity(StockMovement movement) { id = movement.id(); productVariantId = movement.productVariantId(); type = movement.type(); quantity = movement.quantity(); previousQuantity = movement.previousQuantity(); newQuantity = movement.newQuantity(); previousReservedQuantity = movement.previousReservedQuantity(); newReservedQuantity = movement.newReservedQuantity(); referenceType = movement.referenceType(); referenceId = movement.referenceId(); originalMovementId = movement.originalMovementId(); reason = movement.reason(); createdBy = movement.createdBy(); createdAt = movement.createdAt(); }
 	/** @return identificador da movimentação */
 	UUID id() { return id; }
 	/** @return identificador da variante afetada */
@@ -61,6 +62,7 @@ class StockMovementEntity {
 	String referenceType() { return referenceType; }
 	/** @return identificador da referência externa, ou {@code null} */
 	UUID referenceId() { return referenceId; }
+    UUID originalMovementId() { return originalMovementId; }
 	/** @return motivo da movimentação, ou {@code null} */
 	String reason() { return reason; }
 	/** @return identificador do ator responsável, ou {@code null} */

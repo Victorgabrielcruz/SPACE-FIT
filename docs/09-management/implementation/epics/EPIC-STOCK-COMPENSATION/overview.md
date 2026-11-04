@@ -122,7 +122,7 @@ Testes de causa autorizada, duplicate suppression, locks/races, constraints, rol
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-STOCK-COMPENSATION-001](tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md) | Introduzir movimentos causais de estoque e compatibilidade | READY | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-STOCK-COMPENSATION-001](tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md) | Introduzir movimentos causais de estoque e compatibilidade | DONE | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-STOCK-COMPENSATION-002](tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md) | Compensar venda online cancelada exatamente uma vez | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-STOCK-COMPENSATION-003](tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md) | Reintegrar estoque somente após Return física vendável | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-STOCK-COMPENSATION-004](tasks/TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md) | Reservar e cumprir estoque de Exchange uma única vez | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
@@ -134,3 +134,7 @@ Catalog registra cada compensação, reintegração e fulfillment exatamente uma
 ## Reconciliação administrativa — 2026-10-27
 
 TASK-STOCK-COMPENSATION-001 READY conforme [checkpoint](../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Linhas históricas em sentido contrário são substituídas apenas para essa Task; não altera critérios do Epic, scope/AC/DoD ou release gates. Nenhuma implementação ou nova Sprint nesta execução.
+
+## Sprint 12 — fundação entregue
+
+Task 001 DONE (1/4 do Epic); Epic permanece parcial. Cancellation002 READY, sem execução; consumidores de estoque e demais efeitos permanecem nas Tasks próprias. [Sprint 12](../../../sprints/sprint-12.md). Nenhum release gate fechado.

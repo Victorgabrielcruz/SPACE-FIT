@@ -2,6 +2,8 @@
 
 ## Autoridade e limites
 
+**Atualização Sprint 12:** CANCELLATION-001 entrega a fundação de intenção persistente, comando/consulta autenticados, identidade única/audit e representação conservadora. Decisão local, efeitos e Completion continuam NOT IMPLEMENTED nas Tasks posteriores. As declarações de ausência de runtime abaixo descrevem o snapshot da derivação de 2026-10-27; não são conclusão atual sobre 001. [Contrato HTTP implementado](../04-api/api.md) e [Sprint 12](../09-management/sprints/sprint-12.md).
+
 CONFIRMED / detalhe técnico derivado em 2026-10-27; runtime NOT IMPLEMENTED. Este documento não registra nova decisão de produto. Fontes: [Phase 6 §1](../09-management/decisions/phase-6-decision-register.md), [FR-002/013](../02-requirements/functional-requirements.md), [BR-002–007/027](../02-requirements/business-rules.md), [ADR-001](adr/ADR-001-simplified-order-and-post-sale-model.md), [ADR-003](adr/ADR-003-return-exchange-and-stock-semantics.md), [owner 008/009](../09-management/decisions/owner-completion-lock-coordination-2026-10-27.md) e [checklist de Completion](completion-checklists.md).
 
 Reavaliação de [CANCELLATION-001](../09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md): não foi identificada transição de negócio ausente que impeça seu escopo de persistência, comando/consulta e ownership. A exigência anterior de aprovação de todos os enums dos consumidores extrapolava esse escopo. Refund/Return conservam suas decisões materiais próprias.

@@ -48,10 +48,8 @@ public final class CatalogPermissions {
 	public static final String HAS_PRODUCT_STATUS_PERMISSION =
 			"(#active && hasAuthority('PRODUCT_ACTIVATE')) || (!#active && hasAuthority('PRODUCT_DEACTIVATE'))";
 	public static final String HAS_ADMIN_MOVEMENT_PERMISSION =
-			"((#type == T(com.spacefit.catalog.domain.stock.StockMovementType).ENTRY || "
-			+ "#type == T(com.spacefit.catalog.domain.stock.StockMovementType).RETURN) && "
-			+ "hasAuthority('STOCK_ENTRY')) || (#type == "
-			+ "T(com.spacefit.catalog.domain.stock.StockMovementType).DAMAGE && hasAuthority('STOCK_EXIT'))";
+            "(#type == T(com.spacefit.catalog.domain.stock.StockMovementType).ENTRY && hasAuthority('STOCK_ENTRY')) || "
+            + "(#type == T(com.spacefit.catalog.domain.stock.StockMovementType).DAMAGE && hasAuthority('STOCK_EXIT'))";
 
 	/** Construtor privado: classe utilitária de constantes, não deve ser instanciada. */
 	private CatalogPermissions() {

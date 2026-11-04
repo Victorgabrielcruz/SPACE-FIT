@@ -1,0 +1,13 @@
+{
+  "tests": 21,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "exitCode": 0,
+  "suites": [
+    "com.spacefit.catalog.api.CatalogEndpointSecurityTest",
+    "com.spacefit.catalog.application.InventoryApplicationServiceTest",
+    "com.spacefit.catalog.domain.stock.CausalStockMovementTest",
+    "com.spacefit.catalog.domain.stock.StockTest"
+  ]
+}

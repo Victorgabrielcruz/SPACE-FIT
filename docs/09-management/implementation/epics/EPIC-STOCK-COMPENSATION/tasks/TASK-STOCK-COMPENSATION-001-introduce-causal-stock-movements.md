@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE
 
 ## Priority
 
@@ -22,7 +22,7 @@ Current ledger has ONLINE_SALE/RETURN; causal types/references absent.
 
 ## Current State
 
-PARTIALLY IMPLEMENTED / CONFLICTING.
+Sprint 12: fundação implementada, quatro AC e cinco DoD verificados; efeitos e consumidores continuam fora do escopo.
 
 ## Target State
 
@@ -50,7 +50,7 @@ INPUT APROVADO: ADR-003, Phase 6 §1/3/4 e BR-006/017/020–022. PEND-TECH-009 D
 
 ## Blocking Conditions
 
-ADR003/Phase6§1/3/4 e BR006/017/020–022 já definem tipos, causas e proteção da API genérica. 009 DECIDED. Escopo não executa inspeção/resolução de Return; quatro AC de mapping/causa/histórico/proteção são implementáveis integralmente sem decidir PEND007.
+Sprint 12: fundação implementada, quatro AC e cinco DoD verificados; efeitos e consumidores continuam fora do escopo.
 
 ## Implementation Notes
 
@@ -82,18 +82,18 @@ Domain, migration, API authorization, compatibility and duplicate tests.
 
 ## Acceptance Criteria
 
-- [ ] New types persist/map correctly
-- [ ] Protected movement requires cause
-- [ ] Historical ledger remains readable
-- [ ] Generic API cannot forge causal effect.
+- [x] New types persist/map correctly
+- [x] Protected movement requires cause
+- [x] Historical ledger remains readable
+- [x] Generic API cannot forge causal effect.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
@@ -111,3 +111,7 @@ PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois ID
 ## Reavaliação do backlog — 2026-10-27
 
 Classificação A/B/G. ADR003/Phase6§1/3/4 e BR006/017/020–022 já definem tipos, causas e proteção da API genérica. 009 DECIDED. Escopo não executa inspeção/resolução de Return; quatro AC de mapping/causa/histórico/proteção são implementáveis integralmente sem decidir PEND007. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.
+
+## Sprint 12 — reconciliação, 2026-11-04
+
+Sprint 12: fundação implementada, quatro AC e cinco DoD verificados; efeitos e consumidores continuam fora do escopo. [Evidência AC/DoD e validações](../../../../../../support/evidence/testing/sprint-12-foundations.md). [Sprint 12](../../../../sprints/sprint-12.md). Anotações anteriores sem implementação são históricas. RELEASE NOT READY; Phase 18 não executada.

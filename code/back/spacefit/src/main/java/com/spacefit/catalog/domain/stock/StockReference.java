@@ -17,6 +17,9 @@ import java.util.UUID;
  * @param id identificador da entidade referenciada
  */
 public record StockReference(String type, UUID id) {
+    public static StockReference cancellation(UUID id) { return new StockReference("CANCELLATION", id); }
+    public static StockReference returnItem(UUID id) { return new StockReference("RETURN_ITEM", id); }
+    public static StockReference exchange(UUID id) { return new StockReference("EXCHANGE", id); }
 
 	/**
 	 * Valida e normaliza os componentes da referência ao construir o record.

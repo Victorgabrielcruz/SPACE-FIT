@@ -29,6 +29,8 @@ export type AuditAction =
 export type StockMovementType =
   | 'ENTRY'
   | 'ONLINE_SALE'
+  | 'ONLINE_SALE_REVERSAL'
+  | 'EXCHANGE_FULFILLMENT'
   | 'COUNTER_SALE'
   | 'RETURN'
   | 'MANUAL_EXIT'
@@ -341,6 +343,7 @@ export interface AdminMovementResponse {
   reason: string | null;
   createdBy: UUID | null;
   createdAt: InstantString;
+  originalMovementId?: UUID | null;
 }
 
 export interface MovementSearchQuery {

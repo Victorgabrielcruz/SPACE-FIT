@@ -30,6 +30,7 @@ public final class StockMovement {
 	private final String reason;
 	private final UUID createdBy;
 	private final Instant createdAt;
+    private final UUID originalMovementId;
 
 	/**
 	 * Constrói e valida o registro de movimentação de estoque, verificando os
@@ -55,7 +56,7 @@ public final class StockMovement {
 	private StockMovement(UUID id, UUID productVariantId, StockMovementType type, long quantity,
 			long previousQuantity, long newQuantity, long previousReservedQuantity,
 			long newReservedQuantity, String referenceType, UUID referenceId, String reason,
-			UUID createdBy, Instant createdAt) {
+            UUID createdBy, Instant createdAt, UUID originalMovementId, boolean restoring) {
 		this.id = Objects.requireNonNull(id, "Movement id is required");
 		this.productVariantId = Objects.requireNonNull(productVariantId, "Movement variant id is required");
 		this.type = Objects.requireNonNull(type, "Movement type is required");
@@ -77,7 +78,9 @@ public final class StockMovement {
 		this.reason = TextValues.optional(reason, 500, "Movement reason");
 		this.createdBy = createdBy;
 		this.createdAt = Objects.requireNonNull(createdAt, "Movement timestamp is required");
+        this.originalMovementId = originalMovementId;
 		validateSemantics();
+        if (!restoring || type != StockMovementType.RETURN) validateCause();
 	}
 
 	/**
@@ -107,8 +110,40 @@ public final class StockMovement {
 			UUID createdBy, Instant createdAt) {
 		return new StockMovement(id, productVariantId, type, quantity, previousQuantity, newQuantity,
 				previousReservedQuantity, newReservedQuantity, referenceType, referenceId, reason,
-				createdBy, createdAt);
+                createdBy, createdAt, null, false);
 	}
+
+    /** Dedicated domain construction; callers must establish authorized business cause. */
+    public static StockMovement causal(UUID id, UUID variantId, StockMovementType type, long quantity,
+            long before, long after, long reservedBefore, long reservedAfter, StockReference cause,
+            UUID originalMovementId, String reason, UUID actor, Instant at) {
+        if (!type.isProtectedEffect()) throw new DomainValidationException("Protected effect required");
+        Objects.requireNonNull(cause, "Causal reference required");
+        return new StockMovement(id, variantId, type, quantity, before, after, reservedBefore, reservedAfter,
+                cause.type(), cause.id(), reason, actor, at, originalMovementId, false);
+    }
+
+    /** Persistence-only reconstitution keeps pre-migration RETURN history readable. */
+    public static StockMovement restore(UUID id, UUID variantId, StockMovementType type, long quantity,
+            long before, long after, long reservedBefore, long reservedAfter, String referenceType,
+            UUID referenceId, String reason, UUID actor, Instant at, UUID originalMovementId) {
+        return new StockMovement(id, variantId, type, quantity, before, after, reservedBefore, reservedAfter,
+                referenceType, referenceId, reason, actor, at, originalMovementId, true);
+    }
+
+    private void validateCause() {
+        String expected = switch (type) {
+            case RETURN -> "RETURN_ITEM";
+            case ONLINE_SALE_REVERSAL -> "CANCELLATION";
+            case EXCHANGE_FULFILLMENT -> "EXCHANGE";
+            default -> null;
+        };
+        if (expected != null && (!expected.equals(referenceType) || referenceId == null))
+            throw new DomainValidationException(type + " requires its canonical causal reference");
+        if ((type == StockMovementType.ONLINE_SALE_REVERSAL) != (originalMovementId != null))
+            throw new DomainValidationException("Original sale movement is required only for reversal");
+        if (id.equals(originalMovementId)) throw new DomainValidationException("Movement cannot reverse itself");
+    }
 
 	/**
 	 * Valida se os deltas de quantidade física/reservada e a presença de
@@ -128,6 +163,12 @@ public final class StockMovement {
 				requireReference();
 				requireReason();
 			}
+            case ONLINE_SALE_REVERSAL -> {
+                requireDelta(quantity, 0); requireReference(); rejectReason();
+            }
+            case EXCHANGE_FULFILLMENT -> {
+                requireDelta(-quantity, -quantity); requireReference(); rejectReason();
+            }
 			case MANUAL_EXIT, DAMAGE -> {
 				requireDelta(-quantity, 0);
 				rejectReference();
@@ -243,4 +284,5 @@ public final class StockMovement {
 	public UUID createdBy() { return createdBy; }
 	/** Retorna o instante em que a movimentação ocorreu. */
 	public Instant createdAt() { return createdAt; }
+    public UUID originalMovementId() { return originalMovementId; }
 }

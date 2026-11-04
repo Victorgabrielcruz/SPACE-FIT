@@ -59,7 +59,11 @@ class CatalogDatabaseMigrationTest {
 				where table_schema = 'catalog'
 				""", String.class);
 
-		assertEquals(10, migrations);
+        assertEquals(11, migrations);
+        assertEquals(2, jdbc.queryForObject("""
+                select count(*) from information_schema.columns where table_schema='catalog'
+                and table_name='stock_movement' and column_name in ('original_movement_id','causal_effect')
+                """, Integer.class));
 		assertEquals(Set.of("category", "product", "product_variant", "product_image",
 				"product_tag", "stock", "stock_reservation", "stock_reservation_item", "stock_movement", "label"),
 				Set.copyOf(tables));

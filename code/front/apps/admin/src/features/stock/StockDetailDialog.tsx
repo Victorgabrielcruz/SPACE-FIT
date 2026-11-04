@@ -21,6 +21,8 @@ const HISTORY_TYPES: Array<{ value: StockMovementType | ''; label: string }> = [
   { value: '', label: 'Todos os tipos' },
   { value: 'ENTRY', label: 'Entrada (+)' },
   { value: 'ONLINE_SALE', label: 'Venda online (-)' },
+  { value: 'ONLINE_SALE_REVERSAL', label: 'Reversão de venda online (+)' },
+  { value: 'EXCHANGE_FULFILLMENT', label: 'Envio de troca (-)' },
   { value: 'COUNTER_SALE', label: 'Venda no balcão (-)' },
   { value: 'RETURN', label: 'Devolução (+)' },
   { value: 'MANUAL_EXIT', label: 'Saída manual (-)' },

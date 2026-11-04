@@ -117,6 +117,10 @@ public class IdentitySecurityConfiguration {
 								.hasAuthority("ORDER_CREATE")
 						.requestMatchers(HttpMethod.POST, "/api/v1/orders/*/payment-attempts")
 								.hasAuthority("ORDER_CREATE")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/orders/*/cancellation")
+                                .hasAuthority("ORDER_CANCEL_OWN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/orders/*/cancellation")
+                                .hasAuthority("ORDER_READ_OWN")
 						.requestMatchers(HttpMethod.GET, "/api/v1/orders/*")
 								.hasAuthority("ORDER_READ_OWN")
 						// Negar criação administrativa antes da leitura/validação do corpo da requisição.

@@ -44,6 +44,20 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringJUnitConfig(CatalogEndpointSecurityTest.TestConfiguration.class)
 @WebAppConfiguration
 class CatalogEndpointSecurityTest {
+    @Test
+    void genericAdminCannotForgeProtectedCausalEffectsEvenWithAllStockAuthorities() throws Exception {
+        for(String type:java.util.List.of("RETURN","ONLINE_SALE_REVERSAL","EXCHANGE_FULFILLMENT")) {
+            String body="""
+                    {"requestId":"%s","expectedUpdatedAt":"2026-11-04T10:00:00Z","productVariantId":"%s",
+                    "type":"%s","quantity":1,"referenceType":"RETURN_ITEM","referenceId":"%s","reason":"forged"}
+                    """.formatted(UUID.randomUUID(),VARIANT_ID,type,UUID.randomUUID());
+            mvc.perform(post("/api/v1/admin/stock/movements").with(csrf())
+                    .with(user("operator").authorities(new SimpleGrantedAuthority("STOCK_ENTRY"),
+                            new SimpleGrantedAuthority("STOCK_EXIT"),new SimpleGrantedAuthority("STOCK_ADJUST")))
+                    .contentType(MediaType.APPLICATION_JSON).content(body)).andExpect(status().isForbidden());
+        }
+        verifyNoInteractions(inventory);
+    }
 	private static final java.util.UUID VARIANT_ID = java.util.UUID.fromString("4b57e4a8-d8be-4dc4-bbf6-e4ebd5a79a43");
 
 	private final MockMvc mvc;

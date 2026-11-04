@@ -2,7 +2,7 @@
 
 ## Status
 
-BLOCKED
+READY
 
 ## Priority
 
@@ -50,7 +50,7 @@ HARD: CANCELLATION-001 e ORDER-ALIGNMENT-002. DECISION: PEND-TECH-009.
 
 ## Blocking Conditions
 
-PEND-TECH-009 DECIDED e Order002 DONE; predecessor HARD CANCELLATION-001 ainda aberto. Primeiro commit válido vence e revalidação pós-lock seguem decisão canônica.
+CANCELLATION-001 e ORDER-ALIGNMENT-002 DONE; PEND-TECH-009 DECIDED. READY para decisão atômica, sem implementação nem Sprint futura atribuída.
 
 ## Implementation Notes
 
@@ -107,3 +107,7 @@ Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual dir
 ## Reconciliação owner — 2026-10-27
 
 PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois IDs são históricas. [Decisão canônica](../../../../decisions/owner-completion-lock-coordination-2026-10-27.md). Permanecem HARDs e demais PENDs/gates da Task, incluindo 004–007 quando aplicáveis; decisão não prova implementação.
+
+## Sprint 12 — reconciliação, 2026-11-04
+
+CANCELLATION-001 e ORDER-ALIGNMENT-002 DONE; PEND-TECH-009 DECIDED. READY para decisão atômica, sem implementação nem Sprint futura atribuída. [Evidência AC/DoD e validações](../../../../../../support/evidence/testing/sprint-12-foundations.md). [Sprint 12](../../../../sprints/sprint-12.md). Anotações anteriores sem implementação são históricas. RELEASE NOT READY; Phase 18 não executada.

@@ -1,0 +1,749 @@
+{
+  "passed": 184,
+  "failed": 0,
+  "graphHealth": {
+    "nodes": 13646,
+    "edges": 36980,
+    "selfLoops": 45,
+    "sqlParserUnavailable": true,
+    "semanticDocsNotRefreshed": true
+  },
+  "results": [
+    {
+      "check": "79 stable Task IDs",
+      "passed": true
+    },
+    {
+      "check": "Backlog counts",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-001 canonical status",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-001 preserve scope",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-001 preserve outOfScope",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-001 preserve acceptanceCriteria",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-001 preserve definitionOfDone",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-001 status delta authorized",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-002 canonical status",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-002 preserve scope",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-002 preserve outOfScope",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-002 preserve acceptanceCriteria",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-002 preserve definitionOfDone",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-002 status delta authorized",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-CANCELLATION-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-COMPLETION-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-COMPLETION-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-COMPLETION-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-COMPLETION-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-COMPLETION-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-COMPLETION-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-EXCHANGE-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-EXCHANGE-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-EXCHANGE-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-EXCHANGE-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-EXCHANGE-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-EXCHANGE-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-EXCHANGE-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-EXCHANGE-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-IDENTITY-HARDENING-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-IDENTITY-HARDENING-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-IDENTITY-HARDENING-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-IDENTITY-HARDENING-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-IDENTITY-HARDENING-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-IDENTITY-HARDENING-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-IDENTITY-HARDENING-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-IDENTITY-HARDENING-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-IDENTITY-HARDENING-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-IDENTITY-HARDENING-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-INFRASTRUCTURE-READINESS-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-INFRASTRUCTURE-READINESS-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-INFRASTRUCTURE-READINESS-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-INFRASTRUCTURE-READINESS-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-INFRASTRUCTURE-READINESS-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-INFRASTRUCTURE-READINESS-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-INFRASTRUCTURE-READINESS-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-INFRASTRUCTURE-READINESS-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-INFRASTRUCTURE-READINESS-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-INFRASTRUCTURE-READINESS-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-MESSAGING-RELIABILITY-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-MESSAGING-RELIABILITY-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-MESSAGING-RELIABILITY-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-MESSAGING-RELIABILITY-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-MESSAGING-RELIABILITY-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-MESSAGING-RELIABILITY-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-MESSAGING-RELIABILITY-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-MESSAGING-RELIABILITY-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-MESSAGING-RELIABILITY-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-MESSAGING-RELIABILITY-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-NOTIFICATION-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-NOTIFICATION-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-NOTIFICATION-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-NOTIFICATION-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-NOTIFICATION-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-NOTIFICATION-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-NOTIFICATION-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-NOTIFICATION-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-NOTIFICATION-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-NOTIFICATION-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-OPERATIONS-READINESS-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-OPERATIONS-READINESS-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-OPERATIONS-READINESS-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-OPERATIONS-READINESS-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-OPERATIONS-READINESS-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-OPERATIONS-READINESS-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-OPERATIONS-READINESS-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-OPERATIONS-READINESS-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-OPERATIONS-READINESS-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-OPERATIONS-READINESS-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-ORDER-ALIGNMENT-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-ORDER-ALIGNMENT-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-ORDER-ALIGNMENT-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-ORDER-ALIGNMENT-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-ORDER-ALIGNMENT-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-ORDER-ALIGNMENT-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-ORDER-ALIGNMENT-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-ORDER-ALIGNMENT-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-ORDER-ALIGNMENT-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-ORDER-ALIGNMENT-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-006 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-006 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-007 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PASSWORD-RECOVERY-007 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PAYMENT-CHECKOUT-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PAYMENT-CHECKOUT-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PAYMENT-CHECKOUT-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PAYMENT-CHECKOUT-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PAYMENT-CHECKOUT-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-PAYMENT-CHECKOUT-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-QUALITY-GATE-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-QUALITY-GATE-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-QUALITY-GATE-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-QUALITY-GATE-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-QUALITY-GATE-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-QUALITY-GATE-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-QUALITY-GATE-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-QUALITY-GATE-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-QUALITY-GATE-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-QUALITY-GATE-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-006 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-006 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-007 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-REFUND-007 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-RETURN-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-RETURN-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-RETURN-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-RETURN-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-RETURN-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-RETURN-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-RETURN-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-RETURN-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-RETURN-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-RETURN-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-001 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-001 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-005 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-005 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-006 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-006 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-007 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-SECURITY-VALIDATION-007 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-001 canonical status",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-001 preserve scope",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-001 preserve outOfScope",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-001 preserve acceptanceCriteria",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-001 preserve definitionOfDone",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-001 status delta authorized",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-002 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-002 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-003 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-003 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-004 canonical specification unchanged",
+      "passed": true
+    },
+    {
+      "check": "TASK-STOCK-COMPENSATION-004 classification unchanged",
+      "passed": true
+    },
+    {
+      "check": "140 HARD edges",
+      "passed": true
+    },
+    {
+      "check": "HARD graph acyclic",
+      "passed": true
+    },
+    {
+      "check": "Only new Ready has fulfilled HARDs",
+      "passed": true
+    },
+    {
+      "check": "Dependent tasks remain blocked",
+      "passed": true
+    },
+    {
+      "check": "Backend650 mandatory green",
+      "passed": true
+    },
+    {
+      "check": "Frontend75 green",
+      "passed": true
+    },
+    {
+      "check": "Frontend final checks exit0",
+      "passed": true
+    },
+    {
+      "check": "Graph update executed",
+      "passed": true
+    },
+    {
+      "check": "Graph has CancellationService",
+      "passed": true
+    },
+    {
+      "check": "Graph endpoints valid",
+      "passed": true
+    },
+    {
+      "check": "Applied migrations unchanged",
+      "passed": true
+    },
+    {
+      "check": "Exactly3 additive migrations",
+      "passed": true
+    }
+  ]
+}

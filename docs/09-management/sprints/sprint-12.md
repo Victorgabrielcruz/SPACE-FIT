@@ -2,7 +2,7 @@
 
 ## Status
 
-ACTIVE — Phases 15→16→17 autorizadas em 2026-11-04; parar após Phase 17. RELEASE NOT READY; Phase 18 fora do escopo.
+REVIEW — Phase 16 concluída; Phase 17 em reconciliação. Phases 15→16→17 autorizadas em 2026-11-04; parar após Phase 17. RELEASE NOT READY; Phase 18 fora do escopo.
 
 ## Baseline / Goal / Commitment
 
@@ -35,4 +35,19 @@ Rollback: reverter aplicação/config e impedir novos comandos; preservar dados/
 
 ## Execução e review
 
-PENDING. Duas Tasks committed, sem estimativa de capacidade inventada. Planning registrado antes da publicação da implementação; o primeiro draft local de Cancellation foi iniciado durante a verificação de contexto, ainda sem validação/publicação, sem alteração do commitment. Review formal deverá comparar plano, AC/DoD, fonte/migration, testes, docs, Issues/Project e Graphify sobre entrega publicada.
+Duas Tasks committed e implementadas, sem estimativa de capacidade inventada. Planning publicado em `22e530bacb3d613223880a4db693f04faec108fb`; o primeiro draft local de Cancellation foi iniciado durante a verificação de contexto, ainda sem validação/publicação, sem alteração do commitment. Phase 17 compara plano, AC/DoD, fonte/migration, testes, docs, Issues/Project e Graphify sobre entrega publicada.
+
+| Task | Resultado da execução | AC / DoD |
+| --- | --- | --- |
+| CANCELLATION-001/#100 | DONE — intenção durável autenticada/canônica e audit; sem decisão ou efeito | 4/4 e 5/5 |
+| STOCK-COMPENSATION-001/#170 | DONE — movimentos causais/constraints/mapping/compatibilidade; API genérica protegida | 4/4 e 5/5 |
+
+[Evidência por critério e testes](../../../support/evidence/testing/sprint-12-foundations.md): backend650/166 suítes e frontend75 PASS, sem skips; TypeScript/lint PASS. Primeira regressão teve duas expectativas antigas de contagem de migrations; corrigidas e regressão integral repetida com sucesso. Tentativas frontend indisponíveis e avisos de teardown preservados. Docker Desktop indisponível; PostgreSQL18.6 via Testcontainers/Podman local existente. Sem provider real/produção.
+
+Documentos atualizados: contratos Cancellation/estoque/API/dados, disponibilidade operacional, Tasks/Epics/index/roadmap. Frontend somente compatibilidade de enums/histórico e remoção de RETURN genérico. Nenhum requisito, regra, arquitetura significativa ou ADR Accepted novo. Zero Tasks parciais, bloqueadas ou com validação final falha dentro do commitment. Mismatch MANUAL_EXIT controller/serviço preexistente registrado fora do escopo; nenhum novo trabalho/Task criado. Causa concreta dos efeitos segue validada pelos consumidores futuros.
+
+Graphify update exit0: 13.646 nós/36.980 arestas/535 comunidades. Sem refresh semântico dos documentos; 49 SQL sem parser, com revisão SQL direta/testes reais nesta entrega. 45 self-loops preexistentes e zero endpoints inválidos; não afirmar integridade semântica completa. [Checks de rastreabilidade](../../../support/evidence/testing/sprint-12-traceability-checks.json): 184 PASS na execução local; validator inicialmente identificou formatos históricos diferentes nas Tasks não alteradas, corrigido para comparar tais fontes byte a byte com baseline, sem reclassificá-las.
+
+Reconciliação local: 79 Tasks, **20 Done / 1 Ready / 9 Ready with open dependencies / 49 Blocked**. CANCELLATION-002/#101 é a única recém-Ready, sem Sprint futura atribuída/execução. #108/#171/#172/#173 mantêm blockers restantes. 140 HARDs preservadas, sem ciclos. [Snapshot individual](../../../support/evidence/management/sprint-12-backlog.json).
+
+Gates/PENDs/riscos permanecem conforme plano; nenhum fechamento de SEC-WO-001/SEC-IDENT-001/PEND-SEC-001, CONF-011 ou RISK-ARCH-001. Sem release/deploy. Review formal e readback remoto serão registrados após publicação da implementação.

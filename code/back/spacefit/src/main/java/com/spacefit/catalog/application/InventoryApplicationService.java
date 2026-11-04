@@ -27,7 +27,7 @@ import java.util.UUID;
 
 /**
  * Serviço de aplicação responsável pelos movimentos manuais de estoque do módulo
- * {@code catalog}: entradas, saídas manuais, devoluções, danos, ajustes de quantidade e
+ * {@code catalog}: entradas, saídas manuais, danos, ajustes de quantidade e
  * atualização do estoque mínimo, além de consultas de estoque e histórico de movimentos.
  * Coordena os ports {@link StockRepository} (bloqueio pessimista e persistência de estoque),
  * {@link StockMovementRepository} (persistência e idempotência dos movimentos),
@@ -65,12 +65,12 @@ public class InventoryApplicationService {
 	}
 
 	/**
-	 * Registra um movimento manual de estoque (entrada, devolução, saída manual ou dano)
+     * Registra um movimento manual de estoque (entrada, saída manual ou dano)
 	 * gerando um novo identificador de requisição, delegando a
 	 * {@link #record(UUID, java.time.Instant, UUID, StockMovementType, long, String, UUID, String)}.
 	 *
 	 * @param variantId identificador da variante afetada
-	 * @param type tipo do movimento (ENTRY, RETURN, MANUAL_EXIT ou DAMAGE)
+     * @param type tipo do movimento administrativo; efeitos causais são recusados
 	 * @param amount quantidade movimentada
 	 * @param referenceType tipo da referência externa associada ao movimento, ou {@code null}
 	 * @param referenceId identificador da referência externa associada ao movimento, ou
@@ -97,7 +97,7 @@ public class InventoryApplicationService {
 	 * @param expectedUpdatedAt momento esperado da última atualização do estoque, para
 	 *        controle de concorrência otimista; pode ser {@code null} para ignorar a checagem
 	 * @param variantId identificador da variante afetada
-	 * @param type tipo do movimento (ENTRY, RETURN, MANUAL_EXIT ou DAMAGE)
+     * @param type tipo do movimento administrativo; efeitos causais são recusados
 	 * @param amount quantidade movimentada
 	 * @param referenceType tipo da referência externa associada ao movimento, ou {@code null}
 	 * @param referenceId identificador da referência externa associada ao movimento, ou
@@ -117,6 +117,9 @@ public class InventoryApplicationService {
 			StockMovementType type, long amount, String referenceType, UUID referenceId, String reason) {
 		Objects.requireNonNull(requestId, "Movement request id is required");
 		Objects.requireNonNull(type, "Movement type is required");
+        // Deny before idempotent replay as well as before any stock lookup/mutation.
+        if (type.isProtectedEffect()) throw new DomainValidationException(
+                "Causal movement requires its dedicated business operation");
 		StockReference reference = optionalReference(referenceType, referenceId);
 		var previous = movements.findById(requestId);
 		if (previous.isPresent()) {
@@ -133,8 +136,6 @@ public class InventoryApplicationService {
 		requireCurrent(stock, expectedUpdatedAt);
 		StockMovement movement = switch (type) {
 			case ENTRY -> stock.entry(requestId, amount, reason, actorId, clock.instant());
-			case RETURN -> stock.returnStock(requestId, amount, requireReference(reference),
-					reason, actorId, clock.instant());
 			case MANUAL_EXIT -> stock.manualExit(requestId, amount, reason, actorId, clock.instant());
 			case DAMAGE -> stock.recordDamage(requestId, amount, reason, actorId, clock.instant());
 			default -> throw new DomainValidationException(
@@ -344,13 +345,13 @@ public class InventoryApplicationService {
 		return new StockReference(type, id);
 	}
 
-	/** Garante que a referência informada não seja nula, exigida por certos tipos de movimento. */
-	private static StockReference requireReference(StockReference reference) {
-		if (reference == null) {
-			throw new DomainValidationException("Movement reference is required");
-		}
-		return reference;
-	}
+    /** Garante que a referência informada não seja nula, exigida por certos tipos de movimento. */
+    private static StockReference requireReference(StockReference reference) {
+        if (reference == null) {
+            throw new DomainValidationException("Movement reference is required");
+        }
+        return reference;
+    }
 
 	/** Verifica se o estoque não foi alterado desde o momento esperado, para concorrência otimista. */
 	private static void requireCurrent(Stock stock, java.time.Instant expectedUpdatedAt) {

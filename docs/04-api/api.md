@@ -45,6 +45,18 @@ Não existem endpoints implementados de solicitação, validação ou conclusão
 
 ### Cliente autenticado
 
+#### Fundação de Cancellation — Sprint 12
+
+`POST /api/v1/orders/{orderId}/cancellation` exige sessão, CSRF e `ORDER_CANCEL_OWN`; aceita corpo ausente ou `{}`. Campos extras, arrays e valores financeiros/ator/estado são rejeitados com 400 `INVALID_CANCELLATION_REQUEST`. IDs/ator/customer/timestamp são derivados no servidor. `GET` na mesma rota exige `ORDER_READ_OWN`. Ambos verificam ownership; pedido/processo inexistente ou alheio responde 404 `ORDER_NOT_FOUND`. Falta de authority resulta 403; sessão ausente, 401 conforme configuração existente. Identidade autenticada sem Customer associado resulta 403.
+
+POST retorna **202**, inclusive replay, com `{cancellationId, orderId, requestedAt, localDecisionConfirmed, refundSatisfied, stockSatisfied, notificationIntentionRecorded, completed}`. Nesta fundação os cinco predicados são `false`: registro de intenção não cancela Order, não confirma decisão de negócio nem origina Refund/estoque/Notification/Completion. GET retorna 200 com o mesmo snapshot. Respostas usam `Cache-Control: no-store`; actor/correlation de auditoria não são expostos. Não há endpoint administrativo de Cancellation nesta Task.
+
+Nova intenção somente em Order próprio, canônico, `IN_PREPARATION`/Payment `APPROVED`, após lock/releitura; estado incompatível responde 409 `ORDER_CANCELLATION_CONFLICT`. Uma intenção canônica por Order; duplicatas recuperam o registro original mesmo após mudança posterior de estado, sem nova auditoria/efeito. Cancel×ship e confirmação local continuam em CANCELLATION-002; este endpoint não deve ser apresentado como cancelamento funcional completo no storefront.
+
+#### Estoque causal — Sprint 12
+
+`POST /api/v1/admin/stock/movements` nega **RETURN, ONLINE_SALE_REVERSAL e EXCHANGE_FULFILLMENT** com 403, inclusive para operador com authorities de estoque. Serviço genérico também recusa esses tipos antes de qualquer replay/lookup. Sua criação pertence às operações de negócio posteriores, sem novo endpoint/permissão genérica. O histórico administrativo preserva tipos anteriores e acrescenta `originalMovementId` opcional na leitura; para reversal identifica a venda original. RefType/RefId existentes representam a causa canônica. Nenhuma inspeção/compensação/fulfillment consumidor foi implementado nesta fundação.
+
 | Área | Método e caminho | Regra principal na configuração HTTP |
 |---|---|---|
 | Perfil | `GET/PUT /api/v1/customers/me` | autenticado; regras de ownership no backend |

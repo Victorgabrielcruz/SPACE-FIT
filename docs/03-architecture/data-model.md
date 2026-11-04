@@ -376,3 +376,7 @@ Order, aceite, auditoria `ORDER_DELIVERY_ACCEPTED` e Payment pendente usam a mes
 - [ ] Teste em PostgreSQL real.
 - [ ] Hibernate validate passa.
 - [ ] Nenhum secret/dado de produção.
+
+## Sprint 12 — fundações persistentes
+
+Cancellation tem intenção imutável em orders.cancellation_process, UNIQUE(order_id); Catalog adiciona vínculo ao movimento original e provenance causal sem reescrever histórico. [Contrato Cancellation](cancellation-contract.md) e [estoque causal](causal-stock-contract.md) documentam campos/constraints e limites.

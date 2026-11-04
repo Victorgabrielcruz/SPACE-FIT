@@ -5,9 +5,21 @@ import {
   code128Bars,
   ean13Bars,
   nextPhysicalQuantity,
+  MANUAL_MOVEMENT_TYPES,
+  movementLabel,
+  movementSign,
 } from './stock-model';
 
 describe('stock model', () => {
+  it('reads causal history without offering protected types as manual operations', () => {
+    expect(movementLabel('ONLINE_SALE_REVERSAL')).toBe('Reversão de venda online');
+    expect(movementSign('ONLINE_SALE_REVERSAL')).toBe(1);
+    expect(movementLabel('EXCHANGE_FULFILLMENT')).toBe('Envio de troca');
+    expect(movementSign('EXCHANGE_FULFILLMENT')).toBe(-1);
+    for (const type of ['RETURN', 'ONLINE_SALE_REVERSAL', 'EXCHANGE_FULFILLMENT']) {
+      expect(MANUAL_MOVEMENT_TYPES).not.toContain(type);
+    }
+  });
   it('applies only the server movement semantics', () => {
     expect(nextPhysicalQuantity(5, 'ENTRY', 2)).toBe(7);
     expect(nextPhysicalQuantity(5, 'RETURN', 2)).toBe(7);

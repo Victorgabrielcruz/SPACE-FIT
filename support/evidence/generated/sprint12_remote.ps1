@@ -27,6 +27,13 @@ foreach($task in $baseline.tasks){
   if($Mode -eq 'Done'){$payload.state='closed';$payload.state_reason='completed'}
   $issue=Invoke-RestMethod -Method Patch -Uri "$base/issues/$($issue.number)" -Headers $headers -ContentType 'application/json; charset=utf-8' -Body ($payload|ConvertTo-Json)
  }
+ if($Mode -eq 'Done' -and $issue.number -in @(101,108,171,172,173)){
+  $note=if($issue.number -eq 101){'READY: CANCELLATION-001/#100 and ORDER-ALIGNMENT-002/#137 are DONE; PEND-TECH-009 DECIDED. Atomic cancel-versus-ship remains NOT IMPLEMENTED. No future Sprint assigned.'}else{'STILL BLOCKED: STOCK-COMPENSATION-001/#170 is DONE; remaining HARD predecessors and applicable decisions remain open. No scope or native dependency changed.'}
+  if($issue.body -notmatch 'Sprint 12 dependency reconciliation'){
+   $body=$issue.body+"`n`n## Sprint 12 dependency reconciliation`n`n$note`n`nCurrent canonical specification: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/$($task.path)`n`nSprint evidence: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/support/evidence/testing/sprint-12-foundations.md. RELEASE NOT READY; stop after Phase 17."
+   $issue=Invoke-RestMethod -Method Patch -Uri "$base/issues/$($issue.number)" -Headers $headers -ContentType 'application/json; charset=utf-8' -Body (@{body=$body}|ConvertTo-Json)
+  }
+ }
  $mapped+=@{id=$task.id;issue=$issue.number;state=$issue.state;stateReason=$issue.state_reason;body=$issue.body;dependencies=$deps;url=$issue.html_url}
 }
 @{tasks=$mapped;observedAt=(Get-Date -Format o);mode=$Mode}|ConvertTo-Json -Depth 12|Set-Content -Encoding utf8 "support/evidence/management/sprint-12-remote-$($Mode.ToLower()).json"

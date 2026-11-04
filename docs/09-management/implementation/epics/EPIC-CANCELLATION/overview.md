@@ -120,8 +120,8 @@ Ownership/IDOR, estado permitido, cancel×ship, cancel×cancel, retry/replay, ro
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-CANCELLATION-001](tasks/TASK-CANCELLATION-001-persist-cancellation-process.md) | Persistir processo e contrato de Cancellation | READY | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
-| [TASK-CANCELLATION-002](tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md) | Garantir decisão atômica cancel × ship | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-CANCELLATION-001](tasks/TASK-CANCELLATION-001-persist-cancellation-process.md) | Persistir processo e contrato de Cancellation | DONE | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-CANCELLATION-002](tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md) | Garantir decisão atômica cancel × ship | READY | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-CANCELLATION-003](tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md) | Originar efeitos causais de Cancellation | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-CANCELLATION-004](tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md) | Reconciliar e concluir Cancellation | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 
@@ -136,3 +136,7 @@ Cancellation é processo próprio, durável e auditável; decide corretamente co
 ## Reconciliação administrativa — 2026-10-27
 
 TASK-CANCELLATION-001 READY conforme [checkpoint](../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Linhas históricas em sentido contrário são substituídas apenas para essa Task; não altera critérios do Epic, scope/AC/DoD ou release gates. Nenhuma implementação ou nova Sprint nesta execução.
+
+## Sprint 12 — fundação entregue
+
+Task 001 DONE (1/4 do Epic); Epic permanece parcial. Cancellation002 READY, sem execução; consumidores de estoque e demais efeitos permanecem nas Tasks próprias. [Sprint 12](../../../sprints/sprint-12.md). Nenhum release gate fechado.

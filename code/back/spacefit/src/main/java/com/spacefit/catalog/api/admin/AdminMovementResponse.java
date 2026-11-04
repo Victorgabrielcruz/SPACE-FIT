@@ -26,7 +26,8 @@ import java.util.UUID;
  */
 public record AdminMovementResponse(UUID id, UUID productVariantId, StockMovementType type, long quantity,
 		long previousQuantity, long newQuantity, long previousReservedQuantity, long newReservedQuantity,
-		String referenceType, UUID referenceId, String reason, UUID createdBy, Instant createdAt) {
+        String referenceType, UUID referenceId, String reason, UUID createdBy, Instant createdAt,
+        UUID originalMovementId) {
 
 	/**
 	 * Converte a projeção de aplicação {@link MovementView} na resposta de API correspondente.
@@ -38,6 +39,6 @@ public record AdminMovementResponse(UUID id, UUID productVariantId, StockMovemen
 		return new AdminMovementResponse(view.id(), view.productVariantId(), view.type(), view.quantity(),
 				view.previousQuantity(), view.newQuantity(), view.previousReservedQuantity(),
 				view.newReservedQuantity(), view.referenceType(), view.referenceId(), view.reason(),
-				view.createdBy(), view.createdAt());
+                view.createdBy(), view.createdAt(), view.originalMovementId());
 	}
 }

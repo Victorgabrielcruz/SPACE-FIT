@@ -58,7 +58,7 @@ class IdentityDatabaseMigrationTest {
 				where table_schema = 'identity'
 				""", String.class);
 
-		assertEquals(15, migrations); // Includes additive fulfillment and delivery acceptance audit vocabulary.
+        assertEquals(16, migrations); // Includes the additive cancellation intention audit vocabulary.
 		assertTrue(tables.containsAll(Set.of("app_user", "role", "permission", "user_role",
 				"role_permission", "audit_log", "spring_session", "spring_session_attributes")));
 	}

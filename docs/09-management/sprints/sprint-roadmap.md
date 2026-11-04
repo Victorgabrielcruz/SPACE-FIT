@@ -15,7 +15,8 @@ Este roadmap registra sequência e condições de entrada; não define datas, du
 | [Sprint 09](sprint-09.md) | `COMPLETED — PHASE 17 RECONCILED` | ORDER-ALIGNMENT-005 / #140 committed e DONE; consumidores/contratos canônicos e regressão Payment-to-delivery, 633 backend e 17 frontend PASS. Epic Order 5/5; 0 Ready, checkpoint PEND-TECH-008/009. |
 | [Sprint 10](sprint-10.md) | `COMPLETED — PHASE 17 RECONCILED` | COMPLETION-001/#104, checklist documental após owner008/009; runtime permanece nas Tasks próprias. |
 | [Sprint 11](sprint-11.md) | `COMPLETED — PHASE 17 RECONCILED` | OPS001/#131 DONE documental; 37 checks de execução e 41 de review PASS. Catálogo operacional, owner/lacunas, redaction e processo de thresholds; sem valores finais ou monitoramento implantado. |
-| Ciclos seguintes | Sem Tasks committed | Após a reconciliação anterior, Cancellation001 e Stock001 são Ready; nenhum compromisso futuro nesta execução. Cleanup permanece proposta, RELEASE NOT READY e Phase 18 fora do escopo. |
+| [Sprint 12](sprint-12.md) | `REVIEW — PHASE 17` | Duas fundações entregues: CANCELLATION-001/#100 e STOCK-COMPENSATION-001/#170; 650 testes backend e 75 frontend PASS. |
+| Ciclos seguintes | Sem Tasks committed | Cancellation002 Ready; nenhuma Sprint futura atribuída. Cleanup permanece proposta; RELEASE NOT READY. |
 
 Fonte de escopo e status: [task index](../implementation/task-index.md) e planos das [Sprints 01](sprint-01.md), [02](sprint-02.md), [03](sprint-03.md), [04](sprint-04.md), [05](sprint-05.md), [06](sprint-06.md) e [07](sprint-07.md). O [GitHub Project](https://github.com/users/Victorgabrielcruz/projects/5) projeta execução; não substitui as Tasks locais.
 
@@ -26,3 +27,7 @@ Somente COMPLETION-001 / #104: consolidar predicados/authorities aprovados após
 ## Sprint 11 — novo run em 2026-11-04
 
 Somente OPS001/#131 committed neste novo run autorizado; [plano e resultado](sprint-11.md). A regra de parada da Sprint 10 é histórica. Nenhuma Sprint 12 planejada; parar após Phase 17.
+
+## Sprint 12 — novo run em 2026-11-04
+
+Duas Tasks committed neste run autorizado; [plano e resultado](sprint-12.md). A parada da Sprint 11 é histórica. Parar após Phase 17, sem Sprint 13 ou Phase 18.

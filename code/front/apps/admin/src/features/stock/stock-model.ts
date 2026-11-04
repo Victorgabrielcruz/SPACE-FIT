@@ -49,7 +49,6 @@ export function categoryHierarchyIds(
 
 export const MANUAL_MOVEMENT_TYPES: readonly StockMovementType[] = [
   'ENTRY',
-  'RETURN',
   'MANUAL_EXIT',
   'DAMAGE',
 ] as const;
@@ -86,6 +85,8 @@ export function movementLabel(type: StockMovementType): string {
   return {
     ENTRY: 'Entrada',
     ONLINE_SALE: 'Venda online',
+    ONLINE_SALE_REVERSAL: 'Reversão de venda online',
+    EXCHANGE_FULFILLMENT: 'Envio de troca',
     COUNTER_SALE: 'Venda no balcão',
     RETURN: 'Devolução',
     MANUAL_EXIT: 'Saída manual',
@@ -97,9 +98,10 @@ export function movementLabel(type: StockMovementType): string {
 }
 
 export function movementSign(type: StockMovementType): 1 | -1 | 0 {
-  if (type === 'ENTRY' || type === 'RETURN' || type === 'RESERVATION_RELEASE') return 1;
+  if (type === 'ENTRY' || type === 'RETURN' || type === 'ONLINE_SALE_REVERSAL' || type === 'RESERVATION_RELEASE') return 1;
   if (
     type === 'ONLINE_SALE' ||
+    type === 'EXCHANGE_FULFILLMENT' ||
     type === 'COUNTER_SALE' ||
     type === 'MANUAL_EXIT' ||
     type === 'DAMAGE' ||

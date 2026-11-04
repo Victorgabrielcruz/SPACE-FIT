@@ -27,7 +27,15 @@ import java.util.UUID;
 public record MovementView(UUID id, UUID productVariantId, StockMovementType type, long quantity,
 		long previousQuantity, long newQuantity, long previousReservedQuantity,
 		long newReservedQuantity, String referenceType, UUID referenceId, String reason,
-		UUID createdBy, Instant createdAt) {
+        UUID createdBy, Instant createdAt, UUID originalMovementId) {
+
+    /** Source compatibility for existing callers; historical rows have no original movement link. */
+    public MovementView(UUID id, UUID variantId, StockMovementType type, long quantity, long before,
+            long after, long reservedBefore, long reservedAfter, String referenceType, UUID referenceId,
+            String reason, UUID actor, Instant at) {
+        this(id,variantId,type,quantity,before,after,reservedBefore,reservedAfter,referenceType,referenceId,
+                reason,actor,at,null);
+    }
 
 	/**
 	 * Cria uma {@code MovementView} a partir de uma entidade de domínio {@link StockMovement}.
@@ -40,6 +48,6 @@ public record MovementView(UUID id, UUID productVariantId, StockMovementType typ
 				movement.quantity(), movement.previousQuantity(), movement.newQuantity(),
 				movement.previousReservedQuantity(), movement.newReservedQuantity(),
 				movement.referenceType(), movement.referenceId(), movement.reason(),
-				movement.createdBy(), movement.createdAt());
+                movement.createdBy(), movement.createdAt(), movement.originalMovementId());
 	}
 }

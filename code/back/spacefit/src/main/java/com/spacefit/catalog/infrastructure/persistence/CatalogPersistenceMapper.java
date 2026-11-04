@@ -68,7 +68,7 @@ final class CatalogPersistenceMapper {
 	 * @param entity entidade JPA de movimentação de estoque
 	 * @return movimentação de estoque de domínio equivalente
 	 */
-	static StockMovement toDomain(StockMovementEntity entity) { return StockMovement.record(entity.id(), entity.productVariantId(), entity.type(), entity.quantity(), entity.previousQuantity(), entity.newQuantity(), entity.previousReservedQuantity(), entity.newReservedQuantity(), entity.referenceType(), entity.referenceId(), entity.reason(), entity.createdBy(), entity.createdAt()); }
+    static StockMovement toDomain(StockMovementEntity entity) { return StockMovement.restore(entity.id(), entity.productVariantId(), entity.type(), entity.quantity(), entity.previousQuantity(), entity.newQuantity(), entity.previousReservedQuantity(), entity.newReservedQuantity(), entity.referenceType(), entity.referenceId(), entity.reason(), entity.createdBy(), entity.createdAt(), entity.originalMovementId()); }
 	/**
 	 * Reconstrói uma {@link StockReservation} de domínio a partir da entidade JPA correspondente,
 	 * incluindo seus itens reservados.

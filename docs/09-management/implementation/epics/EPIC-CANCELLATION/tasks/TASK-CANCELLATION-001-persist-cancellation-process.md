@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE
 
 ## Priority
 
@@ -22,7 +22,7 @@ FR-002/013 e UC-003 exigem Cancellation próprio; a auditoria confirmou ausênci
 
 ## Current State
 
-NOT IMPLEMENTED. O status legado `CANCELLED` não representa o processo pós-pagamento canônico.
+Sprint 12: fundação implementada, quatro AC e cinco DoD verificados; efeitos e consumidores continuam fora do escopo.
 
 ## Target State
 
@@ -50,7 +50,7 @@ HARD SATISFIED: ORDER-ALIGNMENT-001–005 DONE. PEND-TECH-008/009/010 DECIDED. C
 
 ## Blocking Conditions
 
-Order Alignment 5/5 DONE; 008/009/010 DECIDED. Phase 6 §1, FR-002, BR-002–007/027, ADR-001 e contrato técnico derivado bastam aos quatro AC. Nenhuma transição material ausente no escopo; runtime/AC/DoD ainda não executados.
+Sprint 12: fundação implementada, quatro AC e cinco DoD verificados; efeitos e consumidores continuam fora do escopo.
 
 ## Implementation Notes
 
@@ -82,18 +82,18 @@ Unit, persistence, migration, API, ownership/IDOR e duplicate-request.
 
 ## Acceptance Criteria
 
-- [ ] Cancellation tem identidade e vínculo único/canônico com Order.
-- [ ] Outro usuário não consegue criar ou consultar o processo.
-- [ ] Requisições duplicadas não criam processos paralelos.
-- [ ] API e dados refletem apenas estados aprovados.
+- [x] Cancellation tem identidade e vínculo único/canônico com Order.
+- [x] Outro usuário não consegue criar ou consultar o processo.
+- [x] Requisições duplicadas não criam processos paralelos.
+- [x] API e dados refletem apenas estados aprovados.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
@@ -112,3 +112,7 @@ PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois ID
 Classificação A/B/G. Order Alignment 5/5 DONE; 008/009/010 DECIDED. Phase 6 §1, FR-002, BR-002–007/027, ADR-001 e contrato técnico derivado bastam aos quatro AC. Nenhuma transição material ausente no escopo; runtime/AC/DoD ainda não executados. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.
 
 [Contrato técnico derivado](../../../../../03-architecture/cancellation-contract.md).
+
+## Sprint 12 — reconciliação, 2026-11-04
+
+Sprint 12: fundação implementada, quatro AC e cinco DoD verificados; efeitos e consumidores continuam fora do escopo. [Evidência AC/DoD e validações](../../../../../../support/evidence/testing/sprint-12-foundations.md). [Sprint 12](../../../../sprints/sprint-12.md). Anotações anteriores sem implementação são históricas. RELEASE NOT READY; Phase 18 não executada.

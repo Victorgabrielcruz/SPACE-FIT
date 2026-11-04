@@ -107,7 +107,7 @@ class StockTest {
 				() -> stock.recordDamage(UUID.randomUUID(), 1, null, ACTOR, NOW.plusSeconds(2)));
 		assertEquals(5, stock.quantity(), "failed movement must not mutate stock");
 
-		stock.returnStock(UUID.randomUUID(), 2, new StockReference("ORDER", UUID.randomUUID()),
+        stock.returnStock(UUID.randomUUID(), 2, StockReference.returnItem(UUID.randomUUID()),
 				"Troca", ACTOR, NOW.plusSeconds(2));
 		assertEquals(7, stock.quantity());
 		stock.adjust(UUID.randomUUID(), 3, "Contagem física", ACTOR, NOW.plusSeconds(3));
