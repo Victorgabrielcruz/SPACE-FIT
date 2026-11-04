@@ -1,0 +1,963 @@
+﻿{
+    "tasks":  [
+                  {
+                      "id":  "TASK-CANCELLATION-001",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  100,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/100",
+                      "body":  "Status: READY WITH OPEN DEPENDENCIES / no Sprint assigned. EPIC-ORDER-ALIGNMENT HARD predecessor is now DONE in engineering after Sprint 9. Remaining PEND-TECH-008/009 are PENDING: approved Cancellation state/result contract and cross-aggregate coordination are still required for full AC/DoD. Basic investigation is permitted; no approval to invent final states/locks. Legal gates do not block development/homologation.\n\nCanonical specification: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-09/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md\nOwner checkpoint, PROPOSED: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-09/support/assessments/audit/pend-tech-008-completion-checkpoint-2026-09-30.md\n\n\u003cdetails\u003e\u003csummary\u003eHistorical tracker snapshot before Sprint 9 reconciliation\u003c/summary\u003e\n\nCanonical specification:\n- docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md\n\nParent Epic:\nEPIC-CANCELLATION\n\nStatus:\nREADY\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD EPIC: EPIC-ORDER-ALIGNMENT. DECISION: PEND-TECH-008/009 afetam conclusão e lock, mas o modelo básico pode iniciar.\n\nBlockers:\nOrder Alignment 5/5 DONE; 008/009/010 DECIDED. Phase 6 §1, FR-002, BR-002–007/027, ADR-001 e contrato técnico derivado bastam aos quatro AC. Nenhuma transição material ausente no escopo; runtime/AC/DoD ainda não executados.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nOwnership/IDOR e autorização server-side são obrigatórios; parâmetros do cliente não determinam valores financeiros.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\u003c/details\u003e\n\n## Owner reconciliation 2026-10-27\n\nPEND-TECH-008/009 DECIDED. [Canonical owner decision](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/decisions-008-009/docs/09-management/decisions/owner-completion-lock-coordination-2026-10-27.md).\n\nCurrent engineering status: READY WITH OPEN DEPENDENCIES. Blockers: Order Alignment DONE e PEND-TECH-008/009 DECIDED. Permanece contrato completo de estados/resultados por efeito de Cancellation ainda não formalizado: a decisão nova define Completion/notificação e locks, não aprova esses enums/transições. AC exige apenas estados aprovados; manter dependências abertas sem inventar contrato. Jurídico não bloqueia engenharia.\n\nHistorical pending references above are superseded only for 008/009; remaining predecessors/PENDs and release gates remain. No Sprint assigned by this reconciliation.\n\n\n## Pending backlog reconciliation 2026-10-27\n\nEngineering status: READY. Order Alignment 5/5 DONE; 008/009/010 DECIDED. Phase 6 §1, FR-002, BR-002–007/027, ADR-001 e contrato técnico derivado bastam aos quatro AC. Nenhuma transição material ausente no escopo; runtime/AC/DoD ainda não executados.\n\n[Canonical task](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md). [Reconciliation checkpoint](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Earlier conflicting blockers are historical. Scope/AC/DoD preserved. No Sprint assigned; RELEASE NOT READY.\n"
+                  },
+                  {
+                      "id":  "TASK-CANCELLATION-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           100,
+                                           137
+                                       ],
+                      "issue":  101,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/101",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md\n\nParent Epic:\nEPIC-CANCELLATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: CANCELLATION-001 e ORDER-ALIGNMENT-002. DECISION: PEND-TECH-009.\n\nBlockers:\nBLOCKED até decisão de lock ordering/controle concorrente e lifecycle canônico do Order.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nAutorização é reavaliada na transição; falha deve ser segura e não vazar pedido alheio.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Owner reconciliation 2026-10-27\n\nPEND-TECH-008/009 DECIDED. [Canonical owner decision](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/decisions-008-009/docs/09-management/decisions/owner-completion-lock-coordination-2026-10-27.md).\n\nCurrent engineering status: BLOCKED. Blockers: PEND-TECH-009 DECIDED e Order002 DONE; predecessor HARD CANCELLATION-001 ainda aberto. Primeiro commit válido vence e revalidação pós-lock seguem decisão canônica.\n\nHistorical pending references above are superseded only for 008/009; remaining predecessors/PENDs and release gates remain. No Sprint assigned by this reconciliation.\n"
+                  },
+                  {
+                      "id":  "TASK-CANCELLATION-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           101,
+                                           126,
+                                           154,
+                                           171
+                                       ],
+                      "issue":  102,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/102",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md\n\nParent Epic:\nEPIC-CANCELLATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001; ARCHITECTURAL: MESSAGING-RELIABILITY-001/003.\n\n$1010 e matriz DONE; HARD CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001 e primitives de mensageria ainda abertos. AC origem única exige contratos/consumidores reais.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nPayload mínimo, sem autoridade financeira oriunda do frontend; correlação auditável.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Pending backlog reconciliation 2026-10-27\n\nEngineering status: BLOCKED. 010 e matriz DONE; HARD CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001 e primitives de mensageria ainda abertos. AC origem única exige contratos/consumidores reais.\n\n[Canonical task](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md). [Reconciliation checkpoint](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Earlier conflicting blockers are historical. Scope/AC/DoD preserved. No Sprint assigned; RELEASE NOT READY.\n"
+                  },
+                  {
+                      "id":  "TASK-CANCELLATION-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           102,
+                                           104,
+                                           105
+                                       ],
+                      "issue":  103,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/103",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md\n\nParent Epic:\nEPIC-CANCELLATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores; RELEASE: OPERATIONS-READINESS.\n\nBlockers:\nCOMPLETION-001 DONE, 008 DECIDED; HARD CANCELLATION-003, COMPLETION-002 e efeitos de negócio não implementados. AC estado causal e crash/restart não se prova com checklist.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nSomente transição server-side autorizada; histórico imutável/auditável.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Owner reconciliation 2026-10-27\n\nPEND-TECH-008/009 DECIDED. [Canonical owner decision](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/decisions-008-009/docs/09-management/decisions/owner-completion-lock-coordination-2026-10-27.md).\n\nCurrent engineering status: BLOCKED. Blockers: PEND-TECH-008 DECIDED; permanecem CANCELLATION-003, COMPLETION-001/002 e efeitos consumidores. Confirmação externa da notificação não é predecessor de Completion.\n\nHistorical pending references above are superseded only for 008/009; remaining predecessors/PENDs and release gates remain. No Sprint assigned by this reconciliation.\n\n\n## Pending backlog reconciliation 2026-10-27\n\nEngineering status: BLOCKED. COMPLETION-001 DONE, 008 DECIDED; HARD CANCELLATION-003, COMPLETION-002 e efeitos de negócio não implementados. AC estado causal e crash/restart não se prova com checklist.\n\n[Canonical task](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md). [Reconciliation checkpoint](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Earlier conflicting blockers are historical. Scope/AC/DoD preserved. No Sprint assigned; RELEASE NOT READY.\n"
+                  },
+                  {
+                      "id":  "TASK-COMPLETION-001",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  104,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/104",
+                      "body":  "Canonical specification: [TASK-COMPLETION-001](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-10/docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-001-resolve-completion-checklists.md).\n\nParent Epic: EPIC-COMPLETION. Status: DONE — Sprint 10. Documentary scope only; no Completion runtime delivered.\n\nPEND-TECH-008/009 DECIDED by owner 2026-10-27. [Owner decision](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-10/docs/09-management/decisions/owner-completion-lock-coordination-2026-10-27.md). [Canonical checklist](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-10/docs/03-architecture/completion-checklists.md). [AC/DoD evidence](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-10/support/evidence/architecture/task-completion-001-2026-10-27.md).\n\n4/4 AC and 5/5 DoD documented. Notification predicate is durable recoverable intention, independent of provider delivery; business effects and financial ambiguity checks remain mandatory. Locks follow Order → Return → Payment → Refund → RefundAttempt → Stock, with post-lock revalidation and no external provider under domain locks. Future runtime and other PENDs remain in their existing Tasks.\n\nRelease remains NOT READY. SEC-WO-001, SEC-IDENT-001, CONF-011, RISK-ARCH-001 and legal/operational gates preserved. No new Task, provider action, deployment or Phase 18."
+                  },
+                  {
+                      "id":  "TASK-COMPLETION-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           104
+                                       ],
+                      "issue":  105,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/105",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-002-persist-causal-completion-view.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-002-persist-causal-completion-view.md\n\nParent Epic:\nEPIC-COMPLETION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD/DECISION: COMPLETION-001; HARD: outcomes de Cancellation/Return/Refund/Stock/Notification; ARCH: MESSAGING-RELIABILITY.\n\nBlockers:\nBlocked até checklist e contracts causais.\n\nRelease impact:\nFinancial/post-sale release\n\nSecurity relevance:\nIntegridade server-side, audit e dados mínimos.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-COMPLETION-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           105
+                                       ],
+                      "issue":  106,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/106",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-003-enforce-idempotent-completion.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-003-enforce-idempotent-completion.md\n\nParent Epic:\nEPIC-COMPLETION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: COMPLETION-002 e todos os checklist effects; DECISION: PEND-TECH-009; RELEASE: OPERATIONS-READINESS.\n\nBlockers:\nBlocked até causal view, lock decision e effects implementados.\n\nRelease impact:\nFinancial/post-sale release\n\nSecurity relevance:\nSomente server-side; immutable audit and authorization of operational repair.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Owner reconciliation 2026-10-27\n\nPEND-TECH-008/009 DECIDED. [Canonical owner decision](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/decisions-008-009/docs/09-management/decisions/owner-completion-lock-coordination-2026-10-27.md).\n\nCurrent engineering status: BLOCKED. Blockers: PEND-TECH-009 DECIDED; permanecem HARD COMPLETION-002 e efeitos obrigatórios implementados, além dos gates próprios de operação.\n\nHistorical pending references above are superseded only for 008/009; remaining predecessors/PENDs and release gates remain. No Sprint assigned by this reconciliation.\n"
+                  },
+                  {
+                      "id":  "TASK-EXCHANGE-001",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           161,
+                                           162
+                                       ],
+                      "issue":  107,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/107",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-001-persist-authorized-exchange.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-001-persist-authorized-exchange.md\n\nParent Epic:\nEPIC-EXCHANGE\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: RETURN-004/005; DECISION: PEND-TECH-007; EXTERNAL RELEASE: PEND-LEGAL-001/002.\n\nBlockers:\nBlocked até elegibilidade/resolução de Return estarem decididas e implementadas.\n\nRelease impact:\nPost-sale / legal / stock / production\n\nSecurity relevance:\nAuthorization/ownership, anti-mass-assignment e audit.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-EXCHANGE-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           107,
+                                           170
+                                       ],
+                      "issue":  108,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/108",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-002-reserve-replacement-stock.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-002-reserve-replacement-stock.md\n\nParent Epic:\nEPIC-EXCHANGE\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: EXCHANGE-001 e STOCK-COMPENSATION-001; DECISION: PEND-TECH-009/010.\n\n$1009/010 DECIDED; EXCHANGE-001 e STOCK-COMPENSATION-001 não DONE. AC reserva concorrente e causa exige seus contratos/persistência.\n\nRelease impact:\nPost-sale / legal / stock / production\n\nSecurity relevance:\nItens/quantidades derivados do processo autorizado.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Pending backlog reconciliation 2026-10-27\n\nEngineering status: BLOCKED. 009/010 DECIDED; EXCHANGE-001 e STOCK-COMPENSATION-001 não DONE. AC reserva concorrente e causa exige seus contratos/persistência.\n\n[Canonical task](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-002-reserve-replacement-stock.md). [Reconciliation checkpoint](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Earlier conflicting blockers are historical. Scope/AC/DoD preserved. No Sprint assigned; RELEASE NOT READY.\n"
+                  },
+                  {
+                      "id":  "TASK-EXCHANGE-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           108,
+                                           173
+                                       ],
+                      "issue":  109,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/109",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-003-fulfill-exchange-exactly-once.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-003-fulfill-exchange-exactly-once.md\n\nParent Epic:\nEPIC-EXCHANGE\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: EXCHANGE-002 e STOCK-COMPENSATION-004; ARCH: MESSAGING-RELIABILITY-003.\n\nBlockers:\nBlocked até reserva e movimentos causais.\n\nRelease impact:\nPost-sale / legal / stock / production\n\nSecurity relevance:\nAuthorized transition and immutable causal audit.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-EXCHANGE-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           109,
+                                           123,
+                                           124,
+                                           127
+                                       ],
+                      "issue":  110,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/110",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-004-publish-exchange-outcomes.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-004-publish-exchange-outcomes.md\n\nParent Epic:\nEPIC-EXCHANGE\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: EXCHANGE-003, NOTIFICATION-002, MESSAGING-RELIABILITY-003/004; CONDITIONAL: COMPLETION-002.\n\nBlockers:\nBlocked até contracts e publication boundary.\n\nRelease impact:\nPost-sale / legal / stock / production\n\nSecurity relevance:\nPayload minimal and authorized projection.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-IDENTITY-HARDENING-001",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  111,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/111",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md\n\nParent Epic:\nEPIC-IDENTITY-HARDENING\n\nStatus:\nREADY\n\nPriority:\nCRITICAL\n\nDependencies:\nSOFT: EPIC-PASSWORD-RECOVERY; EXTERNAL: threat/operational evidence.\n\nBlockers:\nNenhum para modelar; parâmetros permanecem pendentes.\n\nRelease impact:\nSecurity / Identity exposure / production\n\nSecurity relevance:\nCobrir enumeração por conteúdo/status/tempo/efeitos e abuso distribuído.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-IDENTITY-HARDENING-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           111
+                                       ],
+                      "issue":  112,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/112",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md\n\nParent Epic:\nEPIC-IDENTITY-HARDENING\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: TASK-IDENTITY-HARDENING-001; DECISION: parâmetros; RELEASE: Operations/Infrastructure.\n\nBlockers:\nBloqueada para implementação concreta até parâmetros mínimos e semântica de falha autorizados.\n\nRelease impact:\nSecurity / Identity exposure / production\n\nSecurity relevance:\nNão expor conta nem permitir lockout abusivo sem avaliação.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-IDENTITY-HARDENING-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  113,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/113",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md\n\nParent Epic:\nEPIC-IDENTITY-HARDENING\n\nStatus:\nREADY WITH OPEN DEPENDENCIES\n\nPriority:\nHIGH\n\nDependencies:\nSECURITY: TASK-IDENTITY-HARDENING-002; DECISION: matriz da Task 001.\n\nBlockers:\nThreat model 001 DONE; integração com limiter 002 ausente e política de resposta anti-enumeração deve seguir a matriz. AC de integração não se satisfaz com races/constraints isoladas.\n\nRelease impact:\nSecurity / Identity exposure / production\n\nSecurity relevance:\nMitigar enumeração por status/body/timing/efeitos; proteger logs.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Pending backlog reconciliation 2026-10-27\n\nEngineering status: READY WITH OPEN DEPENDENCIES. Threat model 001 DONE; integração com limiter 002 ausente e política de resposta anti-enumeração deve seguir a matriz. AC de integração não se satisfaz com races/constraints isoladas.\n\n[Canonical task](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md). [Reconciliation checkpoint](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Earlier conflicting blockers are historical. Scope/AC/DoD preserved. No Sprint assigned; RELEASE NOT READY.\n"
+                  },
+                  {
+                      "id":  "TASK-IDENTITY-HARDENING-004",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  114,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/114",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md\n\nParent Epic:\nEPIC-IDENTITY-HARDENING\n\nStatus:\nREADY\n\nPriority:\nHIGH\n\nDependencies:\nNenhuma HARD; password reset é outra decisão.\n\nBlockers:\nNenhum blocker para role/status atuais; ambiguidades novas devem ser registradas.\n\nRelease impact:\nSecurity / Identity exposure / production\n\nSecurity relevance:\nTestar redução/elevação, sessões concorrentes e audit sanitizada.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-IDENTITY-HARDENING-005",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  115,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/115",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md\n\nParent Epic:\nEPIC-IDENTITY-HARDENING\n\nStatus:\nREADY WITH OPEN DEPENDENCIES\n\nPriority:\nHIGH\n\nDependencies:\nSOFT: Tasks 002-004; RELEASE: TASK-OPERATIONS-READINESS-002.\n\nBlockers:\nThreshold final está fora do escopo/AC. Permanecem limiter e recovery sem implementação para AC cada operação tem outcome; instrumentar só registration/login seria parcial. Não converter SOFT em novo HARD; preservar dependência de cobertura integral.\n\nRelease impact:\nSecurity / Identity exposure / production\n\nSecurity relevance:\nNunca logar password, recovery code, token, cookie ou e-mail bruto.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Pending backlog reconciliation 2026-10-27\n\nEngineering status: READY WITH OPEN DEPENDENCIES. Threshold final está fora do escopo/AC. Permanecem limiter e recovery sem implementação para AC cada operação tem outcome; instrumentar só registration/login seria parcial. Não converter SOFT em novo HARD; preservar dependência de cobertura integral.\n\n[Canonical task](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/docs/09-management/implementation/epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md). [Reconciliation checkpoint](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Earlier conflicting blockers are historical. Scope/AC/DoD preserved. No Sprint assigned; RELEASE NOT READY.\n"
+                  },
+                  {
+                      "id":  "TASK-INFRASTRUCTURE-READINESS-001",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  116,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/116",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md\n\nParent Epic:\nEPIC-INFRASTRUCTURE-READINESS\n\nStatus:\nREADY WITH OPEN DEPENDENCIES\n\nPriority:\nCRITICAL\n\nDependencies:\nEXTERNAL: owner/cloud access/provider accounts.\n\nBlockers:\nProvisionamento bloqueado até PEND-INFRA-001.\n\nRelease impact:\nStaging / production / Identity edge\n\nSecurity relevance:\nAccount isolation, least privilege, TLS, secret ownership e data isolation.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-INFRASTRUCTURE-READINESS-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           116
+                                       ],
+                      "issue":  117,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/117",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md\n\nParent Epic:\nEPIC-INFRASTRUCTURE-READINESS\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD/DECISION: INFRASTRUCTURE-READINESS-001; ARCH: MESSAGING-RELIABILITY-001.\n\nBlockers:\nBlocked until staging decision and authorized cloud access.\n\nRelease impact:\nStaging / production / Identity edge\n\nSecurity relevance:\nLeast privilege, private boundaries, TLS, no secrets in repo.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-INFRASTRUCTURE-READINESS-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           116,
+                                           117
+                                       ],
+                      "issue":  118,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/118",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit.md\n\nParent Epic:\nEPIC-INFRASTRUCTURE-READINESS\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: INFRASTRUCTURE-READINESS-001/002; DECISION: parâmetros threat-model/owner; INPUT: IDENTITY-HARDENING-001.\n\nBlockers:\nBlocked até edge escolhido/provisionado e parâmetros aprovados; não inventar valores.\n\nRelease impact:\nStaging / production / Identity edge\n\nSecurity relevance:\nControle complementar, não substitui identity-based rate limit; CAPTCHA optional/future.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-INFRASTRUCTURE-READINESS-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           117
+                                       ],
+                      "issue":  119,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/119",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md\n\nParent Epic:\nEPIC-INFRASTRUCTURE-READINESS\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: INFRASTRUCTURE-READINESS-002; EXTERNAL: provider accounts/contracts; REFUND-001 for provider contract.\n\nBlockers:\nBlocked por environment/provider access and pending provider validation.\n\nRelease impact:\nStaging / production / Identity edge\n\nSecurity relevance:\nLeast privilege, rotation, segregation, TLS, authenticity, no real customer data.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-INFRASTRUCTURE-READINESS-005",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           117,
+                                           118,
+                                           119,
+                                           150
+                                       ],
+                      "issue":  120,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/120",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment.md\n\nParent Epic:\nEPIC-INFRASTRUCTURE-READINESS\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: INFRASTRUCTURE-READINESS-002-004, QUALITY-GATE-004; OPERATIONS signals.\n\nBlockers:\nBlocked until staging provisioned/configured.\n\nRelease impact:\nStaging / production / Identity edge\n\nSecurity relevance:\nIsolation, TLS, secret leakage, least privilege, public exposure controls.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-MESSAGING-RELIABILITY-001",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  121,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/121",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/26e74e0/docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md\n\nParent Epic:\nEPIC-MESSAGING-RELIABILITY\n\nStatus:\nDONE — Sprint 5 / Phase 16. Documentation and architecture Task only; no runtime mechanism was migrated.\n\nPriority:\nCRITICAL\n\nDependencies:\nPEND-TECH-010 DECIDED by owner on 2026-09-29 (Q1–Q4). No open HARD predecessor.\n\nEvidence:\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/26e74e0/support/evidence/architecture/task-messaging-reliability-001-2026-09-29.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/26e74e0/docs/03-architecture/event-publication-decisions.md\n- 19 current publication types inventoried; four AC and five DoD items PASS; 18 focused tests, zero failures/errors/skips, BUILD SUCCESS.\n\nRemaining implementation:\nMESSAGING-RELIABILITY-002–005 and applicable capability Tasks own migration, claim/lease, DLQ, recovery and operational proof. CONF-011 and RISK-ARCH-001 remain OPEN. Registry completion retention/cleanup proposal remains PROPOSED, outside this Task.\n\nRelease impact:\nStaging / operations / financial release. Historical Phase 18 remains RELEASE NOT READY.\n\nSecurity relevance:\nMinimize payload/PII and map replay/duplicate handling.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria and Definition of Done."
+                  },
+                  {
+                      "id":  "TASK-MESSAGING-RELIABILITY-002",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+                                           121
+                                       ],
+                      "issue":  122,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/122",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-06/docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md\n\nParent Epic:\nEPIC-MESSAGING-RELIABILITY\n\nStatus:\nDONE — Sprint 6. Phase 17 independently confirmed the result on 2026-09-30; Sprint 6 is formally completed.\n\nPriority:\nHIGH\n\nDependencies:\nHARD: TASK-MESSAGING-RELIABILITY-001 (DONE, #121); QUALITY-GATE-002 (DONE). PEND-TECH-010 remains DECIDED.\n\nExecution result:\nThe three new internal Identity/Customer registration publications use Spring Modulith Registry JDBC only. Historical outbox/local/SNS/SQS envelopes remain drainable; business idempotency uses userId, a PostgreSQL transaction lock, the Customer unique constraint and User state/version guards. No permanent dual-write.\n\nValidation:\nAC 4/4 PASS; DoD 5/5 PASS. Final focused PostgreSQL tests: 10/0 failures/0 errors/0 skipped. Full backend: 608 tests, 0 failures, 0 errors, 0 skipped; 158 Surefire reports; BUILD SUCCESS; exit code 0; 12:45 min.\n\nExecution evidence:\nhttps://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-06/support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md\n\nLimits:\nCONF-011 and RISK-ARCH-001 remain OPEN. Catalog migrations, global claim/lease/inbox, operational validation and retention/cleanup remain future work. The cleanup proposal stays PROPOSED. Historical Phase 18 remains RELEASE NOT READY.\n\nThe local Task Markdown remains canonical for scope, Acceptance Criteria and Definition of Done.\n\nPhase 17 review:\nhttps://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-06/support/evidence/testing/phase-17-sprint-06-2026-09-30.md\n"
+                  },
+                  {
+                      "id":  "TASK-MESSAGING-RELIABILITY-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           121
+                                       ],
+                      "issue":  123,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/123",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md\n\nParent Epic:\nEPIC-MESSAGING-RELIABILITY\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-006 para Refund-specific semantics.\n\nBlockers:\nPEND-TECH-010 decided the publication boundary. Still BLOCKED by MESSAGING-RELIABILITY-001 (not DONE); Refund-specific claim/lease policy remains PEND-TECH-006. No implementation was executed.\n\nRelease impact:\nStaging / operations / financial release\n\nSecurity relevance:\nPayload validation, least privilege transport and poison-message handling.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-MESSAGING-RELIABILITY-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           121,
+                                           123
+                                       ],
+                      "issue":  124,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/124",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md\n\nParent Epic:\nEPIC-MESSAGING-RELIABILITY\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: MESSAGING-RELIABILITY-001/003; INFRASTRUCTURE-READINESS; OPERATIONS-READINESS.\n\nBlockers:\nBloqueada para validation real até staging/provisioning e PEND-OPS-001; implementação versionada após matriz.\n\nRelease impact:\nStaging / operations / financial release\n\nSecurity relevance:\nRedact payloads; restrict DLQ/replay permissions.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-MESSAGING-RELIABILITY-005",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           122,
+                                           123,
+                                           124
+                                       ],
+                      "issue":  125,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/125",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md\n\nParent Epic:\nEPIC-MESSAGING-RELIABILITY\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: MESSAGING-RELIABILITY-002/003/004; QUALITY-GATE-004; capability publications.\n\nBlockers:\nBloqueada até mechanisms/handlers existirem; staging evidence depende PEND-INFRA-001.\n\nRelease impact:\nStaging / operations / financial release\n\nSecurity relevance:\nValidate forged/tampered payload handling where applicable.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-NOTIFICATION-001",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  126,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/126",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md\n\nParent Epic:\nEPIC-NOTIFICATION\n\nStatus:\nREADY WITH OPEN DEPENDENCIES\n\nPriority:\nHIGH\n\nDependencies:\nPEND-TECH-010 DECIDED: Notification/Reporting stay internal; MESSAGING-RELIABILITY-001 not DONE; provider/channel PEND-TECH-003 PENDING.\n\nBlockers:\nContract analysis can start. Final provider-specific contract and complete DoD remain conditioned on MESSAGING-RELIABILITY-001 and PEND-TECH-003; no Notification implementation was executed.\n\nRelease impact:\nIdentity / post-sale / operations\n\nSecurity relevance:\nMinimize recovery codes/contact data; authorize contact access.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-NOTIFICATION-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           121,
+                                           123,
+                                           126
+                                       ],
+                      "issue":  127,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/127",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-002-process-post-sale-notifications.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-002-process-post-sale-notifications.md\n\nParent Epic:\nEPIC-NOTIFICATION\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: NOTIFICATION-001, MESSAGING-RELIABILITY-001/003 and source capability events.\n\nBlockers:\nBlocked until event contracts/source outcomes exist.\n\nRelease impact:\nIdentity / post-sale / operations\n\nSecurity relevance:\nPII minimization, safe links/content, provider secrets and authorized contacts.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-NOTIFICATION-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           119,
+                                           126
+                                       ],
+                      "issue":  128,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/128",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-003-integrate-recovery-email-provider.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-003-integrate-recovery-email-provider.md\n\nParent Epic:\nEPIC-NOTIFICATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: NOTIFICATION-001, PASSWORD-RECOVERY-006, INFRASTRUCTURE-READINESS-004; DECISION: PEND-TECH-003.\n\nBlockers:\nINPUT contrato producer PASSWORD-RECOVERY-006, não seu DONE integral, conforme Phase 14. HARD NOTIFICATION-001 e INFRASTRUCTURE-READINESS-004; PEND-TECH-003 e provider validation permanecem. Fake não dispensa provider do escopo inteiro.\n\nRelease impact:\nIdentity / post-sale / operations\n\nSecurity relevance:\nCode/recipient confidentiality, anti-enumeration, quotas and secret handling.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Pending backlog reconciliation 2026-10-27\n\nEngineering status: BLOCKED. INPUT contrato producer PASSWORD-RECOVERY-006, não seu DONE integral, conforme Phase 14. HARD NOTIFICATION-001 e INFRASTRUCTURE-READINESS-004; PEND-TECH-003 e provider validation permanecem. Fake não dispensa provider do escopo inteiro.\n\n[Canonical task](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-003-integrate-recovery-email-provider.md). [Reconciliation checkpoint](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Earlier conflicting blockers are historical. Scope/AC/DoD preserved. No Sprint assigned; RELEASE NOT READY.\n"
+                  },
+                  {
+                      "id":  "TASK-NOTIFICATION-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           126,
+                                           159,
+                                           160
+                                       ],
+                      "issue":  129,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/129",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-004-expose-authorized-operational-contact.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-004-expose-authorized-operational-contact.md\n\nParent Epic:\nEPIC-NOTIFICATION\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: RETURN-002/003 and NOTIFICATION-001; DECISION/RELEASE: PEND-TECH-007, DATA, LEGAL.\n\nBlockers:\nBlocked until Return actor/context fields defined; privacy/legal blocks release.\n\nRelease impact:\nIdentity / post-sale / operations\n\nSecurity relevance:\nIDOR/BOLA, least data, audit and abuse prevention.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-NOTIFICATION-005",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           127,
+                                           128,
+                                           129
+                                       ],
+                      "issue":  130,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/130",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-005-validate-notification-reliability.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-005-validate-notification-reliability.md\n\nParent Epic:\nEPIC-NOTIFICATION\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: NOTIFICATION-002/003/004; MESSAGING-RELIABILITY-005; QUALITY-GATE-004.\n\nBlockers:\nBlocked until implementations exist and authorized target available.\n\nRelease impact:\nIdentity / post-sale / operations\n\nSecurity relevance:\nTest PII/log redaction, enumeration side effects and authorization.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-OPERATIONS-READINESS-001",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  131,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/131",
+                      "body":  "Canonical specification: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-11/docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-001-define-operational-signals-and-ownership.md\n\nStatus: DONE. Sprint 11. Documentary scope: operational signals, functional ownership or explicit gaps, escalation and threshold selection process. No numerical thresholds or production validation approved.\n\nSprint: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-11/docs/09-management/sprints/sprint-11.md\n\nPEND-OPS-001 remains PENDING; provider, infrastructure, retention and legal/security release gates preserved. RELEASE NOT READY. No new Task/Issue, production action or Phase 18.\n\n4/4 AC and 5/5 DoD verified. Evidence: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-11/support/evidence/operations/task-operations-readiness-001-2026-11-04.md"
+                  },
+                  {
+                      "id":  "TASK-OPERATIONS-READINESS-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           131
+                                       ],
+                      "issue":  132,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/132",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-002-implement-actionable-observability.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-002-implement-actionable-observability.md\n\nParent Epic:\nEPIC-OPERATIONS-READINESS\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD/DECISION: OPERATIONS-READINESS-001; INFRASTRUCTURE-READINESS-002; capability instrumentation tasks.\n\nBlockers:\nBlocked for final config until signals/thresholds/owners decided and environment exists.\n\nRelease impact:\nStaging / production / operations\n\nSecurity relevance:\nAbuse/replay/forgery/denial signals and protected dashboards.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Sprint 11 dependency reconciliation\n\nOPS001/#131 DONE documentary scope. Status remains BLOCKED: INFRASTRUCTURE-READINESS-002, capability instrumentation, approved values/routing and operational alert validation remain required. PEND-OPS-001 PENDING; no Sprint assigned to OPS002. Canonical catalog: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-11/docs/08-operations/monitoring.md"
+                  },
+                  {
+                      "id":  "TASK-OPERATIONS-READINESS-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  133,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/133",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives.md\n\nParent Epic:\nEPIC-OPERATIONS-READINESS\n\nStatus:\nREADY WITH OPEN DEPENDENCIES\n\nPriority:\nCRITICAL\n\nDependencies:\nEXTERNAL/DECISION: owner, legal/privacy for retention, infrastructure capabilities.\n\nBlockers:\nDrill design/final configuration blocked until PEND-OPS-002; production release blocked.\n\nRelease impact:\nStaging / production / operations\n\nSecurity relevance:\nEncryption, access, secret management, data minimization and deletion obligations.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-OPERATIONS-READINESS-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           117,
+                                           119,
+                                           133
+                                       ],
+                      "issue":  134,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/134",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation.md\n\nParent Epic:\nEPIC-OPERATIONS-READINESS\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: OPERATIONS-READINESS-003, INFRASTRUCTURE-READINESS-002/004, capability reconciliation.\n\nBlockers:\nBlocked until backup decision, staging and reconciliation mechanisms exist.\n\nRelease impact:\nStaging / production / operations\n\nSecurity relevance:\nEncrypted artifacts, access control, no secrets/customer data in evidence.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-OPERATIONS-READINESS-005",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           120,
+                                           132
+                                       ],
+                      "issue":  135,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/135",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents.md\n\nParent Epic:\nEPIC-OPERATIONS-READINESS\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: OPERATIONS-READINESS-002, INFRASTRUCTURE-READINESS-005; EXTERNAL: provider contacts/contracts.\n\nBlockers:\nBlocked until staging/alerts/provider config and owners exist.\n\nRelease impact:\nStaging / production / operations\n\nSecurity relevance:\nAuthorized drills, evidence redaction, secret rotation/escalation procedures.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-ORDER-ALIGNMENT-001",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  136,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/136",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-04/docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md\n\nParent Epic:\nEPIC-ORDER-ALIGNMENT\n\nStatus:\nDONE\n\nPriority:\nCRITICAL\n\nDependencies:\nSOFT: Payment approved event; QUALITY-GATE.\n\nBlockers:\nNenhum PEND técnico para esta Task. Fulfillment posterior e gates de release permanecem separados.\n\nRelease impact:\nFinancial flow / post-sale / release\n\nSecurity relevance:\nServer authority, actor audit e ownership.\n\nEvidence:\n- support/evidence/testing/task-order-alignment-001-2026-09-28.md\n- Backend 598/0/0/0; frontend 70/70; storefront typecheck verde.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-ORDER-ALIGNMENT-002",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+                                           136
+                                       ],
+                      "issue":  137,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/137",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-07/docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md\n\nParent Epic:\nEPIC-ORDER-ALIGNMENT\n\nStatus:\nDONE; Closed as completed; Sprint 7. AC 4/4 and DoD 5/5 validated.\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: ORDER-ALIGNMENT-001 (DONE); ARCH: MESSAGING-RELIABILITY-001 (DONE, Issue #121). PEND-TECH-010 DECIDED.\n\nCompleted Task work:\nAuthorized fulfillment transitions, actor/ownership, concurrency, event publication and regression implemented and validated. Evidence and limitations are recorded below.\n\nRelease impact:\nFinancial flow / post-sale / release.\n\nSecurity relevance:\nOwner privilege, customer ownership, IDOR/BOLA and mass assignment.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria and Definition of Done.\n\n## Sprint 7 — Execution Result\n\nDONE — TASK-ORDER-ALIGNMENT-002: 4/4 AC and 5/5 DoD satisfied.\n\nImplemented backend shipment and delivery, granular authorization, own-order isolation, PostgreSQL locking and concurrency, immutable audit, unique internal facts and additive timestamps. PAID remains legacy; no real provider action, production change or future consumer was introduced.\n\nImplementation: https://github.com/Victorgabrielcruz/SPACE-FIT/commit/90dad1a\nEvidence: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-07/support/evidence/testing/task-order-alignment-002-2026-09-30.md\n\nValidation: focused 26 tests, migration 8 tests, final backend regression 623 tests with zero failures/errors/skips; contracts typecheck and 3 focused frontend tests passed. General frontend typecheck has a documented preexisting api-client fixture failure, unchanged by this Task.\n\nFuture Cancellation integration, Reporting/Notification consumers, UI and release/security/operational gates remain governed by their canonical Tasks/PENDs. RELEASE NOT READY. Phase 17 formal reconciliation is recorded in the Sprint 7 plan and review evidence.\n\n## Owner reconciliation 2026-10-27\n\nPEND-TECH-008/009 DECIDED. [Canonical owner decision](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/decisions-008-009/docs/09-management/decisions/owner-completion-lock-coordination-2026-10-27.md).\n\nCurrent engineering status: DONE. Blockers: `PEND-TECH-010` DECIDED e predecessores DONE. Sprint 7 comprovou autorização granular, locking PostgreSQL, audit imutável, retry e publicação única. Nenhum PEND foi decidido nesta Task; PEND-TECH-009 permanece para coordenação global de Cancellation e integração final.\n\nHistorical pending references above are superseded only for 008/009; remaining predecessors/PENDs and release gates remain. No Sprint assigned by this reconciliation.\n"
+                  },
+                  {
+                      "id":  "TASK-ORDER-ALIGNMENT-003",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  138,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/138",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-04/docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md\n\nParent Epic:\nEPIC-ORDER-ALIGNMENT\n\nStatus:\nDONE\n\nPriority:\nCRITICAL\n\nDependencies:\nSOFT: ORDER-ALIGNMENT-001 (Done); EXTERNAL RELEASE: PEND-LEGAL-001/002 (open).\n\nBlockers:\nNenhum para o escopo técnico desta Task; release depende de validação externa.\n\nRelease impact:\nFinancial flow / post-sale / release\n\nSecurity relevance:\nEvitar tampering e excluir custo externo do refundable amount futuro.\n\nEvidence:\n- support/evidence/testing/task-order-alignment-003-2026-09-28.md\n- Backend 600/0/0/0; frontend 70/70; typechecks verdes.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-ORDER-ALIGNMENT-004",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  139,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/139",
+                      "body":  "Status: DONE / Sprint 8 / feat/sprint-08. AC/DoD satisfied. Evidence: support/evidence/testing/task-order-alignment-004-2026-09-30.md. Backend 632/0/0/0; checkout API/PostgreSQL/replay/rollback and frontend validated. Legal remains release gate; RELEASE NOT READY.\n\nHistorical execution: IN_PROGRESS / Sprint 8 / feat/sprint-08. Canonical Task: docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md. Legal review remains a release gate only.\n\nCanonical specification:\n- docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-07/docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md\n\nParent Epic: EPIC-ORDER-ALIGNMENT\nHistorical legal reconciliation: READY; Open; no Sprint assigned at that checkpoint.\nPriority: HIGH\n\nOwner decision 2026-09-30: functional baseline and versioned provisional delivery content authorize full development, tests, client homologation and technical AC/DoD. PEND-LEGAL-001 remains PENDING / RELEASE GATE and non-blocking for engineering. PEND-LEGAL-002 business/product DECIDED; final contractual legal validation PENDING / RELEASE GATE. No legal conformity or release is claimed.\n\nSOFT ORDER-ALIGNMENT-003 is DONE; no current technical blocker. Existing scope: policy id/version, server-controlled acceptedAt, checkout API/persistence/audit and client presentation. Other technical/security/infrastructure/data/operational decisions remain unchanged.\n\nCanonical decision:\nhttps://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-07/docs/09-management/decisions/owner-legal-engineering-decision-2026-09-30.md\n\nHistory: previously READY WITH OPEN DEPENDENCIES under the earlier legal interpretation; promoted only after explicit owner authorization. Sprint assignment belongs to the next Phase 15. RELEASE NOT READY."
+                  },
+                  {
+                      "id":  "TASK-ORDER-ALIGNMENT-005",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+                                           136,
+                                           137,
+                                           138,
+                                           139
+                                       ],
+                      "issue":  140,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/140",
+                      "body":  "Status: DONE / Sprint 9 (2026-09-30). Four AC and five DoD verified. Canonical own Order response exposes historical delivery acceptance; storefront tracks canonical fulfillment/timestamps; legacy PAID and demo admin payment summary use explicit adapters. PostgreSQL/Fake Payment-to-delivery, audit, Registry uniqueness and replay verified. No production consumers, provider operation or new migration invented.\n\nValidation: 633 backend tests, zero failures/errors/skips; 17 frontend tests PASS; storefront/admin typecheck and scoped lint PASS; local synthetic tracking UI PASS. General Customer test-fixture typecheck limitation remains preexisting/out of scope.\n\nSpecification: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-09/docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md\nEvidence: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-09/support/evidence/testing/task-order-alignment-005-2026-09-30.md\nSprint: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-09/docs/09-management/sprints/sprint-09.md\n\nAll HARD predecessors DONE. Legal gates are non-blocking for engineering/client homologation; definitive legal validation and other release/security/infra gates remain. RELEASE NOT READY.\n\n\u003cdetails\u003e\u003csummary\u003eHistorical tracker snapshot before Sprint 9 reconciliation\u003c/summary\u003e\n\nStatus: READY / no Sprint assigned. All HARD predecessors ORDER-ALIGNMENT-001..004 and architectural MESSAGING-RELIABILITY-001 are DONE after Sprint 8. Promotion is technical reconciliation, not a new owner decision. Canonical specification on feat/sprint-08 remains authority. Next Sprint assignment belongs to Phase 15.\n\nCanonical specification:\n- docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md\n\nParent Epic:\nEPIC-ORDER-ALIGNMENT\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: ORDER-ALIGNMENT-001..004; ARCH: MESSAGING-RELIABILITY-001.\n\nBlockers:\nBloqueada até data/transition/fee/acceptance existirem.\n\nRelease impact:\nFinancial flow / post-sale / release\n\nSecurity relevance:\nOwnership e financial authority regression.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\u003c/details\u003e"
+                  },
+                  {
+                      "id":  "TASK-PASSWORD-RECOVERY-001",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  141,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/141",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions.md\n\nParent Epic:\nEPIC-PASSWORD-RECOVERY\n\nStatus:\nREADY WITH OPEN DEPENDENCIES\n\nPriority:\nCRITICAL\n\nDependencies:\nEXTERNAL/DECISION: owner e evidência de segurança/usabilidade.\n\nBlockers:\nConclusão depende de decisão autorizada; preparação pode iniciar.\n\nRelease impact:\nIdentity exposure / security / production\n\nSecurity relevance:\nCobrir brute force, replay, race, compromised email e session hijack.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-PASSWORD-RECOVERY-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           141
+                                       ],
+                      "issue":  142,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/142",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle.md\n\nParent Epic:\nEPIC-PASSWORD-RECOVERY\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD/DECISION: TASK-PASSWORD-RECOVERY-001 e PEND-TECH-001.\n\nBlockers:\nBloqueada até estados/parâmetros/concorrência mínimos aprovados.\n\nRelease impact:\nIdentity exposure / security / production\n\nSecurity relevance:\nRepresentação segura, comparação adequada, minimização e retention.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-PASSWORD-RECOVERY-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           112,
+                                           142
+                                       ],
+                      "issue":  143,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/143",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request.md\n\nParent Epic:\nEPIC-PASSWORD-RECOVERY\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: PASSWORD-RECOVERY-002 e IDENTITY-HARDENING-002; ARCH: MESSAGING-RELIABILITY-001; DELIVERY: NOTIFICATION-003.\n\nBlockers:\nBloqueada por PEND-TECH-001 e interface de limiter; provider não bloqueia mock.\n\nRelease impact:\nIdentity exposure / security / production\n\nSecurity relevance:\nEnumeração por status/body/timing/efeitos, CSRF e email bombing.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-PASSWORD-RECOVERY-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           112,
+                                           141,
+                                           142
+                                       ],
+                      "issue":  144,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/144",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md\n\nParent Epic:\nEPIC-PASSWORD-RECOVERY\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: PASSWORD-RECOVERY-001/002 e IDENTITY-HARDENING-002.\n\nBlockers:\nBloqueada por PEND-TECH-001.\n\nRelease impact:\nIdentity exposure / security / production\n\nSecurity relevance:\nBrute force, replay, timing, mass assignment e redaction.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-PASSWORD-RECOVERY-005",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           144
+                                       ],
+                      "issue":  145,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/145",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md\n\nParent Epic:\nEPIC-PASSWORD-RECOVERY\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: PASSWORD-RECOVERY-004; DECISION: PEND-TECH-002.\n\nBlockers:\nBloqueada até política e failure atomicity aprovadas.\n\nRelease impact:\nIdentity exposure / security / production\n\nSecurity relevance:\nPassword policy, fixation, stolen sessions, redaction e old-password invalidation.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-PASSWORD-RECOVERY-006",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           121,
+                                           126,
+                                           128
+                                       ],
+                      "issue":  146,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/146",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md\n\nParent Epic:\nEPIC-PASSWORD-RECOVERY\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: NOTIFICATION-001/003 e MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-003/010; INFRA sandbox.\n\nBlockers:\nProvider real bloqueado por PEND-TECH-003; contract/mock após publication matrix.\n\nRelease impact:\nIdentity exposure / security / production\n\nSecurity relevance:\nConfidentiality, recipient, email bombing, enumeration e secrets.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-PASSWORD-RECOVERY-007",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  181,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/181",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/75e8eeaa9bf5d5d4f1f101158b93c84502b80853/docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md\n\nParent Epic:\nEPIC-PASSWORD-RECOVERY\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nDECISION: PEND-SEC-002; INPUT: recovery 001–006.\n\nBlockers:\nOwner não decidiu atuação de suporte/admin; IDENT-A12 sem controle implementado.\n\nRelease impact:\nSEC-IDENT-001 / Identity release gate\n\nSecurity relevance:\nLeast privilege, segregação de funções, nenhum acesso a código/senha/token, trilha auditável sanitizada e negação de atuação não autorizada. Eventual API requer autorização por caso de uso, contrato explícito e testes de IDOR/elevação. Sem migration presumida.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-PAYMENT-CHECKOUT-001",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  177,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/177",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/75e8eeaa9bf5d5d4f1f101158b93c84502b80853/docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md\n\nParent Epic:\nEPIC-PAYMENT-CHECKOUT\n\nStatus:\nDONE — Sprint 2 / Phase 16, local working tree (no commit or push)\n\nPriority:\nCRITICAL\n\nDependencies:\nSem HARD; infraestrutura, staging e QG são gates posteriores.\n\nBlockers:\nSem decisão de Refund; implantação produtiva continua bloqueada.\n\nRelease impact:\nCheckout MVP / Payment / release\n\nSecurity relevance:\nSem credenciais, PAN/CVV, token efêmero, QR ou payload do provider em documentação/logs/testes. Preservar idempotência, referência/valor/moeda autoritativos, isolamento de CounterSale e fluxo de reconciliação. Não há nova API ou migration prevista; registrar qualquer necessidade descoberta antes de ampliar escopo.\n\nExecution evidence:\nsupport/evidence/testing/task-payment-checkout-001-2026-09-27.md (local working tree, not yet pushed). Base SHA d41d1fbe2a429c0170d2637575b9c0e4dd30b7af. Directed/architecture tests 14/14; adjacent tests 24/24; focused rerun 9/9. No Mercado Pago network call, real credential, charge, staging validation, deploy, commit or push. PAYMENT-CHECKOUT-002 remains BLOCKED by infrastructure/staging; RELEASE NOT READY remains.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-PAYMENT-CHECKOUT-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           177,
+                                           119,
+                                           120
+                                       ],
+                      "issue":  178,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/178",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/75e8eeaa9bf5d5d4f1f101158b93c84502b80853/docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md\n\nParent Epic:\nEPIC-PAYMENT-CHECKOUT\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: PAYMENT-CHECKOUT-001, INFRASTRUCTURE-READINESS-004/005; sandbox autorizado.\n\nBlockers:\nPEND-INFRA-001 e ausência de staging/configuração.\n\nRelease impact:\nCheckout MVP / integration gate\n\nSecurity relevance:\nUsar somente dados sintéticos e valores autorizados de teste; preservar idempotência, ownership, assinatura, redaction e correlação. Não publicar Access Token, webhook secret, PAN/CVV, QR ou payload bruto. Sem contrato de API ou migration presumido; falha descoberta gera Task própria quando necessário.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-PAYMENT-CHECKOUT-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           178
+                                       ],
+                      "issue":  179,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/179",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/75e8eeaa9bf5d5d4f1f101158b93c84502b80853/docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md\n\nParent Epic:\nEPIC-PAYMENT-CHECKOUT\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: PAYMENT-CHECKOUT-002; staging e conta de teste.\n\nBlockers:\nProvider real ainda não ativado/validado.\n\nRelease impact:\nCheckout MVP / E2E release evidence\n\nSecurity relevance:\nSomente conta e dados sintéticos autorizados; teste de ownership e ausência de exposição de dados financeiros; nenhuma credencial, PAN/CVV, QR ou payload bruto no relatório. Preservar valor server-side, idempotência e estados conservadores de tentativa ambígua.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-QUALITY-GATE-001",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  147,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/147",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md\n\nParent Epic:\nEPIC-QUALITY-GATE\n\nStatus:\nREADY\n\nPriority:\nCRITICAL\n\nDependencies:\nENVIRONMENT: Docker/Testcontainers.\n\nBlockers:\nNenhum blocker decisório; a solução não pode ocultar mappings.\n\nRelease impact:\nDevelopment / staging / all release evidence\n\nSecurity relevance:\nNão reduzir cobertura de schema nem mascarar tabelas financeiras.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-QUALITY-GATE-002",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  148,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/148",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md\n\nParent Epic:\nEPIC-QUALITY-GATE\n\nStatus:\nREADY\n\nPriority:\nCRITICAL\n\nDependencies:\nSOFT: TASK-MESSAGING-RELIABILITY-001 para boundary futura.\n\nBlockers:\nNenhum blocker para reparar o bootstrap atual.\n\nRelease impact:\nDevelopment / staging / all release evidence\n\nSecurity relevance:\nNão remover registro que sustenta entrega durável.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-QUALITY-GATE-003",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  149,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/149",
+                      "body":  "Canonical specification (local, uncommitted Phase 16 result):\n- `docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md`\n- Planning snapshot: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/75e8eeaa9bf5d5d4f1f101158b93c84502b80853/docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md\n\nParent Epic: EPIC-QUALITY-GATE\nSprint: Sprint 2\nStatus: DONE (Phase 16, 2026-09-25)\nPriority: CRITICAL\n\nResult: canonical Catalog contract confirmed: with valid CSRF, authenticated actor without `PRODUCT_CREATE` receives 403 before JSON parsing/Bean Validation; authorized invalid body receives 400. Existing focused production fix preserved. The additional real filter-chain/controller/handler contract test and adjacent directed suite passed (24 tests, 0 failures).\n\nEvidence (local, uncommitted): `support/evidence/testing/task-quality-gate-003-2026-09-25.md`. No commit or push was made as requested.\n\nResidual blockers: `TASK-QUALITY-GATE-005` still owns the separate CSRF cookie failure; `TASK-QUALITY-GATE-004` remains BLOCKED pending QG-005 and the integral backend gate. Phase 18 remains RELEASE NOT READY. No PEND or risk was closed by inference.\n\nRelease impact: Development / staging / all release evidence. The local Task Markdown remains canonical for scope, acceptance criteria and Definition of Done."
+                  },
+                  {
+                      "id":  "TASK-QUALITY-GATE-004",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+                                           147,
+                                           148,
+                                           149,
+                                           180
+                                       ],
+                      "issue":  150,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/150",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md\n\nParent Epic: EPIC-QUALITY-GATE\nStatus: DONE — Sprint 3 / Phase 16; Phase 17 review pending.\nPriority: CRITICAL\nDependencies: HARD TASK-QUALITY-GATE-001/002/003/005, todos DONE.\nEvidence: support/evidence/testing/task-quality-gate-004-2026-09-28.md; Surefire sanitizado: support/evidence/testing/task-quality-gate-004-surefire-2026-09-28.zip. Evidência local ainda sem commit/push, conforme instrução do owner.\nResult: feat/sprint-03, SHA bc2f660adf5b15dbfd712e86821e4a9da9d8bfe2; Maven 3.9.16, Java 24.0.2, Docker 28.3.3; mvn test integral sem filtros; exit code 0, BUILD SUCCESS, 595 testes, 0 failures, 0 errors, 0 skipped; 153 relatórios Surefire da execução. QG-001/002/003/005 não regrediram.\nClassification: primeira tentativa no sandbox parou antes dos testes por acesso Maven Central negado; mesmo comando fora do sandbox passou. Avisos de shutdown Testcontainers/Hikari e fork Surefire estão registrados na evidência, sem falha de teste.\nRelease impact: evidência backend local, sem validação de staging, produção ou release. Phase 18 histórica permanece RELEASE NOT READY; SEC-WO-001 e SEC-IDENT-001 continuam abertos.\nExecution note: o Markdown local permanece canônico para escopo, Acceptance Criteria, Definition of Done e limites."
+                  },
+                  {
+                      "id":  "TASK-QUALITY-GATE-005",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  180,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/180",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md\n\nParent Epic: EPIC-QUALITY-GATE\nStatus: DONE — Sprint 2 / Phase 16 (2026-09-27)\nPriority: CRITICAL\nDependencies: Sem HARD. QG-004 era downstream; seus predecessores HARD estão concluídos.\nBlockers: Nenhum para QG-005. A suíte backend integral permanece em QG-004, fora da Sprint 2 e não executada.\n\nResultado: ausência de Set-Cookie em GET /api/v1/auth/csrf classificada como defeito da fixture MockMvc. O helper with(csrf()) substituía persistentemente o CsrfTokenRepository do filtro compartilhado por repositório de sessão. O teste passou a usar o cookie XSRF-TOKEN e o header X-XSRF-TOKEN reais. A proteção CSRF da aplicação não foi alterada. Prova adicional exercita o AuthController real com a filter chain e o CsrfTokenArgumentResolver.\n\nEvidência local: support/evidence/testing/task-quality-gate-005-2026-09-27.md\nHEAD de partida: 247d7ea74793b41ea125b7fc5563af4d3087fcac. Evidência e alteração desta Task ainda não versionadas; nenhum commit/push solicitado.\nValidação: IdentitySecurityConfigurationTest 17/17; conjunto adjacente Identity/Security/Catalog 33/33, sem failures/errors/skips finais. Cookie emitido e reutilizado; POST sem token, com cookie sem header ou com header inválido negado. QG-003 preserva 401/403/400. Gate backend integral não executado; release permanece RELEASE NOT READY.\n\nExecution note: The local TASK Markdown remains the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-REFUND-001",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  151,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/151",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-001-validate-mercado-pago-refund-contract.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-001-validate-mercado-pago-refund-contract.md\n\nParent Epic:\nEPIC-REFUND\n\nStatus:\nREADY WITH OPEN DEPENDENCIES\n\nPriority:\nCRITICAL\n\nDependencies:\nEXTERNAL: access to official current docs/sandbox; owner authorization for any sandbox action.\n\nBlockers:\nResearch can start; completion blocked if official product/account context unavailable.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nDo not expose credentials; validate webhook authenticity material.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-REFUND-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  152,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/152",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-002-resolve-refund-model-decisions.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-002-resolve-refund-model-decisions.md\n\nParent Epic:\nEPIC-REFUND\n\nStatus:\nREADY WITH OPEN DEPENDENCIES\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD input: REFUND-001 for provider-specific choices; DECISION: owner/security review.\n\nBlockers:\nCan prepare now; completion waits official provider evidence and decision.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nCover over-refund, ambiguous result, IDOR/BOLA, replay and residual risk.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-REFUND-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           152
+                                       ],
+                      "issue":  153,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/153",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-003-persist-refund-ledger.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-003-persist-refund-ledger.md\n\nParent Epic:\nEPIC-REFUND\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD/DECISION: REFUND-002; provider-independent portions do not require REFUND-001.\n\nBlockers:\nBlocked until enum/constraint/idempotency decisions approved.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nAmounts server-derived, immutable history, ownership references and least data.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-REFUND-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           153
+                                       ],
+                      "issue":  154,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/154",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-004-create-authorized-refund-obligation.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-004-create-authorized-refund-obligation.md\n\nParent Epic:\nEPIC-REFUND\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: REFUND-003; source Cancellation/Return contracts; DECISION: PEND-TECH-006/009.\n\nBlockers:\nBlocked until ledger and source cause contracts exist.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nIDOR/BOLA, tampering, mass assignment, over-refund and audit.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-REFUND-005",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           151,
+                                           152,
+                                           153
+                                       ],
+                      "issue":  155,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/155",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-005-execute-refund-provider-attempts.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-005-execute-refund-provider-attempts.md\n\nParent Epic:\nEPIC-REFUND\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: REFUND-001/002/003; MESSAGING-RELIABILITY-003; INFRA provider config.\n\nBlockers:\nBlocked until official contract and claim/retry decisions approved.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nProtect idempotency keys, credentials, provider ids and financial authority.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-REFUND-006",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           155
+                                       ],
+                      "issue":  156,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/156",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-006-reconcile-refund-webhooks-and-recovery.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-006-reconcile-refund-webhooks-and-recovery.md\n\nParent Epic:\nEPIC-REFUND\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: REFUND-005; MESSAGING-RELIABILITY-003/004; OPERATIONS-READINESS-002; provider contract.\n\nBlockers:\nBlocked until provider webhook/query behavior and recovery decisions approved.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nForgery, replay, duplicate/out-of-order, secret rotation and least privilege.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-REFUND-007",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           153,
+                                           154
+                                       ],
+                      "issue":  157,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/157",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-007-align-refund-projections-and-legacy-status.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-REFUND/tasks/TASK-REFUND-007-align-refund-projections-and-legacy-status.md\n\nParent Epic:\nEPIC-REFUND\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: REFUND-003/004; decision/model from REFUND-002.\n\nBlockers:\nBlocked until ledger semantics exist and real legacy data impact analyzed.\n\nRelease impact:\nFinancial flow / security / production\n\nSecurity relevance:\nOwnership/minimization; no provider secret/raw metadata in views.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-RETURN-001",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  158,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/158",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-001-resolve-return-state-contract.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-001-resolve-return-state-contract.md\n\nParent Epic:\nEPIC-RETURN\n\nStatus:\nREADY WITH OPEN DEPENDENCIES\n\nPriority:\nCRITICAL\n\nDependencies:\nDECISION: owner e validação legal externa para release; ORDER-ALIGNMENT informa `DELIVERED`/`deliveredAt`.\n\nBlockers:\nImplementação subsequente bloqueada até PEND-TECH-007 ser decidida.\n\nRelease impact:\nPost-sale / legal / financial release\n\nSecurity relevance:\nDefinir atores/autoridades; não aceitar mass assignment de resultado.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-RETURN-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           136,
+                                           139,
+                                           158
+                                       ],
+                      "issue":  159,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/159",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-002-persist-return-items-and-quantities.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-002-persist-return-items-and-quantities.md\n\nParent Epic:\nEPIC-RETURN\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD/DECISION: RETURN-001; HARD EPIC: ORDER-ALIGNMENT-001/004.\n\nBlockers:\nBlocked até estados e invariantes de PEND-TECH-007.\n\nRelease impact:\nPost-sale / legal / financial release\n\nSecurity relevance:\nOwnership reference, dados mínimos e integridade de actor transitions.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-RETURN-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           139,
+                                           159
+                                       ],
+                      "issue":  160,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/160",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-003-expose-customer-return-request.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-003-expose-customer-return-request.md\n\nParent Epic:\nEPIC-RETURN\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: RETURN-002 e ORDER-ALIGNMENT-004; EXTERNAL RELEASE: PEND-LEGAL-001/002.\n\nBlockers:\nBlocked até modelo e elegibilidade aprovada; validação legal bloqueia release, não necessariamente implementação.\n\nRelease impact:\nPost-sale / legal / financial release\n\nSecurity relevance:\nAuthentication, ownership/IDOR, anti-mass-assignment e minimização.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-RETURN-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           159
+                                       ],
+                      "issue":  161,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/161",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md\n\nParent Epic:\nEPIC-RETURN\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: RETURN-002; DECISION: RETURN-001; SECURITY: roles/authorities canônicos.\n\nBlockers:\nBlocked até PEND-TECH-007 e ator autorizado estarem decididos.\n\nRelease impact:\nPost-sale / legal / financial release\n\nSecurity relevance:\nPrivilege boundary, least privilege, mass-assignment protection e audit attribution.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-RETURN-005",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           104,
+                                           126,
+                                           154,
+                                           161
+                                       ],
+                      "issue":  162,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/162",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md\n\nParent Epic:\nEPIC-RETURN\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: RETURN-004, REFUND-004, STOCK-COMPENSATION-003, EXCHANGE-001, NOTIFICATION-001, COMPLETION-001; ARCH: MESSAGING-RELIABILITY.\n\nBlockers:\nChecklist001 DONE. HARD Return004, Refund004, Notification001; contrato Exchange001/Stock003 é input de interface, não DONE invertido, conforme Phase14. Runtime integrado e AC efeitos/causalidade continuam exigidos; nenhum consumidor dispensado.\n\nRelease impact:\nPost-sale / legal / financial release\n\nSecurity relevance:\nOutcome é server-side e autorizado; payload mínimo e auditável.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Pending backlog reconciliation 2026-10-27\n\nEngineering status: BLOCKED. Checklist001 DONE. HARD Return004, Refund004, Notification001; contrato Exchange001/Stock003 é input de interface, não DONE invertido, conforme Phase14. Runtime integrado e AC efeitos/causalidade continuam exigidos; nenhum consumidor dispensado.\n\n[Canonical task](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md). [Reconciliation checkpoint](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Earlier conflicting blockers are historical. Scope/AC/DoD preserved. No Sprint assigned; RELEASE NOT READY.\n"
+                  },
+                  {
+                      "id":  "TASK-SECURITY-VALIDATION-001",
+                      "state":  "closed",
+                      "stateReason":  "completed",
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  163,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/163",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md\n\nParent Epic:\nEPIC-SECURITY-VALIDATION\n\nStatus:\nREADY\n\nPriority:\nCRITICAL\n\nDependencies:\nSOFT: todos os capability Epics fornecem ownership dos controles.\n\nBlockers:\nNenhum blocker de início; fechamento depende das implementações e evidências.\n\nRelease impact:\nSecurity / Identity / financial / production gates\n\nSecurity relevance:\nEsta é a rastreabilidade do programa de segurança; nenhuma linha é evidência por si.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-SECURITY-VALIDATION-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           112,
+                                           113,
+                                           115,
+                                           118,
+                                           120,
+                                           143,
+                                           144,
+                                           145,
+                                           146,
+                                           150
+                                       ],
+                      "issue":  164,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/164",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls.md\n\nParent Epic:\nEPIC-SECURITY-VALIDATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: IDENTITY-HARDENING-002/003/005, PASSWORD-RECOVERY-003-006, INFRASTRUCTURE-READINESS-003/005, QUALITY-GATE-004.\n\nBlockers:\nBlocked até controles implementados e staging autorizado; thresholds continuam decisão aplicável.\n\nRelease impact:\nSecurity / Identity / financial / production gates\n\nSecurity relevance:\nCobrir IP distribuído, identidade normalizada, hashing/DB/email amplification e enumeration.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-SECURITY-VALIDATION-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  165,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/165",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-003-validate-authorization-boundaries.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-003-validate-authorization-boundaries.md\n\nParent Epic:\nEPIC-SECURITY-VALIDATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: capacidades/API implementadas; IDENTITY-HARDENING-004; QUALITY-GATE-004; INFRASTRUCTURE-READINESS-005.\n\nBlockers:\nBlocked para fluxos ainda não implementados e staging.\n\nRelease impact:\nSecurity / Identity / financial / production gates\n\nSecurity relevance:\nInclui IDOR/BOLA, privilege escalation, cross-user read/write e neutral errors quando exigidos.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-SECURITY-VALIDATION-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           101,
+                                           102,
+                                           103,
+                                           106,
+                                           150,
+                                           153,
+                                           154,
+                                           155,
+                                           156,
+                                           157
+                                       ],
+                      "issue":  166,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/166",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-004-validate-financial-authority-and-replay.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-004-validate-financial-authority-and-replay.md\n\nParent Epic:\nEPIC-SECURITY-VALIDATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: REFUND-003-007, CANCELLATION-002-004, COMPLETION-003, QUALITY-GATE-004, staging.\n\nBlockers:\nBlocked até fluxo implementado e provider sandbox/staging autorizado.\n\nRelease impact:\nSecurity / Identity / financial / production gates\n\nSecurity relevance:\nCobrir tampering, ownership, over-refund, replay e error leakage.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-SECURITY-VALIDATION-005",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           119,
+                                           120,
+                                           123,
+                                           125,
+                                           151,
+                                           156
+                                       ],
+                      "issue":  167,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/167",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-005-validate-webhook-trust-boundary.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-005-validate-webhook-trust-boundary.md\n\nParent Epic:\nEPIC-SECURITY-VALIDATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: REFUND-001/006, MESSAGING-RELIABILITY-003/005, INFRASTRUCTURE-READINESS-004/005.\n\nBlockers:\nBlocked até contrato oficial validado, secrets/config e ambiente autorizado.\n\nRelease impact:\nSecurity / Identity / financial / production gates\n\nSecurity relevance:\nSecret-safe fixtures; invalid webhook causes zero financial mutation.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-SECURITY-VALIDATION-006",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           106,
+                                           125,
+                                           134
+                                       ],
+                      "issue":  168,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/168",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-006-validate-concurrency-fault-reconciliation.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-006-validate-concurrency-fault-reconciliation.md\n\nParent Epic:\nEPIC-SECURITY-VALIDATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: capability controls, MESSAGING-RELIABILITY-005, COMPLETION-003, OPERATIONS-READINESS-004, staging.\n\nBlockers:\nBlocked até fluxos e ambiente representativo.\n\nRelease impact:\nSecurity / Identity / financial / production gates\n\nSecurity relevance:\nProvar fail-safe e ausência de side effects duplicados.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-SECURITY-VALIDATION-007",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           150,
+                                           164,
+                                           165,
+                                           166,
+                                           167,
+                                           168
+                                       ],
+                      "issue":  169,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/169",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-007-assess-security-release-evidence.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-007-assess-security-release-evidence.md\n\nParent Epic:\nEPIC-SECURITY-VALIDATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: SECURITY-VALIDATION-002-006, QUALITY-GATE-004, INFRASTRUCTURE/OPERATIONS evidence.\n\nBlockers:\nBlocked até suites e ambiente concluídos; owner decide aceitação/release.\n\nRelease impact:\nSecurity / Identity / financial / production gates\n\nSecurity relevance:\nProteger evidence artifacts e secrets/PII.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-STOCK-COMPENSATION-001",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+
+                                       ],
+                      "issue":  170,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/170",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md\n\nParent Epic:\nEPIC-STOCK-COMPENSATION\n\nStatus:\nREADY\n\nPriority:\nCRITICAL\n\nDependencies:\nDECISION: PEND-TECH-007 for Return resolution details; PEND-TECH-009 for cross-aggregate lock order.\n\nBlockers:\nADR003/Phase6§1/3/4 e BR006/017/020–022 já definem tipos, causas e proteção da API genérica. 009 DECIDED. Escopo não executa inspeção/resolução de Return; quatro AC de mapping/causa/histórico/proteção são implementáveis integralmente sem decidir PEND007.\n\nRelease impact:\nFinancial flow / stock integrity / release\n\nSecurity relevance:\nAuthorization, causal reference integrity and audit.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Owner reconciliation 2026-10-27\n\nPEND-TECH-008/009 DECIDED. [Canonical owner decision](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/decisions-008-009/docs/09-management/decisions/owner-completion-lock-coordination-2026-10-27.md).\n\nCurrent engineering status: READY WITH OPEN DEPENDENCIES. Blockers: PEND-TECH-009 DECIDED; autorização/resoluções finais de RETURN ainda dependem de PEND-TECH-007. Tipos conhecidos não bastam ao DoD integral.\n\nHistorical pending references above are superseded only for 008/009; remaining predecessors/PENDs and release gates remain. No Sprint assigned by this reconciliation.\n\n\n## Pending backlog reconciliation 2026-10-27\n\nEngineering status: READY. ADR003/Phase6§1/3/4 e BR006/017/020–022 já definem tipos, causas e proteção da API genérica. 009 DECIDED. Escopo não executa inspeção/resolução de Return; quatro AC de mapping/causa/histórico/proteção são implementáveis integralmente sem decidir PEND007.\n\n[Canonical task](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md). [Reconciliation checkpoint](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/pending-backlog-reconciliation-20261027/support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Earlier conflicting blockers are historical. Scope/AC/DoD preserved. No Sprint assigned; RELEASE NOT READY.\n"
+                  },
+                  {
+                      "id":  "TASK-STOCK-COMPENSATION-002",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           101,
+                                           136,
+                                           137,
+                                           170
+                                       ],
+                      "issue":  171,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/171",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md\n\nParent Epic:\nEPIC-STOCK-COMPENSATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: STOCK-COMPENSATION-001, ORDER-ALIGNMENT-001/002, CANCELLATION-002; DECISION: PEND-TECH-009/010.\n\nBlockers:\nBlocked until cancellation cause/state contract exists; final lock/event semantics pending.\n\nRelease impact:\nFinancial flow / stock integrity / release\n\nSecurity relevance:\nOnly authorized module command; no cross-user/admin forging.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence.\n\n## Owner reconciliation 2026-10-27\n\nPEND-TECH-008/009 DECIDED. [Canonical owner decision](https://github.com/Victorgabrielcruz/SPACE-FIT/blob/chore/decisions-008-009/docs/09-management/decisions/owner-completion-lock-coordination-2026-10-27.md).\n\nCurrent engineering status: BLOCKED. Blockers: PEND-TECH-009/010 DECIDED; permanecem STOCK-COMPENSATION-001 e CANCELLATION-002 (Order001/002 DONE).\n\nHistorical pending references above are superseded only for 008/009; remaining predecessors/PENDs and release gates remain. No Sprint assigned by this reconciliation.\n"
+                  },
+                  {
+                      "id":  "TASK-STOCK-COMPENSATION-003",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           161,
+                                           162,
+                                           170
+                                       ],
+                      "issue":  172,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/172",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md\n\nParent Epic:\nEPIC-STOCK-COMPENSATION\n\nStatus:\nBLOCKED\n\nPriority:\nCRITICAL\n\nDependencies:\nHARD: STOCK-COMPENSATION-001 and RETURN-004/005; DECISION: PEND-TECH-007/009.\n\nBlockers:\nBlocked until inspection/resolution and actor semantics approved.\n\nRelease impact:\nFinancial flow / stock integrity / release\n\nSecurity relevance:\nAuthorized inspection only; causal reference prevents mass assignment.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  },
+                  {
+                      "id":  "TASK-STOCK-COMPENSATION-004",
+                      "state":  "open",
+                      "stateReason":  null,
+                      "dependencies":  [
+                                           107,
+                                           108,
+                                           170
+                                       ],
+                      "issue":  173,
+                      "url":  "https://github.com/Victorgabrielcruz/SPACE-FIT/issues/173",
+                      "body":  "Canonical specification:\n- docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md\n- https://github.com/Victorgabrielcruz/SPACE-FIT/blob/5719deae79f1dca2535495cf772b950eae91dd35/docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md\n\nParent Epic:\nEPIC-STOCK-COMPENSATION\n\nStatus:\nBLOCKED\n\nPriority:\nHIGH\n\nDependencies:\nHARD: STOCK-COMPENSATION-001 and EXCHANGE-001/002; DECISION: PEND-TECH-007/009.\n\nBlockers:\nBlocked until Exchange eligibility/state and lock order relevant parts defined.\n\nRelease impact:\nFinancial flow / stock integrity / release\n\nSecurity relevance:\nAuthorized Exchange cause, no variant tampering.\n\nExecution note:\nThe local TASK Markdown is the canonical specification for scope, acceptance criteria, Definition of Done and required evidence."
+                  }
+              ],
+    "observedAt":  "2026-11-04T10:11:49.9240946-03:00",
+    "mode":  "Inspect"
+}
