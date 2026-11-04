@@ -1,0 +1,223 @@
+{
+  "mode": "review",
+  "baseline": "69f9c9f55dfdae38cd770def83559e728a18abe7",
+  "head": "383745711f762af033b373859c02121127f5ee5f",
+  "counts": {
+    "READY": 2,
+    "BLOCKED": 50,
+    "DONE": 18,
+    "READY WITH OPEN DEPENDENCIES": 9
+  },
+  "checks": [
+    {
+      "name": "79 unique canonical IDs, unchanged Task set",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "79 scalar unique remote Issue numbers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "All native HARD targets mapped",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "140 native HARDs acyclic",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Native HARD edges unchanged since previous reconciliation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "All 79 Task statuses agree with snapshot",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Scope, objectives, dependencies and out-of-scope unchanged",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Original AC/DoD text preserved",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Exactly OPS001 status changed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Backlog counts 18/2/9/50",
+      "passed": true,
+      "detail": "{'READY': 2, 'BLOCKED': 50, 'DONE': 18, 'READY WITH OPEN DEPENDENCIES': 9}"
+    },
+    {
+      "name": "Ready HARDs satisfied",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Ready frontier unchanged except committed Task",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OPS002 remains Blocked despite OPS001 Done",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Index matches all 79 Tasks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "4 AC and 5 DoD checked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Application/schema/API/infra/decisions/security/legal/gates unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No next Sprint created",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PEND-TECH-008 state preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PEND-TECH-009 state preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PEND-TECH-010 state preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PEND-OPS-001 state preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PEND-OPS-002 state preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PEND-SEC-001 state preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Changed Markdown relative links and source citations resolve",
+      "passed": true,
+      "detail": "277 links; []"
+    },
+    {
+      "name": "Signal catalog table has four columns",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Catalog distinguishes no operational validation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Source verification: local metrics only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Source verification: fallback registry",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Source verification: outbox failure log",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Source verification: payment lease state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Source verification: webhook state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Source verification: conditional alarm",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Source verification: audit key restriction",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "No Actuator dependency claimed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Graph endpoints exist",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Explicit catalog semantic fragment preserved in Graphify",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "git diff --check",
+      "passed": true,
+      "detail": "warning: in the working copy of 'docs/09-management/sprints/sprint-11.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'support/evidence/testing/phase-17-sprint-11-2026-11-04.md', LF will be replaced by CRLF the next time Git touches it\n"
+    },
+    {
+      "name": "79 Issue states agree Done/non-Done",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OPS001 Issue closed as completed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Only committed Issue state changed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Execution commit published and review performed separately",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "tests": 41,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "applicationTestsExecuted": 0
+}

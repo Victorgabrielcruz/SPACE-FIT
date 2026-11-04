@@ -2,7 +2,7 @@
 
 ## Status
 
-REVIEW — Phase 15 e Phase 16 concluídas em 2026-11-04; Phase 17 em passe separado após publicação. Executar uma única Sprint e parar após Phase 17. RELEASE NOT READY; Phase 18 fora do escopo.
+COMPLETED / PHASE 17 RECONCILED — 2026-11-04. Uma única Sprint executada; STOP após Phase 17. RELEASE NOT READY; nenhuma Sprint seguinte planejada e Phase 18 fora do escopo.
 
 ## Starting baseline
 
@@ -41,3 +41,9 @@ Validação: [checks documentais](../../../support/evidence/management/sprint-11
 Graphify: `query`/`path` usados e verificados nas fontes; caminho amplo/ambíguo não prova dependência HARD. `graphify update .` executado com exit 0, 13.528 nodes / 36.603 edges / 538 communities no último snapshot de execução. Fragmento explícito do catálogo: 20 conceitos / 34 relações, incorporados e cacheados; demais mudanças documentais têm navegação estrutural, sem alegar enriquecimento semântico exaustivo. 46 SQL sem parser `tree_sitter_sql`; nenhuma migration modificada. Labels regenerados por hubs; HTML agregado para grafo acima de 5.000 nodes. Custo de API zero; tokens semânticos do host não mensurados (zeros do fragmento não os representam).
 
 Project: discrepância anterior de 3 Ready em Backlog corrigida via sessão autorizada; #100/#170 Ready sem Sprint, #131 percorreu In progress → In review e recebeu Sprint 11 (nova opção no campo existente). Nenhuma Issue/Task/Project novo. Resultado formal de Phase 17 ainda PENDING neste commit de execução; [review separada](../../../support/evidence/testing/phase-17-sprint-11-2026-11-04.md).
+
+## Phase 17 — resultado formal
+
+[Review separada](../../../support/evidence/testing/phase-17-sprint-11-2026-11-04.md), sobre execução publicada `383745711f762af033b373859c02121127f5ee5f`: **1 committed / 1 COMPLETED / 1 DONE**, 0 Partial/Blocked/Failed Validation/Not Started/Cancelled/carry-over. Goal, 4/4 AC e 5/5 DoD documentais satisfeitos. Phase 16: **37 checks, 0 failures/errors/skipped, exit 0**; Phase 17: **41 checks, 0 failures/errors/skipped, exit 0**. A frase PENDING acima preserva o estado do commit de execução antes deste passe. Nenhum teste de aplicação executado.
+
+Issue #131 Closed/completed; workflow moveu In review → Done e Sprint 11 preservada. Issue #132 recebeu nota de predecessor satisfeito, continua open / Project Blocked; README do Project atualizado com resultado e backlog atual, sem apagar histórico. 79 Issues e 140 HARDs relidos; 18 Done / 2 Ready / 9 dependências abertas / 50 Blocked, sem recém-Ready. OPS Epic 1/5; Order Alignment 5/5; Completion 1/3 documental. Nenhuma nova decisão material, Task ou risco de aplicação. CONF/riscos/gates e PENDs preservados. Candidata futura: Cancellation001/#100, sem planejar próxima Sprint. Parar.

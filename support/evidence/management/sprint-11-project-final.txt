@@ -1,0 +1,7 @@
+Browser tab: 2016318961, Title: "Phase 13 — Execution · Spacefit — Implementation Control", URL: "https://github.com/users/Victorgabrielcruz/projects/5/views/7".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 16
+~					10 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
++			280 pop up button (collapsed) Open Copilot menu, ID: global-copilot-agent-button, Secondary Actions: Expand
+~			21 link Description: You have unread notifications ( g then n ), Value: github.com/notifications
+The focused UI element is 1 AXWebArea Phase 13 — Execution · Spacefit — Implementation Control, URL: github.com/users/Victorgabrielcruz/projects/5/views/7

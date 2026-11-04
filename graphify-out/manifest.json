@@ -7770,9 +7770,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-002-implement-actionable-observability.md": {
-    "mtime": 1793796061.8925424,
-    "seen": 1793796776.9253514,
-    "ast_hash": "b696e8835d439e5432f837580bbd5e07",
+    "mtime": 1793796951.2903075,
+    "seen": 1793797242.2269628,
+    "ast_hash": "d81e310e7b914aa5331cbb7eb8e12558",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives.md": {
@@ -8196,9 +8196,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1793796827.7920003,
-    "seen": 1793796887.1847668,
-    "ast_hash": "6390bf3f0cb5d951125ad4d0f2887d58",
+    "mtime": 1793797200.3211977,
+    "seen": 1793797242.241878,
+    "ast_hash": "1a0763118e7984692fde66cf8fed355d",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8868,15 +8868,15 @@
     "semantic_hash": ""
   },
   "support/evidence/generated/sprint11_remote.ps1": {
-    "mtime": 1793796193.6166458,
-    "seen": 1793796776.9252155,
-    "ast_hash": "dd3f1ec66b4ac82505f5c6205672d5b4",
+    "mtime": 1793796950.8741598,
+    "seen": 1793797242.2014651,
+    "ast_hash": "448852d8e3b96994abb67c984d5d0d51",
     "semantic_hash": ""
   },
   "support/evidence/generated/sprint11_validate.py": {
-    "mtime": 1793796750.4968865,
-    "seen": 1793796776.925216,
-    "ast_hash": "81bd4dbf00fa7b88e968f9529e636241",
+    "mtime": 1793796951.0981605,
+    "seen": 1793797242.201468,
+    "ast_hash": "497ebd20a092443420e8ed022afd145c",
     "semantic_hash": ""
   },
   "support/evidence/management/sprint-11-backlog.json": {
@@ -8898,15 +8898,15 @@
     "semantic_hash": ""
   },
   "support/evidence/management/sprint-11-validation-execution.json": {
-    "mtime": 1793796881.5923371,
-    "seen": 1793796887.1458485,
-    "ast_hash": "2e4798fa9556160c93a160714c740e4a",
+    "mtime": 1793796958.2716713,
+    "seen": 1793797242.2053425,
+    "ast_hash": "a6d3e9cdfe23e090c83274774d433c97",
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-11.md": {
-    "mtime": 1793796306.6076632,
-    "seen": 1793796776.9254599,
-    "ast_hash": "5a6c52c6fe5892c73c2e0c08917c3cd5",
+    "mtime": 1793797200.1266603,
+    "seen": 1793797242.2418747,
+    "ast_hash": "92c08d9d621c82ece9bfe6702b65351f",
     "semantic_hash": ""
   },
   "support/evidence/operations/task-operations-readiness-001-2026-11-04.md": {
@@ -8916,9 +8916,9 @@
     "semantic_hash": ""
   },
   "support/evidence/testing/phase-17-sprint-11-2026-11-04.md": {
-    "mtime": 1793796714.6203218,
-    "seen": 1793796776.92557,
-    "ast_hash": "a2c925f2247641177f329f060d7ed4d0",
+    "mtime": 1793797140.592314,
+    "seen": 1793797242.2526178,
+    "ast_hash": "a5562708e943e4edccbfac61d7670d03",
     "semantic_hash": ""
   },
   "support/evidence/generated/sprint11_graph.py": {
@@ -8931,6 +8931,18 @@
     "mtime": 1793796830.2678332,
     "seen": 1793796887.1454623,
     "ast_hash": "98597c4663d1a093eaf50d576e1bf712",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-11-remote-done.json": {
+    "mtime": 1793797053.781734,
+    "seen": 1793797242.205157,
+    "ast_hash": "3a9b652ce3fde3358e24159cf0abafaa",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-11-validation-review.json": {
+    "mtime": 1793797066.2118523,
+    "seen": 1793797242.2053444,
+    "ast_hash": "630a07d9d773a2b267f793b7585f8c99",
     "semantic_hash": ""
   }
 }
