@@ -13,7 +13,7 @@ Browser tab: 2016319023, Title: "[TASK-STOCK-COMPENSATION-001] Introduzir movime
 						12 link Description: SPACE-FIT, Value: github.com/Victorgabrielcruz/SPACE-FIT
 						13 pop up button (collapsed) Switch repository ( alt shift r ), Secondary Actions: Expand
 			14 button Open quick search dialog, type / to search
-				15 text Type 
+				15 text Type
 				16 text /
 				17 text  to search
 			18 link Description: Chat with Copilot, Value: github.com/copilot, ID: copilot-chat-header-button
@@ -24,7 +24,7 @@ Browser tab: 2016319023, Title: "[TASK-STOCK-COMPENSATION-001] Introduzir movime
 			23 link Description: All repositories, Value: github.com/repos
 			24 link Description: You have unread notifications ( g then n ), Value: github.com/notifications
 			25 pop up button Open user navigation menu
-				26 image Victor Gabriel 
+				26 image Victor Gabriel
 			27 heading Repository navigation, Value: 2
 				28 text Repository navigation
 			29 container Repository
@@ -58,15 +58,15 @@ Browser tab: 2016319023, Title: "[TASK-STOCK-COMPENSATION-001] Introduzir movime
 		54 link Description: @Victorgabrielcruz's profile, Value: github.com/Victorgabrielcruz
 		55 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
 		56 container
-			57 text opened 
+			57 text opened
 			58 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#issue-5532125990
 		265 pop up button (collapsed) Last edited by Victorgabrielcruz, Secondary Actions: Expand
 		59 pop up button (collapsed) Issue body actions, Secondary Actions: Expand
 		60 container issue-body-viewer
 			266 container
-				267 text Canonical specification: 
+				267 text Canonical specification:
 				268 link Description: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md, Value: github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md
-				269 text Status: DONE. Sprint 12. Approved foundation scope only: Cancellation intent persistence/ownership or causal Stock types/references/protected generic API. No cancel-versus-ship decision, Refund, stock consumers, Notification or Completion delivered by these tasks. Sprint and evidence: 
+				269 text Status: DONE. Sprint 12. Approved foundation scope only: Cancellation intent persistence/ownership or causal Stock types/references/protected generic API. No cancel-versus-ship decision, Refund, stock consumers, Notification or Completion delivered by these tasks. Sprint and evidence:
 				270 link Value: github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/sprints/sprint-12.md, Description: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/sprints/sprint-12.md
 				271 text Existing decisions 008/009/010 preserved. SEC-WO-001/SEC-IDENT-001/PEND-SEC-001, CONF-011/RISK-ARCH-001 and legal/operational/provider gates are not closed. RELEASE NOT READY. Stop after Phase 17; no Sprint 13 or Phase 18.
 			272 button Create sub-issue
@@ -80,7 +80,7 @@ Browser tab: 2016319023, Title: "[TASK-STOCK-COMPENSATION-001] Introduzir movime
 			74 container
 				275 container
 					276 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					277 text added a parent issue 
+					277 text added a parent issue
 					278 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-31557364373
 				78 content list
 					79 container
@@ -89,19 +89,19 @@ Browser tab: 2016319023, Title: "[TASK-STOCK-COMPENSATION-001] Introduzir movime
 			82 container
 				279 container
 					280 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					281 text added 
+					281 text added
 					282 link Description: security-critical Security-critical work traced to canonical security gates., Value: github.com/Victorgabrielcruz/SPACE-FIT/issues?q=state%3Aopen%20label%3A%22security-critical%22
 					283 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-31557364759
 			87 container
 				284 container
 					285 link Description: github-project-automation, Value: github.com/apps/github-project-automation
-					286 text added this to 
+					286 text added this to
 					287 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					288 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-31557529956
 			92 container
 				289 container
 					290 link Description: github-project-automation, Value: github.com/apps/github-project-automation
-					291 text moved this to  Backlog in 
+					291 text moved this to  Backlog in
 					292 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					293 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
 			97 container
@@ -130,31 +130,31 @@ Browser tab: 2016319023, Title: "[TASK-STOCK-COMPENSATION-001] Introduzir movime
 			122 container
 				302 container
 					303 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					304 text moved this from Backlog to  No status in 
+					304 text moved this from Backlog to  No status in
 					305 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					306 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
 			127 container
 				307 container
 					308 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					309 text moved this to  Backlog in 
+					309 text moved this to  Backlog in
 					310 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					311 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
 			132 container
 				312 container
 					313 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					314 text moved this from Backlog to  Ready in 
+					314 text moved this from Backlog to  Ready in
 					315 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					316 link Description: 4h ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
 			137 container
 				317 container
 					318 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					319 text moved this from Ready to  In progress in 
+					319 text moved this from Ready to  In progress in
 					320 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					321 link Description: 15m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
 			142 container
 				322 container
 					323 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					324 text moved this from In progress to  In review in 
+					324 text moved this from In progress to  In review in
 					325 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					326 link Description: 6m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
 			147 container
@@ -170,13 +170,13 @@ Browser tab: 2016319023, Title: "[TASK-STOCK-COMPENSATION-001] Introduzir movime
 			156 container
 				331 container
 					332 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					333 text closed this  as 
+					333 text closed this  as
 					334 link Description: completed, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues?q=is%3Aissue%20state%3Aclosed%20archived%3Afalse%20reason%3Acompleted
 					335 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170#event-35155386246
 			161 container
 				336 container
 					337 link Description: github-project-automation, Value: github.com/apps/github-project-automation
-					338 text moved this from In review to  Done in 
+					338 text moved this from In review to  Done in
 					339 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					340 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/170
 			166 container
@@ -230,7 +230,7 @@ Browser tab: 2016319023, Title: "[TASK-STOCK-COMPENSATION-001] Introduzir movime
 			186 heading Assignees, Value: 3
 				187 text Assignees
 			188 button Edit Assignees
-			189 text No one - 
+			189 text No one -
 			190 button Assign yourself
 			191 button Assign to Agent
 		192 container

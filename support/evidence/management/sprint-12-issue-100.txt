@@ -13,7 +13,7 @@ Browser tab: 2016319023, Title: "[TASK-CANCELLATION-001] Persistir processo e co
 						12 link Description: SPACE-FIT, Value: github.com/Victorgabrielcruz/SPACE-FIT
 						13 pop up button (collapsed) Switch repository ( alt shift r ), Secondary Actions: Expand
 			14 button Open quick search dialog, type / to search
-				15 text Type 
+				15 text Type
 				16 text /
 				17 text  to search
 			18 link Description: Chat with Copilot, Value: github.com/copilot, ID: copilot-chat-header-button
@@ -24,7 +24,7 @@ Browser tab: 2016319023, Title: "[TASK-CANCELLATION-001] Persistir processo e co
 			23 link Description: All repositories, Value: github.com/repos
 			24 link Description: You have unread notifications ( g then n ), Value: github.com/notifications
 			25 pop up button Open user navigation menu
-				26 image Victor Gabriel 
+				26 image Victor Gabriel
 			27 heading Repository navigation, Value: 2
 				28 text Repository navigation
 			29 container Repository
@@ -58,15 +58,15 @@ Browser tab: 2016319023, Title: "[TASK-CANCELLATION-001] Persistir processo e co
 		54 link Description: @Victorgabrielcruz's profile, Value: github.com/Victorgabrielcruz
 		55 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
 		56 container
-			57 text opened 
+			57 text opened
 			58 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#issue-5532106043
 		241 pop up button (collapsed) Last edited by Victorgabrielcruz, Secondary Actions: Expand
 		59 pop up button (collapsed) Issue body actions, Secondary Actions: Expand
 		60 container issue-body-viewer
 			242 container
-				243 text Canonical specification: 
+				243 text Canonical specification:
 				244 link Description: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md, Value: github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md
-				245 text Status: DONE. Sprint 12. Approved foundation scope only: Cancellation intent persistence/ownership or causal Stock types/references/protected generic API. No cancel-versus-ship decision, Refund, stock consumers, Notification or Completion delivered by these tasks. Sprint and evidence: 
+				245 text Status: DONE. Sprint 12. Approved foundation scope only: Cancellation intent persistence/ownership or causal Stock types/references/protected generic API. No cancel-versus-ship decision, Refund, stock consumers, Notification or Completion delivered by these tasks. Sprint and evidence:
 				246 link Value: github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/sprints/sprint-12.md, Description: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-12/docs/09-management/sprints/sprint-12.md
 				247 text Existing decisions 008/009/010 preserved. SEC-WO-001/SEC-IDENT-001/PEND-SEC-001, CONF-011/RISK-ARCH-001 and legal/operational/provider gates are not closed. RELEASE NOT READY. Stop after Phase 17; no Sprint 13 or Phase 18.
 			248 button Create sub-issue
@@ -80,13 +80,13 @@ Browser tab: 2016319023, Title: "[TASK-CANCELLATION-001] Persistir processo e co
 			74 container
 				251 container
 					252 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					253 text added 
+					253 text added
 					254 link Description: security-critical Security-critical work traced to canonical security gates., Value: github.com/Victorgabrielcruz/SPACE-FIT/issues?q=state%3Aopen%20label%3A%22security-critical%22
 					255 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-31557236159
 			79 container
 				256 container
 					257 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					258 text added a parent issue 
+					258 text added a parent issue
 					259 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-31557238174
 				83 content list
 					84 container
@@ -95,13 +95,13 @@ Browser tab: 2016319023, Title: "[TASK-CANCELLATION-001] Persistir processo e co
 			87 container
 				260 container
 					261 link Description: github-project-automation, Value: github.com/apps/github-project-automation
-					262 text added this to 
+					262 text added this to
 					263 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					264 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-31557441606
 			92 container
 				265 container
 					266 link Description: github-project-automation, Value: github.com/apps/github-project-automation
-					267 text moved this to  Backlog in 
+					267 text moved this to  Backlog in
 					268 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					269 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
 			97 container
@@ -121,43 +121,43 @@ Browser tab: 2016319023, Title: "[TASK-CANCELLATION-001] Persistir processo e co
 			113 container
 				278 container
 					279 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					280 text moved this from Backlog to  No status in 
+					280 text moved this from Backlog to  No status in
 					281 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					282 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
 			118 container
 				283 container
 					284 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					285 text moved this to  Backlog in 
+					285 text moved this to  Backlog in
 					286 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					287 link Description: on Sep 21, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
 			123 container
 				288 container
 					289 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					290 text moved this from Backlog to  Ready in 
+					290 text moved this from Backlog to  Ready in
 					291 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					292 link Description: 4h ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
 			128 container
 				293 container
 					294 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					295 text moved this from Ready to  In progress in 
+					295 text moved this from Ready to  In progress in
 					296 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					297 link Description: 4h ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
 			133 container
 				298 container
 					299 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					300 text moved this from In progress to  In review in 
+					300 text moved this from In progress to  In review in
 					301 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					302 link Description: 5m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
 			138 container
 				303 container
 					304 link Description: Victorgabrielcruz, Value: github.com/Victorgabrielcruz
-					305 text closed this  as 
+					305 text closed this  as
 					306 link Description: completed, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues?q=is%3Aissue%20state%3Aclosed%20archived%3Afalse%20reason%3Acompleted
 					307 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100#event-35155320908
 			143 container
 				308 container
 					309 link Description: github-project-automation, Value: github.com/apps/github-project-automation
-					310 text moved this from In review to  Done in 
+					310 text moved this from In review to  Done in
 					311 link Description: Spacefit — Implementation Control, Value: github.com/users/Victorgabrielcruz/projects/5
 					312 link Description: 1m ago, Value: github.com/Victorgabrielcruz/SPACE-FIT/issues/100
 			148 container
@@ -205,7 +205,7 @@ Browser tab: 2016319023, Title: "[TASK-CANCELLATION-001] Persistir processo e co
 			162 heading Assignees, Value: 3
 				163 text Assignees
 			164 button Edit Assignees
-			165 text No one - 
+			165 text No one -
 			166 button Assign yourself
 			167 button Assign to Agent
 		168 container
