@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE
 
 ## Priority
 
@@ -22,7 +22,7 @@ PEND-OPS-001 bloqueia alertas finais; inventar thresholds violaria baseline.
 
 ## Current State
 
-PARTIAL/PENDING; logs/health existem, alerts/abuse/reconciliation coverage incompletos.
+Catálogo documental concluído na Sprint 11; runtime e validação operacional continuam parciais/pendentes, conforme fontes verificadas.
 
 ## Target State
 
@@ -82,18 +82,18 @@ Documentation review and signal-source verification.
 
 ## Acceptance Criteria
 
-- [ ] Critical flows have signal and owner or explicit gap.
-- [ ] Threshold selection process is explicit without invented values.
-- [ ] PII/secret redaction constraints are documented.
-- [ ] PEND-OPS-001 is preserved until decision.
+- [x] Critical flows have signal and owner or explicit gap.
+- [x] Threshold selection process is explicit without invented values.
+- [x] PII/secret redaction constraints are documented.
+- [x] PEND-OPS-001 is preserved until decision.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
@@ -107,3 +107,7 @@ Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual dir
 ## Reavaliação do backlog — 2026-10-27
 
 Classificação A/B/G. Phase 6 §8 e matriz 010 já aprovam sinais proporcionais e Owner / Technical Operator. Escopo/AC exigem inventário, owner ou gap, processo de seleção e redaction, preservando PEND-OPS-001; não exigem escolher thresholds ou implementar alertas. Integralmente executável como documentação. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.
+
+## Sprint 11 — evidência documental, 2026-11-04
+
+DONE no escopo de inventário/processo. [Catálogo canônico](../../../../../08-operations/monitoring.md), [evidência AC/DoD](../../../../../../support/evidence/operations/task-operations-readiness-001-2026-11-04.md) e [Sprint 11](../../../../sprints/sprint-11.md). Quatro AC e cinco DoD documentais verificados; nenhum threshold, pessoa/canal, provider, dashboard ou alerta implantado. PEND-OPS-001 continua PENDING; RELEASE NOT READY.

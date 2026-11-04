@@ -35,6 +35,13 @@ if($Mode -ne 'Inspect'){
  $current=Invoke-RestMethod -Uri "$base/issues/131" -Headers $headers
  $row=$mapped|Where-Object {$_.issue -eq 131}
  $row.body=$current.body;$row.state=$current.state;$row.stateReason=$current.state_reason
+ if($Mode -eq 'Done'){
+  $dependent=Invoke-RestMethod -Uri "$base/issues/132" -Headers $headers
+  $note="`n`n## Sprint 11 dependency reconciliation`n`nOPS001/#131 DONE documentary scope. Status remains BLOCKED: INFRASTRUCTURE-READINESS-002, capability instrumentation, approved values/routing and operational alert validation remain required. PEND-OPS-001 PENDING; no Sprint assigned to OPS002. Canonical catalog: https://github.com/Victorgabrielcruz/SPACE-FIT/blob/feat/sprint-11/docs/08-operations/monitoring.md"
+  $dependent.body=[regex]::Replace($dependent.body,'(?ms)\n## Sprint 11 dependency reconciliation.*\z','')+$note
+  $current=Invoke-RestMethod -Method Patch -Uri "$base/issues/132" -Headers $headers -ContentType 'application/json; charset=utf-8' -Body (@{body=$dependent.body}|ConvertTo-Json)
+  $row=$mapped|Where-Object {$_.issue -eq 132};$row.body=$current.body
+ }
 }
 @{tasks=$mapped;observedAt=(Get-Date -Format o);mode=$Mode}|ConvertTo-Json -Depth 12|Set-Content -Encoding utf8 "support/evidence/management/sprint-11-remote-$($Mode.ToLower()).json"
 Write-Output "Read back $($mapped.Count) Task/Issue mappings and $(($mapped|ForEach-Object {$_.dependencies.Count}|Measure-Object -Sum).Sum) HARD dependencies; mode=$Mode."

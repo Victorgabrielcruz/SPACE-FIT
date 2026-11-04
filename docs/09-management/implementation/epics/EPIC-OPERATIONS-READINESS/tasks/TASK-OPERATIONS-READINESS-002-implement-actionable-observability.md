@@ -103,3 +103,7 @@ Dashboard/alert definitions and executed trigger evidence.
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
 
+## Reconciliação Sprint 11
+
+OPS001/#131 DONE documental: [catálogo e processo](../../../../../08-operations/monitoring.md) disponíveis. Esta Task permanece BLOCKED por infraestrutura, instrumentação das capabilities, valores/roteamento aprovados e validação operacional de alertas. PEND-OPS-001 continua PENDING. Nenhuma Sprint atribuída; AC/DoD e dependências originais preservados.
+

@@ -61,4 +61,4 @@ Para incidentes específicos da cobrança atual, consulte [Payment rollout](paym
 - fila/DLQ sem procedimento seguro de redrive;
 - qualquer release blocker de SEC-WO-001 ou SEC-IDENT-001.
 
-Owner, contatos, horários, thresholds e ferramentas de incident management não estão definidos nas fontes atuais e não foram inventados.
+Responsabilidade funcional: **Owner / Technical Operator**, conforme a matriz canônica de publicações. O [catálogo operacional](monitoring.md) relaciona fluxos, fontes, responsáveis técnicos, lacunas e encaminhamento. Pessoas, contatos, substituição, canais, horários, tempos de resposta, thresholds e ferramentas concretas permanecem GAP / PENDING; não foram definidos pela Sprint 11. A conclusão documental de OPS001 não comprova roteamento, alerta ou exercício de incidente.

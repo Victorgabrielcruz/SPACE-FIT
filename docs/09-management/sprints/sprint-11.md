@@ -2,7 +2,7 @@
 
 ## Status
 
-ACTIVE — Phase 15 concluída em 2026-11-04; Phase 16 autorizada no mesmo run. Executar uma única Sprint e parar após Phase 17. RELEASE NOT READY; Phase 18 fora do escopo.
+REVIEW — Phase 15 e Phase 16 concluídas em 2026-11-04; Phase 17 em passe separado após publicação. Executar uma única Sprint e parar após Phase 17. RELEASE NOT READY; Phase 18 fora do escopo.
 
 ## Starting baseline
 
@@ -34,4 +34,10 @@ Revisar fontes e quatro AC/cinco DoD; conferir cada fonte de sinal diretamente; 
 
 ## Results / Phase 17
 
-PENDING — não formalizar sucesso antes da execução e review independente.
+Phase 16: OPS001/#131 DONE documental, 4/4 AC e 5/5 DoD, com [evidência](../../../support/evidence/operations/task-operations-readiness-001-2026-11-04.md) e [catálogo](../../08-operations/monitoring.md). Nenhuma mudança de aplicação/API/schema/infra. Backlog **79 / 18 Done / 2 Ready / 9 dependências abertas / 50 Blocked**; [snapshot de todas as Tasks](../../../support/evidence/management/sprint-11-backlog.json). OPS002 recebe entrada documental, permanece Blocked; nenhuma recém-Ready e nenhum carry-over. Cancellation001 e Stock001 continuam Ready sem Sprint futura planejada.
+
+Validação: [checks documentais](../../../support/evidence/management/sprint-11-validation-execution.json), fontes verificadas diretamente, links/diff, inventário/dependências e gates. Primeira versão do harness: 35 checks, 3 failures (status históricos com títulos/qualificadores diferentes e link para resultado ainda não criado), 0 errors/skipped, exit 1; corrigido o parser e gerado o próprio destino, sem alterar estados para satisfazer o teste. Passe final inclui integridade/fragmento do grafo. Testes backend/PostgreSQL/Testcontainers/concorrência/staging/provider não executados por escopo documental.
+
+Graphify: `query`/`path` usados e verificados nas fontes; caminho amplo/ambíguo não prova dependência HARD. `graphify update .` executado com exit 0, 13.528 nodes / 36.603 edges / 538 communities no último snapshot de execução. Fragmento explícito do catálogo: 20 conceitos / 34 relações, incorporados e cacheados; demais mudanças documentais têm navegação estrutural, sem alegar enriquecimento semântico exaustivo. 46 SQL sem parser `tree_sitter_sql`; nenhuma migration modificada. Labels regenerados por hubs; HTML agregado para grafo acima de 5.000 nodes. Custo de API zero; tokens semânticos do host não mensurados (zeros do fragmento não os representam).
+
+Project: discrepância anterior de 3 Ready em Backlog corrigida via sessão autorizada; #100/#170 Ready sem Sprint, #131 percorreu In progress → In review e recebeu Sprint 11 (nova opção no campo existente). Nenhuma Issue/Task/Project novo. Resultado formal de Phase 17 ainda PENDING neste commit de execução; [review separada](../../../support/evidence/testing/phase-17-sprint-11-2026-11-04.md).

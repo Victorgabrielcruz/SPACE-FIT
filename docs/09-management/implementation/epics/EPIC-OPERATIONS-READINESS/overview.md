@@ -118,7 +118,7 @@ Exercícios documentados de alertas, incidentes, rollback, backup/restore e reco
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-OPERATIONS-READINESS-001](tasks/TASK-OPERATIONS-READINESS-001-define-operational-signals-and-ownership.md) | Definir sinais, ownership e processo de thresholds | READY | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-OPERATIONS-READINESS-001](tasks/TASK-OPERATIONS-READINESS-001-define-operational-signals-and-ownership.md) | Definir sinais, ownership e processo de thresholds | DONE | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-OPERATIONS-READINESS-002](tasks/TASK-OPERATIONS-READINESS-002-implement-actionable-observability.md) | Implementar métricas, dashboards e alertas acionáveis | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-OPERATIONS-READINESS-003](tasks/TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives.md) | Resolver backup, restore, retenção, RPO e RTO | READY WITH OPEN DEPENDENCIES | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-OPERATIONS-READINESS-004](tasks/TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation.md) | Executar restore drill e reconciliação pós-restore | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
@@ -131,3 +131,7 @@ Os fluxos críticos podem ser observados, operados, reconciliados e recuperados 
 ## Reconciliação administrativa — 2026-10-27
 
 TASK-OPERATIONS-READINESS-001 READY conforme [checkpoint](../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Linhas históricas em sentido contrário são substituídas apenas para essa Task; não altera critérios do Epic, scope/AC/DoD ou release gates. Nenhuma implementação ou nova Sprint nesta execução.
+
+## Sprint 11 — resultado documental
+
+OPS001 DONE: [catálogo operacional](../../../../08-operations/monitoring.md) e processo de thresholds verificados, sem configuração/valores finais. Epic permanece PARTIALLY IMPLEMENTED: 1/5 Tasks DONE, 002/004/005 BLOCKED e 003 com dependências abertas. PEND-OPS-001/002 e gates reais preservados.

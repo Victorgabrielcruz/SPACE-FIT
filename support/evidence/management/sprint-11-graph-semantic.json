@@ -1,0 +1,507 @@
+{
+  "nodes": [
+    {
+      "id": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "label": "Catálogo operacional Sprint 11",
+      "file_type": "document",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_08_operations_monitoring_owner_technical_operator",
+      "label": "Owner / Technical Operator",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L53"
+    },
+    {
+      "id": "docs_08_operations_monitoring_identity_registro_e_login",
+      "label": "Identity: registro e login",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L57",
+      "rationale": "Auditoria IMPLEMENTED em [AuditLog](../../code/back/spacefit/src/main/java/com/spacefit/identity/domain/audit/AuditLog.java) e [AuditAction](../../code/back/spacefit/src/main/java/com/spacefit/identity/domain/audit/AuditAction.java); listeners Registry novos e reconciliação/drenagem legada existentes. GAP: limiter, cobertura de abuso por operação, taxas/exportação/alertas e correlação completa. [Threat model](../05-security/identity-public-endpoint-threat-model.md), IH002/003/005 e SECURITY-VALIDATION-002 conservam escopo Responsabilidade: Identity produz estado/outcome, Customer confirma efeito; operador encaminha suspeita de abuso/acesso indevido à investigação de segurança do runbook"
+    },
+    {
+      "id": "docs_08_operations_monitoring_recovery_e_sess_es",
+      "label": "Recovery e sessões",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L58",
+      "rationale": "GAP: runtime de password recovery e sua instrumentação. Sessão após redução de privilégios tem mitigação local, sem decidir política pós-reset. PEND-TECH-001/002/003 e PEND-SEC-002 permanecem; IH005 não fica concluída instrumentando apenas login Responsabilidade: Identity e Notification na fronteira de e-mail; operador encaminha abuso/enumeração/sessão para segurança, sem bypass administrativo"
+    },
+    {
+      "id": "docs_08_operations_monitoring_order_payment",
+      "label": "Order/Payment",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L59",
+      "rationale": "CONSULTÁVEL: [PaymentAttempt](../../code/back/spacefit/src/main/java/com/spacefit/payment/domain/payment/PaymentAttempt.java), listeners internos e auditoria de fulfillment. GAP: consulta operacional agregada, exportação e alertas testados; Payment APPROVED não significa Refund concluído Responsabilidade: Payment mantém cobrança/Attempts; Order mantém lifecycle; Catalog mantém reserva. Operador investiga divergências pelo [Payment rollout](payment-rollout.md)"
+    },
+    {
+      "id": "docs_08_operations_monitoring_webhook_de_cobran_a",
+      "label": "Webhook de cobrança",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L60",
+      "rationale": "CONSULTÁVEL: [JdbcOrderWebhookInbox](../../code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/persistence/JdbcOrderWebhookInbox.java), request único, attempts/lease/processed_at. Controller verifica entrada; [reconciliador](../../code/back/spacefit/src/main/java/com/spacefit/payment/application/ReconcileMercadoPagoOrderWebhooks.java) consulta autoridade. GAP: métricas de rejeição/replay/aging, alertas e evidência de provider/staging; inbox de cobrança não prova webhook Refund Responsabilidade: Payment mantém autenticidade/consulta; Messaging mantém transporte aplicável. Operador escala efeito de webhook inválido ou ambiguidade financeira; não repete movimento"
+    },
+    {
+      "id": "docs_08_operations_monitoring_cancellation",
+      "label": "Cancellation",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L61",
+      "rationale": "GAP: processo/consumidores ainda nas CANCELLATION-001–004. Fonte esperada: [contrato aprovado](../03-architecture/cancellation-contract.md), Order e referências causais; intenção registrada não comprova cancelamento Responsabilidade: Order coordena; Cancellation referencia authorities; operador investiga obrigação parada, sem finalizar por ausência de alerta"
+    },
+    {
+      "id": "docs_08_operations_monitoring_refund_attempt",
+      "label": "Refund/Attempt",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L62",
+      "rationale": "GAP: runtime canônico REFUND-002–007; PEND-TECH-004–006 continuam próprios. [ADR-002](../03-architecture/adr/ADR-002-refund-obligation-ledger-and-concurrency.md) e Phase 6 §2 são autoridades; não mapear erros de cobrança como estados Refund Responsabilidade: Refund mantém obrigação/Attempts/allocations; Payment serializa saldo. Operador escala ambiguidade, over-refund ou duplicidade; consulta conservadora, sem retry financeiro automático"
+    },
+    {
+      "id": "docs_08_operations_monitoring_return_exchange",
+      "label": "Return/Exchange",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L63",
+      "rationale": "GAP: runtime e contrato detalhado em RETURN/EXCHANGE; PEND-TECH-007 permanece. Fonte esperada: resolução autoritativa por item e referência de Exchange; contato externo não altera estado Responsabilidade: Return mantém inspeção; Exchange mantém substituição; Catalog mantém reserva/saída. Operador encaminha tratamento operacional, sem arbitrar nova resolução"
+    },
+    {
+      "id": "docs_08_operations_monitoring_stock_compensation",
+      "label": "Stock Compensation",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L64",
+      "rationale": "Ledger legado CONSULTÁVEL; movimentos causais/consumidores nas STOCK-COMPENSATION-001–004 ainda GAP. [ADR-003](../03-architecture/adr/ADR-003-return-exchange-and-stock-semantics.md) distingue reversão e retorno físico; histórico não é apagado para reconciliar Responsabilidade: Catalog mantém ledger; Order/Return/Exchange fornecem causas autorizadas. Operador investiga divergência e preserva histórico"
+    },
+    {
+      "id": "docs_08_operations_monitoring_completion",
+      "label": "Completion",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L65",
+      "rationale": "Checklist documental existe; runtime COMPLETION-002/003 GAP. [Checklist canônico](../03-architecture/completion-checklists.md): efeitos obrigatórios + intenção de notificação durável/recuperável; aceitação/entrega do provider é diagnóstico separado Responsabilidade: Order coordena processos ligados ao pedido; cada capability prova seu resultado. Operador encaminha pendência à authority; métrica não cria selo"
+    },
+    {
+      "id": "docs_08_operations_monitoring_registry_interno",
+      "label": "Registry interno",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L66",
+      "rationale": "Registry/listeners IMPLEMENTED para fronteiras documentadas na matriz; exportação/alertas e cobertura global GAP. Fonte: publicações persistidas e estado de negócio, sem presumir SQS/DLQ para evento apenas interno Responsabilidade: Produtor/consumidor mantêm emissão/efeito; operador investiga publicação incompleta/reconciliação. CONF-011 e RISK-ARCH-001 OPEN"
+    },
+    {
+      "id": "docs_08_operations_monitoring_outbox_inbox_externa",
+      "label": "Outbox/inbox externa",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L67",
+      "rationale": "[OutboxStateService](../../code/back/spacefit/src/main/java/com/spacefit/messaging/infrastructure/dispatch/OutboxStateService.java) CONSULTÁVEL; [OutboxDispatcher](../../code/back/spacefit/src/main/java/com/spacefit/messaging/infrastructure/dispatch/OutboxDispatcher.java) registra eventId/eventType/classe da falha. Claim/lease comum e inbox atômica seguem MESSAGING-RELIABILITY-003; log não comprova saúde Responsabilidade: Messaging mantém transporte/estado de entrega; consumidor mantém idempotência de negócio. Operador preserva backlog e autoriza redrive somente após verificação"
+    },
+    {
+      "id": "docs_08_operations_monitoring_workers_leases",
+      "label": "Workers/leases",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L68",
+      "rationale": "[JdbcPaymentAttemptRecoveryQueue](../../code/back/spacefit/src/main/java/com/spacefit/payment/infrastructure/persistence/JdbcPaymentAttemptRecoveryQueue.java) e inbox de cobrança têm leases/attempts CONSULTÁVEIS; heartbeat/alerta transversal GAP. Expiração não prova que provider não executou; defaults do código não são thresholds aprovados Responsabilidade: Payment mantém recovery específico; Messaging mantém infraestrutura comum; operador distingue processo vivo de consumidor progredindo e evita restart/retry cego"
+    },
+    {
+      "id": "docs_08_operations_monitoring_filas_externas_dlq",
+      "label": "Filas externas/DLQ",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L69",
+      "rationale": "[Template AWS](../../infra/aws/spacefit-messaging.yaml) define alarme PaymentProcessingDlqAlarm condicionado a PaymentAlarmTopicArn; [poller](../../code/back/spacefit/src/main/java/com/spacefit/messaging/infrastructure/consumer/AwsSqsMessagePoller.java) registra falha sem ACK. TEMPLATE/LOG, sem provisioning/rota/disparo/recovery provados. Números do template são configuração existente, não aceite de PEND-OPS-001 Responsabilidade: Messaging/Infrastructure mantêm fila/alarme; operador investiga causa e idempotência antes de redrive; sem nova fila para Registry"
+    },
+    {
+      "id": "docs_08_operations_monitoring_notification_provider",
+      "label": "Notification/provider",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L70",
+      "rationale": "GAP: contratos/provider e integração NOTIFICATION-001–005/PEND-TECH-003; canal e-mail aprovado não prova envio. Outbox externa separada do listener Registry interno; entrega não é authority de Completion Responsabilidade: Notification mantém intenção/entrega; capability mantém obrigação original. Operador encaminha falha do provider preservando intenção, sem desfazer negócio"
+    },
+    {
+      "id": "docs_08_operations_monitoring_host_banco_storage_disponibilidade",
+      "label": "Host/banco/storage/disponibilidade",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L71",
+      "rationale": "Desenho em [arquitetura produtiva](../07-infrastructure/production-architecture.md), sem ambiente validado. Métricas Storefront IMPLEMENTED; exportação, probes, dashboards e rotas GAP. Micrometer core no pom; nenhum Actuator verificado. Ausência de dado deve ser visível, não tratada como zero Responsabilidade: Infrastructure mantém recursos; módulos mantêm suas dependências. Operador usa triagem HTTP/banco do runbook; PEND-INFRA-001 preservado"
+    },
+    {
+      "id": "docs_08_operations_monitoring_backup_restore",
+      "label": "Backup/restore",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L72",
+      "rationale": "GAP: solução/medição/drill e compromissos PEND-OPS-002; [backup/restore](backup-restore.md) define procedimento, não prova execução/RPO/RTO Responsabilidade: Infrastructure e authorities de negócio validam restauração; operador mantém pausa e evidência antes de autorizar retomada"
+    },
+    {
+      "id": "docs_08_operations_monitoring_thresholds_dependem_de_evid_ncia_e_aprova_o",
+      "label": "Thresholds dependem de evidência e aprovação",
+      "file_type": "rationale",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L82",
+      "rationale": "Defaults não aprovam valores; PEND-OPS-001 permanece PENDING."
+    },
+    {
+      "id": "docs_08_operations_monitoring_redaction_acesso_e_integridade",
+      "label": "Redaction, acesso e integridade",
+      "file_type": "rationale",
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L93",
+      "rationale": "Segredos e PII não entram em métricas; diagnóstico restrito e auditoria preservada."
+    }
+  ],
+  "edges": [
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_identity_registro_e_login",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_identity_registro_e_login",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_recovery_e_sess_es",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_recovery_e_sess_es",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L58",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_order_payment",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_order_payment",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L59",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_webhook_de_cobran_a",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L60",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_webhook_de_cobran_a",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L60",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_cancellation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L61",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cancellation",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L61",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_refund_attempt",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_refund_attempt",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_return_exchange",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_return_exchange",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_stock_compensation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L64",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_stock_compensation",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L64",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_completion",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_completion",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_registry_interno",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L66",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_registry_interno",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L66",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_outbox_inbox_externa",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_outbox_inbox_externa",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_workers_leases",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_workers_leases",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L68",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_filas_externas_dlq",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L69",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_filas_externas_dlq",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L69",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_notification_provider",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_notification_provider",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_host_banco_storage_disponibilidade",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_host_banco_storage_disponibilidade",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_backup_restore",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_backup_restore",
+      "target": "docs_08_operations_monitoring_owner_technical_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_thresholds_dependem_de_evid_ncia_e_aprova_o",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L82",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_08_operations_monitoring_cat_logo_operacional_sprint_11",
+      "target": "docs_08_operations_monitoring_redaction_acesso_e_integridade",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\vgppl\\Documents\\SPACE-FIT\\.worktrees\\sprint-11\\docs\\08-operations\\monitoring.md",
+      "source_location": "L93",
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+}
