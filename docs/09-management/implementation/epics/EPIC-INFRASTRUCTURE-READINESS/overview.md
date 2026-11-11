@@ -30,7 +30,7 @@ A Phase 11 confirmou `NFR-010` como não implementado, staging bloqueado por `PE
 
 ## Current State
 
-**DESIGNED / PARTIALLY VERSIONED / NOT PROVISIONED OR VALIDATED.** Existem desenho, Docker local e subconjuntos versionados, mas não há staging isolado conhecido nem prova de edge, contas/provider, secrets, deploy e integrações em ambiente representativo.
+**DESIGNED / PARTIALLY VERSIONED / NOT PROVISIONED OR VALIDATED.** Existem desenho, Docker local e subconjuntos versionados, mas não há staging isolado conhecido nem prova de edge, contas/provider, secrets, deploy e integrações em ambiente representativo. A [decisão parcial de ingresso de 2026-11-06](../../../decisions/owner-staging-ingress-2026-11-06.md) escolhe HTTPS restrito/autenticado, sem resolver conta/hostnames/acessos/isolamento/mecanismo concreto ou autorizar provisão.
 
 ## Target State
 
@@ -75,7 +75,7 @@ Least privilege, segregação, secrets, TLS, configuração segura, edge/IP rate
 
 ## Pending Decisions
 
-- `PEND-INFRA-001`: bloqueia a escolha/provisionamento de staging.
+- `PEND-INFRA-001`: ingresso escolhido parcialmente; identificação de conta/perfil AWS e hostname/zona adiada pelo owner para a etapa final. Acessos/isolamento, autenticação concreta e autorização de provisionamento permanecem pendentes; retomada conforme registro canônico, sem repetir solicitação durante implementação local salvo necessidade inevitável demonstrada.
 - `PEND-OPS-002`: afeta tecnologia de backup e compromissos de continuidade.
 - `PEND-TECH-003/005/010`: afetam providers e mensageria por ambiente.
 - `PEND-DATA-001`: afeta dados/retention no ambiente produtivo.
@@ -118,7 +118,7 @@ Evidência versionada e de provisionamento real, isolamento, secret handling, co
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-INFRASTRUCTURE-READINESS-001](tasks/TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md) | Resolver arquitetura e ownership de staging | READY WITH OPEN DEPENDENCIES | EXTERNAL: owner/cloud access/provider accounts. | Provisionamento bloqueado até PEND-INFRA-001. |
+| [TASK-INFRASTRUCTURE-READINESS-001](tasks/TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md) | Resolver arquitetura e ownership de staging | READY WITH OPEN DEPENDENCIES | EXTERNAL: owner/cloud access/provider accounts; ingresso parcialmente decidido. | Identificação concreta adiada para etapa final; acessos/isolamento/autenticação/autorização pendentes. Sem promoção ou dispensa de gates. |
 | [TASK-INFRASTRUCTURE-READINESS-002](tasks/TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md) | Versionar e provisionar staging isolado | BLOCKED | HARD/DECISION: INFRASTRUCTURE-READINESS-001; ARCH: MESSAGING-RELIABILITY-001. | Blocked until staging decision and authorized cloud access. |
 | [TASK-INFRASTRUCTURE-READINESS-003](tasks/TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit.md) | Configurar rate limiting por IP no edge/proxy | BLOCKED | HARD: INFRASTRUCTURE-READINESS-001/002; DECISION: parâmetros threat-model/owner; INPUT: IDENTI… | Blocked até edge escolhido/provisionado e parâmetros aprovados; não inventar valores. |
 | [TASK-INFRASTRUCTURE-READINESS-004](tasks/TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md) | Configurar secrets, providers, webhooks e dados sintéticos | BLOCKED | HARD: INFRASTRUCTURE-READINESS-002; EXTERNAL: provider accounts/contracts; REFUND-001 só para configuração específica de Refund. | Staging/contas ausentes; checkout original não depende do contrato de Refund. |

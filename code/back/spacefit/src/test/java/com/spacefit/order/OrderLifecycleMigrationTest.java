@@ -35,6 +35,7 @@ class OrderLifecycleMigrationTest {
 		Flyway.configure().dataSource(source).locations("classpath:db/migration/order")
 				.load().migrate();
 
+		assertEquals(0, jdbc.queryForObject("select count(*) from orders.cancellation_decision", Integer.class));
 		assertEquals(0, legacy(jdbc, pending));
 		assertEquals(1, legacy(jdbc, paid));
 		assertEquals(1, legacy(jdbc, cancelled));

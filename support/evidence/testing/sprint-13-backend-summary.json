@@ -1,0 +1,1349 @@
+{
+  "command": "mvnw.cmd -q clean test",
+  "exit_code": 0,
+  "date": "2026-11-05",
+  "baseline": "3f0d8747a55eae7c9616ff463b9b204e41a6ef7b + local source manifest",
+  "java": "24.0.2 target21",
+  "database": "PostgreSQL18.6 Testcontainers/Podman local isolated",
+  "suites": 166,
+  "totals": {
+    "tests": 658,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "name": "com.spacefit.ArchitectureVerificationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.708"
+    },
+    {
+      "name": "com.spacefit.cart.api.CartControllerTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.445"
+    },
+    {
+      "name": "com.spacefit.cart.api.CartEndpointSecurityTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.975"
+    },
+    {
+      "name": "com.spacefit.cart.application.CartApplicationServiceTest",
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.212"
+    },
+    {
+      "name": "com.spacefit.cart.CartCatalogIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "15.917"
+    },
+    {
+      "name": "com.spacefit.cart.CartModuleIntegrationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.888"
+    },
+    {
+      "name": "com.spacefit.cart.domain.cart.CartQuantityTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.cart.domain.cart.CartSelectionTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "com.spacefit.cart.domain.cart.CartTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.012"
+    },
+    {
+      "name": "com.spacefit.cart.event.CartEventPolicyTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "com.spacefit.cart.infrastructure.config.CartInfrastructureConfigurationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.cart.infrastructure.persistence.CartDatabaseMigrationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.065"
+    },
+    {
+      "name": "com.spacefit.cart.infrastructure.persistence.CartPersistenceAdaptersTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.165"
+    },
+    {
+      "name": "com.spacefit.cart.infrastructure.persistence.CartPersistenceMapperTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "com.spacefit.catalog.api.admin.CatalogRequestValidationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.123"
+    },
+    {
+      "name": "com.spacefit.catalog.api.CatalogApiPolicyTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.01"
+    },
+    {
+      "name": "com.spacefit.catalog.api.CatalogEndpointSecurityTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.633"
+    },
+    {
+      "name": "com.spacefit.catalog.api.publiccatalog.PublicCatalogControllerTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.362"
+    },
+    {
+      "name": "com.spacefit.catalog.application.CatalogModuleApiTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.213"
+    },
+    {
+      "name": "com.spacefit.catalog.application.CatalogQueryAndLabelServiceTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.501"
+    },
+    {
+      "name": "com.spacefit.catalog.application.CategoryApplicationServiceTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.293"
+    },
+    {
+      "name": "com.spacefit.catalog.application.CategoryImageUploadServiceTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.109"
+    },
+    {
+      "name": "com.spacefit.catalog.application.InventoryApplicationServiceTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.122"
+    },
+    {
+      "name": "com.spacefit.catalog.application.NewArrivalsApplicationServiceTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.105"
+    },
+    {
+      "name": "com.spacefit.catalog.application.ProductApplicationServiceTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.019"
+    },
+    {
+      "name": "com.spacefit.catalog.application.ProductImageUploadServiceTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "com.spacefit.catalog.application.StockReservationApplicationServiceTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.106"
+    },
+    {
+      "name": "com.spacefit.catalog.CatalogModuleIntegrationTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.076"
+    },
+    {
+      "name": "com.spacefit.catalog.CatalogStorefrontContractTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.004"
+    },
+    {
+      "name": "com.spacefit.catalog.domain.category.CategoryTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "com.spacefit.catalog.domain.label.LabelTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "com.spacefit.catalog.domain.product.ProductTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.017"
+    },
+    {
+      "name": "com.spacefit.catalog.domain.stock.CausalStockMovementTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.004"
+    },
+    {
+      "name": "com.spacefit.catalog.domain.stock.StockReservationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.006"
+    },
+    {
+      "name": "com.spacefit.catalog.domain.stock.StockTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.01"
+    },
+    {
+      "name": "com.spacefit.catalog.event.CatalogEventContractTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "com.spacefit.catalog.infrastructure.config.CatalogInfrastructureConfigurationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.112"
+    },
+    {
+      "name": "com.spacefit.catalog.infrastructure.event.ReliableCatalogEventPublisherTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.115"
+    },
+    {
+      "name": "com.spacefit.catalog.infrastructure.integration.CatalogTechnicalContextTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.catalog.infrastructure.persistence.CatalogDatabaseMigrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.935"
+    },
+    {
+      "name": "com.spacefit.catalog.infrastructure.persistence.CatalogPersistenceAdaptersTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.438"
+    },
+    {
+      "name": "com.spacefit.catalog.infrastructure.persistence.CatalogPersistenceMapperTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "com.spacefit.catalog.infrastructure.persistence.CausalStockMigrationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.973"
+    },
+    {
+      "name": "com.spacefit.catalog.infrastructure.storage.CatalogImageStoragePropertiesTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.catalog.NewArrivalsIntegrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.728"
+    },
+    {
+      "name": "com.spacefit.customer.api.admin.AdminCustomerControllerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.121"
+    },
+    {
+      "name": "com.spacefit.customer.api.CustomerEndpointSecurityTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.191"
+    },
+    {
+      "name": "com.spacefit.customer.api.CustomerResponsePrivacyTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.customer.api.selfservice.CustomerAddressControllerTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.08"
+    },
+    {
+      "name": "com.spacefit.customer.api.selfservice.CustomerProfileControllerTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.047"
+    },
+    {
+      "name": "com.spacefit.customer.api.selfservice.CustomerRequestValidationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.037"
+    },
+    {
+      "name": "com.spacefit.customer.application.CustomerQueryAndAdminServiceTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.187"
+    },
+    {
+      "name": "com.spacefit.customer.application.CustomerRegistrationServiceTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.266"
+    },
+    {
+      "name": "com.spacefit.customer.application.CustomerSelfServiceTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.02"
+    },
+    {
+      "name": "com.spacefit.customer.CustomerIdentityTransactionalIntegrationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.255"
+    },
+    {
+      "name": "com.spacefit.customer.CustomerModuleIntegrationTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.843"
+    },
+    {
+      "name": "com.spacefit.customer.CustomerPublicApiContractTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.096"
+    },
+    {
+      "name": "com.spacefit.customer.domain.address.CustomerAddressTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.006"
+    },
+    {
+      "name": "com.spacefit.customer.domain.customer.CustomerTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "com.spacefit.customer.domain.CustomerValueObjectsTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.customer.event.CustomerEventContractTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "com.spacefit.customer.infrastructure.config.CustomerInfrastructureConfigurationTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.009"
+    },
+    {
+      "name": "com.spacefit.customer.infrastructure.event.CustomerEventWiringTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "com.spacefit.customer.infrastructure.event.SpringCustomerEventPublisherTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "com.spacefit.customer.infrastructure.persistence.CustomerDatabaseMigrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.54"
+    },
+    {
+      "name": "com.spacefit.customer.infrastructure.persistence.CustomerPersistenceAdaptersTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.235"
+    },
+    {
+      "name": "com.spacefit.customer.infrastructure.persistence.CustomerPersistenceMapperTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.001"
+    },
+    {
+      "name": "com.spacefit.customer.RegistrationRegistryRestartIntegrationTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "10.301"
+    },
+    {
+      "name": "com.spacefit.favorites.application.FavoriteApplicationServiceTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.117"
+    },
+    {
+      "name": "com.spacefit.identity.api.admin.AdminUserControllerTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.151"
+    },
+    {
+      "name": "com.spacefit.identity.api.auth.AuthControllerTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.309"
+    },
+    {
+      "name": "com.spacefit.identity.application.AuditAndRoleApplicationServiceTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.012"
+    },
+    {
+      "name": "com.spacefit.identity.application.AuthenticationServiceTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.009"
+    },
+    {
+      "name": "com.spacefit.identity.application.BootstrapFirstOwnerTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "com.spacefit.identity.application.IdentityPublicApiTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "com.spacefit.identity.application.RegisterCustomerAccountTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "com.spacefit.identity.application.UserManagementServiceTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.012"
+    },
+    {
+      "name": "com.spacefit.identity.domain.audit.AuditLogTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "com.spacefit.identity.domain.authorization.AuthorizationDomainTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.identity.domain.user.NormalizedEmailTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.001"
+    },
+    {
+      "name": "com.spacefit.identity.domain.user.UserTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "com.spacefit.identity.event.IdentityEventPolicyTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.006"
+    },
+    {
+      "name": "com.spacefit.identity.IdentityModuleIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.972"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.bootstrap.FirstOwnerBootstrapRunnerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.093"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.persistence.IdentityDatabaseMigrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.711"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.persistence.IdentityTransactionalIntegrationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.765"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.persistence.RegistrationOutcomeRecoveryIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.235"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.security.AuthenticationInfrastructureTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.019"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.security.CatalogProductCreateContractTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.105"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.security.IdentitySecurityConfigurationTest",
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.276"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.security.IdentityTechnicalContextTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.security.PasswordInfrastructureTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.692"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.session.IdentitySessionRevocationIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.681"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.session.SpringSessionAdapterTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.204"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.session.SpringSessionCurrentCustomerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.001"
+    },
+    {
+      "name": "com.spacefit.messaging.EventEnvelopeTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "com.spacefit.messaging.infrastructure.consumer.MessageHandlerInvokerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.226"
+    },
+    {
+      "name": "com.spacefit.messaging.infrastructure.persistence.TransactionalBusinessMessagePublisherTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.113"
+    },
+    {
+      "name": "com.spacefit.messaging.infrastructure.transport.AwsSnsMessageTransportTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.245"
+    },
+    {
+      "name": "com.spacefit.messaging.MessagingPropertiesTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "com.spacefit.newsletter.api.NewsletterSubscriptionControllerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.125"
+    },
+    {
+      "name": "com.spacefit.newsletter.infrastructure.NewsletterSubscriptionIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.291"
+    },
+    {
+      "name": "com.spacefit.order.api.AttemptRequestTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "com.spacefit.order.api.CheckoutAcceptanceEndpointSecurityTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.167"
+    },
+    {
+      "name": "com.spacefit.order.api.CheckoutControllerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.order.api.OrderFulfillmentEndpointSecurityTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.158"
+    },
+    {
+      "name": "com.spacefit.order.api.OrderPaymentControllerTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.11"
+    },
+    {
+      "name": "com.spacefit.order.application.DeliveryAcceptanceReplayTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.291"
+    },
+    {
+      "name": "com.spacefit.order.application.OrderFulfillmentServiceTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.106"
+    },
+    {
+      "name": "com.spacefit.order.application.OrderPaymentServiceTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.109"
+    },
+    {
+      "name": "com.spacefit.order.CancellationIntegrationTest",
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "8.001"
+    },
+    {
+      "name": "com.spacefit.order.OrderCheckoutPaymentIntegrationTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.57"
+    },
+    {
+      "name": "com.spacefit.order.OrderDeliveryFinanceMigrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.568"
+    },
+    {
+      "name": "com.spacefit.order.OrderFulfillmentIntegrationTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.186"
+    },
+    {
+      "name": "com.spacefit.order.OrderLifecycleMigrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.45"
+    },
+    {
+      "name": "com.spacefit.order.OrderLifecycleTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "com.spacefit.order.OrderPaymentEndToEndIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.135"
+    },
+    {
+      "name": "com.spacefit.order.OrderPaymentEventIntegrationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.334"
+    },
+    {
+      "name": "com.spacefit.payment.api.admin.AdminPaymentControllerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.161"
+    },
+    {
+      "name": "com.spacefit.payment.api.webhook.MercadoPagoOrderWebhookControllerTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.019"
+    },
+    {
+      "name": "com.spacefit.payment.application.CounterSalePaymentTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.342"
+    },
+    {
+      "name": "com.spacefit.payment.application.MercadoPagoOrderReconciliationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.119"
+    },
+    {
+      "name": "com.spacefit.payment.application.PaymentEventPublicationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.013"
+    },
+    {
+      "name": "com.spacefit.payment.domain.payment.PaymentAttemptTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.009"
+    },
+    {
+      "name": "com.spacefit.payment.domain.payment.PaymentTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.009"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.config.MercadoPagoCheckoutConfigurationTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.589"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.config.MercadoPagoConfigurationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.231"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.event.SpringPaymentEventPublisherTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.004"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.persistence.AttemptInstructionCipherTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.013"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.persistence.PaymentDatabaseMigrationTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.975"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.persistence.PaymentRepositoryIntegrationTest",
+      "tests": "18",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.52"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.persistence.PixInstructionStoreIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.452"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.provider.fake.FakePaymentProviderTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.provider.mercadopago.MercadoPagoCardOrderClientTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.142"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.provider.mercadopago.MercadoPagoOrderLookupClientTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.047"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.provider.mercadopago.MercadoPagoPixOrderClientTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.057"
+    },
+    {
+      "name": "com.spacefit.payment.infrastructure.provider.mercadopago.PixQueuedProcessingIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.767"
+    },
+    {
+      "name": "com.spacefit.payment.MercadoPagoCheckoutSelectionIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.134"
+    },
+    {
+      "name": "com.spacefit.payment.OrderWebhookReconciliationIntegrationTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.551"
+    },
+    {
+      "name": "com.spacefit.payment.PaymentAttemptLocalHandlerIntegrationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.936"
+    },
+    {
+      "name": "com.spacefit.payment.PaymentAttemptQueueIntegrationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.722"
+    },
+    {
+      "name": "com.spacefit.payment.PaymentAttemptRecoveryIntegrationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.898"
+    },
+    {
+      "name": "com.spacefit.sales.application.CounterSaleApplicationServiceTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.121"
+    },
+    {
+      "name": "com.spacefit.sales.CounterSalePaymentIntegrationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.046"
+    },
+    {
+      "name": "com.spacefit.SpacefitApplicationTests",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.306"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.api.StorefrontCachingControllerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.276"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.api.StorefrontContentApiTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.529"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.application.HeroApplicationServiceTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.72"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.application.MusaFitApplicationServiceTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.158"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.application.StorefrontHomeApplicationServiceTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.445"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.application.StorefrontMediaApplicationServiceTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.152"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.application.StorefrontProductRemovalServiceTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.001"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.application.StorefrontSecurityPolicyTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.001"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.domain.categoryspotlight.FeaturedCategorySlotTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.domain.hero.HeroBannerTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.domain.home.HomePageConfigurationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.domain.media.StorefrontMediaTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.domain.musafit.MusaFitFeatureTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.domain.StorefrontValueObjectsTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.infrastructure.cache.InMemoryStorefrontHomeCacheTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.006"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.infrastructure.event.StorefrontHomeCacheInvalidationListenerTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.001"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.infrastructure.integration.SpringStorefrontTechnicalContextTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.infrastructure.persistence.StorefrontContentPersistenceIntegrationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.468"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.infrastructure.storage.S3StorefrontMediaStorageTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.362"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.infrastructure.storage.StorefrontMediaStoragePropertiesTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "com.spacefit.storefrontcontent.infrastructure.transaction.SpringAfterCommitExecutorTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.153"
+    }
+  ],
+  "warnings": [
+    "Hikari closed connections during teardown",
+    "Surefire fork exit timeout after System.exit(0); command exit0, no test failures/errors/skips"
+  ]
+}

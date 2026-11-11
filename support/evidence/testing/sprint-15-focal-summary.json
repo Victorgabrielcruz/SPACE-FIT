@@ -1,0 +1,39 @@
+{
+  "exit_code": 0,
+  "command": "mvnw.cmd -q -Dtest=PasswordRecoveryLifecycleIntegrationTest,PasswordRecoveryMigrationTest,IdentityDatabaseMigrationTest,ArchitectureVerificationTest -Dspring.datasource.hikari.connection-timeout=1000 test",
+  "results": [
+    {
+      "name": "com.spacefit.ArchitectureVerificationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.565"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.persistence.IdentityDatabaseMigrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "10.298"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.persistence.PasswordRecoveryLifecycleIntegrationTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "19.227"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.persistence.PasswordRecoveryMigrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.934"
+    }
+  ],
+  "note": "Final production logic/principal locks; seeded existing-session assertion added afterwards and included in full regression."
+}

@@ -1,0 +1,10 @@
+{
+  "command": "mvnw.cmd -q -Dtest=NewArrivalsIntegrationTest test",
+  "exit_code": 0,
+  "name": "com.spacefit.catalog.NewArrivalsIntegrationTest",
+  "tests": "8",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "18.265"
+}

@@ -1,0 +1,34 @@
+{
+  "exit_code": 0,
+  "results": [
+    {
+      "name": "com.spacefit.ArchitectureVerificationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.persistence.IdentityDatabaseMigrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.persistence.PasswordRecoveryLifecycleIntegrationTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.spacefit.identity.infrastructure.persistence.PasswordRecoveryMigrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "scope": "before principal-lock strengthening/deactivation test"
+}

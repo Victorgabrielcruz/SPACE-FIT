@@ -10,23 +10,23 @@
 
 ## Objective
 
-Estabelecer e aplicar o procedimento ou fluxo autorizado de suporte/admin para recuperação de acesso, com privilégio mínimo, sem leitura/reuso de segredo de recovery e com auditoria verificável.
+Documentar e demonstrar a fronteira aprovada de suporte somente orientativo, sem fluxo administrativo de recovery, sem acesso/reuso do segredo e com evidência sanitizada aplicável.
 
 ## Scope
 
-Inventariar ações e acessos de suporte existentes, apresentar ao owner a fronteira necessária para `PEND-SEC-002`, documentar o procedimento decidido e implementar apenas os controles técnicos correspondentes quando a decisão existir; fornecer casos verificáveis de autorização e auditoria para `SECURITY-VALIDATION-003/007`.
+Inventariar ações/acessos existentes, documentar o procedimento coerente com a [decisão PEND-SEC-002 de 2026-11-06](../../../../decisions/owner-recovery-support-policy-2026-11-06.md) e demonstrar orientação sem atuação administrativa de recovery. Fornecer revisão/testes verificáveis de ausência de bypass e proteção do segredo para `SECURITY-VALIDATION-003/007`, acompanhando o fluxo público efetivo.
 
 ## Out of scope
 
-Inventar bypass administrativo, revelar código, redefinir senha sem o usuário, escolher provedor de e-mail, fechar `SEC-IDENT-001` ou substituir as Tasks públicas de recovery `001–006`.
+Criar canal real, endpoint, authority ou ação administrativa de recovery, inventar alternativa para perda do e-mail, escolher provider, fechar `SEC-IDENT-001` ou substituir as Tasks públicas `001–006`. Proibições operacionais completas estão no registro canônico; não alterar operações administrativas existentes de desativação/redução de roles.
 
 ## Dependencies / blockers / PENDs
 
-- **DECISION/HARD:** `PEND-SEC-002` — owner deve decidir se suporte/admin só orienta o usuário no fluxo comum ou possui alguma ação administrativa restrita; nenhum privilégio novo pode ser implementado antes da decisão.
+- **DECISION SATISFIED:** `PEND-SEC-002` — owner decidiu suporte apenas orientativo em 2026-11-06. Não há privilégio ou alternativa administrativa de recovery aprovada.
 - **INPUT:** `PASSWORD-RECOVERY-001` e threat model existente; implementação/teste final acompanham o fluxo efetivo de `PASSWORD-RECOVERY-002–006` conforme a decisão.
 - **VALIDATION:** `SECURITY-VALIDATION-003/007` recebem a evidência, sem se tornarem predecessores circulares.
-- **PENDs relacionados:** `PEND-TECH-001/002/003` continuam limitando o recovery público; não são resolvidos por esta Task.
-- **Blocker atual:** modelo de atuação de suporte/admin não decidido e fluxo público ainda não implementado.
+- **PENDs relacionados:** `PEND-TECH-001` permanece parcialmente aberto para edge/IP; `PEND-TECH-003` mantém provider/entrega. Políticas anteriores de aplicação/sessões e lifecycle002 preservadas; esta Task não resolve esses fluxos.
+- **Blocker atual:** decisão resolvida, mas fluxo público integrado, procedimento efetivo e testes/revisão da fronteira ainda ausentes. Lifecycle002 isolado não comprova esses controles. Manter BLOCKED, sem promoção ou DONE automático.
 
 ## Affected components
 
@@ -34,7 +34,7 @@ Identity recovery futuro, autorização/admin existente, auditoria, runbook de s
 
 ## Security / data / API
 
-Least privilege, segregação de funções, nenhum acesso a código/senha/token, trilha auditável sanitizada e negação de atuação não autorizada. Eventual API requer autorização por caso de uso, contrato explícito e testes de IDOR/elevação. Sem migration presumida.
+Least privilege, nenhum acesso a código/senha/token, trilha sanitizada aplicável e negação de bypass. A decisão não autoriza privilégio/UI/API administrativa de recuperação; confirmar que permissões administrativas existentes não são atalhos para o fluxo comum. Distinguir proibição operacional de agir pelo usuário de controles técnicos de privilégio, sem alegar identificação universal de suporte em rota pública anônima. Sem migration presumida.
 
 ## Risks
 
@@ -54,3 +54,7 @@ Decisão autorizada, implementação/procedimento correspondente, testes adversa
 ## Traceability / expected evidence
 
 FR-011; BR-029–031; UC-009; NFR-005/012/013; ADR-006; `SEC-IDENT-001`; `IDENT-A12`; `ID-THR-18`; `PEND-SEC-002`; `RISK-SEC-001`. Evidência esperada: decisão/procedimento aprovado, matriz de permissões, testes de privilégio/auditoria, resultado com SHA/ambiente e risco residual. Nenhuma execução ocorreu nesta reentrada.
+
+## Decisão recebida — 2026-11-06
+
+PEND-SEC-002 DECIDED: [suporte apenas orienta](../../../../decisions/owner-recovery-support-policy-2026-11-06.md). O componente decisório do primeiro AC foi atendido; o procedimento efetivo, controles e testes integrados ainda não. Checkboxes/DoD permanecem abertos, sem Sprint atribuída ou promoção de status. O lifecycle isolado002 e as demais políticas aprovadas não são reabertos. Nenhuma execução de teste ocorreu nesta consolidação documental.

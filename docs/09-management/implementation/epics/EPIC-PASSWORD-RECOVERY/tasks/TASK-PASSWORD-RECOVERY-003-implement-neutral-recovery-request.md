@@ -50,11 +50,11 @@ HARD: PASSWORD-RECOVERY-002 e IDENTITY-HARDENING-002; ARCH: MESSAGING-RELIABILIT
 
 ## Blocking Conditions
 
-Bloqueada por PEND-TECH-001 e interface de limiter; provider não bloqueia mock.
+PASSWORD-RECOVERY-002 DONE técnico local; BLOCKED por IDENTITY-HARDENING-002, interface de limiter e edge/IP ainda pendente em PEND-TECH-001; provider não bloqueia mock.
 
 ## Implementation Notes
 
-Resposta genérica não oculta falha operacional interna nos sinais.
+Resposta genérica não oculta falha operacional interna nos sinais. Reenvio autorizado segue a [decisão parcial](../../../../decisions/owner-recovery-code-policy-2026-11-06.md): código novo invalida o anterior no único processo ativo, sem renovar prazo/orçamento ou reativar processo consumido/esgotado.
 
 ## Security Considerations
 
@@ -62,7 +62,7 @@ Enumeração por status/body/timing/efeitos, CSRF e email bombing.
 
 ## Concurrency / Idempotency Considerations
 
-Reenvio concorrente e substituição conforme policy.
+Emissão/reenvio concorrentes não criam processos paralelos; somente código mais recente válido. Provar substituição segura sem renovar prazo/orçamento. Quota/intervalo por identidade e substituição após expiração/esgotamento seguem a terceira resposta do mesmo registro; edge/IP permanece pendente. Provar que retry técnico da mesma intenção não conta novamente, negações não prolongam espera e indisponibilidade do controle não permite emissão/substituição. Solicitação não bloqueia login/conta nem revoga sessões.
 
 ## Data / Migration Impact
 
@@ -103,3 +103,7 @@ Contract/API tests e futura evidence adversarial.
 
 Consultar UC-009; não copiar pickup-code legacy.
 
+
+## Phase17 da Sprint15 — predecessor satisfeito
+
+Recovery002 DONE técnico local; demais HARDs/controles públicos acima permanecem. BLOCKED, sem mudança de AC/DoD ou Sprint futura. [Review](../../../../../../support/evidence/testing/phase-17-sprint-15-2026-11-06.md).

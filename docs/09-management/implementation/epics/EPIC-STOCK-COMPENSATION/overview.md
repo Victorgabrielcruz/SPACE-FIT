@@ -26,11 +26,11 @@ Completar no Catalog os movimentos causais e invariantes necessários para cance
 
 ## Why This Epic Exists
 
-Catalog/estoque atual existe, mas `ONLINE_SALE_REVERSAL` e `EXCHANGE_FULFILLMENT` não existem; `RETURN` genérico pode ser criado administrativamente. CONF-006 e SEC-WO-001 exigem referências causais, idempotência, autorização e concorrência.
+Sprint12 introduziu movimentos/restrições causais e bloqueou criação administrativa genérica dos tipos protegidos. Sprint14 implementa localmente o boundary de reversão por Cancellation confirmada; reintegração física, fulfillment Exchange e integração dos consumidores permanecem pendentes. CONF-006 e SEC-WO-001 exigem referências causais, idempotência, autorização e concorrência.
 
 ## Current State
 
-`PARTIALLY IMPLEMENTED / CONFLICTING`: ledger de movimentos, reservas, locks e `RETURN` atual existem. Os novos movimentos e suas restrições causais, integrações e testes não existem.
+`PARTIALLY IMPLEMENTED / CONFLICTING`: ledger/reservas e fundação causal da Sprint12 existem; boundary interno de compensação na Sprint14 deriva a venda original de causa confirmada. Não há integração automática do consumidor Cancellation003 nem consumidores Return/Exchange. Validação/review atuais pertencem à evidência da Sprint14.
 
 ## Target State
 
@@ -123,7 +123,7 @@ Testes de causa autorizada, duplicate suppression, locks/races, constraints, rol
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
 | [TASK-STOCK-COMPENSATION-001](tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md) | Introduzir movimentos causais de estoque e compatibilidade | DONE | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
-| [TASK-STOCK-COMPENSATION-002](tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md) | Compensar venda online cancelada exatamente uma vez | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-STOCK-COMPENSATION-002](tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md) | Compensar venda online cancelada exatamente uma vez | DONE | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-STOCK-COMPENSATION-003](tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md) | Reintegrar estoque somente após Return física vendável | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-STOCK-COMPENSATION-004](tasks/TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md) | Reservar e cumprir estoque de Exchange uma única vez | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 
@@ -138,3 +138,11 @@ TASK-STOCK-COMPENSATION-001 READY conforme [checkpoint](../../../../../support/a
 ## Sprint 12 — fundação entregue
 
 Task 001 DONE (1/4 do Epic); Epic permanece parcial. Cancellation002 READY, sem execução; consumidores de estoque e demais efeitos permanecem nas Tasks próprias. [Sprint 12](../../../sprints/sprint-12.md). Nenhum release gate fechado.
+
+## Phase 17 da Sprint 13 — estado local
+
+Cancellation002 DONE; Stock002 READY para futuro planejamento após verificação de HARDs/009/010. Epic permanece parcial; efeitos não antecipados. [Review](../../../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md). Remoto não verificado; RELEASE NOT READY.
+
+## Phase 17 da Sprint 14 — estado técnico local
+
+Tasks001/002 DONE (2/4); Epic permanece parcial. Compensação interna de Cancellation validada, sem consumidor003/Completion ou Return/Exchange. [Review](../../../../../support/evidence/testing/phase-17-sprint-14-2026-11-06.md). BUG-TEST-001 OPEN, timeout Hikari efêmero explicitado e remoto não verificado; RELEASE NOT READY.

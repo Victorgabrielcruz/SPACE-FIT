@@ -50,11 +50,11 @@ HARD: PASSWORD-RECOVERY-001/002 e IDENTITY-HARDENING-002.
 
 ## Blocking Conditions
 
-Bloqueada por PEND-TECH-001.
+Recovery002 DONE técnico local; BLOCKED pelos HARDs PASSWORD-RECOVERY-001 e IDENTITY-HARDENING-002 e pelo edge/IP ainda aberto em PEND-TECH-001; quota por identidade, substituição após expiração/esgotamento e falha segura estão aprovadas parcialmente. Formato/validade/orçamento e processo único/substituição aprovados parcialmente não satisfazem essas dependências.
 
 ## Implementation Notes
 
-Não inventar endpoint separado nem algoritmo; seguir boundary autorizado.
+Não inventar endpoint separado nem algoritmo; seguir boundary autorizado e [decisão parcial do código](../../../../decisions/owner-recovery-code-policy-2026-11-06.md). Provar contador persistente compartilhado, inutilização na quinta falha, expiração e ausência de renovação do orçamento na validade original, sem bloqueio indefinido da conta. Validar somente código mais recente; concorrência não permite processos paralelos e reenvio não reativa consumido/esgotado, conforme mesma decisão. Se controle autoritativo estiver indisponível, não autorizar validação/reset por fallback ilimitado nem comunicar sucesso de reset sem resultado seguro; manter neutralidade pública.
 
 ## Security Considerations
 
@@ -102,3 +102,7 @@ Concurrency/security tests e audit sanitizado.
 
 Se endpoint separado não estiver definido, não o inventar.
 
+
+## Phase17 da Sprint15 — predecessor satisfeito
+
+Recovery002 DONE técnico local; validação/consumo do lifecycle interno não entrega este fluxo público. Permanecem os demais HARDs/edge-IP e AC/DoD; BLOCKED, sem Sprint futura atribuída. [Review](../../../../../../support/evidence/testing/phase-17-sprint-15-2026-11-06.md).

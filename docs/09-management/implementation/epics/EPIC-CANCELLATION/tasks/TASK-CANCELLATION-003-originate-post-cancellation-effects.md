@@ -50,7 +50,7 @@ HARD: CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001; AR
 
 ## Blocking Conditions
 
-010 e matriz DONE; HARD CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001 e primitives de mensageria ainda abertos. AC origem única exige contratos/consumidores reais.
+010, matriz, CANCELLATION-002 e STOCK-COMPENSATION-002 DONE localmente; HARD REFUND-004, NOTIFICATION-001 e primitives de mensageria ainda abertos. AC origem única exige contratos/consumidores reais.
 
 ## Implementation Notes
 
@@ -107,3 +107,11 @@ Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual dir
 ## Reavaliação do backlog — 2026-10-27
 
 Classificação A/E/G. 010 e matriz DONE; HARD CANCELLATION-002, REFUND-004, STOCK-COMPENSATION-002, NOTIFICATION-001 e primitives de mensageria ainda abertos. AC origem única exige contratos/consumidores reais. [Checkpoint e evidência](../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md). Escopo, AC e DoD preservados; nenhuma Sprint atribuída e nenhuma implementação realizada.
+
+## Phase 17 da Sprint 13 — dependência satisfeita, 2026-11-05
+
+CANCELLATION-002 DONE localmente; permanecem os demais HARDs acima. BLOCKED, sem alteração de AC/DoD ou Sprint atribuída. [Review](../../../../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md).
+
+## Phase 17 da Sprint 14 — dependência satisfeita, 2026-11-06
+
+STOCK-COMPENSATION-002 DONE localmente. Permanecem Refund004, Notification001 e primitives Messaging003; BLOCKED, sem promoção ou mudança de AC/DoD. [Review](../../../../../../support/evidence/testing/phase-17-sprint-14-2026-11-06.md).

@@ -45,13 +45,13 @@ Não existem endpoints implementados de solicitação, validação ou conclusão
 
 ### Cliente autenticado
 
-#### Fundação de Cancellation — Sprint 12
+#### Cancellation — intenção (Sprint 12) e decisão local (Sprint 13)
 
 `POST /api/v1/orders/{orderId}/cancellation` exige sessão, CSRF e `ORDER_CANCEL_OWN`; aceita corpo ausente ou `{}`. Campos extras, arrays e valores financeiros/ator/estado são rejeitados com 400 `INVALID_CANCELLATION_REQUEST`. IDs/ator/customer/timestamp são derivados no servidor. `GET` na mesma rota exige `ORDER_READ_OWN`. Ambos verificam ownership; pedido/processo inexistente ou alheio responde 404 `ORDER_NOT_FOUND`. Falta de authority resulta 403; sessão ausente, 401 conforme configuração existente. Identidade autenticada sem Customer associado resulta 403.
 
-POST retorna **202**, inclusive replay, com `{cancellationId, orderId, requestedAt, localDecisionConfirmed, refundSatisfied, stockSatisfied, notificationIntentionRecorded, completed}`. Nesta fundação os cinco predicados são `false`: registro de intenção não cancela Order, não confirma decisão de negócio nem origina Refund/estoque/Notification/Completion. GET retorna 200 com o mesmo snapshot. Respostas usam `Cache-Control: no-store`; actor/correlation de auditoria não são expostos. Não há endpoint administrativo de Cancellation nesta Task.
+POST retorna **202**, inclusive replay, com `{cancellationId, orderId, requestedAt, localDecisionConfirmed, refundSatisfied, stockSatisfied, notificationIntentionRecorded, completed}`. Uma intenção não confirmada tem os cinco predicados `false`; o POST de intenção não confirma decisão nem origina efeitos. Após confirmação local, POST/GET refletem `localDecisionConfirmed=true`, preservando os demais predicados `false` enquanto os consumidores posteriores não forem implementados. GET retorna 200 com o mesmo snapshot. Respostas usam `Cache-Control: no-store`; actor/correlation de auditoria não são expostos. Não há endpoint administrativo de Cancellation nesta Task.
 
-Nova intenção somente em Order próprio, canônico, `IN_PREPARATION`/Payment `APPROVED`, após lock/releitura; estado incompatível responde 409 `ORDER_CANCELLATION_CONFLICT`. Uma intenção canônica por Order; duplicatas recuperam o registro original mesmo após mudança posterior de estado, sem nova auditoria/efeito. Cancel×ship e confirmação local continuam em CANCELLATION-002; este endpoint não deve ser apresentado como cancelamento funcional completo no storefront.
+Nova intenção somente em Order próprio, canônico, `IN_PREPARATION`/Payment `APPROVED`, após lock/releitura; estado incompatível responde 409 `ORDER_CANCELLATION_CONFLICT`. Uma intenção canônica por Order; duplicatas recuperam o registro original mesmo após mudança posterior de estado, sem nova auditoria/efeito. A confirmação local é separada da intenção; efeitos e Completion continuam nas Tasks posteriores. O fluxo incompleto não deve ser apresentado como cancelamento funcional completo no storefront.
 
 #### Estoque causal — Sprint 12
 
@@ -123,7 +123,7 @@ Os códigos de erro específicos permanecem definidos nos exception handlers. A 
 | Área | Estado documental |
 |---|---|
 | Cancellation e Completion | EXPECTED / NOT IMPLEMENTED; caminhos HTTP ainda não definidos |
-| Return e Exchange | EXPECTED / NOT IMPLEMENTED; caminhos/payloads pendem de PEND-TECH-007/008 |
+| Return e Exchange | Return possui fundação e operação administrativa local. Solicitação pública e coordenação de Exchange seguem nas Tasks próprias. [Contrato administrativo e rotas](../03-architecture/return-administration-contract.md). |
 | Refund e reconciliação | EXPECTED / NOT IMPLEMENTED; contrato do provedor depende de PEND-TECH-005 |
 | password recovery | EXPECTED / NOT IMPLEMENTED; parâmetros e política dependem de PEND-TECH-001–003 |
 
@@ -143,3 +143,20 @@ Não há campos de comando no corpo: status, ator, timestamp e correlação são
 Retry de shipment em SHIPPED/DELIVERED e de delivery em DELIVERED retorna o estado atual sem alterar audit, timestamps, version ou republicar. O lock pessimista na linha de Order e update condicional serializam comandos; cancel × ship é primeiro commit válido, sem implementar o processo Cancellation aqui. Não há autoentrega por previsão.
 
 `GET /api/v1/orders/{orderId}` conserva `ORDER_READ_OWN` e a consulta por customer autenticado: Order de outro cliente retorna `404`. Acrescenta `inPreparationAt`, `shippedAt`, `deliveredAt` como fatos de servidor (nulos quando ausentes), sem expor actor/correlation; contrato TypeScript usa campos opcionais para compatibilidade. Interfaces administrativas/frontend de fulfillment e consumidores pós-venda continuam fora desta Task.
+
+
+### Confirmação local de Cancellation — Sprint 13
+
+`POST /api/v1/orders/{orderId}/cancellation/confirmation` exige sessão, CSRF, `ORDER_CANCEL_OWN`, ownership e corpo ausente ou `{}`, com os mesmos erros 400/403/404 do recurso de intenção. Confirma a decisão local: lock Order → releitura de identidade, authority e elegibilidade → processo canônico (criando intenção se ausente) + `CANCELLED` + decisão/causa imutável + audit na mesma transação. Primeiro commit válido vence contra envio. Estado incompatível, inclusive intenção antiga após `SHIPPED`, responde 409 `ORDER_CANCELLATION_CONFLICT` sem decisão parcial. Retorna 202/no-store com `localDecisionConfirmed=true` e `completed=false`; replay recupera a mesma identidade sem nova causa/audit. GET do recurso original reflete a decisão. Nenhum endpoint administrativo é criado.
+
+Payment permanece `APPROVED`; Refund, estoque, Notification e Completion não são executados. Nenhum provider é chamado sob lock. Rejeição de pagamento `PENDING_PAYMENT→CANCELLED/REJECTED` é causa distinta, preservada sem processo Cancellation do cliente pago. Ver [contrato](../03-architecture/cancellation-contract.md).
+
+
+### Boundary interno de estoque — Sprint 14
+
+`CatalogCancellationCompensationApi.compensateCancellation(orderId,cancellationId)` não é rota HTTP. Retorna comprovantes persistidos `CatalogInventoryMovement`; nenhum parâmetro autoritativo de quantidade/variante/ator é aceito. Valida causa Order confirmada e reserva/vendas originais, coordena lock Order antes dos estoques e compensa cada venda uma única vez. Causa inválida/incompatível falha sem efeito; replay retorna o mesmo resultado. API genérica administrativa continua negando os tipos protegidos. [Contrato e limites](../03-architecture/causal-stock-contract.md#sprint-14--boundary-interno-de-compensação-de-cancellation).
+
+
+### Lifecycle interno de password recovery — Sprint15
+
+`PasswordRecoveryRepository` fornece somente domínio/persistência isolados de emissão/rotação, metadata de intenção, consulta de snapshot e consumo local. **Não cria rota HTTP, envio de e-mail, reset ou revogação de sessões.** Status internos não são respostas públicas neutras; snapshot OPEN não autoriza reset. Recibo em retry não contém código e não recupera plaintext do hash. [Contrato de segurança e transação](../03-architecture/password-recovery-lifecycle.md). Endpoints/integrações permanecem nas Tasks próprias e sujeitos a IP/provider/gates.

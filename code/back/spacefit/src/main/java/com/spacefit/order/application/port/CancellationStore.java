@@ -2,6 +2,7 @@ package com.spacefit.order.application.port;
 
 import com.spacefit.order.domain.CancellationProcess;
 import java.util.Optional;
+import java.time.Instant;
 import java.util.UUID;
 
 public interface CancellationStore {
@@ -9,6 +10,7 @@ public interface CancellationStore {
     Optional<CancellationProcess> findOwned(UUID orderId, UUID customerId);
     Optional<CancellationProcess> findByOrder(UUID orderId);
     void insert(CancellationProcess process);
+    void confirm(CancellationProcess process, Instant at, UUID actorId, UUID correlationId);
 
     record LockedOrder(String status, String paymentStatus, boolean legacyLifecycle) {
         public boolean acceptsIntention() {

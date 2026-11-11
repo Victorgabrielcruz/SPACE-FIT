@@ -1,0 +1,51 @@
+{
+  "baseline": "3f0d8747a55eae7c9616ff463b9b204e41a6ef7b",
+  "scope": "Sprint13 CANCELLATION-002 local diff; no commit",
+  "agent": "AGENT-16",
+  "code_files": [
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/domain/audit/AuditAction.java",
+      "sha256": "0c052aca453eb2e52c655bfc00f6b4dca99a0aaffc31a649608a711fec4b1f63"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/infrastructure/security/IdentitySecurityConfiguration.java",
+      "sha256": "2dcd4efabd4d10def7bc29d6e393b2c2aafdf88d9b83a2481df8d8a27041fc39"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/api/CancellationController.java",
+      "sha256": "d1576e5332f4db8103cd8187210f7f35627de6a53ae3473072bbe91743604095"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/CancellationService.java",
+      "sha256": "153f96acf5c3f2dfcda388c440013616455354df9dd08f3be524d41dac2a5bad"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/OrderFulfillmentService.java",
+      "sha256": "717236075a6942399bf8d4b369f9fce6677c4fc51a93ee86876767b9d95fe769"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/port/CancellationStore.java",
+      "sha256": "439cc7b9ba128d84c3a87a0d32765cabe30bab117de2f7655a0935f2626102f5"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/domain/CancellationProcess.java",
+      "sha256": "c3ab19244ab83a6410218754ebee9245e4a7064d1e6703ded86c3a4869b6bede"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/JdbcCancellationStore.java",
+      "sha256": "da0e5c54d0831e445708f3e4b60a0925ae02e3afcc3eb25dbc11ae56fb6a2df7"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/CancellationIntegrationTest.java",
+      "sha256": "ef6ef469fd2c44be90d88ddd40f4916a7499d6210b73417be1de99595f9206a3"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/OrderLifecycleMigrationTest.java",
+      "sha256": "cb582737fb6b8a375bda6296701b36a88ae1de8f28780529d651854421522586"
+    },
+    {
+      "path": "code/back/spacefit/src/main/resources/db/migration/order/V202611051200__order_cancellation_decision.sql",
+      "sha256": "2bd8afd04ff8cd610e0c804b847c4e0356cc4754fac9c46039cf98d0bcc93be4"
+    }
+  ]
+}

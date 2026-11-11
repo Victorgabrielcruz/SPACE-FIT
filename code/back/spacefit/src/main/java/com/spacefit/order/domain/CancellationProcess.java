@@ -7,7 +7,10 @@ import java.util.UUID;
 
 /** Immutable identity and creation history, distinct from Order cancellation/Completion. */
 public record CancellationProcess(UUID id, UUID orderId, UUID requestedBy,
-        Instant requestedAt, UUID correlationId) {
+        Instant requestedAt, UUID correlationId, Instant confirmedAt) {
+    public CancellationProcess(UUID id, UUID orderId, UUID requestedBy, Instant requestedAt, UUID correlationId) {
+        this(id, orderId, requestedBy, requestedAt, correlationId, null);
+    }
     public CancellationProcess {
         Objects.requireNonNull(id); Objects.requireNonNull(orderId);
         Objects.requireNonNull(requestedBy); Objects.requireNonNull(requestedAt);
@@ -15,6 +18,6 @@ public record CancellationProcess(UUID id, UUID orderId, UUID requestedBy,
     }
 
     public CancellationView view() {
-        return new CancellationView(id, orderId, requestedAt, false, false, false, false, false);
+        return new CancellationView(id, orderId, requestedAt, confirmedAt != null, false, false, false, false);
     }
 }

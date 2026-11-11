@@ -78,8 +78,8 @@
 - **Estado:** DECIDED / NOT IMPLEMENTED
 - Respostas públicas e comportamento observável devem resistir à enumeração de contas.
 - Geração, armazenamento, comparação, expiração, esgotamento de tentativas, invalidação por reenvio e consumo final do segredo de recuperação devem ser autoritativos no servidor e seguros sob concorrência.
-- Abuso de solicitação e validação deve ser limitado por controles efetivos entre múltiplas instâncias da aplicação.
-- O reset bem-sucedido deve invalidar o processo de recuperação; a política de revogação das sessões ativas permanece como pendência técnica/de segurança documentada.
+- Abuso de solicitação e validação deve ser limitado por controles efetivos entre múltiplas instâncias da aplicação. Formato, validade, orçamento, processo ativo único e substituição no reenvio seguem as [decisões parciais de PEND-TECH-001](../09-management/decisions/owner-recovery-code-policy-2026-11-06.md); quota/intervalo por identidade, substituição após expiração/esgotamento e falha segura também foram aprovados no mesmo registro. Edge/IP continua pendente. Implementação e prova concorrente ainda são exigidas.
+- O reset bem-sucedido deve invalidar o processo de recuperação e todas as sessões server-side, inclusive a atual, exigindo login normal; política aprovada em [PEND-TECH-002](../09-management/decisions/owner-recovery-session-policy-2026-11-05.md). Integração segura sob falha/concorrência permanece sem implementação/validação demonstrada.
 
 ## NFR-013 — Gate de testes e evidências
 

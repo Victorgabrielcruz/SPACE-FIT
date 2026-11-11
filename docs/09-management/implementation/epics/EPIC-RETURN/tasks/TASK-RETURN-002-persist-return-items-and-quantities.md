@@ -2,7 +2,7 @@
 
 ## Status
 
-BLOCKED
+DONE
 
 ## Priority
 
@@ -22,7 +22,7 @@ A auditoria confirmou ausência de modelo/tabelas e BRs exigem controle de elegi
 
 ## Current State
 
-NOT IMPLEMENTED.
+Fundação interna implementada no agregado Return da fronteira Order e verificada localmente. A aplicação pública, o recebimento e os efeitos seguem nos seus escopos próprios. [Contrato](../../../../../03-architecture/return-foundation-contract.md).
 
 ## Target State
 
@@ -50,7 +50,7 @@ HARD/DECISION: RETURN-001; HARD EPIC: ORDER-ALIGNMENT-001/004.
 
 ## Blocking Conditions
 
-Blocked até estados e invariantes de PEND-TECH-007.
+AGENT-15 verificou Return001 DONE após revisão documental, PEND-TECH-007 DECIDED para o MVP e ORDER-ALIGNMENT-001/004 DONE. Os critérios e o DoD têm evidência local na Sprint 16 e aguardam revisão independente. [Sprint 16](../../../../sprints/sprint-16.md).
 
 ## Implementation Notes
 
@@ -82,24 +82,31 @@ Domain, persistence, migration, constraints e concurrent quantity reservation.
 
 ## Acceptance Criteria
 
-- [ ] Modelo distingue Return de ReturnItem e processos dependentes.
-- [ ] Quantidades inválidas/sobrepostas são rejeitadas.
-- [ ] Transições só usam estados aprovados.
-- [ ] Histórico causal é preservado.
+- [x] Modelo distingue Return de ReturnItem e processos dependentes.
+- [x] Quantidades inválidas/sobrepostas são rejeitadas.
+- [x] Transições só usam estados aprovados.
+- [x] Histórico causal é preservado.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
 Migrations e testes de modelo/constraints/concorrência.
 
+[Evidência da Phase 16](../../../../../../support/evidence/testing/sprint-16-return-foundation.md) liga os quatro critérios e o DoD aos testes, à migration, ao contrato, aos resultados e ao manifesto. Phase 17 concluída no recorte técnico local em 2026-11-09. GitHub PENDING / NOT VERIFIED.
+
 ## Handoff Notes
 
 Comece pelo Epic pai e pelas fontes em Traceability; confirme o estado atual diretamente no repositório e não resolva PENDs por suposição.
 
+O [contrato revisado de Return001](TASK-RETURN-001-resolve-return-state-contract.md#revisão-documental-independente--2026-11-09) governa os fatos por linha. Revalidar quantidades sob lock de Order antes de comprometer. Chegada excepcional é evidência factual separada de recebimento formal e só afeta as guardas aprovadas. Operações públicas, registro operacional do recebimento/inspeção e efeitos de outros domínios seguem suas tarefas próprias.
+
+## Phase 17 — aceite técnico local
+
+DONE com quatro critérios de aceite e cinco itens de DoD conferidos. A regressão registrou 694 testes em 172 suítes, com exit 0 e timeout Hikari efêmero de 1000 ms. A guarda de desistência abrange as linhas previamente retiradas. A validação da autoridade factual pertence ao chamador interno sob o lock raiz. BUG-TEST-001 OPEN. [Review](../../../../../../support/evidence/testing/phase-17-sprint-16-2026-11-09.md)

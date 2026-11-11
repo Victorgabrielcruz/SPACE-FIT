@@ -10,7 +10,7 @@ Return Request, Inspection and Resolution
 
 ## Status
 
-`PLANNED / NOT IMPLEMENTED`
+`PARTIALLY IMPLEMENTED — fundação e operação administrativa aceitas localmente`
 
 ## Priority
 
@@ -26,11 +26,11 @@ Implementar Return como processo persistente separado de Order, Cancellation, Ex
 
 ## Why This Epic Exists
 
-FR-004/005 e UC-004/005 estão decididos; nenhum módulo/modelo/API/tabela existe. CONF-007, PEND-TECH-007 e regras BR-013–019 preservam distinções físicas, jurídicas e financeiras.
+FR-004/005 e UC-004/005 exigem um processo próprio. CONF-007, PEND-TECH-007 e BR-013–019 preservam distinções físicas, jurídicas e financeiras.
 
 ## Current State
 
-`NOT IMPLEMENTED`: Order pode ser consultado, Catalog tem estoque atual, mas não há Return/ReturnItem, quantidade comprometida, inspeção, disposição, resolução ou deliveredAt canônico confiável.
+`PARTIAL`: a Sprint 16 implementou a fundação persistente de Return e ReturnItem, com vínculo a `deliveredAt` e às linhas de Order, compromissos e histórico. A Sprint 17 implementou os fatos administrativos de recebimento, inspeção, resolução e chegada excepcional, aceitos localmente após validação integral e Phase17. Solicitação pública e efeitos permanecem nas Tasks próprias. [Contrato](../../../../03-architecture/return-foundation-contract.md).
 
 ## Target State
 
@@ -75,7 +75,7 @@ Cliente proprietário solicita itens/quantidades elegíveis; backend controla ow
 
 ## Pending Decisions
 
-- PEND-TECH-007;
+- PEND-TECH-007 DECIDED para o contrato documental MVP, conforme Return001;
 - PEND-TECH-004–006 quando produz Refund;
 - PEND-TECH-008–010;
 - PEND-LEGAL-001 e PEND-DATA-001 como external/release dependencies.
@@ -121,10 +121,10 @@ Testes de ownership, quantidade concorrente, duplicidade, deliveredAt incerto, t
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-RETURN-001](tasks/TASK-RETURN-001-resolve-return-state-contract.md) | Resolver contrato de estados, atores e inspeção de Return | READY WITH OPEN DEPENDENCIES | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
-| [TASK-RETURN-002](tasks/TASK-RETURN-002-persist-return-items-and-quantities.md) | Persistir Return, itens e quantidades comprometidas | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
-| [TASK-RETURN-003](tasks/TASK-RETURN-003-expose-customer-return-request.md) | Expor solicitação e acompanhamento de Return | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
-| [TASK-RETURN-004](tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md) | Processar recebimento, inspeção e resolução autorizados | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-RETURN-001](tasks/TASK-RETURN-001-resolve-return-state-contract.md) | Resolver contrato de estados, atores e inspeção de Return | DONE | Ver Dependencies na Task canônica. | Revisão documental MVP de 2026-11-09. |
+| [TASK-RETURN-002](tasks/TASK-RETURN-002-persist-return-items-and-quantities.md) | Persistir Return, itens e quantidades comprometidas | DONE | Ver Dependencies na Task canônica. | Aceite técnico local da [Sprint 16](../../../sprints/sprint-16.md). |
+| [TASK-RETURN-003](tasks/TASK-RETURN-003-expose-customer-return-request.md) | Expor solicitação e acompanhamento de Return | BLOCKED | Ver Dependencies na Task canônica. | Verificação focal de cutoff e fuso pendente. |
+| [TASK-RETURN-004](tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md) | Processar recebimento, inspeção e resolução autorizados | DONE | Ver Dependencies na Task canônica. | Entrada para operação OWNER com permissões específicas. |
 | [TASK-RETURN-005](tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md) | Originar resultados causais de Return | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 
 +## Completion Outcome

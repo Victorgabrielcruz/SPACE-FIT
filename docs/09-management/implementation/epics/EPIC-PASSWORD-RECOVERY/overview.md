@@ -10,7 +10,7 @@ Secure Password Recovery by Email Code
 
 ## Status
 
-`PLANNED / NOT IMPLEMENTED`
+`PARTIALLY IMPLEMENTED — isolated lifecycle; public/integration flow pending`
 
 ## Priority
 
@@ -26,7 +26,7 @@ Entregar recuperação de senha por código temporário enviado ao e-mail cadast
 
 ## Why This Epic Exists
 
-FR-011/ADR-006 decidiram a capacidade para o MVP, mas a Phase 11 não encontrou endpoint, modelo, persistence ou entrega. SEC-IDENT-001 permanece aberto e PEND-TECH-001–003 preservam parâmetros e integrações não decididos.
+FR-011/ADR-006 decidiram a capacidade para o MVP, mas a Phase 11 não encontrou endpoint, modelo, persistence ou entrega. SEC-IDENT-001 permanece aberto; PEND-TECH-001 está parcialmente decidido, PEND-TECH-002 DECIDED e PEND-TECH-003 mantém integração pendente, sem implementação de recovery.
 
 ## Current State
 
@@ -42,7 +42,7 @@ Usuário solicita recovery sem revelar existência da conta; conta elegível rec
 - solicitação, emissão/reemissão, validação e reset server-authoritative;
 - resposta neutra, password policy, auditoria sanitizada e session handling;
 - integração com Notification para entrega e Identity Hardening para abuse protection;
-- fronteira e procedimento de suporte/admin referentes a `IDENT-A12`, somente após decisão explícita do owner;
+- fronteira de suporte somente orientativo referente a `IDENT-A12`, conforme [decisão explícita do owner](../../../decisions/owner-recovery-support-policy-2026-11-06.md); procedimento/evidência efetivos ainda exigidos;
 - comportamento concorrente e idempotente.
 
 ## Out of Scope
@@ -79,17 +79,17 @@ Usuário solicita recovery sem revelar existência da conta; conta elegível rec
 
 ## Pending Decisions
 
-- PEND-TECH-001 — parâmetros, frequência e concorrência;
-- PEND-TECH-002 — revogação de sessões após reset;
+- PEND-TECH-001 — [formato/validade/orçamento e processo único/substituição aprovados parcialmente em 2026-11-06](../../../decisions/owner-recovery-code-policy-2026-11-06.md); quota/intervalo por identidade, substituição após expiração/esgotamento e falha segura também aprovados; edge/IP ainda pendente, sem runtime/prova concorrente;
+- PEND-TECH-002 — DECIDED em 2026-11-05: todas as sessões invalidadas e login normal; implementação/prova pendentes conforme [decisão](../../../decisions/owner-recovery-session-policy-2026-11-05.md);
 - PEND-TECH-003 — provider/canal e política durável de entrega.
-- PEND-SEC-002 — autoridade e limites de atuação de suporte/admin no recovery.
+- PEND-SEC-002 — DECIDED em 2026-11-06: suporte apenas orienta; procedimento e validação pendentes, sem fluxo administrativo de recovery.
 
-Todos bloqueiam detalhes de Task/implementação ou release, não a existência do Epic.
+PEND-TECH-001/003 mantêm seus bloqueios próprios; PEND-TECH-002 e PEND-SEC-002 estão DECIDED, com integração/procedimento/validação pendentes. O owner [liberou a dependência do lifecycle isolado002](../../../decisions/owner-recovery-code-policy-2026-11-06.md) pelas políticas aplicáveis já aprovadas, sem exigir conclusão integral de001/PEND001. Não libera endpoints, e-mail, reset ou exposição produtiva; AGENT-15 verificou entrada e002 está READY para Sprint15. Nenhuma decisão demonstra runtime ou libera o Epic.
 
 ## Conflicts
 
 - CONF-008 — baseline atual versus legacy docs;
-- CONF-009 — capacidade de revogação existe, política/integração pendente;
+- CONF-009 — capacidade de revogação existe e política decidida; integração/validação pendentes;
 - CONF-010 — controles de segurança exigidos e fluxo ausente.
 
 ## Risks
@@ -128,14 +128,27 @@ Threat model e testes de enumeração, brute force, replay, reemissão, expiraç
 
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
-| [TASK-PASSWORD-RECOVERY-001](tasks/TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions.md) | Preparar e registrar decisões de segurança do recovery | READY WITH OPEN DEPENDENCIES | EXTERNAL/DECISION: owner e evidência de segurança/usabilidade. | Conclusão depende de decisão autorizada; preparação pode iniciar. |
-| [TASK-PASSWORD-RECOVERY-002](tasks/TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle.md) | Persistir lifecycle seguro de password recovery | BLOCKED | HARD/DECISION: TASK-PASSWORD-RECOVERY-001 e PEND-TECH-001. | Bloqueada até estados/parâmetros/concorrência mínimos aprovados. |
-| [TASK-PASSWORD-RECOVERY-003](tasks/TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request.md) | Implementar solicitação e reenvio neutros de recovery | BLOCKED | HARD: PASSWORD-RECOVERY-002 e IDENTITY-HARDENING-002; ARCH: MESSAGING-RELIABILITY-001; DELIVER… | Bloqueada por PEND-TECH-001 e interface de limiter; provider não bloqueia mock. |
-| [TASK-PASSWORD-RECOVERY-004](tasks/TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md) | Validar e consumir código de recovery atomicamente | BLOCKED | HARD: PASSWORD-RECOVERY-001/002 e IDENTITY-HARDENING-002. | Bloqueada por PEND-TECH-001. |
-| [TASK-PASSWORD-RECOVERY-005](tasks/TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md) | Redefinir senha e tratar sessões em uma unidade segura | BLOCKED | HARD: PASSWORD-RECOVERY-004; DECISION: PEND-TECH-002. | Bloqueada até política e failure atomicity aprovadas. |
+| [TASK-PASSWORD-RECOVERY-001](tasks/TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions.md) | Preparar e registrar decisões de segurança do recovery | READY WITH OPEN DEPENDENCIES | DECISION: PEND-TECH-001 parcialmente decidido; 002 DECIDED. | Edge/IP de 001 ainda exige decisão; aprovações por identidade preservadas, sem runtime. |
+| [TASK-PASSWORD-RECOVERY-002](tasks/TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle.md) | Persistir lifecycle seguro de password recovery | DONE | DECISION SATISFIED: políticas do lifecycle isolado; recorte owner2026-11-06. | AGENT-15: entrada verificada e Sprint15; lifecycle isolado apenas, sem endpoints/e-mail/reset/exposição. 001/PENDIP abertos. |
+| [TASK-PASSWORD-RECOVERY-003](tasks/TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request.md) | Implementar solicitação e reenvio neutros de recovery | BLOCKED | HARD: PASSWORD-RECOVERY-002 e IDENTITY-HARDENING-002; ARCH: MESSAGING-RELIABILITY-001; DELIVER… | HARDs e edge/IP de PEND-TECH-001 aberto; provider não bloqueia mock. |
+| [TASK-PASSWORD-RECOVERY-004](tasks/TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md) | Validar e consumir código de recovery atomicamente | BLOCKED | HARD: PASSWORD-RECOVERY-001/002 e IDENTITY-HARDENING-002. | HARDs e edge/IP de PEND-TECH-001 aberto. |
+| [TASK-PASSWORD-RECOVERY-005](tasks/TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md) | Redefinir senha e tratar sessões em uma unidade segura | BLOCKED | HARD: PASSWORD-RECOVERY-004; PEND-TECH-002 DECIDED. | HARD 004 aberto; implementação e prova de revogação segura pendentes. |
 | [TASK-PASSWORD-RECOVERY-006](tasks/TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md) | Entregar e observar e-mail de recovery com segurança | BLOCKED | HARD: NOTIFICATION-001/003 e MESSAGING-RELIABILITY-001; DECISION: PEND-TECH-003/010; INFRA san… | Provider real bloqueado por PEND-TECH-003; contract/mock após publication matrix. |
-| [TASK-PASSWORD-RECOVERY-007](tasks/TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md) | Definir e aplicar fronteira segura de suporte/admin no recovery | BLOCKED | DECISION: PEND-SEC-002; INPUT: PASSWORD-RECOVERY-001–006 conforme fluxo aprovado. | Owner ainda não definiu atuação de suporte/admin; IDENT-A12 sem implementação. |
+| [TASK-PASSWORD-RECOVERY-007](tasks/TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md) | Definir e aplicar fronteira segura de suporte/admin no recovery | BLOCKED | DECISION SATISFIED: PEND-SEC-002; INPUT: fluxo público001–006. | Fluxo público integrado/procedimento/testes ausentes; IDENT-A12 aberto. |
 
 +## Completion Outcome
 
 Um usuário pode recuperar acesso pelo fluxo decidido sem o backend revelar a conta, aceitar código inválido/reutilizado ou deixar obrigações de segurança sem estado/evidência explícitos.
+
+## Phase15 — lifecycle isolado, 2026-11-06
+
+AGENT-15 conferiu a decisão focal e dependências aplicáveis; somente002 BLOCKED→READY, committed na [Sprint15](../../../sprints/sprint-15.md). Nenhum AC/DoD ou implementação satisfeito por readiness. Endpoint, entrega, reset e exposição permanecem excluídos; 001/PENDIP e gates permanecem abertos.
+
+
+## Sprint15 — lifecycle isolado em review
+
+002 entrega domínio/persistência/constraints e controles locais de código/processo/quota/consumo no recorte aprovado;681/169backend PASS,com propriedade efêmera de teste documentada. Não entrega request/validação públicos,email/reset/sessões ou suporte. Epic continua parcial e SEC-IDENT001 bloqueante;001/PENDIP abertos. [Evidência](../../../../../support/evidence/testing/sprint-15-recovery-lifecycle.md).
+
+## Phase17 da Sprint15 — estado técnico local
+
+002 DONE no lifecycle isolado (1/7 do Epic); demais Tasks mantêm status e Epic permanece parcial. [Review](../../../../../support/evidence/testing/phase-17-sprint-15-2026-11-06.md). Sem endpoints/email/reset/sessões/IP nem gate SEC-IDENT-001 fechado. Decisão de suporte007 consolidada separadamente não é implementação/procedimento validado. BUG-TEST-001 OPEN; remoto não verificado e RELEASE NOT READY.

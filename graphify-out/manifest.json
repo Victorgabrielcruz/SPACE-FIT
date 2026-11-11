@@ -738,9 +738,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/catalog/domain/stock/Stock.java": {
-    "mtime": 1793797703.258743,
-    "seen": 1793812606.772019,
-    "ast_hash": "b3222fa9f02b14e0641c8245c3920ee5",
+    "mtime": 1793917645.0695035,
+    "seen": 1793919132.5113184,
+    "ast_hash": "58d10f852870a57ae99401bd76811320",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/catalog/domain/stock/StockMovement.java": {
@@ -1848,9 +1848,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/identity/domain/audit/AuditAction.java": {
-    "mtime": 1793797982.8967302,
-    "seen": 1793812606.77223,
-    "ast_hash": "a32b548484c524942023a3fc875ab7a9",
+    "mtime": 1794366046.3298461,
+    "seen": 1794367009.5093691,
+    "ast_hash": "5e91d9567ed97403ac6d73da3c7a45ef",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/identity/domain/audit/AuditLog.java": {
@@ -1890,9 +1890,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/identity/domain/authorization/PermissionCode.java": {
-    "mtime": 1793797703.3498454,
-    "seen": 1793812606.7722363,
-    "ast_hash": "15a8d99a216c179ddf3cd9dc59eb1d92",
+    "mtime": 1794366046.3183262,
+    "seen": 1794367009.510687,
+    "ast_hash": "685ec2d84056d3d2e21ab9434cdc20c0",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/identity/domain/authorization/Role.java": {
@@ -2094,9 +2094,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/identity/infrastructure/security/IdentitySecurityConfiguration.java": {
-    "mtime": 1793797983.1095693,
-    "seen": 1793812606.7722707,
-    "ast_hash": "e1c6d41b3abcdfa56e4e4c14a50cb009",
+    "mtime": 1794366046.3456068,
+    "seen": 1794367009.518911,
+    "ast_hash": "9e95b517520d28697ade9c840be77abf",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/identity/infrastructure/security/IdentitySecurityErrorWriter.java": {
@@ -2430,9 +2430,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/catalog/CatalogModuleIntegrationTest.java": {
-    "mtime": 1793797703.5265234,
-    "seen": 1793812606.772615,
-    "ast_hash": "c91095251aaac52f9f6a7c12a28ca9b0",
+    "mtime": 1793917645.0715,
+    "seen": 1793919132.7059886,
+    "ast_hash": "fb956908c1b71241e193868776583ec3",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/catalog/api/CatalogApiPolicyTest.java": {
@@ -2796,9 +2796,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/IdentityDatabaseMigrationTest.java": {
-    "mtime": 1793812018.048726,
-    "seen": 1793812606.7726865,
-    "ast_hash": "54c6fd69f4917bb83c8300b4a6c8fbe5",
+    "mtime": 1794366162.8677917,
+    "seen": 1794367009.6091273,
+    "ast_hash": "c165b6fdf3d72be7ce8ddf1106a4dd2c",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/IdentityTransactionalIntegrationTest.java": {
@@ -4338,9 +4338,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/catalog/NewArrivalsIntegrationTest.java": {
-    "mtime": 1793797703.5275269,
-    "seen": 1793812606.772617,
-    "ast_hash": "1786fd47b5e8269292b90704ce190e58",
+    "mtime": 1793919186.174008,
+    "seen": 1793919256.2803862,
+    "ast_hash": "7f46d3d202643b2ba9c793cc13441dbb",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/catalog/application/NewArrivalsApplicationServiceTest.java": {
@@ -6870,21 +6870,21 @@
     "semantic_hash": ""
   },
   "docs/02-requirements/business-rules.md": {
-    "mtime": 1793797703.7388763,
-    "seen": 1793812606.7730799,
-    "ast_hash": "ce0c595a340be88e432ca460bc704e0a",
+    "mtime": 1794242472.1631227,
+    "seen": 1794243816.4769108,
+    "ast_hash": "f7725a3c47e2a7509000e82a3ec23868",
     "semantic_hash": ""
   },
   "docs/02-requirements/functional-requirements.md": {
-    "mtime": 1793797703.7388763,
-    "seen": 1793812606.7730808,
-    "ast_hash": "e6f1a72e754f91ddc5f8f651ea77c875",
+    "mtime": 1794366885.0561194,
+    "seen": 1794367009.6980903,
+    "ast_hash": "dc416490c9f029f1d074a4795079d4c3",
     "semantic_hash": ""
   },
   "docs/02-requirements/non-functional-requirements.md": {
-    "mtime": 1793797703.7398763,
-    "seen": 1793812606.7730818,
-    "ast_hash": "06831d43c3c74aba9416435206f6d7de",
+    "mtime": 1793971084.4490385,
+    "seen": 1793972867.444601,
+    "ast_hash": "3e0fe846e494ee725e9ca7d57a2cf2e1",
     "semantic_hash": ""
   },
   "docs/02-requirements/traceability-matrix.md": {
@@ -6924,9 +6924,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/adr/ADR-006-password-recovery-by-email-code.md": {
-    "mtime": 1793797703.7448761,
-    "seen": 1793812606.7730906,
-    "ast_hash": "6a10094efcb8c7447c97a40737efd8c2",
+    "mtime": 1793971388.7117367,
+    "seen": 1793972867.4462762,
+    "ast_hash": "8c21c6e9c218d03052d827396ec6c129",
     "semantic_hash": ""
   },
   "docs/03-architecture/adr/ADR-007-production-readiness-and-financial-recovery.md": {
@@ -6954,9 +6954,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/data-model.md": {
-    "mtime": 1793797703.7493846,
-    "seen": 1793812606.773099,
-    "ast_hash": "eaf751bba7b231a8c4c66fa332fe7f6f",
+    "mtime": 1794387881.275872,
+    "seen": 1794388164.5094256,
+    "ast_hash": "28a32c5c0cbbfefe60740f8c129a93f8",
     "semantic_hash": ""
   },
   "docs/03-architecture/events.md": {
@@ -6978,15 +6978,15 @@
     "semantic_hash": ""
   },
   "docs/05-security/security-architecture.md": {
-    "mtime": 1793797703.7548964,
-    "seen": 1793812606.7731087,
-    "ast_hash": "1dbf1c910e7d88dae430bef3a35b6cec",
+    "mtime": 1794387994.882072,
+    "seen": 1794388164.511278,
+    "ast_hash": "21dcd21f91b69a3252f40642f3cf23cc",
     "semantic_hash": ""
   },
   "docs/05-security/security-requirements.md": {
-    "mtime": 1793797703.7548964,
-    "seen": 1793812606.77311,
-    "ast_hash": "40619a9ca481b698568f12e69084cbe5",
+    "mtime": 1793988767.5227852,
+    "seen": 1794243816.4810448,
+    "ast_hash": "9d83073716604cca5b4511764a491a2c",
     "semantic_hash": ""
   },
   "docs/07-infrastructure/integrations/mercado-pago-checkout.md": {
@@ -6996,9 +6996,9 @@
     "semantic_hash": ""
   },
   "docs/07-infrastructure/production-architecture.md": {
-    "mtime": 1793797703.758404,
-    "seen": 1793812606.7731144,
-    "ast_hash": "de53b23ffe441f1f9b28d874cf7883d1",
+    "mtime": 1793991141.07346,
+    "seen": 1794243816.4814513,
+    "ast_hash": "a59e40f2c2e9f33c9792ae2d5d2aa501",
     "semantic_hash": ""
   },
   "docs/08-operations/payment-rollout.md": {
@@ -7008,21 +7008,21 @@
     "semantic_hash": ""
   },
   "docs/09-management/conflicts.md": {
-    "mtime": 1793797703.7614067,
-    "seen": 1793812606.7731194,
-    "ast_hash": "602b911095f40b53fb55877fa8e633ee",
+    "mtime": 1793972892.107759,
+    "seen": 1794243816.4821506,
+    "ast_hash": "d9f8aa713e0978afa5f8e5795cb0e293",
     "semantic_hash": ""
   },
   "docs/09-management/decisions/phase-6-decision-register.md": {
-    "mtime": 1793797703.7644079,
-    "seen": 1793812606.7731237,
-    "ast_hash": "6cda34940b9bc54fdd777f6f8ddfb3c1",
+    "mtime": 1794242933.5808744,
+    "seen": 1794243816.4831104,
+    "ast_hash": "d0e16e60b0463b8f256865a58e4cfe7c",
     "semantic_hash": ""
   },
   "docs/09-management/pending-decisions.md": {
-    "mtime": 1793797703.8144915,
-    "seen": 1793812606.7732265,
-    "ast_hash": "11d9c0f7f2f6116e0647d3499c729e0d",
+    "mtime": 1794243144.3347442,
+    "seen": 1794243816.5056791,
+    "ast_hash": "58c29dfd2b5bb86041e397e2c4cc2696",
     "semantic_hash": ""
   },
   "docs/10-client/design-system.md": {
@@ -7266,9 +7266,9 @@
     "semantic_hash": ""
   },
   "docs/02-requirements/use-cases.md": {
-    "mtime": 1793797703.7408755,
-    "seen": 1793812606.7730844,
-    "ast_hash": "f15484ff4bdea79ab1303c5ec908c8d0",
+    "mtime": 1794242933.7420087,
+    "seen": 1794243816.4773395,
+    "ast_hash": "8821af9c79c6ee97542be78f18147cb2",
     "semantic_hash": ""
   },
   "docs/03-architecture/module-status.md": {
@@ -7278,15 +7278,15 @@
     "semantic_hash": ""
   },
   "docs/04-api/api.md": {
-    "mtime": 1793812180.151384,
-    "seen": 1793812606.773106,
-    "ast_hash": "78c5776ca316366911a194857030e9e4",
+    "mtime": 1794366884.8841443,
+    "seen": 1794367009.7031543,
+    "ast_hash": "81eb244d3b4bbff80d554d1f253da782",
     "semantic_hash": ""
   },
   "docs/06-quality/security-evidence-matrix.md": {
-    "mtime": 1793797703.7564006,
-    "seen": 1793812606.7731113,
-    "ast_hash": "57959a495b19672c9d163ea0d75d2009",
+    "mtime": 1793988767.5227852,
+    "seen": 1794243816.4810474,
+    "ast_hash": "4de3a6105fd4d922448c2e57bbaf007f",
     "semantic_hash": ""
   },
   "docs/06-quality/testing-strategy.md": {
@@ -7302,9 +7302,9 @@
     "semantic_hash": ""
   },
   "docs/08-operations/monitoring.md": {
-    "mtime": 1793797703.7594078,
-    "seen": 1793812606.773116,
-    "ast_hash": "a4e12792f5a7635f4baaff7f2304cbf1",
+    "mtime": 1793812728.4499207,
+    "seen": 1793916799.2172475,
+    "ast_hash": "70f8a4cf36a68078955ee8089865782b",
     "semantic_hash": ""
   },
   "docs/08-operations/runbook.md": {
@@ -7470,9 +7470,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-CANCELLATION/overview.md": {
-    "mtime": 1793797703.7664082,
-    "seen": 1793812606.7731266,
-    "ast_hash": "828eda99b310df16745ea4d110595765",
+    "mtime": 1793917332.075677,
+    "seen": 1793919132.9024801,
+    "ast_hash": "5dc3effe336770fbbc754615f78ab3bf",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-COMPLETION/overview.md": {
@@ -7494,9 +7494,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/overview.md": {
-    "mtime": 1793797703.7764795,
-    "seen": 1793812606.773148,
-    "ast_hash": "72211410bce2bbecc627803615338893",
+    "mtime": 1793991370.917231,
+    "seen": 1794243816.4876664,
+    "ast_hash": "74d61032b667233636e52f2772bd1a97",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-MESSAGING-RELIABILITY/overview.md": {
@@ -7524,9 +7524,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/overview.md": {
-    "mtime": 1793797703.7907777,
-    "seen": 1793812606.7731793,
-    "ast_hash": "08657f8744f4ff73eee102df506051ee",
+    "mtime": 1793988879.056645,
+    "seen": 1794243816.4952147,
+    "ast_hash": "db1ef0574a20807944197f6405febdd4",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-QUALITY-GATE/overview.md": {
@@ -7542,9 +7542,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/overview.md": {
-    "mtime": 1793797703.804347,
-    "seen": 1793812606.7732055,
-    "ast_hash": "efac2062004ada7e5de6d8de5b7bd492",
+    "mtime": 1794388130.646036,
+    "seen": 1794388164.5354612,
+    "ast_hash": "2bb21489437b3bf9bafced08757d0eef",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-SECURITY-VALIDATION/overview.md": {
@@ -7554,9 +7554,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/overview.md": {
-    "mtime": 1793797703.8114896,
-    "seen": 1793812606.7732198,
-    "ast_hash": "92a0a6e70ab0703ce1d040aa53e43fcd",
+    "mtime": 1793970495.785052,
+    "seen": 1793972867.4725845,
+    "ast_hash": "be8beb9c4cc64867689f3bae80ce0e08",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-10-cross-validation-report.md": {
@@ -7578,21 +7578,21 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md": {
-    "mtime": 1793797703.7664082,
-    "seen": 1793812606.7731283,
-    "ast_hash": "498d3c5d908a7e2c66aff4479feb6326",
+    "mtime": 1793812728.4228792,
+    "seen": 1793916799.2200787,
+    "ast_hash": "24029a9e52bffcb3825296e03bd8bdf5",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md": {
-    "mtime": 1793797703.7674675,
-    "seen": 1793812606.7731295,
-    "ast_hash": "f42cb690e850bf77d365a63d565b59d8",
+    "mtime": 1793917332.0718539,
+    "seen": 1793919132.9030213,
+    "ast_hash": "c07a88c4a64e70f643a9e9573bd9f357",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md": {
-    "mtime": 1793797703.7674675,
-    "seen": 1793812606.7731307,
-    "ast_hash": "4fdd1456b576615e0ad31b09089b848f",
+    "mtime": 1793970495.7740538,
+    "seen": 1793972867.4535716,
+    "ast_hash": "57387015eaed44c2c85df2682bf8fa25",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md": {
@@ -7674,9 +7674,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md": {
-    "mtime": 1793797703.7764795,
-    "seen": 1793812606.7731493,
-    "ast_hash": "43ec01ca562f38499dc85f7df3ddc612",
+    "mtime": 1793991370.9162312,
+    "seen": 1794243816.4876692,
+    "ast_hash": "683947b5f3200892864d9ab4078936f9",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md": {
@@ -7824,33 +7824,33 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions.md": {
-    "mtime": 1793797703.7917774,
-    "seen": 1793812606.7731802,
-    "ast_hash": "f967693963a15ff0b2287a288fe48f78",
+    "mtime": 1793971117.7712133,
+    "seen": 1793972867.4635699,
+    "ast_hash": "725cb57bab9e865b16400391546d6fb5",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle.md": {
-    "mtime": 1793797703.7917774,
-    "seen": 1793812606.7731812,
-    "ast_hash": "76fb688fa6497d82693380fc89825ad9",
+    "mtime": 1793988879.0546515,
+    "seen": 1794243816.4955482,
+    "ast_hash": "691e8e1162e47c3d5f88ecf279b1c7b0",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request.md": {
-    "mtime": 1793797703.7917774,
-    "seen": 1793812606.773182,
-    "ast_hash": "bf7bdfe03a6b71923ee20291dac1e073",
+    "mtime": 1793988879.055645,
+    "seen": 1794243816.4955525,
+    "ast_hash": "2be17222bd7bbaafadb3ce660578acd2",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md": {
-    "mtime": 1793797703.7927778,
-    "seen": 1793812606.7731829,
-    "ast_hash": "37f8d5fe9ea9f5f41870bd0a03243fa0",
+    "mtime": 1793988879.055645,
+    "seen": 1794243816.495556,
+    "ast_hash": "cdeb9c6989e4267cd686997c8b0f88c2",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md": {
-    "mtime": 1793797703.7927778,
-    "seen": 1793812606.773184,
-    "ast_hash": "dc61a373132121b5aba2ebaf7554d87b",
+    "mtime": 1793971143.9101946,
+    "seen": 1793972867.4635763,
+    "ast_hash": "b5d6131849264761c7bdc9acb470550a",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md": {
@@ -7926,27 +7926,27 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-001-resolve-return-state-contract.md": {
-    "mtime": 1793797703.8053472,
-    "seen": 1793812606.7732065,
-    "ast_hash": "cc24c044888bf06d3bcbd9f960fe5c5c",
+    "mtime": 1794243144.3347442,
+    "seen": 1794243816.5010831,
+    "ast_hash": "d071879f494f4e8befd85372b74ba024",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-002-persist-return-items-and-quantities.md": {
-    "mtime": 1793797703.8053472,
-    "seen": 1793812606.7732072,
-    "ast_hash": "cd089aecc7b492c7cfdd60cca40234d6",
+    "mtime": 1794244302.0402918,
+    "seen": 1794367009.7251112,
+    "ast_hash": "8301a978fe3d73931a925bb99c30471c",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-003-expose-customer-return-request.md": {
-    "mtime": 1793797703.8053472,
-    "seen": 1793812606.7732086,
-    "ast_hash": "d4dd4e904aba838103822037032807cd",
+    "mtime": 1794366158.2821085,
+    "seen": 1794367009.7251139,
+    "ast_hash": "0cae7d9ecfd244b76a165172040a2471",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md": {
-    "mtime": 1793797703.8063476,
-    "seen": 1793812606.7732093,
-    "ast_hash": "86252a994b8f53fa240fe78a5f39c7b8",
+    "mtime": 1794365650.2974522,
+    "seen": 1794367009.7251163,
+    "ast_hash": "fcc80620e8f071672981c0b41cb707d3",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md": {
@@ -7998,15 +7998,15 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md": {
-    "mtime": 1793797703.8124897,
-    "seen": 1793812606.773221,
-    "ast_hash": "fb280e59a9b8253cec872b8322d45831",
+    "mtime": 1793812728.4330504,
+    "seen": 1793916799.2517805,
+    "ast_hash": "45cf73d6813c92f5ff25692fe21d810b",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md": {
-    "mtime": 1793797703.8124897,
-    "seen": 1793812606.7732224,
-    "ast_hash": "b8d087cfb6adb5ef7e78f3095507eb10",
+    "mtime": 1793970495.7740538,
+    "seen": 1793972867.4728281,
+    "ast_hash": "3bfb9bde1633fcdbebba0a65200d01e1",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md": {
@@ -8022,9 +8022,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/task-index.md": {
-    "mtime": 1793797703.8134894,
-    "seen": 1793812606.7732253,
-    "ast_hash": "5bc9ffbbc7eabbe5efa8feb759be2ae4",
+    "mtime": 1794388130.644412,
+    "seen": 1794388164.5413473,
+    "ast_hash": "0d84d5e450531231faef976bcf09debe",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-13-task-breakdown-report.md": {
@@ -8082,9 +8082,9 @@
     "semantic_hash": ""
   },
   "docs/05-security/identity-public-endpoint-threat-model.md": {
-    "mtime": 1793797703.7548964,
-    "seen": 1793812606.7731075,
-    "ast_hash": "08a0605219b5523ef3b159afe58d5e79",
+    "mtime": 1793988767.5212808,
+    "seen": 1794243816.4808593,
+    "ast_hash": "f599bcb248fd65a5f1bcfaffe6e361d2",
     "semantic_hash": ""
   },
   "support/evidence/security/task-identity-hardening-001-2026-09-22.md": {
@@ -8148,9 +8148,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md": {
-    "mtime": 1793797703.793777,
-    "seen": 1793812606.7731862,
-    "ast_hash": "16d848b5c357e37f26535576efb24c5f",
+    "mtime": 1793988800.1531575,
+    "seen": 1794243816.4961648,
+    "ast_hash": "12b1dd2bf8a8b9b4bad15091d9de5e92",
     "semantic_hash": ""
   },
   "docs/09-management/implementation/epics/EPIC-PAYMENT-CHECKOUT/overview.md": {
@@ -8196,9 +8196,9 @@
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-roadmap.md": {
-    "mtime": 1793797703.822154,
-    "seen": 1793812606.7732434,
-    "ast_hash": "1a0763118e7984692fde66cf8fed355d",
+    "mtime": 1794388130.646036,
+    "seen": 1794388164.545505,
+    "ast_hash": "608cbae00ba9a038cf9d5fe65d08cf29",
     "semantic_hash": ""
   },
   "support/assessments/audit/phase-15-sprint-02-planning-report.md": {
@@ -8292,9 +8292,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/order/OrderLifecycleMigrationTest.java": {
-    "mtime": 1793797703.5812886,
-    "seen": 1793812606.7727098,
-    "ast_hash": "279cd7e2dcd74a6216bf0a895d1fd1d4",
+    "mtime": 1793916465.7941875,
+    "seen": 1793916799.0868406,
+    "ast_hash": "e3b0f00eeff74722cf72edcafc8f8e3b",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/order/OrderLifecycleTest.java": {
@@ -8346,9 +8346,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/event-publication-decisions.md": {
-    "mtime": 1793797703.7503858,
-    "seen": 1793812606.7731004,
-    "ast_hash": "427eada2eebbc41e6b0b9191b3b277ab",
+    "mtime": 1794243144.3367453,
+    "seen": 1794243816.479979,
+    "ast_hash": "64661d0e844423b8e050298773744b8e",
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-05.md": {
@@ -8496,9 +8496,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/application/OrderFulfillmentService.java": {
-    "mtime": 1793797703.392777,
-    "seen": 1793812606.7723486,
-    "ast_hash": "085f0df61ff5447550dd5f4a997d740e",
+    "mtime": 1793916285.3879313,
+    "seen": 1793916798.9621813,
+    "ast_hash": "a5c31f0cbfd69c5a2a004d102a2b305c",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/application/port/OrderFulfillmentStore.java": {
@@ -8754,9 +8754,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/completion-checklists.md": {
-    "mtime": 1793797703.7483854,
-    "seen": 1793812606.7730968,
-    "ast_hash": "d1aabd389213688c53652f44f23c0f62",
+    "mtime": 1794243144.3367453,
+    "seen": 1794243816.479692,
+    "ast_hash": "d07f75c467bc036daca41175b16286a0",
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-10.md": {
@@ -8826,9 +8826,9 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/cancellation-contract.md": {
-    "mtime": 1793812180.383449,
-    "seen": 1793812606.7730947,
-    "ast_hash": "8dad53ab808bb207ea9b047675c7f318",
+    "mtime": 1793916636.6593893,
+    "seen": 1793916799.2125838,
+    "ast_hash": "9cd088cffd6e9db1d88bfaf9b77595bd",
     "semantic_hash": ""
   },
   "support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md": {
@@ -8952,9 +8952,9 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/api/CancellationController.java": {
-    "mtime": 1793797982.0387952,
-    "seen": 1793812606.7723322,
-    "ast_hash": "f40608688d0f2c554547b35aaeeec7e3",
+    "mtime": 1793916285.3889284,
+    "seen": 1793916798.9578269,
+    "ast_hash": "30a7376fb409a2510adcf1310e105442",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/api/InvalidCancellationRequestException.java": {
@@ -8970,27 +8970,27 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/application/CancellationService.java": {
-    "mtime": 1793797981.6152184,
-    "seen": 1793812606.7723439,
-    "ast_hash": "aa4785ed9ac9d2a7d49372aaee06340b",
+    "mtime": 1793916285.3869288,
+    "seen": 1793916798.9610412,
+    "ast_hash": "edeace83512d8640ebb4f727a21de734",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/application/port/CancellationStore.java": {
-    "mtime": 1793797981.1748438,
-    "seen": 1793812606.7723553,
-    "ast_hash": "d8e08a88c0bb22e0bc2ee1ecf69a5669",
+    "mtime": 1793916285.3859296,
+    "seen": 1793916798.9640129,
+    "ast_hash": "543eab1377f1d5d9062d7c34b6f53c58",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/domain/CancellationProcess.java": {
-    "mtime": 1793797980.9676898,
-    "seen": 1793812606.7723596,
-    "ast_hash": "e08abca08f5541e1e577ef011c3f1db9",
+    "mtime": 1793916285.3849297,
+    "seen": 1793916798.9652853,
+    "ast_hash": "70f51ecc7dcb275978ed0dcd24b72ba2",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/JdbcCancellationStore.java": {
-    "mtime": 1793797981.8269901,
-    "seen": 1793812606.7723606,
-    "ast_hash": "b6ea90759ec312488d2de5109f5f0855",
+    "mtime": 1793916285.3869288,
+    "seen": 1793916798.9652882,
+    "ast_hash": "2fe73656ef737945ae3ea746f3a7ecf3",
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/catalog/domain/stock/CausalStockMovementTest.java": {
@@ -9006,15 +9006,15 @@
     "semantic_hash": ""
   },
   "code/back/spacefit/src/test/java/com/spacefit/order/CancellationIntegrationTest.java": {
-    "mtime": 1793798597.4604933,
-    "seen": 1793812606.7727053,
-    "ast_hash": "36bc9b80d4c6d4c705a5c82bc3f84d70",
+    "mtime": 1793916465.793131,
+    "seen": 1793916799.0858471,
+    "ast_hash": "33e5bdbcd35b71c781fe75d6a34b691b",
     "semantic_hash": ""
   },
   "support/evidence/generated/sprint12_remote.ps1": {
-    "mtime": 1793797870.4418292,
-    "seen": 1793812606.773,
-    "ast_hash": "b80ad949d06cd698e5442fbd3efe0233",
+    "mtime": 1793812779.0087645,
+    "seen": 1793916799.1873803,
+    "ast_hash": "02880ec64c3371316429d1a5b9592e7b",
     "semantic_hash": ""
   },
   "support/evidence/management/sprint-11-final-state.json": {
@@ -9096,15 +9096,15 @@
     "semantic_hash": ""
   },
   "docs/03-architecture/causal-stock-contract.md": {
-    "mtime": 1793812180.5952933,
-    "seen": 1793812606.7730956,
-    "ast_hash": "5ed98c4f4a2de528beb3fdf21c0e7ed9",
+    "mtime": 1793918902.0179467,
+    "seen": 1793919132.8935318,
+    "ast_hash": "e55a332869004320b6a9563f4d15badd",
     "semantic_hash": ""
   },
   "docs/09-management/sprints/sprint-12.md": {
-    "mtime": 1793798056.6551569,
-    "seen": 1793812606.7732425,
-    "ast_hash": "348f0e9992c62b4153951fe780fc2fd9",
+    "mtime": 1793813100.6318781,
+    "seen": 1793916799.2580085,
+    "ast_hash": "c777c8b4c2cfba2043a46e64eb72e29a",
     "semantic_hash": ""
   },
   "support/evidence/management/sprint-11-project-final.txt": {
@@ -9123,6 +9123,642 @@
     "mtime": 1793797703.985454,
     "seen": 1793812606.7733643,
     "ast_hash": "28f026fa170aefff978d3e8e5bcc858a",
+    "semantic_hash": ""
+  },
+  "support/evidence/generated/sprint12_reconcile.py": {
+    "mtime": 1793812684.7525096,
+    "seen": 1793916799.187376,
+    "ast_hash": "ca708ee7cc06b98107673bd93365be77",
+    "semantic_hash": ""
+  },
+  "support/evidence/generated/sprint12_validate.py": {
+    "mtime": 1793812801.3028357,
+    "seen": 1793916799.187383,
+    "ast_hash": "543afb9722264612c06b1f5b95f6949d",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-12-backlog.json": {
+    "mtime": 1793812728.446917,
+    "seen": 1793916799.1952536,
+    "ast_hash": "61a7b2cee13ff1e6989b823e969fe5b8",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-12-remote-done.json": {
+    "mtime": 1793812934.4032612,
+    "seen": 1793916799.1957552,
+    "ast_hash": "00586115f7c55803cfc45910aa2d1f4c",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-12-graphify-exit.json": {
+    "mtime": 1793812607.4832518,
+    "seen": 1793916799.2011766,
+    "ast_hash": "b373c32020686994a4dd5dfb8219165b",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-12-traceability-checks.json": {
+    "mtime": 1793813134.3509634,
+    "seen": 1793916799.2011797,
+    "ast_hash": "d9af0671da58821b828d8dc329b5b990",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-13-focal-summary.json": {
+    "mtime": 1793916659.9168375,
+    "seen": 1793916799.2011817,
+    "ast_hash": "1dc5b414bbe6aab854df5d855c80e6c1",
+    "semantic_hash": ""
+  },
+  "docs/09-management/decisions/owner-recovery-session-policy-2026-11-05.md": {
+    "mtime": 1793916509.3548276,
+    "seen": 1793916799.2188063,
+    "ast_hash": "cb61c5ed2d7e208e9f749665461742a5",
+    "semantic_hash": ""
+  },
+  "docs/09-management/implementation/execution-state.md": {
+    "mtime": 1794365735.8251917,
+    "seen": 1794367009.7285366,
+    "ast_hash": "896db015a750da69cf10061d7cb0f9f9",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-13.md": {
+    "mtime": 1793917332.0772767,
+    "seen": 1793919132.9424942,
+    "ast_hash": "c8bcacbba77c7b6975eecd81450c937a",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-12-issue-100.txt": {
+    "mtime": 1793813234.6789188,
+    "seen": 1793916799.2714956,
+    "ast_hash": "67a125ab24d51c35e4119d632817b7b6",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-12-issue-170.txt": {
+    "mtime": 1793813234.6799176,
+    "seen": 1793916799.2714992,
+    "ast_hash": "d999acc9d57f872b8366cd4a06ae829d",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-12-project-board.txt": {
+    "mtime": 1793813234.6799176,
+    "seen": 1793916799.2715018,
+    "ast_hash": "d05edc583ee3b5c4bbf84827ef3ba8fb",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-12-project-readme.md": {
+    "mtime": 1793813114.5558841,
+    "seen": 1793916799.2715037,
+    "ast_hash": "617303fa0bacf8ca5cd17512dd5ce3f5",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-12-2026-11-04.md": {
+    "mtime": 1793813207.643899,
+    "seen": 1793916799.278808,
+    "ast_hash": "265c023253a7cb521f365ecae8861145",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-12-foundations.md": {
+    "mtime": 1793813100.9640746,
+    "seen": 1793916799.278811,
+    "ast_hash": "47b2eecb453d00ee099d281a75143d4e",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-12-issue-100.jpg": {
+    "mtime": 1793812976.7041237,
+    "seen": 1793916799.3001533,
+    "ast_hash": "ad650c77bf413d7ae20bd5371e5f181a",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-12-issue-170.jpg": {
+    "mtime": 1793812991.6150122,
+    "seen": 1793916799.3001559,
+    "ast_hash": "f4a657df7f7d8fc836b8938196a266fe",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-12-project-final.jpg": {
+    "mtime": 1793813169.885413,
+    "seen": 1793916799.3001583,
+    "ast_hash": "48b2db318759c15fb1fcd00f9d6f3dca",
+    "semantic_hash": ""
+  },
+  "support/evidence/management/sprint-12-ready.jpg": {
+    "mtime": 1793813148.0723867,
+    "seen": 1793916799.3001597,
+    "ast_hash": "5bc1010ab6527fa1fd631a773ac716e9",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/catalog/CancellationStockAuthority.java": {
+    "mtime": 1793917645.0685005,
+    "seen": 1793919132.4565413,
+    "ast_hash": "260db51725556b369f1ac1951fdb080e",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/catalog/CatalogCancellationCompensationApi.java": {
+    "mtime": 1793917645.0675018,
+    "seen": 1793919132.456545,
+    "ast_hash": "51640b505dc127b6b9291d6d58e40c32",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/catalog/application/CancellationStockCompensationService.java": {
+    "mtime": 1793918814.652316,
+    "seen": 1793919132.4812758,
+    "ast_hash": "6215d4dc7d51111bed82facee99abbfa",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/OrderCancellationStockAuthority.java": {
+    "mtime": 1793917645.0685005,
+    "seen": 1793919132.6295815,
+    "ast_hash": "856273a1f5d54a624b09da8ab699a4b8",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/catalog/CancellationStockCompensationIntegrationTest.java": {
+    "mtime": 1793918920.45484,
+    "seen": 1793919132.705984,
+    "ast_hash": "8b8c8c18894d35ca2ec85c9fb55b9c61",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-13-checks.json": {
+    "mtime": 1793917358.2318575,
+    "seen": 1793919132.8728967,
+    "ast_hash": "a4a029243036d0ec0ba82f0ca36d1fe5",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-13-backend-summary.json": {
+    "mtime": 1793917013.4248435,
+    "seen": 1793919132.878675,
+    "ast_hash": "5250ba6bdea13f30f424333e3f4e3229",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-13-document-checks.json": {
+    "mtime": 1793917101.970303,
+    "seen": 1793919132.8786798,
+    "ast_hash": "016ec4f69668dc081cb4cb8b4bfbb31f",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-13-source-manifest.json": {
+    "mtime": 1793916973.2616205,
+    "seen": 1793919132.8791292,
+    "ast_hash": "670f251679a6c82dcdec2116ae01feb3",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-focal-summary.json": {
+    "mtime": 1793919030.9916458,
+    "seen": 1793919132.8791327,
+    "ast_hash": "783edf55e68abda184aa5cc48427cc28",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-14.md": {
+    "mtime": 1793970495.7872796,
+    "seen": 1793972867.4767559,
+    "ast_hash": "e642ae6ebd4cde741574d4950da256d2",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-13-2026-11-05.md": {
+    "mtime": 1793917264.980656,
+    "seen": 1793919132.9611022,
+    "ast_hash": "f97929cb0e4eac2b795d6bd2a6c35cd6",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-13-cancellation-atomicity.md": {
+    "mtime": 1793917332.0799873,
+    "seen": 1793919132.961371,
+    "ast_hash": "17426def80a9efe2634a747a4f1c1c50",
+    "semantic_hash": ""
+  },
+  "support/research/mercado-pago/orders-refund-contract-2026-11-05.md": {
+    "mtime": 1793918905.4566274,
+    "seen": 1793919132.97444,
+    "ast_hash": "6d9f93e7b06cc8e8eb02e43d86067a18",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-source-manifest.json": {
+    "mtime": 1793919218.521055,
+    "seen": 1793919256.4113734,
+    "ast_hash": "6d6ad34d98a56eaafc1ee997c43b80d7",
+    "semantic_hash": ""
+  },
+  "support/assessments/audit/pend-tech-001-code-policy-proposal-2026-11-05.md": {
+    "mtime": 1793970371.7335348,
+    "seen": 1793972867.478776,
+    "ast_hash": "bde4a56a7fc5a982bb74b79a00465f80",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/identity/application/port/PasswordRecoveryRepository.java": {
+    "mtime": 1793972550.5593042,
+    "seen": 1793972867.246634,
+    "ast_hash": "56baa17d879ea93f31d7e7d76bf41549",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/identity/domain/recovery/PasswordRecoveryProcess.java": {
+    "mtime": 1793972496.6377625,
+    "seen": 1793972867.2504382,
+    "ast_hash": "467afa02806981b84a9616291aaec487",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/identity/domain/recovery/RecoveryCode.java": {
+    "mtime": 1793972163.6643727,
+    "seen": 1793972867.2504404,
+    "ast_hash": "ee176f53f728ffbf4dc38ce5fe7f2adf",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/identity/infrastructure/persistence/JdbcPasswordRecoveryRepository.java": {
+    "mtime": 1793972550.5583036,
+    "seen": 1793972867.2548666,
+    "ast_hash": "0ccdcc9b63ee20e0f5b368b1328af57e",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/identity/infrastructure/security/RecoveryCodeProtection.java": {
+    "mtime": 1793972496.6367562,
+    "seen": 1793972867.2595096,
+    "ast_hash": "f9b99e87cc5eeec03f44698a558ae201",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/PasswordRecoveryLifecycleIntegrationTest.java": {
+    "mtime": 1793972650.3596656,
+    "seen": 1793972867.3488617,
+    "ast_hash": "04a5f4204e5afc00f90bfc8d3877f6dd",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/PasswordRecoveryMigrationTest.java": {
+    "mtime": 1794366777.4493105,
+    "seen": 1794367009.609596,
+    "ast_hash": "427f2930c94a401f4dac8ee11aedbd26",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-14-checks.json": {
+    "mtime": 1793970525.1834557,
+    "seen": 1793972867.4329407,
+    "ast_hash": "7db74fb6aa015bf4a26ce3aa7477371b",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-backend-initial-summary.json": {
+    "mtime": 1793919383.4094348,
+    "seen": 1793972867.438498,
+    "ast_hash": "3af277fe1b06cbb306d47d04d3352dc2",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-backend-second-summary.json": {
+    "mtime": 1793920008.4579248,
+    "seen": 1793972867.4385011,
+    "ast_hash": "792635284b56684a289d44dacd8eb133",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-backend-summary.json": {
+    "mtime": 1793920414.743653,
+    "seen": 1793972867.438503,
+    "ast_hash": "5fb64c817e4615f2322838d0ca672887",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-container-retry-summary.json": {
+    "mtime": 1793920070.6010294,
+    "seen": 1793972867.4385047,
+    "ast_hash": "d7ec06bac5ce4f28140e4c83484177be",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-document-checks.json": {
+    "mtime": 1793920429.9566157,
+    "seen": 1793972867.438507,
+    "ast_hash": "63f1b26c1ab0070bef21b4927109b888",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-graphify-summary.json": {
+    "mtime": 1793919309.0642166,
+    "seen": 1793972867.4387317,
+    "ast_hash": "f6c07bfd517748ef276fff6c6fd736a4",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-new-arrivals-summary.json": {
+    "mtime": 1793919472.9810367,
+    "seen": 1793972867.4387364,
+    "ast_hash": "4e6ce9241cc0db9d59d1bc43ac9cb6af",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-15-focal-initial-summary.json": {
+    "mtime": 1793972568.0082319,
+    "seen": 1793972867.4389687,
+    "ast_hash": "e57e39bd0e6b7a6ec809a1831290e148",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-15-focal-summary.json": {
+    "mtime": 1793972683.109367,
+    "seen": 1793972867.4389708,
+    "ast_hash": "ddae9db4fb0d867ff48056b060c49d81",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-15-source-manifest.json": {
+    "mtime": 1793972683.175465,
+    "seen": 1793972867.4389722,
+    "ast_hash": "b7f336466203a020041c7a7b905c3c08",
+    "semantic_hash": ""
+  },
+  "docs/09-management/decisions/owner-recovery-code-policy-2026-11-06.md": {
+    "mtime": 1793971356.963494,
+    "seen": 1793972867.4520714,
+    "ast_hash": "0d081fde8fc892f67b3276eef78e1a45",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-15.md": {
+    "mtime": 1793988879.0586445,
+    "seen": 1794243816.51052,
+    "ast_hash": "5c7e10f7621229032fd96fc6728fc622",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-14-2026-11-06.md": {
+    "mtime": 1793970548.8115356,
+    "seen": 1793972867.4924479,
+    "ast_hash": "02101b94ee7fe68a8f917b907371f483",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-stock-compensation.md": {
+    "mtime": 1793920414.7516532,
+    "seen": 1793972867.492848,
+    "ast_hash": "407eda932aa31defa056b46b259a2e59",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-14-teardown-thread-dump.txt": {
+    "mtime": 1793919993.897617,
+    "seen": 1793972867.492851,
+    "ast_hash": "d96de9ffb94bf2adfa73de3e5248738c",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/application/ReturnConflictException.java": {
+    "mtime": 1794243283.9040842,
+    "seen": 1794243816.3060708,
+    "ast_hash": "7c6b0fa28e316bd83aef55fff95d7990",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/application/port/ReturnStore.java": {
+    "mtime": 1794366079.3228755,
+    "seen": 1794367009.5383704,
+    "ast_hash": "3eb9f32057d0e64427c622e03bbf8ea4",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/domain/ReturnProcess.java": {
+    "mtime": 1794243576.0653298,
+    "seen": 1794243816.3071134,
+    "ast_hash": "a29da38c5ad9f8abbf4cf7f5f801984c",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/JdbcReturnStore.java": {
+    "mtime": 1794366079.4913242,
+    "seen": 1794367009.539791,
+    "ast_hash": "fa850905d839cf7bd98e1ff6e2d6073c",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/order/ReturnProcessTest.java": {
+    "mtime": 1794243697.7774231,
+    "seen": 1794243816.3859622,
+    "ast_hash": "9c6d945a556db81da981e5be312f3033",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnFoundationMigrationTest.java": {
+    "mtime": 1794366493.083279,
+    "seen": 1794367009.6166227,
+    "ast_hash": "d14160164b904ce55f009b5957fe5845",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnOrderFixture.java": {
+    "mtime": 1794243550.1481721,
+    "seen": 1794243816.3875875,
+    "ast_hash": "b837feedfc6cd446227329b7ea7b2f74",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnStoreIntegrationTest.java": {
+    "mtime": 1794243603.2370737,
+    "seen": 1794243816.387589,
+    "ast_hash": "8a332712b8c74c711babde404e6c0c0d",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-15-checks.json": {
+    "mtime": 1793988913.4261897,
+    "seen": 1794243816.462037,
+    "ast_hash": "c0ea3dac0987f8cfed40010f9406eec2",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-15-backend-summary.json": {
+    "mtime": 1793973114.5302844,
+    "seen": 1794243816.470985,
+    "ast_hash": "1304919aef7916aec9f4021e5c5e4e08",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-15-document-checks.json": {
+    "mtime": 1793973149.759281,
+    "seen": 1794243816.4709878,
+    "ast_hash": "d2171828d523c9627e5e8863c0aac6d7",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-15-graphify-summary.json": {
+    "mtime": 1793972977.6917455,
+    "seen": 1794243816.4714391,
+    "ast_hash": "f0e487599b3029f02a384bd0c83c5f86",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-16-focal-summary.json": {
+    "mtime": 1794243758.9995832,
+    "seen": 1794243816.471644,
+    "ast_hash": "91f67101a763da4f594fe64057ae582d",
+    "semantic_hash": ""
+  },
+  "docs/03-architecture/password-recovery-lifecycle.md": {
+    "mtime": 1793972892.105759,
+    "seen": 1794243816.480852,
+    "ast_hash": "276769c30f72c3add3c1296f59295676",
+    "semantic_hash": ""
+  },
+  "docs/03-architecture/return-foundation-contract.md": {
+    "mtime": 1794387956.63181,
+    "seen": 1794388164.5108166,
+    "ast_hash": "67fb3a9058b753810133761ebc1797a6",
+    "semantic_hash": ""
+  },
+  "docs/09-management/decisions/owner-recovery-support-policy-2026-11-06.md": {
+    "mtime": 1793988799.968879,
+    "seen": 1794243816.4829288,
+    "ast_hash": "eb60f5b955ef153898a954cd33a4d034",
+    "semantic_hash": ""
+  },
+  "docs/09-management/decisions/owner-staging-ingress-2026-11-06.md": {
+    "mtime": 1793991368.8439846,
+    "seen": 1794243816.48293,
+    "ast_hash": "78be0c15bf5e6ff8b0f9387e3b175bcf",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-16.md": {
+    "mtime": 1794244302.0417986,
+    "seen": 1794367009.7325208,
+    "ast_hash": "fe563cc33bef92caaae92a0587123f32",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-15-2026-11-06.md": {
+    "mtime": 1793988929.0864916,
+    "seen": 1794243816.527275,
+    "ast_hash": "d1bffe99b66dceb46c82ef6425c5d69f",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-15-recovery-lifecycle.md": {
+    "mtime": 1793973114.5302844,
+    "seen": 1794243816.5281785,
+    "ast_hash": "9305efaba290a68bf5ae1bb86cdef56b",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/api/ReturnAdministrationController.java": {
+    "mtime": 1794387750.4235857,
+    "seen": 1794388164.327768,
+    "ast_hash": "b65c46ace701c33aba9be090e5097216",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/api/ReturnAdministrationExceptionHandler.java": {
+    "mtime": 1794366162.8677917,
+    "seen": 1794367009.5342166,
+    "ast_hash": "758afbdb6752977ca479cf91488a822b",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/application/ReturnAdministrationService.java": {
+    "mtime": 1794366213.1049702,
+    "seen": 1794367009.5372353,
+    "ast_hash": "886d97c8eeda365cc5560e7e0184dff1",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/application/ReturnNotFoundException.java": {
+    "mtime": 1794365763.103786,
+    "seen": 1794367009.5374644,
+    "ast_hash": "502f5a816631b16ce098ce4021588efd",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/application/port/ReturnAdministrationStore.java": {
+    "mtime": 1794365763.280734,
+    "seen": 1794367009.5383666,
+    "ast_hash": "70c3eea824296cc05187cdd408d75175",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/domain/ReturnOperation.java": {
+    "mtime": 1794387750.2578619,
+    "seen": 1794388164.3342984,
+    "ast_hash": "a1c70bafe9c61e21798288d02c632ac1",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/JdbcReturnAdministrationStore.java": {
+    "mtime": 1794387750.5931783,
+    "seen": 1794388164.3354785,
+    "ast_hash": "2b350e457ad707cd3e0e1e18744453c6",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/order/application/ReturnAdministrationServiceTest.java": {
+    "mtime": 1794387798.6702752,
+    "seen": 1794388164.418811,
+    "ast_hash": "816873bbb2428b5f7b83fee20c961005",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnAdministrationIntegrationTest.java": {
+    "mtime": 1794387798.8265128,
+    "seen": 1794388164.4188135,
+    "ast_hash": "e1fd185d07c0ca5feaeb3636847fe587",
+    "semantic_hash": ""
+  },
+  "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnAdministrationMigrationTest.java": {
+    "mtime": 1794366685.3757915,
+    "seen": 1794367009.6166208,
+    "ast_hash": "c19ed5dc7c8c3d6a23b616b12c4de151",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-16-backend-summary.json": {
+    "mtime": 1794244084.106292,
+    "seen": 1794367009.6923172,
+    "ast_hash": "b17438028ae6dd92758e276c43633e19",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-16-document-checks.json": {
+    "mtime": 1794244164.8218567,
+    "seen": 1794367009.69232,
+    "ast_hash": "fb11ffee2afdd6836307eda63263af87",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-16-focal-initial-summary.json": {
+    "mtime": 1794243938.4355614,
+    "seen": 1794367009.6923213,
+    "ast_hash": "920c0d23e7d72a4071da01a48e87d0da",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-16-graphify-summary.json": {
+    "mtime": 1794243859.1602478,
+    "seen": 1794367009.6925502,
+    "ast_hash": "810bfc8e948c51c77398e904d4a40bc7",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-16-source-manifest.json": {
+    "mtime": 1794243797.5997052,
+    "seen": 1794367009.692554,
+    "ast_hash": "bcc1c7d8d5195cb54147829593a83c79",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-17-focal-summary.json": {
+    "mtime": 1794366918.0168726,
+    "seen": 1794367009.6925557,
+    "ast_hash": "b651bc6776945fed1fa504ae5a2fac04",
+    "semantic_hash": ""
+  },
+  "docs/03-architecture/return-administration-contract.md": {
+    "mtime": 1794387956.7994537,
+    "seen": 1794388164.5108142,
+    "ast_hash": "a3afef55b85002414b8143c59adbedb9",
+    "semantic_hash": ""
+  },
+  "docs/09-management/sprints/sprint-17.md": {
+    "mtime": 1794365650.2974522,
+    "seen": 1794367009.7325227,
+    "ast_hash": "29291f64474c0939e786e64234b21817",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/phase-17-sprint-16-2026-11-09.md": {
+    "mtime": 1794244252.2705083,
+    "seen": 1794367009.7471378,
+    "ast_hash": "e26f5e5a1590900900056dee0098e08d",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-16-return-foundation.md": {
+    "mtime": 1794244150.6895266,
+    "seen": 1794367009.7482805,
+    "ast_hash": "6597a9b3208a6325730fbd3f7b400e07",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-17-backend-before-reason-summary.json": {
+    "mtime": 1794387703.8392434,
+    "seen": 1794388164.498694,
+    "ast_hash": "4a9ec3cacb249bef0015e61139afe41e",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-17-reason-focal-exit.json": {
+    "mtime": 1794387848.7260344,
+    "seen": 1794388164.498952,
+    "ast_hash": "3d40e877c40177a2c387e3c1c431ae7c",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-17-reason-focal-podman-exit.json": {
+    "mtime": 1794388045.5556448,
+    "seen": 1794388164.4989548,
+    "ast_hash": "7e6c6b3f34e09c3ee8b21e36e26ca035",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-17-reason-focal-summary.json": {
+    "mtime": 1794388080.3498082,
+    "seen": 1794388164.4989562,
+    "ast_hash": "1c0388c65fd79eb60662df828ef63d06",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-17-source-before-reason-manifest.json": {
+    "mtime": 1794387703.846767,
+    "seen": 1794388164.4989579,
+    "ast_hash": "59730bb6d90507e5185b7cc972098806",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-17-source-manifest.json": {
+    "mtime": 1794388151.3548174,
+    "seen": 1794388164.498959,
+    "ast_hash": "841bf7a8a9b73d1bf34570d8b1a9ec0c",
+    "semantic_hash": ""
+  },
+  "support/evidence/testing/sprint-17-return-administration.md": {
+    "mtime": 1794367071.53494,
+    "seen": 1794388164.5624113,
+    "ast_hash": "b61f45824f007cab59450b8f58b70f31",
     "semantic_hash": ""
   }
 }

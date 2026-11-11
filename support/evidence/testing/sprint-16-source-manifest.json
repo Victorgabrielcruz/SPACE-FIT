@@ -1,0 +1,44 @@
+{
+  "scope": "Sprint 16 TASK-RETURN-002 local diff",
+  "head": "3f0d8747a55eae7c9616ff463b9b204e41a6ef7b",
+  "prior_source_hashes_checked": 28,
+  "prior_source_hash_mismatches": [],
+  "code_files": [
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/domain/ReturnProcess.java",
+      "sha256": "60a7b1fcf7ffbf0adc6c2797ffc72005aeeb8d7c919db7e7e77bc61fca52a12c"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/ReturnConflictException.java",
+      "sha256": "4ccb34045a0d77f79fe5e885911810b3502bb68b8e6b39773439c1492488be2c"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/port/ReturnStore.java",
+      "sha256": "b6aca7b6074f7df56c9fa6208512962d177ed9a7603a9f7d8acdedd63aa81562"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/JdbcReturnStore.java",
+      "sha256": "b770573c27df6f64b6cb3c826d8090c3446ba123834925b05de8a6b6475ae26e"
+    },
+    {
+      "path": "code/back/spacefit/src/main/resources/db/migration/order/V202611091200__order_return_foundation.sql",
+      "sha256": "23b89d393dc79b297cbbddd20639a74e6f3227bcd036c5a1513024afa16f8b89"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/ReturnProcessTest.java",
+      "sha256": "a36290d8d123cca46d85f6d57a01f0149bbbe320194ca42e994197e6513717fa"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnOrderFixture.java",
+      "sha256": "7963b86f1ef919b5f7d70dd25603adc188876583da2bb593d935769f11e12650"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnFoundationMigrationTest.java",
+      "sha256": "cf619706635e7dbc717c521ad86ec6bfba6dae96e1ab07417b4fa9afbc2177b1"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnStoreIntegrationTest.java",
+      "sha256": "43fe38c602d731b10f65269355106d2238f97a895e1f4878485e835c12515e81"
+    }
+  ]
+}

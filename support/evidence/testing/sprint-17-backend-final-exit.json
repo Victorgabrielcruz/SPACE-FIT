@@ -1,0 +1,4 @@
+{
+  "exit": 0,
+  "command": "mvnw.cmd -q -Dspring.datasource.hikari.connection-timeout=1000 clean test"
+}

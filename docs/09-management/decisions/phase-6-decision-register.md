@@ -149,6 +149,8 @@ O MVP não suporta recebimento ou cancelamento parcial dentro de um mesmo Return
 | Tratamento de sessões | PENDING — TÉCNICO/SEGURANÇA | Definir formalmente a política após a redefinição. A evidência atual mostra suporte para invalidar todas as sessões por principal; a recomendação de segurança é revogar todas as sessões ativas após o sucesso. |
 | Parâmetros | PENDING — BASEADO EM EVIDÊNCIA | Quantidade de dígitos, expiração, tentativas, intervalo de reenvio e limites de frequência serão definidos com justificativa técnica e testes; nenhum número foi aprovado na entrevista. |
 
+**Complemento posterior:** as duas linhas de pendência acima preservam o snapshot da Phase 6. A [política de sessões foi decidida em 2026-11-05](owner-recovery-session-policy-2026-11-05.md), e a [política do código foi decidida parcialmente em 2026-11-06](owner-recovery-code-policy-2026-11-06.md). PEND-TECH-001 continua aberto no escopo restante; as decisões não comprovam implementação ou validação.
+
 ## 10. Itens POST-MVP explícitos
 
 - cancelamento parcial pré-envio e alteração de pedido;
@@ -169,3 +171,47 @@ As decisões acima vieram de respostas explícitas da proprietária durante a Ph
 ## Complemento posterior — PEND-TECH-008/009, 2026-10-27
 
 A [decisão explícita](owner-completion-lock-coordination-2026-10-27.md) substitui apenas a leitura de “notificações em estado terminal permitido” que exigisse confirmação externa: obrigação de notificação duravelmente registrada e recuperável satisfaz o predicado de Completion. Demais efeitos obrigatórios e ausência de ambiguidade permanecem. Ordem global de locks decidida; detalhes de Refund/Return ainda pendentes conservam seu escopo. Linhas históricas acima preservadas.
+
+## Confirmação posterior do corte de cancelamento, 2026-11-08
+
+Ao dizer “Quando ja estiver em entrega so pode devolver”, o owner confirmou que o despacho (`SHIPPED`) encerra o cancelamento pré-envio do pedido, inclusive enquanto ele está em trânsito. A solicitação de devolução segue a elegibilidade de pedido entregue e as etapas previstas em FR-004/005. A confirmação se restringe ao cancelamento do pedido. A decisão específica sobre desistência de Return está registrada a seguir. [Contrato de Cancellation](../../03-architecture/cancellation-contract.md) · [Sprint 13](../sprints/sprint-13.md) · [FR-004/005](../../02-requirements/functional-requirements.md#fr-004--solicitação-e-acompanhamento-de-return) · [PEND-TECH-007](../pending-decisions.md).
+
+## Desistência integral de Return antes do recebimento, 2026-11-08
+
+**DECIDED.** O owner respondeu “Pode” à recomendação de permitir que o cliente proprietário autenticado registre a desistência de toda a Return ou que um operador autorizado a registre mediante pedido expresso e rastreável desse cliente. A desistência exige que a loja ainda não tenha recebido fisicamente nenhum dos itens dessa Return.
+
+O efeito se limita à liberação explícita, atômica e auditável das quantidades comprometidas pela Return, conforme BR-015. A operação não altera Order, estoque ou Refund. O contrato ainda deve tratar a concorrência com o recebimento, revalidando a ausência de recebimento para aplicar a desistência. O recorte aprovado é a Return inteira. Desistência por ReturnItem, encerramento unilateral pela loja, nomes de estados e terminais de recusa seguem fora desta decisão. [BR-015](../../02-requirements/business-rules.md) · [PEND-TECH-007](../pending-decisions.md).
+
+## Retirada de um ReturnItem inteiro ainda não recebido, 2026-11-08
+
+**DECIDED.** O owner respondeu “Permitir retirar um item inteiro (recomendado)”. O cliente proprietário autenticado pode retirar uma linha inteira da devolução antes de a loja receber qualquer unidade daquela linha. Um operador autorizado pode registrá-la mediante pedido expresso e rastreável desse cliente. A regra se aplica mesmo se a loja já tiver recebido outro item da mesma Return.
+
+A retirada libera somente a quantidade comprometida pelo ReturnItem selecionado, de forma atômica e auditável. As unidades da linha são tratadas juntas. Os outros itens seguem seu fluxo, com os recebimentos e o histórico preservados. O contrato deve tratar a concorrência com o recebimento da linha selecionada. A decisão se limita à retirada da linha. O encerramento quando não restarem itens tem decisão própria abaixo. [BR-014/015](../../02-requirements/business-rules.md) · [PEND-TECH-007](../pending-decisions.md).
+
+## Análise pela loja antes do recebimento de Return, 2026-11-08
+
+**DECIDED.** O owner respondeu “Manter em análise”. No MVP, antes de receber fisicamente qualquer item de uma Return já aberta, a loja registra um motivo auditável para a análise e mantém a devolução em análise, sem encerrá-la por recusa definitiva. Casos duvidosos seguem para revisão.
+
+Os critérios objetivos da triagem na abertura e as resoluções após inspeção seguem suas regras próprias. Esta decisão trata apenas da análise de uma Return já aberta antes do primeiro recebimento. O recorte de resolução após inspeção no MVP está registrado abaixo. [FR-004/005](../../02-requirements/functional-requirements.md) · [BR-018](../../02-requirements/business-rules.md) · [PEND-TECH-007](../pending-decisions.md).
+
+## Encerramento por desistência antes do recebimento, 2026-11-08
+
+**DECIDED.** O owner respondeu “Encerrar por desistência”. A retirada da última linha de uma Return sem qualquer recebimento físico encerra a devolução por desistência. O encerramento preserva o histórico e libera apenas os compromissos aplicáveis, conforme BR-015. O desfecho é registrado sem `ReturnCompletion`. Se algum item já foi recebido, o processamento normal segue para os itens recebidos. Aplicam-se os atores já decididos para a desistência. A representação em estados e o tratamento da concorrência com o recebimento permanecem no contrato a definir. [BR-014/015](../../02-requirements/business-rules.md) · [Checklist de ReturnCompletion](../../03-architecture/completion-checklists.md#returncompletion).
+
+## Avaliação de item sem resolução aprovada no MVP, 2026-11-09
+
+**DECIDED.** O owner respondeu “Manter em avaliação no MVP (recomendado)”. Depois do recebimento físico e da inspeção, o `ReturnItem` sem resolução aprovada fica em `HOLD_FOR_EVALUATION`, com motivo auditável e pendência visível. O MVP mantém esses casos em avaliação, sem `NO_REFUND` autônomo ou negação automática. A pendência impede o selo de `ReturnCompletion`.
+
+Refund devido e troca equivalente autorizada seguem as regras próprias. Um catálogo futuro de motivos de `NO_REFUND` exige aprovação do owner. BR-018 continua exigindo fundamento estruturado para qualquer resolução `NO_REFUND` que venha a ser aprovada. [BR-018](../../02-requirements/business-rules.md) · [FR-005/006](../../02-requirements/functional-requirements.md) · [Checklist de ReturnCompletion](../../03-architecture/completion-checklists.md#returncompletion).
+
+## Autoridade para autorizar Return, 2026-11-09
+
+**DECIDED.** O owner respondeu “Dono ou operador com permissão (recomendado)”. O dono da loja ou um operador com permissão específica pode autorizar uma devolução elegível. Antes de comprometer as quantidades e avançar para `AWAITING_RETURN`, a operação revalida a elegibilidade sob lock e recalcula a quantidade disponível. A decisão registra o responsável em trilha auditável.
+
+A autorização da devolução é uma ação distinta do recebimento, da inspeção e da autorização de troca. Cada ação segue seus próprios requisitos e autoridades. [PEND-003.3](#3-return) · [BR-014](../../02-requirements/business-rules.md) · [FR-005/006](../../02-requirements/functional-requirements.md).
+
+## Chegada fora do fluxo de Return, 2026-11-09
+
+**DECIDED.** O owner respondeu “Registrar exceção no sistema (recomendado)”. Quando um produto chega antes da autorização, após a retirada da linha ou desistência, ou sem linha correspondente, o sistema registra uma exceção auditável e visível para análise por pessoa autorizada. Esse registro é distinto do recebimento formal em `RECEIVED`.
+
+A chegada excepcional, por si só, não reabre nem transita a Return, não compromete, libera ou consome quantidades e não gera movimento de estoque ou Refund. Um tratamento posterior válido exige revalidar o caso no fluxo aplicável. A decisão especifica o registro e os limites de seus efeitos. Destinação física, procedimento de regularização e delegações específicas ficam fora desse recorte. [FR-005](../../02-requirements/functional-requirements.md#fr-005--recebimento-físico-inspeção-e-resolução) · [UC-005](../../02-requirements/use-cases.md#uc-005--receber-inspecionar-e-resolver-uma-return).

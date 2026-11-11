@@ -117,7 +117,8 @@ public class IdentitySecurityConfiguration {
 								.hasAuthority("ORDER_CREATE")
 						.requestMatchers(HttpMethod.POST, "/api/v1/orders/*/payment-attempts")
 								.hasAuthority("ORDER_CREATE")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/orders/*/cancellation")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/orders/*/cancellation",
+                                "/api/v1/orders/*/cancellation/confirmation")
                                 .hasAuthority("ORDER_CANCEL_OWN")
                         .requestMatchers(HttpMethod.GET, "/api/v1/orders/*/cancellation")
                                 .hasAuthority("ORDER_READ_OWN")
@@ -130,6 +131,13 @@ public class IdentitySecurityConfiguration {
 						.requestMatchers("/api/v1/admin/users/**", "/api/v1/admin/roles/**")
 								.hasAuthority("USER_MANAGE")
 						.requestMatchers("/api/v1/admin/customers/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/admin/orders/*/returns/*", "/api/v1/admin/orders/*/return-operations").hasAuthority("RETURN_READ_ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/admin/orders/*/returns/*/review").hasAuthority("RETURN_REVIEW")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/admin/orders/*/returns/*/authorization").hasAuthority("RETURN_AUTHORIZE")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/admin/orders/*/returns/*/items/*/receipt").hasAuthority("RETURN_RECEIVE")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/admin/orders/*/returns/*/items/*/inspection").hasAuthority("RETURN_INSPECT")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/admin/orders/*/returns/*/items/*/resolution").hasAuthority("RETURN_RESOLVE")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/admin/orders/*/return-arrivals").hasAuthority("RETURN_REPORT_ARRIVAL")
 						.requestMatchers("/api/v1/admin/**").authenticated()
 						.anyRequest().denyAll());
 		return http.build();

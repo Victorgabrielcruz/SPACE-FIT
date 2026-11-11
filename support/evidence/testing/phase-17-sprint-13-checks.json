@@ -1,0 +1,2182 @@
+{
+  "checks": [
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/domain/audit/AuditAction.java",
+      "pass": true
+    },
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/infrastructure/security/IdentitySecurityConfiguration.java",
+      "pass": true
+    },
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/api/CancellationController.java",
+      "pass": true
+    },
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/CancellationService.java",
+      "pass": true
+    },
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/OrderFulfillmentService.java",
+      "pass": true
+    },
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/port/CancellationStore.java",
+      "pass": true
+    },
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/domain/CancellationProcess.java",
+      "pass": true
+    },
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/JdbcCancellationStore.java",
+      "pass": true
+    },
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/CancellationIntegrationTest.java",
+      "pass": true
+    },
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/OrderLifecycleMigrationTest.java",
+      "pass": true
+    },
+    {
+      "check": "sha256",
+      "path": "code/back/spacefit/src/main/resources/db/migration/order/V202611051200__order_cancellation_decision.sql",
+      "pass": true
+    },
+    {
+      "check": "backend_xml",
+      "pass": true,
+      "suites": 166,
+      "totals": {
+        "tests": 658,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "recorded_exit": 0
+    }
+  ],
+  "task_count": 79,
+  "status_parser": "first status token under Status heading; compound headings supported",
+  "statuses_before_review": {
+    "DONE": 20,
+    "REVIEW": 1,
+    "BLOCKED": 49,
+    "READY WITH OPEN DEPENDENCIES": 9
+  },
+  "tasks_before_review": [
+    {
+      "task": "TASK-CANCELLATION-001-persist-cancellation-process",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-001-persist-cancellation-process.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "status": "REVIEW"
+    },
+    {
+      "task": "TASK-CANCELLATION-003-originate-post-cancellation-effects",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-003-originate-post-cancellation-effects.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-CANCELLATION-004-reconcile-cancellation-completion",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-004-reconcile-cancellation-completion.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-COMPLETION-001-resolve-completion-checklists",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-COMPLETION\\tasks\\TASK-COMPLETION-001-resolve-completion-checklists.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-COMPLETION-002-persist-causal-completion-view",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-COMPLETION\\tasks\\TASK-COMPLETION-002-persist-causal-completion-view.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-COMPLETION-003-enforce-idempotent-completion",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-COMPLETION\\tasks\\TASK-COMPLETION-003-enforce-idempotent-completion.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-EXCHANGE-001-persist-authorized-exchange",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-EXCHANGE\\tasks\\TASK-EXCHANGE-001-persist-authorized-exchange.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-EXCHANGE-002-reserve-replacement-stock",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-EXCHANGE\\tasks\\TASK-EXCHANGE-002-reserve-replacement-stock.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-EXCHANGE-003-fulfill-exchange-exactly-once",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-EXCHANGE\\tasks\\TASK-EXCHANGE-003-fulfill-exchange-exactly-once.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-EXCHANGE-004-publish-exchange-outcomes",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-EXCHANGE\\tasks\\TASK-EXCHANGE-004-publish-exchange-outcomes.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-IDENTITY-HARDENING\\tasks\\TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-IDENTITY-HARDENING\\tasks\\TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-IDENTITY-HARDENING-003-harden-registration-login-responses",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-IDENTITY-HARDENING\\tasks\\TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-IDENTITY-HARDENING-004-revalidate-session-authorities",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-IDENTITY-HARDENING\\tasks\\TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-IDENTITY-HARDENING\\tasks\\TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-INFRASTRUCTURE-READINESS\\tasks\\TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-INFRASTRUCTURE-READINESS\\tasks\\TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-INFRASTRUCTURE-READINESS\\tasks\\TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-INFRASTRUCTURE-READINESS\\tasks\\TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-INFRASTRUCTURE-READINESS\\tasks\\TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-MESSAGING-RELIABILITY\\tasks\\TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-MESSAGING-RELIABILITY\\tasks\\TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-MESSAGING-RELIABILITY\\tasks\\TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-MESSAGING-RELIABILITY\\tasks\\TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-MESSAGING-RELIABILITY\\tasks\\TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-NOTIFICATION-001-establish-notification-boundary",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-NOTIFICATION\\tasks\\TASK-NOTIFICATION-001-establish-notification-boundary.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-NOTIFICATION-002-process-post-sale-notifications",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-NOTIFICATION\\tasks\\TASK-NOTIFICATION-002-process-post-sale-notifications.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-NOTIFICATION-003-integrate-recovery-email-provider",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-NOTIFICATION\\tasks\\TASK-NOTIFICATION-003-integrate-recovery-email-provider.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-NOTIFICATION-004-expose-authorized-operational-contact",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-NOTIFICATION\\tasks\\TASK-NOTIFICATION-004-expose-authorized-operational-contact.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-NOTIFICATION-005-validate-notification-reliability",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-NOTIFICATION\\tasks\\TASK-NOTIFICATION-005-validate-notification-reliability.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-OPERATIONS-READINESS-001-define-operational-signals-and-ownership",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-OPERATIONS-READINESS\\tasks\\TASK-OPERATIONS-READINESS-001-define-operational-signals-and-ownership.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-OPERATIONS-READINESS-002-implement-actionable-observability",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-OPERATIONS-READINESS\\tasks\\TASK-OPERATIONS-READINESS-002-implement-actionable-observability.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-OPERATIONS-READINESS\\tasks\\TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-OPERATIONS-READINESS\\tasks\\TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-OPERATIONS-READINESS\\tasks\\TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-ORDER-ALIGNMENT\\tasks\\TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-ORDER-ALIGNMENT\\tasks\\TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-ORDER-ALIGNMENT\\tasks\\TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-ORDER-ALIGNMENT\\tasks\\TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-ORDER-ALIGNMENT\\tasks\\TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PAYMENT-CHECKOUT\\tasks\\TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PAYMENT-CHECKOUT\\tasks\\TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PAYMENT-CHECKOUT\\tasks\\TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-QUALITY-GATE-001-align-payment-slice-bootstrap",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-QUALITY-GATE\\tasks\\TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-QUALITY-GATE\\tasks\\TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-QUALITY-GATE-003-establish-catalog-security-contract",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-QUALITY-GATE\\tasks\\TASK-QUALITY-GATE-003-establish-catalog-security-contract.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-QUALITY-GATE-004-execute-backend-quality-gate",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-QUALITY-GATE\\tasks\\TASK-QUALITY-GATE-004-execute-backend-quality-gate.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-QUALITY-GATE-005-triage-csrf-cookie-regression",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-QUALITY-GATE\\tasks\\TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-REFUND-001-validate-mercado-pago-refund-contract",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-001-validate-mercado-pago-refund-contract.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-REFUND-002-resolve-refund-model-decisions",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-002-resolve-refund-model-decisions.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-REFUND-003-persist-refund-ledger",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-003-persist-refund-ledger.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-REFUND-004-create-authorized-refund-obligation",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-004-create-authorized-refund-obligation.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-REFUND-005-execute-refund-provider-attempts",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-005-execute-refund-provider-attempts.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-REFUND-006-reconcile-refund-webhooks-and-recovery",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-006-reconcile-refund-webhooks-and-recovery.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-REFUND-007-align-refund-projections-and-legacy-status",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-007-align-refund-projections-and-legacy-status.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-RETURN-001-resolve-return-state-contract",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-RETURN\\tasks\\TASK-RETURN-001-resolve-return-state-contract.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-RETURN-002-persist-return-items-and-quantities",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-RETURN\\tasks\\TASK-RETURN-002-persist-return-items-and-quantities.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-RETURN-003-expose-customer-return-request",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-RETURN\\tasks\\TASK-RETURN-003-expose-customer-return-request.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-RETURN-004-process-receipt-inspection-resolution",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-RETURN\\tasks\\TASK-RETURN-004-process-receipt-inspection-resolution.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-RETURN-005-originate-return-resolution-outcomes",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-RETURN\\tasks\\TASK-RETURN-005-originate-return-resolution-outcomes.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-003-validate-authorization-boundaries",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-003-validate-authorization-boundaries.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-004-validate-financial-authority-and-replay",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-004-validate-financial-authority-and-replay.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-005-validate-webhook-trust-boundary",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-005-validate-webhook-trust-boundary.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-006-validate-concurrency-fault-reconciliation",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-006-validate-concurrency-fault-reconciliation.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-007-assess-security-release-evidence",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-007-assess-security-release-evidence.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\tasks\\TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\tasks\\TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\tasks\\TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\tasks\\TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md",
+      "status": "BLOCKED"
+    }
+  ],
+  "statuses_after_review": {
+    "DONE": 21,
+    "BLOCKED": 48,
+    "READY WITH OPEN DEPENDENCIES": 9,
+    "READY": 1
+  },
+  "tasks_after_review": [
+    {
+      "task": "TASK-CANCELLATION-001-persist-cancellation-process",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-001-persist-cancellation-process.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-CANCELLATION-003-originate-post-cancellation-effects",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-003-originate-post-cancellation-effects.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-CANCELLATION-004-reconcile-cancellation-completion",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-004-reconcile-cancellation-completion.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-COMPLETION-001-resolve-completion-checklists",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-COMPLETION\\tasks\\TASK-COMPLETION-001-resolve-completion-checklists.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-COMPLETION-002-persist-causal-completion-view",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-COMPLETION\\tasks\\TASK-COMPLETION-002-persist-causal-completion-view.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-COMPLETION-003-enforce-idempotent-completion",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-COMPLETION\\tasks\\TASK-COMPLETION-003-enforce-idempotent-completion.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-EXCHANGE-001-persist-authorized-exchange",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-EXCHANGE\\tasks\\TASK-EXCHANGE-001-persist-authorized-exchange.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-EXCHANGE-002-reserve-replacement-stock",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-EXCHANGE\\tasks\\TASK-EXCHANGE-002-reserve-replacement-stock.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-EXCHANGE-003-fulfill-exchange-exactly-once",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-EXCHANGE\\tasks\\TASK-EXCHANGE-003-fulfill-exchange-exactly-once.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-EXCHANGE-004-publish-exchange-outcomes",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-EXCHANGE\\tasks\\TASK-EXCHANGE-004-publish-exchange-outcomes.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-IDENTITY-HARDENING\\tasks\\TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-IDENTITY-HARDENING\\tasks\\TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-IDENTITY-HARDENING-003-harden-registration-login-responses",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-IDENTITY-HARDENING\\tasks\\TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-IDENTITY-HARDENING-004-revalidate-session-authorities",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-IDENTITY-HARDENING\\tasks\\TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-IDENTITY-HARDENING\\tasks\\TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-INFRASTRUCTURE-READINESS\\tasks\\TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-INFRASTRUCTURE-READINESS\\tasks\\TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-INFRASTRUCTURE-READINESS\\tasks\\TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-INFRASTRUCTURE-READINESS\\tasks\\TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-INFRASTRUCTURE-READINESS\\tasks\\TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-MESSAGING-RELIABILITY\\tasks\\TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-MESSAGING-RELIABILITY\\tasks\\TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-MESSAGING-RELIABILITY\\tasks\\TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-MESSAGING-RELIABILITY\\tasks\\TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-MESSAGING-RELIABILITY\\tasks\\TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-NOTIFICATION-001-establish-notification-boundary",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-NOTIFICATION\\tasks\\TASK-NOTIFICATION-001-establish-notification-boundary.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-NOTIFICATION-002-process-post-sale-notifications",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-NOTIFICATION\\tasks\\TASK-NOTIFICATION-002-process-post-sale-notifications.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-NOTIFICATION-003-integrate-recovery-email-provider",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-NOTIFICATION\\tasks\\TASK-NOTIFICATION-003-integrate-recovery-email-provider.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-NOTIFICATION-004-expose-authorized-operational-contact",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-NOTIFICATION\\tasks\\TASK-NOTIFICATION-004-expose-authorized-operational-contact.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-NOTIFICATION-005-validate-notification-reliability",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-NOTIFICATION\\tasks\\TASK-NOTIFICATION-005-validate-notification-reliability.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-OPERATIONS-READINESS-001-define-operational-signals-and-ownership",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-OPERATIONS-READINESS\\tasks\\TASK-OPERATIONS-READINESS-001-define-operational-signals-and-ownership.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-OPERATIONS-READINESS-002-implement-actionable-observability",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-OPERATIONS-READINESS\\tasks\\TASK-OPERATIONS-READINESS-002-implement-actionable-observability.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-OPERATIONS-READINESS\\tasks\\TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-OPERATIONS-READINESS\\tasks\\TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-OPERATIONS-READINESS\\tasks\\TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-ORDER-ALIGNMENT\\tasks\\TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-ORDER-ALIGNMENT\\tasks\\TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-ORDER-ALIGNMENT\\tasks\\TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-ORDER-ALIGNMENT\\tasks\\TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-ORDER-ALIGNMENT\\tasks\\TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PASSWORD-RECOVERY\\tasks\\TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PAYMENT-CHECKOUT\\tasks\\TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PAYMENT-CHECKOUT\\tasks\\TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-PAYMENT-CHECKOUT\\tasks\\TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-QUALITY-GATE-001-align-payment-slice-bootstrap",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-QUALITY-GATE\\tasks\\TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-QUALITY-GATE\\tasks\\TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-QUALITY-GATE-003-establish-catalog-security-contract",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-QUALITY-GATE\\tasks\\TASK-QUALITY-GATE-003-establish-catalog-security-contract.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-QUALITY-GATE-004-execute-backend-quality-gate",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-QUALITY-GATE\\tasks\\TASK-QUALITY-GATE-004-execute-backend-quality-gate.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-QUALITY-GATE-005-triage-csrf-cookie-regression",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-QUALITY-GATE\\tasks\\TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-REFUND-001-validate-mercado-pago-refund-contract",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-001-validate-mercado-pago-refund-contract.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-REFUND-002-resolve-refund-model-decisions",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-002-resolve-refund-model-decisions.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-REFUND-003-persist-refund-ledger",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-003-persist-refund-ledger.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-REFUND-004-create-authorized-refund-obligation",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-004-create-authorized-refund-obligation.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-REFUND-005-execute-refund-provider-attempts",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-005-execute-refund-provider-attempts.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-REFUND-006-reconcile-refund-webhooks-and-recovery",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-006-reconcile-refund-webhooks-and-recovery.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-REFUND-007-align-refund-projections-and-legacy-status",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-REFUND\\tasks\\TASK-REFUND-007-align-refund-projections-and-legacy-status.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-RETURN-001-resolve-return-state-contract",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-RETURN\\tasks\\TASK-RETURN-001-resolve-return-state-contract.md",
+      "status": "READY WITH OPEN DEPENDENCIES"
+    },
+    {
+      "task": "TASK-RETURN-002-persist-return-items-and-quantities",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-RETURN\\tasks\\TASK-RETURN-002-persist-return-items-and-quantities.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-RETURN-003-expose-customer-return-request",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-RETURN\\tasks\\TASK-RETURN-003-expose-customer-return-request.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-RETURN-004-process-receipt-inspection-resolution",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-RETURN\\tasks\\TASK-RETURN-004-process-receipt-inspection-resolution.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-RETURN-005-originate-return-resolution-outcomes",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-RETURN\\tasks\\TASK-RETURN-005-originate-return-resolution-outcomes.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-003-validate-authorization-boundaries",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-003-validate-authorization-boundaries.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-004-validate-financial-authority-and-replay",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-004-validate-financial-authority-and-replay.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-005-validate-webhook-trust-boundary",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-005-validate-webhook-trust-boundary.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-006-validate-concurrency-fault-reconciliation",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-006-validate-concurrency-fault-reconciliation.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-SECURITY-VALIDATION-007-assess-security-release-evidence",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-SECURITY-VALIDATION\\tasks\\TASK-SECURITY-VALIDATION-007-assess-security-release-evidence.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\tasks\\TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md",
+      "status": "DONE"
+    },
+    {
+      "task": "TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\tasks\\TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md",
+      "status": "READY"
+    },
+    {
+      "task": "TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\tasks\\TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md",
+      "status": "BLOCKED"
+    },
+    {
+      "task": "TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once",
+      "path": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\tasks\\TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md",
+      "status": "BLOCKED"
+    }
+  ],
+  "status_changes": [
+    {
+      "task": "TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision",
+      "from": "REVIEW",
+      "to": "DONE"
+    },
+    {
+      "task": "TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale",
+      "from": "BLOCKED",
+      "to": "READY"
+    }
+  ],
+  "unchanged_task_statuses": 77,
+  "local_links": [
+    {
+      "document": "support\\evidence\\testing\\phase-17-sprint-13-2026-11-05.md",
+      "target": "sprint-13-source-manifest.json",
+      "pass": true
+    },
+    {
+      "document": "support\\evidence\\testing\\phase-17-sprint-13-2026-11-05.md",
+      "target": "phase-17-sprint-13-checks.json",
+      "pass": true
+    },
+    {
+      "document": "support\\evidence\\testing\\sprint-13-cancellation-atomicity.md",
+      "target": "sprint-13-source-manifest.json",
+      "pass": true
+    },
+    {
+      "document": "support\\evidence\\testing\\sprint-13-cancellation-atomicity.md",
+      "target": "sprint-13-focal-summary.json",
+      "pass": true
+    },
+    {
+      "document": "support\\evidence\\testing\\sprint-13-cancellation-atomicity.md",
+      "target": "sprint-13-backend-summary.json",
+      "pass": true
+    },
+    {
+      "document": "support\\evidence\\testing\\sprint-13-cancellation-atomicity.md",
+      "target": "sprint-13-document-checks.json",
+      "pass": true
+    },
+    {
+      "document": "support\\evidence\\testing\\sprint-13-cancellation-atomicity.md",
+      "target": "phase-17-sprint-13-2026-11-05.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\execution-state.md",
+      "target": "../sprints/sprint-12.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\execution-state.md",
+      "target": "../sprints/sprint-13.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\execution-state.md",
+      "target": "../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\execution-state.md",
+      "target": "../pending-decisions.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-13.md",
+      "target": "sprint-12.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-13.md",
+      "target": "../implementation/epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-13.md",
+      "target": "../../03-architecture/cancellation-contract.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-13.md",
+      "target": "../decisions/owner-completion-lock-coordination-2026-10-27.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-13.md",
+      "target": "../../../support/evidence/testing/sprint-13-cancellation-atomicity.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-13.md",
+      "target": "../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-01.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-02.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-03.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-04.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-05.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-06.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-07.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-08.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-09.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-10.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-11.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-12.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-13.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "../implementation/task-index.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-01.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-02.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-03.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-04.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-05.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-06.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-07.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-10.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-11.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-12.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "sprint-13.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\sprints\\sprint-roadmap.md",
+      "target": "../implementation/execution-state.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../sprints/sprint-03.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/phase-17-sprint-03-2026-09-28.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../03-architecture/event-publication-decisions.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../03-architecture/event-publication-decisions.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/architecture/task-messaging-reliability-001-2026-09-29.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/assessments/audit/phase-15-sprint-06-planning-report-2026-09-29.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../sprints/sprint-06.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/phase-17-sprint-06-2026-09-30.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../decisions/owner-legal-engineering-decision-2026-09-30.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../sprints/sprint-07.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/task-order-alignment-002-2026-09-30.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/phase-17-sprint-07-2026-09-30.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-001-persist-cancellation-process.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-CANCELLATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-CANCELLATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-CANCELLATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-CANCELLATION/tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-CANCELLATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-001-resolve-completion-checklists.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-COMPLETION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-002-persist-causal-completion-view.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-COMPLETION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-COMPLETION/tasks/TASK-COMPLETION-003-enforce-idempotent-completion.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-COMPLETION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-001-persist-authorized-exchange.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-EXCHANGE/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-002-reserve-replacement-stock.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-EXCHANGE/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-003-fulfill-exchange-exactly-once.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-EXCHANGE/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-EXCHANGE/tasks/TASK-EXCHANGE-004-publish-exchange-outcomes.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-EXCHANGE/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-001-model-public-endpoint-abuse-threats.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-IDENTITY-HARDENING/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-002-implement-identity-rate-limiter.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-IDENTITY-HARDENING/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-003-harden-registration-login-responses.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-IDENTITY-HARDENING/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-004-revalidate-session-authorities.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-IDENTITY-HARDENING/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-IDENTITY-HARDENING/tasks/TASK-IDENTITY-HARDENING-005-instrument-identity-abuse-controls.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-IDENTITY-HARDENING/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-001-resolve-staging-platform-decision.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-INFRASTRUCTURE-READINESS/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-002-provision-isolated-staging.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-INFRASTRUCTURE-READINESS/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-003-configure-edge-ip-rate-limit.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-INFRASTRUCTURE-READINESS/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-004-configure-secrets-providers-webhooks.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-INFRASTRUCTURE-READINESS/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-INFRASTRUCTURE-READINESS/tasks/TASK-INFRASTRUCTURE-READINESS-005-validate-staging-environment.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-INFRASTRUCTURE-READINESS/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-001-define-publication-delivery-matrix.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-MESSAGING-RELIABILITY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-002-realign-identity-customer-event.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-MESSAGING-RELIABILITY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/messaging/task-messaging-reliability-002-2026-09-29.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-003-standardize-durable-message-processing.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-MESSAGING-RELIABILITY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-004-implement-dlq-recovery-observability.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-MESSAGING-RELIABILITY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-MESSAGING-RELIABILITY/tasks/TASK-MESSAGING-RELIABILITY-005-validate-messaging-reliability.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-MESSAGING-RELIABILITY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-001-establish-notification-boundary.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-NOTIFICATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-002-process-post-sale-notifications.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-NOTIFICATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-003-integrate-recovery-email-provider.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-NOTIFICATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-004-expose-authorized-operational-contact.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-NOTIFICATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-NOTIFICATION/tasks/TASK-NOTIFICATION-005-validate-notification-reliability.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-NOTIFICATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-001-define-operational-signals-and-ownership.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-OPERATIONS-READINESS/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-002-implement-actionable-observability.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-OPERATIONS-READINESS/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-003-resolve-backup-recovery-objectives.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-OPERATIONS-READINESS/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-004-exercise-restore-and-reconciliation.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-OPERATIONS-READINESS/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-OPERATIONS-READINESS/tasks/TASK-OPERATIONS-READINESS-005-exercise-rollout-rollback-incidents.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-OPERATIONS-READINESS/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-001-evolve-canonical-order-lifecycle.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-ORDER-ALIGNMENT/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-002-implement-authorized-fulfillment-transitions.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-ORDER-ALIGNMENT/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-003-remove-delivery-fee-financial-authority.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-ORDER-ALIGNMENT/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-004-record-versioned-delivery-acceptance.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-ORDER-ALIGNMENT/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-ORDER-ALIGNMENT/tasks/TASK-ORDER-ALIGNMENT-005-align-order-consumers-and-regression.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-ORDER-ALIGNMENT/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-001-enable-real-order-provider.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PAYMENT-CHECKOUT/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-002-validate-provider-in-staging.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PAYMENT-CHECKOUT/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PAYMENT-CHECKOUT/tasks/TASK-PAYMENT-CHECKOUT-003-prove-spacefit-checkout-journey.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PAYMENT-CHECKOUT/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-001-resolve-recovery-security-decisions.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-002-persist-recovery-lifecycle.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-003-implement-neutral-recovery-request.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-004-validate-and-consume-recovery-code.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-005-reset-password-and-handle-sessions.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-006-deliver-and-observe-recovery-email.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/tasks/TASK-PASSWORD-RECOVERY-007-secure-support-admin-boundary.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-PASSWORD-RECOVERY/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-001-align-payment-slice-bootstrap.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-QUALITY-GATE/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-002-align-modulith-event-registry-bootstrap.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-QUALITY-GATE/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-003-establish-catalog-security-contract.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-QUALITY-GATE/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-004-execute-backend-quality-gate.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-QUALITY-GATE/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/task-quality-gate-004-2026-09-28.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/phase-17-sprint-03-2026-09-28.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-QUALITY-GATE/tasks/TASK-QUALITY-GATE-005-triage-csrf-cookie-regression.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-QUALITY-GATE/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/tasks/TASK-REFUND-001-validate-mercado-pago-refund-contract.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/tasks/TASK-REFUND-002-resolve-refund-model-decisions.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/tasks/TASK-REFUND-003-persist-refund-ledger.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/tasks/TASK-REFUND-004-create-authorized-refund-obligation.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/tasks/TASK-REFUND-005-execute-refund-provider-attempts.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/tasks/TASK-REFUND-006-reconcile-refund-webhooks-and-recovery.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/tasks/TASK-REFUND-007-align-refund-projections-and-legacy-status.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-REFUND/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-RETURN/tasks/TASK-RETURN-001-resolve-return-state-contract.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-RETURN/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-RETURN/tasks/TASK-RETURN-002-persist-return-items-and-quantities.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-RETURN/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-RETURN/tasks/TASK-RETURN-003-expose-customer-return-request.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-RETURN/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-RETURN/tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-RETURN/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-RETURN/tasks/TASK-RETURN-005-originate-return-resolution-outcomes.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-RETURN/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-001-maintain-threat-control-evidence-matrix.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-002-validate-identity-abuse-controls.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-003-validate-authorization-boundaries.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-004-validate-financial-authority-and-replay.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-005-validate-webhook-trust-boundary.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-006-validate-concurrency-fault-reconciliation.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/tasks/TASK-SECURITY-VALIDATION-007-assess-security-release-evidence.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-SECURITY-VALIDATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-STOCK-COMPENSATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-STOCK-COMPENSATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-STOCK-COMPENSATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-STOCK-COMPENSATION/tasks/TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "epics/EPIC-STOCK-COMPENSATION/overview.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/phase-17-sprint-08-2026-09-30.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../decisions/owner-completion-lock-coordination-2026-10-27.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/management/decisions-008-009-backlog-2026-10-27.json",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/management/sprint-10-backlog.json",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/management/pending-backlog-2026-10-27.json",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/management/sprint-11-backlog.json",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../sprints/sprint-11.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/management/sprint-12-backlog.json",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/sprint-12-foundations.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../sprints/sprint-12.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/sprint-13-cancellation-atomicity.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\task-index.md",
+      "target": "../../../support/evidence/testing/phase-17-sprint-13-checks.json",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\overview.md",
+      "target": "tasks/TASK-CANCELLATION-001-persist-cancellation-process.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\overview.md",
+      "target": "tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\overview.md",
+      "target": "tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\overview.md",
+      "target": "tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\overview.md",
+      "target": "../../../decisions/owner-legal-engineering-decision-2026-09-30.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\overview.md",
+      "target": "../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\overview.md",
+      "target": "../../../sprints/sprint-12.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\overview.md",
+      "target": "../../../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\overview.md",
+      "target": "tasks/TASK-STOCK-COMPENSATION-001-introduce-causal-stock-movements.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\overview.md",
+      "target": "tasks/TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\overview.md",
+      "target": "tasks/TASK-STOCK-COMPENSATION-003-reintegrate-inspected-return-stock.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\overview.md",
+      "target": "tasks/TASK-STOCK-COMPENSATION-004-fulfill-exchange-stock-once.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\overview.md",
+      "target": "../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\overview.md",
+      "target": "../../../sprints/sprint-12.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\overview.md",
+      "target": "../../../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "target": "../../../../decisions/owner-completion-lock-coordination-2026-10-27.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "target": "../../../../../../support/evidence/testing/sprint-12-foundations.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "target": "../../../../sprints/sprint-12.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "target": "../../../../sprints/sprint-13.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "target": "../../../../../../support/evidence/testing/sprint-13-cancellation-atomicity.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md",
+      "target": "../../../../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-003-originate-post-cancellation-effects.md",
+      "target": "../../../../../../support/assessments/audit/pending-backlog-checkpoint-2026-10-27.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-CANCELLATION\\tasks\\TASK-CANCELLATION-003-originate-post-cancellation-effects.md",
+      "target": "../../../../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\tasks\\TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md",
+      "target": "../../../../decisions/owner-completion-lock-coordination-2026-10-27.md",
+      "pass": true
+    },
+    {
+      "document": "docs\\09-management\\implementation\\epics\\EPIC-STOCK-COMPENSATION\\tasks\\TASK-STOCK-COMPENSATION-002-compensate-cancelled-online-sale.md",
+      "target": "../../../../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md",
+      "pass": true
+    }
+  ],
+  "checks_after_review": {
+    "79_unique_tasks": true,
+    "expected_counts": true,
+    "only_two_status_changes": true,
+    "source_manifest_still_matches": true,
+    "local_links_pass": true
+  },
+  "remote": "NOT VERIFIED / NOT MODIFIED"
+}

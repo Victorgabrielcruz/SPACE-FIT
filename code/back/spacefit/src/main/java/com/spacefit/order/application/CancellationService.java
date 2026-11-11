@@ -44,6 +44,31 @@ public class CancellationService {
         return process.view();
     }
 
+    @Transactional
+    public CancellationView confirm(UUID orderId, UUID correlationId) {
+        var actor=actor("ORDER_CANCEL_OWN");
+        UUID customerId=customer();
+        Objects.requireNonNull(correlationId, "Correlation id required");
+        var order=store.lockOwned(orderId,customerId).orElseThrow(OrderNotFoundException::new);
+        // Do not trust authority or identity captured before waiting for the Order lock.
+        actor=actor("ORDER_CANCEL_OWN");
+        if (!customerId.equals(customer())) throw new AccessDeniedException("Customer identity changed");
+        var existing=store.findByOrder(orderId);
+        if (existing.isPresent() && existing.get().confirmedAt()!=null) {
+            if (!"CANCELLED".equals(order.status())) throw new CancellationConflictException();
+            return existing.get().view();
+        }
+        if (!order.acceptsIntention()) throw new CancellationConflictException();
+        if (existing.isEmpty()) request(orderId,correlationId);
+        var process=store.findByOrder(orderId).orElseThrow();
+        var at=clock.instant().truncatedTo(ChronoUnit.MICROS);
+        store.confirm(process,at,actor.userId(),correlationId);
+        audit.record(new AuditCommand(actor.userId(),"ORDER_CANCELLED","ORDER",orderId.toString(),correlationId,
+                Map.of("reasonCode","CUSTOMER_REQUEST","previousStatus","IN_PREPARATION",
+                       "newStatus","CANCELLED","cancellationId",process.id().toString(),"occurredAt",at.toString())));
+        return store.findByOrder(orderId).orElseThrow().view();
+    }
+
     @Transactional(readOnly=true)
     public CancellationView get(UUID orderId) {
         actor("ORDER_READ_OWN");

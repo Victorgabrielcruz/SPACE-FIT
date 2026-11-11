@@ -51,6 +51,7 @@ class NewArrivalsIntegrationTest {
 				() -> "classpath:db/migration/catalog,classpath:db/migration/order");
 	}
 
+	@MockitoBean CancellationStockAuthority cancellationStockAuthority;
 	@MockitoBean CurrentActor currentActor;
 	@MockitoBean CorrelationContext httpCorrelations;
 	@MockitoBean AuditApi audit;

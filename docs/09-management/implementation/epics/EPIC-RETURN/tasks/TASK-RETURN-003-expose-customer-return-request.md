@@ -50,7 +50,9 @@ HARD: RETURN-002 e ORDER-ALIGNMENT-004; EXTERNAL RELEASE: PEND-LEGAL-001/002.
 
 ## Blocking Conditions
 
-Blocked até modelo e elegibilidade aprovada; validação legal bloqueia release, não necessariamente implementação.
+Return002 DONE técnico local. A entrada permanece BLOCKED até verificação focal da fronteira exata dos sete dias corridos e do fuso aplicável. A validação jurídica permanece gate de release.
+
+Pergunta de engenharia e homologação apresentada ao owner durante a Sprint 17, ainda sem resposta. **PROPOSED** permitir solicitações até o fim do sétimo dia seguinte à entrega em `America/Sao_Paulo`, com o dia seguinte como primeiro dia da contagem. A alternativa é uma duração de 168 horas desde `deliveredAt`. Por exemplo, entrega em 10/11 às 16h encerraria o prazo ao fim de 17/11 na primeira opção e às 16h de 17/11 na segunda. Nenhuma das opções foi adotada. A [decisão de engenharia](../../../../decisions/owner-legal-engineering-decision-2026-09-30.md) deixou cutoff e fuso pendentes. A Sprint 17 segue independentemente.
 
 ## Implementation Notes
 

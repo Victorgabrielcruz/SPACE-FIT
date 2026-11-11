@@ -58,18 +58,19 @@ class IdentityDatabaseMigrationTest {
 				where table_schema = 'identity'
 				""", String.class);
 
-        assertEquals(16, migrations); // Includes the additive cancellation intention audit vocabulary.
+        assertEquals(18, migrations); // Includes Return administration authorization and audit.
 		assertTrue(tables.containsAll(Set.of("app_user", "role", "permission", "user_role",
-				"role_permission", "audit_log", "spring_session", "spring_session_attributes")));
+				"role_permission", "audit_log", "spring_session", "spring_session_attributes",
+                "recovery_identity", "recovery_process", "recovery_intention")));
 	}
 
 	@Test
 	void seedsOnlyTheAuthorizationCatalogWithTheDocumentedMatrix() {
 		assertEquals(4, count("select count(*) from identity.role"));
-		assertEquals(44, count("select count(*) from identity.permission"));
+		assertEquals(51, count("select count(*) from identity.permission"));
 		jdbc.queryForList("select code from identity.permission", String.class)
 				.forEach(PermissionCode::valueOf);
-		assertEquals(44, count("""
+		assertEquals(51, count("""
 				select count(*) from identity.role_permission rp
 				join identity.role r on r.id = rp.role_id
 				where r.code = 'OWNER'

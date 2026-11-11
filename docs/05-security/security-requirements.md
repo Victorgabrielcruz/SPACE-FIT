@@ -50,7 +50,7 @@ O desenho deve analisar pelo menos:
 - bypass da política de senha e mass assignment;
 - vazamento de código, senha, e-mail ou estado de recuperação em auditoria/logs;
 - race entre validação bem-sucedida, troca da senha e outro validador;
-- abuso de caminhos de suporte ou administrativos.
+- abuso de caminhos de suporte ou administrativos; aplicar a [fronteira orientativa decidida em PEND-SEC-002](../09-management/decisions/owner-recovery-support-policy-2026-11-06.md), sem criar ação administrativa de recovery e sem concluir o gate por aprovação documental.
 
 ### Controles obrigatórios
 
@@ -66,10 +66,15 @@ O desenho deve analisar pelo menos:
 - aplicação da política de senha vigente;
 - decisão e evidências de teste para revogação das sessões ativas.
 
-### Parâmetros intencionalmente pendentes
+### Parâmetros aprovados parcialmente e pendências
 
-Quantidade de dígitos/alfabeto, duração da expiração, limite de tentativas, intervalo de reenvio e thresholds de rate limiting não estão decididos. Eles exigem justificativa de segurança, avaliação de usabilidade e testes; valores não devem ser copiados arbitrariamente do desenho obsoleto de pickup-code.
+Formato, validade, orçamento de falhas e invariantes de processo único/substituição no reenvio seguem as [decisões parciais de PEND-TECH-001 de 2026-11-06](../09-management/decisions/owner-recovery-code-policy-2026-11-06.md). Quota/intervalo por identidade, substituição após expiração/esgotamento e falha segura foram aprovados na terceira resposta do mesmo registro. Edge/IP permanece PENDING; provider003, tecnologia do limiter e parâmetros de login/cadastro não são resolvidos por essa política. Sprint15 acrescenta implementação/prova local do lifecycle isolado conforme [contrato](../03-architecture/password-recovery-lifecycle.md); integrações/controles públicos e segurança global continuam pendentes. Os parâmetros aprovados ainda exigem integração e validação dos respectivos fluxos; valores do desenho obsoleto de pickup-code não são política de recovery.
 
 ## Restrições de ambiente
 
 Testes adversariais e de integração com o provedor devem ocorrer somente localmente, em infraestrutura isolada, mocks ou sandbox oficial explicitamente autorizado para este projeto. Produção e transações reais de terceiros estão excluídas.
+
+
+### Evidência parcial de lifecycle — sem alteração de gate
+
+A entrega isolada de Recovery002 na Sprint15 comprova apenas domínio/persistência/constraints, segredo protegido e controles locais de quota/rotação/expiração/tentativas/consumo. Não satisfaz SEC-IDENT-001 integralmente: o estado obrigatório antes de produção acima é preservado. Sem endpoint, e-mail, reset/sessões, IP/edge ou procedimento/testes efetivos de suporte. A política orientativa de PEND-SEC-002 foi aprovada posteriormente, sem ampliar a entrega isolada. [Contrato e limites](../03-architecture/password-recovery-lifecycle.md); evidência de execução e review acompanham a Task.

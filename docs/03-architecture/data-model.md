@@ -380,3 +380,28 @@ Order, aceite, auditoria `ORDER_DELIVERY_ACCEPTED` e Payment pendente usam a mes
 ## Sprint 12 — fundações persistentes
 
 Cancellation tem intenção imutável em orders.cancellation_process, UNIQUE(order_id); Catalog adiciona vínculo ao movimento original e provenance causal sem reescrever histórico. [Contrato Cancellation](cancellation-contract.md) e [estoque causal](causal-stock-contract.md) documentam campos/constraints e limites.
+
+
+## Sprint 13 — decisão local de Cancellation
+
+Migration aditiva `order/V202611051200__order_cancellation_decision.sql`: `orders.cancellation_decision` tem `cancellation_id` PK/FK para intenção canônica, `confirmed_at`, `confirmed_by` e `correlation_id` obrigatórios, índice de recuperação timestamp/ID e trigger append-only. Não altera migrations aplicadas, intenção imutável ou Orders históricos. Aplicação grava decisão + estado/audit de Order na mesma transação sob lock; cancellationId é causa estável dos efeitos futuros. Não comprova execução/entrega desses efeitos. Ver [contrato](cancellation-contract.md) e [API](../04-api/api.md).
+
+Rollback deve preservar decisões e Orders cancelados; não apagar histórico. Binário anterior ainda lê intenção, mas não representa confirmação local: após novos cancelamentos, usar versão compatível ou pausar comando/reconciliar antes de downgrade. Migration aditiva permanece com dados. Sem alteração de provider, dados produtivos ou infraestrutura.
+
+
+## Sprint 14 — compensação sobre ledger existente
+
+Sem migration nova. Boundary de compensação usa `orders.cancellation_process`/`cancellation_decision` como authority, reserva consumida Catalog por ORDER/orderId e ONLINE_SALE originais. `catalog.stock_movement` registra ONLINE_SALE_REVERSAL com referência CANCELLATION/cancellationId e original_movement_id; constraints causais/append-only existentes preservam unicidade/histórico. Balanço físico e lote de movimentos são transacionais sob locks determinísticos. Nenhuma FK nova entre módulos ou reescrita de reserva consumida. [Contrato interno](causal-stock-contract.md).
+
+
+## Sprint15 — lifecycle isolado de recuperação
+
+Migration nova aditiva Identity `V202611061200`: recovery_identity (âncora/FK principal), recovery_process (hash BCrypt12, validade original, versão/falhas/consumo e índice corrente único), recovery_intention (metadata append-only, FK processo/principal, versão única e índice quota principal/tempo). Não há plaintext ou cópia de e-mail, payload de entrega, endpoint/reset, retenção/TTL ou migration aplicada alterada. Usuários/senhas/sessões existentes preservados em upgrade real. [Contrato e rollback](password-recovery-lifecycle.md).
+
+## Sprint 16 — fundação de Return
+
+`order/V202611091200__order_return_foundation.sql` adiciona `orders.return_process`, `orders.return_item` e `orders.return_transition`. FKs compostas vinculam linha, processo e item do pedido original. O índice parcial sustenta o total de quantidades comprometidas e consumidas após o lock de Order. A trilha de transições é append-only. A migration preserva os snapshots históricos e começa com as tabelas de Return vazias. Em correção ou rollback da aplicação, preservar as tabelas e qualquer histórico escrito e aplicar ajustes aditivos. [Contrato interno de Return](return-foundation-contract.md).
+
+## Sprint 17 — fatos administrativos de Return
+
+`order/V202611101200` adiciona o diário append-only `orders.return_admin_operation`, com identidade global de comando, sequência de leitura, vínculo composto ao processo/linha/pré-requisito, campos estruturados por ação, motivo factual limitado a 280 caracteres nas ações aplicáveis e recebimento único por linha. `identity/V202611101210` acrescenta sete permissões, concessões somente ao OWNER e a ação de auditoria correspondente, preservando os vocabulários anteriores. Os upgrades preservam Orders, Returns, linhas, histórico e principals existentes. Correções posteriores são aditivas e conservam os fatos escritos. [Contrato administrativo](return-administration-contract.md).

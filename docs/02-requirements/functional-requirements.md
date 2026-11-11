@@ -21,7 +21,7 @@ Em 2026-09-30, o owner [autorizou a baseline atual para engenharia e homologaç�
 
 ### FR-002 — Cancelamento pré-envio
 
-- **Estado:** DECIDED / NOT IMPLEMENTED
+- **Estado:** DECIDED / PARTIALLY IMPLEMENTED — intenção canônica (Sprint 12), decisão local atômica cancel×ship (Sprint 13) e boundary interno de compensação de estoque (Sprint 14); integração automática dos efeitos, Refund/notificações e Completion ainda pendentes. Não representa release pronto.
 - **Prioridade:** MVP
 - **Descrição:** O cliente proprietário do pedido pode cancelar o pedido inteiro enquanto ele estiver em `IN_PREPARATION`, sem aprovação do owner.
 - **Critérios de aceitação:**
@@ -48,6 +48,7 @@ Em 2026-09-30, o owner [autorizou a baseline atual para engenharia e homologaç�
 ### FR-004 — Solicitação e acompanhamento de Return
 
 - **Estado:** DECIDED / NOT IMPLEMENTED
+- **Evidência interna:** A Sprint 16 fornece persistência, vínculo à compra, compromissos e histórico. A solicitação e o acompanhamento pelo cliente seguem nas Tasks de aplicação. [Fundação de Return](../03-architecture/return-foundation-contract.md).
 - **Prioridade:** MVP
 - **Descrição:** O cliente pode solicitar uma `Return` para itens e quantidades elegíveis de um pedido entregue e acompanhar seu andamento separadamente do pedido e do `Refund`.
 - **Critérios de aceitação:**
@@ -60,7 +61,8 @@ Em 2026-09-30, o owner [autorizou a baseline atual para engenharia e homologaç�
 
 ### FR-005 — Recebimento físico, inspeção e resolução
 
-- **Estado:** DECIDED / NOT IMPLEMENTED
+- **Estado:** DECIDED / PARTIALLY IMPLEMENTED
+- **Evidência local:** A Sprint 17 implementa operação administrativa de recebimento, inspeção, resolução local e chegada excepcional. Os efeitos e a coordenação integrada permanecem nas Tasks consumidoras. [Contrato](../03-architecture/return-administration-contract.md).
 - **Prioridade:** MVP
 - **Descrição:** Usuários autorizados da loja registram o recebimento e inspecionam/resolvem cada `ReturnItem`.
 - **Critérios de aceitação:**
@@ -139,7 +141,7 @@ Em 2026-09-30, o owner [autorizou a baseline atual para engenharia e homologaç�
 
 ### FR-011 — Recuperação de senha por código de e-mail
 
-- **Estado:** DECIDED / NOT IMPLEMENTED
+- **Estado:** DECIDED / PARTIALLY IMPLEMENTED — lifecycle isolado de domínio/persistência na Sprint15; request/validação públicos,entrega,reset/sessões e gates ainda pendentes
 - **Prioridade:** MVP
 - **Descrição:** Um usuário pode recuperar o acesso à conta por meio de um código temporário enviado ao e-mail cadastrado.
 - **Fluxo:**

@@ -1,0 +1,11 @@
+{
+  "command": "graphify update .",
+  "exit": 0,
+  "nodes": 14367,
+  "edges": 39198,
+  "communities": 583,
+  "invalid_edge_endpoints": 0,
+  "self_loops": 48,
+  "sql_without_parser": 54,
+  "semantic_docs_refreshed": false
+}

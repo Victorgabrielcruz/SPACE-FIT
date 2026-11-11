@@ -1,0 +1,50 @@
+[
+  {
+    "name": "com.spacefit.order.api.OrderFulfillmentEndpointSecurityTest",
+    "tests": "3",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "3.656"
+  },
+  {
+    "name": "com.spacefit.order.application.OrderFulfillmentServiceTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.261"
+  },
+  {
+    "name": "com.spacefit.order.CancellationIntegrationTest",
+    "tests": "17",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "20.201"
+  },
+  {
+    "name": "com.spacefit.order.OrderFulfillmentIntegrationTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "7.851"
+  },
+  {
+    "name": "com.spacefit.order.OrderLifecycleMigrationTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "3.573"
+  },
+  {
+    "name": "com.spacefit.order.OrderPaymentEventIntegrationTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "7.907"
+  }
+]

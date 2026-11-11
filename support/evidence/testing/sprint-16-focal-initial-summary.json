@@ -1,0 +1,14 @@
+{
+  "exit": 1,
+  "reported_tests": 4,
+  "failures": 0,
+  "errors": 2,
+  "skipped": 1,
+  "compiled": true,
+  "architecture_test_passed": true,
+  "postgresql_started": false,
+  "failure_stage": "Testcontainers Docker provider bootstrap",
+  "observed_environment": "Existing Podman machine reported Running=false",
+  "recovery": "podman machine start podman-machine-default; npipe:////./pipe/docker_engine became available",
+  "raw_local_log": "support/evidence/testing/sprint-16-focal.log"
+}

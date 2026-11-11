@@ -284,6 +284,25 @@ public final class Stock {
 				quantity - amount, reservedQuantity - amount, reference, null, actorId, now);
 	}
 
+    /** Only the dedicated compensation boundary may supply an authorized original sale/cause. */
+    public StockMovement reverseOnlineSale(UUID movementId, StockMovement original,
+            StockReference cause, UUID actorId, Instant now) {
+        if (original.type()!=StockMovementType.ONLINE_SALE
+                || !productVariantId.equals(original.productVariantId())) {
+            throw new DomainValidationException("Matching original online sale required");
+        }
+        requireMutationTime(now);
+        long after;
+        try { after=Math.addExact(quantity,original.quantity()); }
+        catch (ArithmeticException failure) { throw new DomainValidationException("Stock quantity overflow"); }
+        validateState(after,reservedQuantity,minimumStock);
+        var movement=StockMovement.causal(movementId,productVariantId,StockMovementType.ONLINE_SALE_REVERSAL,
+                original.quantity(),quantity,after,reservedQuantity,reservedQuantity,cause,
+                original.id(),null,actorId,now);
+        quantity=after;updatedAt=now;
+        return movement;
+    }
+
 	/**
 	 * Registra uma venda no balcão sem reserva prévia, reduzindo apenas a
 	 * quantidade física disponível.

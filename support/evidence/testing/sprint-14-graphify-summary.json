@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "nodes": 13813,
+  "edges": 37461,
+  "self_loops": 47,
+  "invalid_endpoints": 0,
+  "sql_not_extracted": 50,
+  "semantic_docs_refresh": false
+}

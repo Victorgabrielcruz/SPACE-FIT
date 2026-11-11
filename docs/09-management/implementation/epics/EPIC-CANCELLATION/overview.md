@@ -10,7 +10,7 @@ Durable Pre-Shipment Cancellation
 
 ## Status
 
-`PLANNED / NOT IMPLEMENTED`
+`PARTIALLY IMPLEMENTED — foundations and local decision; effects/completion pending`
 
 ## Priority
 
@@ -26,11 +26,11 @@ Permitir ao cliente proprietário cancelar integralmente um Order em `IN_PREPARA
 
 ## Why This Epic Exists
 
-FR-002/013 e UC-003 estão decididos, mas não existe CancellationProcess, API, persistence ou completion. CONF-002/005/006 e SEC-WO-001 registram as lacunas e o release blocker.
+FR-002/013 e UC-003 estão decididos. Processo/API/persistência e decisão local foram entregues nas Sprints 12–13; efeitos e Completion permanecem pendentes. CONF-002/005/006 e SEC-WO-001 registram as lacunas e o release blocker.
 
 ## Current State
 
-`NOT IMPLEMENTED`: Order atual tem `CANCELLED` ligado ao modelo de checkout/pagamento pendente, não o processo canônico pós-pagamento. Não há lock cancel×ship, obrigação de Refund, movimento causal ou orquestração durável.
+`PARTIAL`: intenção e decisão local persistidas, com exclusão cancel×ship, ownership, audit e retry/rollback. Rejeição de pagamento é causa distinta. Refund, compensação, Notification e Completion continuam nas Tasks próprias; FR-002 integral e release permanecem pendentes.
 
 ## Target State
 
@@ -121,7 +121,7 @@ Ownership/IDOR, estado permitido, cancel×ship, cancel×cancel, retry/replay, ro
 | Task | Title | Status | Main dependencies | Main blocker |
 | --- | --- | --- | --- | --- |
 | [TASK-CANCELLATION-001](tasks/TASK-CANCELLATION-001-persist-cancellation-process.md) | Persistir processo e contrato de Cancellation | DONE | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
-| [TASK-CANCELLATION-002](tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md) | Garantir decisão atômica cancel × ship | READY | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
+| [TASK-CANCELLATION-002](tasks/TASK-CANCELLATION-002-enforce-atomic-cancel-ship-decision.md) | Garantir decisão atômica cancel × ship | DONE | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-CANCELLATION-003](tasks/TASK-CANCELLATION-003-originate-post-cancellation-effects.md) | Originar efeitos causais de Cancellation | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 | [TASK-CANCELLATION-004](tasks/TASK-CANCELLATION-004-reconcile-cancellation-completion.md) | Reconciliar e concluir Cancellation | BLOCKED | Ver Dependencies na Task canônica. | Ver Blocking Conditions e reavaliação 2026-10-27 na Task canônica. |
 
@@ -140,3 +140,7 @@ TASK-CANCELLATION-001 READY conforme [checkpoint](../../../../../support/assessm
 ## Sprint 12 — fundação entregue
 
 Task 001 DONE (1/4 do Epic); Epic permanece parcial. Cancellation002 READY, sem execução; consumidores de estoque e demais efeitos permanecem nas Tasks próprias. [Sprint 12](../../../sprints/sprint-12.md). Nenhum release gate fechado.
+
+## Phase 17 da Sprint 13 — estado local
+
+Cancellation002 DONE; Stock002 READY para futuro planejamento após verificação de HARDs/009/010. Epic permanece parcial; efeitos não antecipados. [Review](../../../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md). Remoto não verificado; RELEASE NOT READY.

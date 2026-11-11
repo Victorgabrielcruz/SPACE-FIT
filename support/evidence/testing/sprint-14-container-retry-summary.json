@@ -1,0 +1,10 @@
+{
+  "command": "mvnw.cmd -q -Dtest=StorefrontContentPersistenceIntegrationTest -Dspring.datasource.hikari.connection-timeout=1000 test",
+  "exit_code": 0,
+  "name": "com.spacefit.storefrontcontent.infrastructure.persistence.StorefrontContentPersistenceIntegrationTest",
+  "tests": "4",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "time": "11.356"
+}

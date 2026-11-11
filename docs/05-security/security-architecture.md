@@ -114,7 +114,7 @@ Decisão atual: cadastro é assíncrono e não autentica automaticamente. A resp
 
 O principal autenticado mantém um snapshot de roles/permissions na sessão. A desativação de usuário invalida suas sessões. Após uma substituição efetiva de roles, `UserManagementService.replaceRoles` também invalida todas as sessões do principal pelo `SessionPort`, inclusive em elevação de privilégio. Uma substituição sem mudança não revoga sessões nem gera novo evento de auditoria. Se a invalidação falhar, a exceção é propagada e a transação de alteração de roles e auditoria é revertida.
 
-O teste de integração de `TASK-IDENTITY-HARDENING-004` cria duas sessões JDBC com `USER_MANAGE` antes da redução para `CUSTOMER` e comprova que ambas deixam de ser recuperáveis após a alteração. A evidência e o comportamento foram revisados e confirmados pelo owner em 2026-09-24; `RISK-SEC-002` permanece aberto para risco residual e validação transversal. A política de sessões após password reset continua em `PEND-TECH-002`. A revogação não cancela uma requisição que já esteja em andamento com um `SecurityContext` carregado antes da alteração.
+O teste de integração de `TASK-IDENTITY-HARDENING-004` cria duas sessões JDBC com `USER_MANAGE` antes da redução para `CUSTOMER` e comprova que ambas deixam de ser recuperáveis após a alteração. A evidência e o comportamento foram revisados e confirmados pelo owner em 2026-09-24; `RISK-SEC-002` permanece aberto para risco residual e validação transversal. A política após password reset foi [decidida em PEND-TECH-002](../09-management/decisions/owner-recovery-session-policy-2026-11-05.md): revogar todas as sessões e exigir login normal; integração e validação do reset continuam pendentes. A revogação não cancela uma requisição que já esteja em andamento com um `SecurityContext` carregado antes da alteração.
 
 ## 5. CSRF e CORS
 
@@ -255,6 +255,13 @@ Legenda: `✓` concedida; `—` não concedida; `F` proposta futura, sem efeito 
 | ORDER_CANCEL | — | — | F | ✓ |
 | ORDER_PICKUP_VALIDATE | — | F | F | ✓ |
 | ORDER_MANUAL_COMPLETE | — | — | F | ✓ |
+| RETURN_READ_ADMIN | — | — | — | ✓ |
+| RETURN_REVIEW | — | — | — | ✓ |
+| RETURN_AUTHORIZE | — | — | — | ✓ |
+| RETURN_RECEIVE | — | — | — | ✓ |
+| RETURN_INSPECT | — | — | — | ✓ |
+| RETURN_RESOLVE | — | — | — | ✓ |
+| RETURN_REPORT_ARRIVAL | — | — | — | ✓ |
 | SALE_CREATE | — | F | F | ✓ |
 | SALE_READ | — | F | F | ✓ |
 | SALE_UPDATE | — | — | F | ✓ |
@@ -516,3 +523,8 @@ Para IDOR de recurso próprio, `404` pode ser usado para ocultar existência. Ap
 - lock de tentativas de PickupCode funciona.
 - PickupCode não aparece em logs, eventos, ticket administrativo/WhatsApp.
 - endpoint de conclusão manual exige permission, motivo e auditoria.
+
+
+## Operação administrativa de Return — Sprint 17
+
+A aplicação usa as sete permissões Return da matriz em matchers HTTP, `@PreAuthorize` e no serviço antes/depois do lock Order. Os perfis reservados conservam suas restrições. As alterações locais e a auditoria são transacionais. A razão factual de análise, avaliação e chegada excepcional fica no diário imutável da Return, com até 280 caracteres e validação de conteúdo mínimo. Auditoria global contém referências e estados. A leitura exige `RETURN_READ_ADMIN` e usa `no-store`. A checagem pós-lock observa o SecurityContext da requisição, com o limite de revogação persistida durante uma requisição já em curso registrado no contrato. Os gates de release e controles globais conservam seus estados. [Contrato administrativo](../03-architecture/return-administration-contract.md).

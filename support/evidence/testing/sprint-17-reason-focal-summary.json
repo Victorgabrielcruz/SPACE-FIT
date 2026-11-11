@@ -1,0 +1,61 @@
+{
+  "command": "mvnw.cmd -q -Dspring.datasource.hikari.connection-timeout=1000 -Dtest=ReturnAdministrationServiceTest,ReturnAdministrationIntegrationTest,ReturnAdministrationMigrationTest,ReturnFoundationMigrationTest,ReturnStoreIntegrationTest,IdentityDatabaseMigrationTest,ArchitectureVerificationTest test",
+  "exit": 0,
+  "postgresql": "18.6",
+  "suite_count": 7,
+  "suites": [
+    {
+      "suite": "com.spacefit.ArchitectureVerificationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.spacefit.identity.infrastructure.persistence.IdentityDatabaseMigrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.spacefit.order.application.ReturnAdministrationServiceTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.spacefit.order.infrastructure.ReturnAdministrationIntegrationTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.spacefit.order.infrastructure.ReturnAdministrationMigrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.spacefit.order.infrastructure.ReturnFoundationMigrationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.spacefit.order.infrastructure.ReturnStoreIntegrationTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "tests": 43,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

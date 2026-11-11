@@ -21,7 +21,7 @@ BRs anteriores preservadas pela [decisão explícita do owner em 2026-09-30](../
 | BR-015 | DECIDED | Uma Return cancelada antes do recebimento libera sua quantidade explicitamente, atomicamente e de forma auditável; passagem do tempo não libera. |
 | BR-016 | DECIDED | Refund de Return não é criado antes do recebimento físico e da inspeção/validação obrigatória. |
 | BR-017 | DECIDED | `SELLABLE` pode criar um movimento Catalog `RETURN`; `NOT_SELLABLE` nunca aumenta estoque vendável. |
-| BR-018 | DECIDED | `NO_REFUND` em ReturnItem exige fundamento estruturado; casos ambíguos permanecem `HOLD_FOR_EVALUATION`. |
+| BR-018 | DECIDED | `NO_REFUND` em ReturnItem exige fundamento estruturado; casos ambíguos permanecem `HOLD_FOR_EVALUATION`. [Recorte aprovado para o MVP](../09-management/decisions/phase-6-decision-register.md#avaliação-de-item-sem-resolução-aprovada-no-mvp-2026-11-09). |
 | BR-019 | DECIDED | O self-service do direito de arrependimento usa sete dias corridos desde um `deliveredAt` confiável; incerteza leva à análise operacional. |
 | BR-020 | DECIDED | Toda Exchange exige aceitação do owner após recebimento/inspeção e uma variante substituta confirmada. |
 | BR-021 | DECIDED | A Exchange no MVP é economicamente equivalente e não possui diferença de cobrança ou Refund. |

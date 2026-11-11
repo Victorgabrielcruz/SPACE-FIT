@@ -1,0 +1,183 @@
+{
+  "scope": "Sprint17 TASK-RETURN-004 local cumulative diff",
+  "head": "3f0d8747a55eae7c9616ff463b9b204e41a6ef7b",
+  "source_files": 20,
+  "new_files": 12,
+  "modified_files": 8,
+  "prior_source_files_checked": 37,
+  "prior_sources_unchanged": 30,
+  "versioned_prior_sources": [
+    "code/back/spacefit/src/main/java/com/spacefit/identity/domain/audit/AuditAction.java",
+    "code/back/spacefit/src/main/java/com/spacefit/identity/infrastructure/security/IdentitySecurityConfiguration.java",
+    "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/IdentityDatabaseMigrationTest.java",
+    "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/PasswordRecoveryMigrationTest.java",
+    "code/back/spacefit/src/main/java/com/spacefit/order/application/port/ReturnStore.java",
+    "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/JdbcReturnStore.java",
+    "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnFoundationMigrationTest.java"
+  ],
+  "code_files": [
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/domain/ReturnOperation.java",
+      "sha256": "40f58dcf36b78ccc0df0122aa0d577b007bcf6c9b71916bcb887eb385a3dbc57",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/ReturnNotFoundException.java",
+      "sha256": "e6d6b476c904ffb30de59816d544e8c925f4a306d0d5b9ccfea30c9ba0cf14cf",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/ReturnAdministrationService.java",
+      "sha256": "0b9f33e0bb1aa757e58abc14029e91612648d4ef8e0dc27b5b0b5e922d9666f0",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/port/ReturnAdministrationStore.java",
+      "sha256": "6a721e41c758859dcbef56220bab969736ba9ab6894dbc28f7edcb2ef4a83157",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/JdbcReturnAdministrationStore.java",
+      "sha256": "61a97e2568a47c047da97068b96f23a7677ae395c3733d802b29556b495b55f5",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/api/ReturnAdministrationController.java",
+      "sha256": "4e6f62a940263f4d68479e6aa52644a653a799d5673ffbca6740eef1054a09a0",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/api/ReturnAdministrationExceptionHandler.java",
+      "sha256": "c9a6a376e9f57373c6703b10a0257696f4571d97ee77b33366d1be5014984298",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/main/resources/db/migration/order/V202611101200__order_return_administration.sql",
+      "sha256": "ba4d31e08fe6d0085df8956ea76b7c3f85d3c3137376c43399fc408fc258e47f",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/main/resources/db/migration/identity/V202611101210__identity_return_administration.sql",
+      "sha256": "f7290cf8132a38dd7892fb40df4d97ee49dac735d7a29b6d4711caadc37c45e5",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/application/ReturnAdministrationServiceTest.java",
+      "sha256": "1d3fe18b196ba96c79d6eb1b7a34e84810b83b6407b6677791df889e82ac1330",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnAdministrationIntegrationTest.java",
+      "sha256": "c1b30a09d7eec78dc414942b2b1e85474088f87397d88aaab854d6a9de28324f",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnAdministrationMigrationTest.java",
+      "sha256": "b85ff586508a2536d6f71472b415bda31f6110d13dd2f86057313aaf1a05f240",
+      "kind": "new"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/application/port/ReturnStore.java",
+      "sha256": "3d9359377f97116341e1cf5361ed9ab5902ced8f009cac3d7fd8d48e17e59459",
+      "kind": "modified",
+      "prior_sprint": 16,
+      "prior_sha256": "b6aca7b6074f7df56c9fa6208512962d177ed9a7603a9f7d8acdedd63aa81562",
+      "reason": "Internal startReview primitive leaves administrative command identity to diary"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/JdbcReturnStore.java",
+      "sha256": "a24c49b00d3160e1d5401f5fc1b805cac264cb74e1fbb29543a9485b4bcb3b1e",
+      "kind": "modified",
+      "prior_sprint": 16,
+      "prior_sha256": "b770573c27df6f64b6cb3c826d8090c3446ba123834925b05de8a6b6475ae26e",
+      "reason": "Separate administrative review primitive and consult persisted exceptional arrival under root lock"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/domain/audit/AuditAction.java",
+      "sha256": "3b739574a0585495ad66ed294cddc3f005d1b7a4c3a361aae5373de842b9a4e1",
+      "kind": "modified",
+      "prior_sprint": 13,
+      "prior_sha256": "0c052aca453eb2e52c655bfc00f6b4dca99a0aaffc31a649608a711fec4b1f63",
+      "reason": "Add allowlisted Return administrative audit action"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/domain/authorization/PermissionCode.java",
+      "sha256": "6758fc6aa432351b2647cdcc2cb2a0acc54524036250721caaa46662bd05c87c",
+      "kind": "modified",
+      "reason": "Add seven granular Return administrative authorities"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/infrastructure/security/IdentitySecurityConfiguration.java",
+      "sha256": "16af260439a6249b5522994511b6248cebf4dc53b53498b6ed23c6bbd6f7b3bb",
+      "kind": "modified",
+      "prior_sprint": 13,
+      "prior_sha256": "2dcd4efabd4d10def7bc29d6e393b2c2aafdf88d9b83a2481df8d8a27041fc39",
+      "reason": "Add action route matchers before broad admin matcher"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/IdentityDatabaseMigrationTest.java",
+      "sha256": "578e593e9b0fbbd3b47a77727ae3d2c63240b5d7efce14406c01b2ad35e4eac1",
+      "kind": "modified",
+      "prior_sprint": 15,
+      "prior_sha256": "41316556ba74a7f41bca0d606fb90fd1465e5b4cd99d54561b2c18b214b5adee",
+      "reason": "Expect additive migration18 and51 permissions without weakening historical checks"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/PasswordRecoveryMigrationTest.java",
+      "sha256": "1c2659cae7b938b75aa8d96a1a4711b61c98f753b48c0076368e761f8e9e514d",
+      "kind": "modified",
+      "prior_sprint": 15,
+      "prior_sha256": "cabda6ad9a3de6dd799ab0c4c042ac9622124556057eba7b452d85c8b7a265a8",
+      "reason": "Latest Identity migration count18, retaining preservation checks"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnFoundationMigrationTest.java",
+      "sha256": "779ec0b60c12ab05a50ba91ad6fcb45c2d14fafc8b3e1fa8ca43e0b3d3f0f953",
+      "kind": "modified",
+      "prior_sprint": 16,
+      "prior_sha256": "cf619706635e7dbc717c521ad86ec6bfba6dae96e1ab07417b4fa9afbc2177b1",
+      "reason": "Keep targeted foundation upgrade and additionally validate new administration upgrade"
+    }
+  ],
+  "delegated_authoring": {
+    "agent": "return17_unit",
+    "path": "code/back/spacefit/src/test/java/com/spacefit/order/application/ReturnAdministrationServiceTest.java",
+    "maven_executed_by_child": false
+  },
+  "factual_reason_followup": {
+    "before_manifest": "support/evidence/testing/sprint-17-source-before-reason-manifest.json",
+    "changed_files": [
+      {
+        "path": "code/back/spacefit/src/main/java/com/spacefit/order/domain/ReturnOperation.java",
+        "before_reason_sha256": "8d3c6f3265e56c2dd7dce752a90556791696d21aac7227059117ba7cd36d2429",
+        "sha256": "40f58dcf36b78ccc0df0122aa0d577b007bcf6c9b71916bcb887eb385a3dbc57"
+      },
+      {
+        "path": "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/JdbcReturnAdministrationStore.java",
+        "before_reason_sha256": "9181c74e8aee17f1bdc07077b4a06cc6c3e0d403b134636040405aa205692c6e",
+        "sha256": "61a97e2568a47c047da97068b96f23a7677ae395c3733d802b29556b495b55f5"
+      },
+      {
+        "path": "code/back/spacefit/src/main/java/com/spacefit/order/api/ReturnAdministrationController.java",
+        "before_reason_sha256": "5c99a4be1a3ea732b8752ccc86720b6f1110c97bcb83dd76dc8544fbe08c0c36",
+        "sha256": "4e6f62a940263f4d68479e6aa52644a653a799d5673ffbca6740eef1054a09a0"
+      },
+      {
+        "path": "code/back/spacefit/src/main/resources/db/migration/order/V202611101200__order_return_administration.sql",
+        "before_reason_sha256": "e580b31fb26579b0361c6643c81f363dcef52c79a06503ab19e381c7999d2e66",
+        "sha256": "ba4d31e08fe6d0085df8956ea76b7c3f85d3c3137376c43399fc408fc258e47f"
+      },
+      {
+        "path": "code/back/spacefit/src/test/java/com/spacefit/order/application/ReturnAdministrationServiceTest.java",
+        "before_reason_sha256": "3d78f048611fe4f10f4b005b4df5c2e14f6ec1c1137ea9f69bf8e03c11c5aaf7",
+        "sha256": "1d3fe18b196ba96c79d6eb1b7a34e84810b83b6407b6677791df889e82ac1330"
+      },
+      {
+        "path": "code/back/spacefit/src/test/java/com/spacefit/order/infrastructure/ReturnAdministrationIntegrationTest.java",
+        "before_reason_sha256": "347081a8885216abea33579a8e57099a48421b395ca080dd74ac9e0459849e1e",
+        "sha256": "c1b30a09d7eec78dc414942b2b1e85474088f87397d88aaab854d6a9de28324f"
+      }
+    ],
+    "scope": "Persist factual reason for review, hold evaluation and exceptional arrival, with limit of 280 characters and admin-only text; no new business policy"
+  }
+}

@@ -15,6 +15,7 @@ import java.util.Set;
  * sensíveis ou irrelevantes.</p>
  */
 public enum AuditAction {
+    RETURN_ADMIN_OPERATION(Set.of("orderId", "action", "evidenceId", "previousStatus", "newStatus", "returnId", "returnItemId", "previousItemStatus", "newItemStatus", "result")),
     CANCELLATION_REQUESTED(Set.of("orderId")),
 	ORDER_DELIVERY_ACCEPTED(Set.of("policyId", "version", "acceptedAt")),
 	ORDER_SHIPPED(Set.of("previousStatus", "newStatus", "occurredAt")),
@@ -30,7 +31,7 @@ public enum AuditAction {
 	/** Exclusão de uma variante de produto. */
 	PRODUCT_VARIANT_DELETED(Set.of("productId")),
 	/** Cancelamento de um pedido. */
-	ORDER_CANCELLED(Set.of("reasonCode", "note", "previousStatus")),
+	ORDER_CANCELLED(Set.of("reasonCode", "note", "previousStatus", "newStatus", "cancellationId", "occurredAt")),
 	/** Conclusão da retirada (pickup) de um pedido pelo cliente. */
 	ORDER_PICKUP_COMPLETED(Set.of("orderNumber", "manualCompletion")),
 	/** Conclusão manual de um pedido por um operador, sem o fluxo padrão de retirada. */

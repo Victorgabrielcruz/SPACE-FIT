@@ -50,11 +50,12 @@ Parâmetros, contratos de API e estados ainda cobertos por decisões pendentes n
 ## UC-005 — Receber, inspecionar e resolver uma Return
 
 - **Estado esperado:** DECIDED
-- **Estado da implementação:** NOT IMPLEMENTED.
+- **Estado da implementação:** PARTIAL. Operação administrativa local na Sprint 17, com fatos e motivo persistidos. Efeitos integrados seguem nas Tasks próprias. [Contrato](../03-architecture/return-administration-contract.md).
 - **Ator:** owner ou operador autorizado.
 - **Precondição:** Return existente e mercadoria fisicamente recebida.
 - **Fluxo principal:** o ator registra recebimento; inspeciona cada item; registra resultado físico e resolução estruturados; itens vendáveis podem gerar movimento `RETURN`; itens não vendáveis não aumentam estoque; casos incertos permanecem em avaliação.
 - **Garantias:** recebimento, inspeção, resolução, reintegração e Refund são fatos distintos e auditáveis.
+- **Exceção de chegada:** antes da autorização, após retirada ou desistência, ou sem linha correspondente, registrar a chegada para análise autorizada. O registro tem trilha auditável e fica separado do recebimento formal e de seus efeitos. [Decisão do owner](../09-management/decisions/phase-6-decision-register.md#chegada-fora-do-fluxo-de-return-2026-11-09).
 - **Rastreabilidade:** FR-005; BR-013–BR-018; ADR-003; CONF-006, CONF-007; PEND-TECH-007.
 
 ## UC-006 — Autorizar e cumprir uma Exchange

@@ -440,6 +440,8 @@ atacante contorna todo o rate limiting da borda e pode forjar o cabecalho. Webho
 pagamento exigem assinatura, timestamp/replay protection e idempotencia; rate limiting
 nao substitui autenticacao do webhook.
 
+Complemento de staging em 2026-11-06: o owner [escolheu HTTPS restrito e autenticado](../09-management/decisions/owner-staging-ingress-2026-11-06.md), preservando Lightsail/Cloudflare. Esse registro qualifica o ingresso e a confiança no IP encaminhado para staging; Tunnel não foi escolhido para esse ingresso. A escolha concreta da autenticação, conta/hostnames/acessos/isolamento e autorização de provisionamento continuam pendentes; a baseline de produção acima não comprova implantação.
+
 Alternativa com menos operacao: Railway para a aplicacao e Neon PostgreSQL gerenciado.
 Railway cobra por recurso e o plano Hobby inclui US$ 5 de uso; Neon Launch cobra por
 uso e publica gasto tipico de US$ 15/mes para carga intermitente de 1 GB. Um backend

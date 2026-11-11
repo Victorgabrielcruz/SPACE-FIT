@@ -1,0 +1,43 @@
+{
+  "scope": "Sprint15 PASSWORD-RECOVERY-002 local diff",
+  "baseline": "3f0d8747a55eae7c9616ff463b9b204e41a6ef7b + reviewed local diffs13/14 and approved decisions",
+  "prior_19_source_hash_mismatches": [],
+  "code_files": [
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/domain/recovery/RecoveryCode.java",
+      "sha256": "72d292c1e852574f62e3a20696b8050ccbc273e40c2ce1e1d93eafe7309cd942"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/domain/recovery/PasswordRecoveryProcess.java",
+      "sha256": "e337b56dc6502f509a0353769db879509a9727c772dbd1271d21792471e7462d"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/application/port/PasswordRecoveryRepository.java",
+      "sha256": "9646152e0f8f18bd799a729ea672656f99c5c2f51c419537d11d228d04948fe7"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/infrastructure/security/RecoveryCodeProtection.java",
+      "sha256": "be2d192fdcbd8ae89aaa66fa0fbf9957a8b75c7e9583c2167231d841b488e0f1"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/identity/infrastructure/persistence/JdbcPasswordRecoveryRepository.java",
+      "sha256": "5a85c63df9ceaace6b14e03eff585343f7c6b67360861a53dc6e75c03c71573b"
+    },
+    {
+      "path": "code/back/spacefit/src/main/resources/db/migration/identity/V202611061200__identity_password_recovery_lifecycle.sql",
+      "sha256": "9f4d4b9779e90fcc2fced1ec4adb87dfdd88f8dcf10ed77b7be0094fe4509355"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/IdentityDatabaseMigrationTest.java",
+      "sha256": "41316556ba74a7f41bca0d606fb90fd1465e5b4cd99d54561b2c18b214b5adee"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/PasswordRecoveryLifecycleIntegrationTest.java",
+      "sha256": "bbf5af810670a6a996b6c9d4b115e6b821ab8a5350849de171e99f845d95fc43"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/identity/infrastructure/persistence/PasswordRecoveryMigrationTest.java",
+      "sha256": "cabda6ad9a3de6dd799ab0c4c042ac9622124556057eba7b452d85c8b7a265a8"
+    }
+  ]
+}

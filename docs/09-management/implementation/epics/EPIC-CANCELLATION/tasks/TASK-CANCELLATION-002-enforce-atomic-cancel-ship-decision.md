@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+DONE
 
 ## Priority
 
@@ -22,7 +22,7 @@ BR-002-007 e SEC-WO-001 proíbem `CANCELLED` coexistente ou posterior a `SHIPPED
 
 ## Current State
 
-NOT IMPLEMENTED; não há lock/versionamento do processo canônico nem testes de corrida.
+Sprint 13: implementação local da decisão/causa imutável e exclusão cancel×ship; 38 testes focais e regressão658/166 aprovados; review AGENT-17 concluída localmente; tracking remoto não verificado. Estado inicial NOT IMPLEMENTED preservado no histórico da Sprint.
 
 ## Target State
 
@@ -50,7 +50,7 @@ HARD: CANCELLATION-001 e ORDER-ALIGNMENT-002. DECISION: PEND-TECH-009.
 
 ## Blocking Conditions
 
-CANCELLATION-001 e ORDER-ALIGNMENT-002 DONE; PEND-TECH-009 DECIDED. READY para decisão atômica, sem implementação nem Sprint futura atribuída.
+CANCELLATION-001 e ORDER-ALIGNMENT-002 DONE; PEND-TECH-009 DECIDED. Entradas satisfeitas para decisão atômica; na Sprint 13 a implementação local foi aceita em review separada. Estado remoto não verificado.
 
 ## Implementation Notes
 
@@ -66,11 +66,11 @@ Obrigatório testar cancel×ship, cancel×cancel, retry e rollback.
 
 ## Data / Migration Impact
 
-POSSIBLE: coluna de versão/constraints conforme decisão.
+Migration aditiva V202611051200: decisão causal imutável com FK/PK e índice de recuperação; histórico preservado.
 
 ## API Impact
 
-POSSIBLE: erro de conflito coerente com contrato canônico.
+POST /api/v1/orders/{orderId}/cancellation/confirmation; 202 para decisão local, 409 para estado incompatível, 404 uniforme para recurso alheio; não representa Completion.
 
 ## Observability Impact
 
@@ -82,18 +82,18 @@ Integration, persistence, API, concurrency e fault injection.
 
 ## Acceptance Criteria
 
-- [ ] Nunca existe estado final CANCELLED e SHIPPED para a mesma decisão.
-- [ ] Corridas produzem um vencedor observável e um resultado seguro.
-- [ ] Retry não duplica processo nem causas.
-- [ ] Rollback não deixa estado parcial.
+- [x] Nunca existe estado final CANCELLED e SHIPPED para a mesma decisão.
+- [x] Corridas produzem um vencedor observável e um resultado seguro.
+- [x] Retry não duplica processo nem causas.
+- [x] Rollback não deixa estado parcial.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
@@ -111,3 +111,12 @@ PEND-TECH-008/009 DECIDED; formulações anteriores de pendência desses dois ID
 ## Sprint 12 — reconciliação, 2026-11-04
 
 CANCELLATION-001 e ORDER-ALIGNMENT-002 DONE; PEND-TECH-009 DECIDED. READY para decisão atômica, sem implementação nem Sprint futura atribuída. [Evidência AC/DoD e validações](../../../../../../support/evidence/testing/sprint-12-foundations.md). [Sprint 12](../../../../sprints/sprint-12.md). Anotações anteriores sem implementação são históricas. RELEASE NOT READY; Phase 18 não executada.
+
+
+## Sprint 13 — execução local, 2026-11-05
+
+Commitment exclusivo da [Sprint 13](../../../../sprints/sprint-13.md), sobre baseline 3f0d874 sem novo commit. Confirmação explícita preserva POST de intenção, revalida estado/ownership/authority sob Order lock e grava CANCELLED + decisão causal + audit atomicamente. Nenhum consumidor financeiro/estoque/notificação ou Completion executado. Quatro AC e cinco itens técnicos de DoD comprovados na [evidência](../../../../../../support/evidence/testing/sprint-13-cancellation-atomicity.md); review separada AGENT-17 ainda pendente. Status remoto não alterado.
+
+## Phase 17 — aceite técnico local, 2026-11-05
+
+DONE após review independente: 4 AC/5 DoD atendidos; 11 hashes e XMLs658/166 conferidos. [Review](../../../../../../support/evidence/testing/phase-17-sprint-13-2026-11-05.md). Sem sincronização remota, commit ou release. Rechecagem de CurrentActor não prova revogação de requisição em andamento; RISK-SEC-002 permanece OPEN.

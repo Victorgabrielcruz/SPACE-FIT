@@ -43,7 +43,7 @@ Estados independentes: **S** = critério especificado na fonte; **I** = controle
 
 ### SEC-IDENT-001 — análises obrigatórias
 
-O [modelo Identity](../05-security/identity-public-endpoint-threat-model.md) especifica `ID-THR-07`–`ID-THR-18`, mas a implementação de password recovery e a execução adversarial ainda faltam. `PEND-TECH-001/002/003` e parâmetros de operações continuam [pendentes](../09-management/pending-decisions.md).
+O [modelo Identity](../05-security/identity-public-endpoint-threat-model.md) especifica `ID-THR-07`–`ID-THR-18`, mas a implementação do fluxo público/integrado de password recovery e sua execução adversarial ainda faltam; a cobertura parcial do lifecycle002 está registrada na atualização Sprint15 abaixo. `PEND-TECH-001` possui [decisão parcial de código](../09-management/decisions/owner-recovery-code-policy-2026-11-06.md) e partes ainda pendentes; `002` está DECIDED sem integração comprovada; `003` e parâmetros operacionais continuam [pendentes](../09-management/pending-decisions.md).
 
 | ID | Ameaça / controle esperado | Owner / Task de capability | Validação futura | Evidência necessária | S | I | T | V |
 |---|---|---|---|---|:---:|:---:|:---:|:---:|
@@ -58,7 +58,7 @@ O [modelo Identity](../05-security/identity-public-endpoint-threat-model.md) esp
 | IDENT-A9 | Bypass da política de senha/mass assignment: validação e DTO explícito | PASSWORD-RECOVERY-005 | SECURITY-VALIDATION-002/003 | Payloads indevidos, senha inválida e nenhuma alteração (`ID-THR-15`) | ✓ | — | — | — |
 | IDENT-A10 | Segredos/PII em logs/auditoria: sanitização ponta a ponta | PASSWORD-RECOVERY-006; IDENTITY-HARDENING-005; OPERATIONS-READINESS-002 | SECURITY-VALIDATION-002 | Logs, audit, proxy/APM sem código/senha/cookie/e-mail indevido (`ID-THR-16`) | ✓ | — | — | — |
 | IDENT-A11 | Race entre validação, troca de senha e outro validador: transação atômica | PASSWORD-RECOVERY-004/005 | SECURITY-VALIDATION-002 | Interleavings controlados e um único resultado (`ID-THR-17`) | ✓ | — | — | — |
-| IDENT-A12 | Abuso de suporte/admin: least privilege, nenhum acesso ao segredo e auditoria | PASSWORD-RECOVERY-007, bloqueada por PEND-SEC-002; SECURITY-VALIDATION-001 preservou a lacuna | SECURITY-VALIDATION-003/007 | Procedimento/fluxo autorizado e teste adversarial de privilégio (`ID-THR-18`); implementação ainda não iniciada | ✓ | — | — | — |
+| IDENT-A12 | Abuso de suporte/admin: least privilege, nenhum acesso ao segredo e auditoria | PASSWORD-RECOVERY-007; PEND-SEC-002 DECIDED, fluxo público/procedimento/testes pendentes; SECURITY-VALIDATION-001 preservou a lacuna | SECURITY-VALIDATION-003/007 | Procedimento e testes da [fronteira orientativa aprovada](../09-management/decisions/owner-recovery-support-policy-2026-11-06.md) (`ID-THR-18`); sem fluxo administrativo de recovery, evidência efetiva pendente | ✓ | — | — | — |
 
 ### SEC-IDENT-001 — controles obrigatórios
 
@@ -74,13 +74,13 @@ O [modelo Identity](../05-security/identity-public-endpoint-threat-model.md) esp
 | IDENT-C8 | Invalidar códigos substituídos conforme política | PASSWORD-RECOVERY-001/002/003 | SECURITY-VALIDATION-002 | Decisão e emissões simultâneas (`ID-THR-11`) | ✓ | — | — | — |
 | IDENT-C9 | Auditoria sanitizada e eventos estruturados | PASSWORD-RECOVERY-006; IDENTITY-HARDENING-005 | SECURITY-VALIDATION-002 | Eventos com correlação e ausência de dados sensíveis (`ID-THR-16`) | ✓ | — | — | — |
 | IDENT-C10 | Aplicar política vigente de senha | PASSWORD-RECOVERY-005 | SECURITY-VALIDATION-002 | Senhas válidas/inválidas e tentativas de bypass (`ID-THR-15`) | ✓ | — | — | — |
-| IDENT-C11 | Decidir e testar revogação das sessões ativas | PASSWORD-RECOVERY-001/005; `PEND-TECH-002` | SECURITY-VALIDATION-002/003 | Decisão autorizada e testes de sessões antigas após reset (`ID-THR-14`) | ✓ | — | — | — |
+| IDENT-C11 | Política decidida; implementar e testar revogação de todas as sessões ativas | PASSWORD-RECOVERY-001/005; `PEND-TECH-002` | SECURITY-VALIDATION-002/003 | Decisão autorizada e testes de sessões antigas após reset (`ID-THR-14`) | ✓ | — | — | — |
 
 ### Riscos transversais e lacunas de ownership
 
 O [registro de riscos](../09-management/risks.md) mantém seus próprios estados. `RISK-FIN-001`–`006` se ligam a WO-B1/B2/B3/B5/B6/B7/B8/B11 e aos testes `SECURITY-VALIDATION-004/005/006`; `RISK-SEC-001` a IDENT-A1–A12/C1–C11; `RISK-SEC-002` à mitigação de sessão abaixo e a IDENT-A8/C11 apenas no escopo **distinto** de reset; `RISK-SEC-003`–`008` às linhas de Identity, autenticação e infraestrutura abaixo e a `SECURITY-VALIDATION-002/003/007`. `RISK-ARCH-001`/`CONF-011` exigem a matriz de `MESSAGING-RELIABILITY-001` e validação de redelivery em `MESSAGING-RELIABILITY-005`; `RISK-OPS-001` exige sinais/recovery de `OPERATIONS-READINESS-001/002/004`; `RISK-DATA-001` exige classificação/retenção e validação de logs/dados em `OPERATIONS-READINESS-003` e `SECURITY-VALIDATION-007`. Os vínculos são índices para trabalho futuro, não encerram os riscos.
 
-`IDENT-A12` agora possui `TASK-PASSWORD-RECOVERY-007`, ainda `BLOCKED` por `PEND-SEC-002`; a lacuna de implementação e evidência continua aberta. `SECURITY-VALIDATION-003/007` farão a validação, e nenhum fluxo administrativo foi criado por esta matriz. Os deliverables WO-D1/D2/D7/D8 também dependem da implementação futura das capabilities e de revisão formal, não se completam com este índice. Os PENDs e `PEND-SEC-001` permanecem abertos.
+`IDENT-A12` possui `TASK-PASSWORD-RECOVERY-007`, ainda BLOCKED pelo fluxo público integrado/procedimento e testes; `PEND-SEC-002` foi decidido como orientação apenas em 2026-11-06. A lacuna de evidência continua aberta. `SECURITY-VALIDATION-003/007` farão a validação, e nenhum fluxo administrativo foi criado por esta matriz. Os deliverables WO-D1/D2/D7/D8 também dependem da implementação futura das capabilities e de revisão formal, não se completam com este índice. Os PENDs e `PEND-SEC-001` permanecem abertos.
 
 ## Resumo de ameaças e evidências já disponíveis
 
@@ -105,9 +105,9 @@ O [registro de riscos](../09-management/risks.md) mantém seus próprios estados
 | falso negativo de reconciliação | RISK-FIN-006; NFR-006/013 | consulta/critério autoritativo e bloqueio conservador | cobrança atual possui testes de lookup/reconciliação | nenhuma evidência para Refund | REQUIRED / RELEASE BLOCKER |
 | dupla entrega Modulith + outbox | NFR-003; ADR-004 | um mecanismo por publicação | testes de mensageria existentes; classificação por publicação ausente | nenhuma matriz de entrega | OPEN; CONF-011/PEND-TECH-010 |
 | enumeração no password recovery | FR-011; BR-029; NFR-012/013 | resposta e comportamento observável neutros | nenhum | nenhuma | REQUIRED / NOT IMPLEMENTED |
-| brute force/replay/race do código | FR-011; BR-030; NFR-012/013 | segredo seguro, limites persistentes, consumo atômico e uso único | nenhum | nenhuma | REQUIRED / NOT IMPLEMENTED; parâmetros PEND-TECH-001 |
+| brute force/replay/race do código | FR-011; BR-030; NFR-012/013 | segredo seguro, limites persistentes, consumo atômico e uso único | nenhum | nenhuma | REQUIRED / NOT IMPLEMENTED; PEND-TECH-001 parcialmente decidido, quota por identidade/nova emissão/falha segura aprovadas; edge/IP pendente, prova concorrente ausente |
 | vazamento de código/senha/PII | BR-031; NFR-004/008/012 | armazenamento seguro, logs/auditoria sanitizados | nenhum teste de recovery | nenhuma | REQUIRED / NOT IMPLEMENTED |
-| sessões ativas após reset | NFR-012; SEC-IDENT-001 | política decidida e execução atômica de revogação | `SpringSessionAdapterTest` prova capacidade existente, não integração com reset | nenhuma aplicável | PENDING por PEND-TECH-002 |
+| sessões ativas após reset | NFR-012; SEC-IDENT-001 | política decidida e execução atômica de revogação | `SpringSessionAdapterTest` prova capacidade existente, não integração com reset | decisão do owner em 2026-11-05; sem teste de integração com reset | PEND-TECH-002 DECIDED; implementação/validação REQUIRED / NOT IMPLEMENTED |
 
 ## Gate atual
 
@@ -116,3 +116,8 @@ O [registro de riscos](../09-management/risks.md) mantém seus próprios estados
 - `RISK-SEC-002` tem mitigação implementada e revisada pelo owner em 2026-09-24; o risco residual permanece OPEN e não foi aceito. Não há release gate formal específico para esse risco.
 - `RISK-SEC-003`–`RISK-SEC-008` permanecem riscos ou lacunas de validação com a classificação explícita no registro canônico; não são todos vulnerabilidades exploradas ou confirmadas.
 - a evidência histórica de cobrança atual não encerra nenhum desses gates.
+
+
+## Sprint15 — cobertura parcial, sem fechamento de controle transversal
+
+Recovery002 possui evidência local de lifecycle/secret storage, rotação, orçamento, quota entre instâncias, single-use/rollback, tempo pós-comparação e fail-closed. [Contrato](../03-architecture/password-recovery-lifecycle.md). Essa cobertura é PARTIAL para os controles de ID-THR08–12; não altera os gates globais de SEC-IDENT001 nem significa implementação do fluxo público. Metadata de intenção não comprova entrega; consumo local não é reset/sessões. Demais células históricas/futuras permanecem em seus escopos, incluindo suporte/admin: a política orientativa foi decidida posteriormente, mas procedimento e validação permanecem pendentes.

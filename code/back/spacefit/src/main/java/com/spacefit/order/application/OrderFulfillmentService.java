@@ -46,6 +46,8 @@ public class OrderFulfillmentService {
         Objects.requireNonNull(correlationId, "Correlation id required");
         if (orderId == null) throw new OrderNotFoundException();
         var order = orders.lock(orderId).orElseThrow(OrderNotFoundException::new);
+        actor = actors.find().filter(value -> value.hasAuthority("ORDER_UPDATE_STATUS"))
+                .orElseThrow(() -> new AccessDeniedException("Order fulfillment authority required"));
         var previous = OrderLifecycle.valueOf(order.status());
         // Retry is state-based: shipment stays idempotent even after delivery.
         if (next == OrderLifecycle.SHIPPED && order.shippedAt() != null

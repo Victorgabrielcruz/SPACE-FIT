@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.JsonNode;
 import java.util.UUID;
 
-/** Foundation API: acceptance means a durable intention, never a cancellation decision. */
+/** Request registers intention; confirmation decides locally. Neither means effects completed. */
 @RestController
 @RequestMapping("/api/v1/orders/{orderId}/cancellation")
 public class CancellationController {
@@ -25,6 +25,13 @@ public class CancellationController {
         if(body!=null && (!body.isObject() || !body.isEmpty())) throw new InvalidCancellationRequestException();
         return ResponseEntity.accepted().cacheControl(CacheControl.noStore())
                 .body(service.request(orderId,correlation.correlationId()));
+    }
+    @PostMapping("/confirmation") @PreAuthorize("hasAuthority('ORDER_CANCEL_OWN')")
+    public ResponseEntity<CancellationView> confirm(@PathVariable UUID orderId,
+            @RequestBody(required=false) JsonNode body) {
+        if(body!=null && (!body.isObject() || !body.isEmpty())) throw new InvalidCancellationRequestException();
+        return ResponseEntity.accepted().cacheControl(CacheControl.noStore())
+                .body(service.confirm(orderId,correlation.correlationId()));
     }
     @GetMapping @PreAuthorize("hasAuthority('ORDER_READ_OWN')")
     public ResponseEntity<CancellationView> get(@PathVariable UUID orderId) {

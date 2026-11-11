@@ -1,0 +1,40 @@
+{
+  "baseline": "3f0d8747a55eae7c9616ff463b9b204e41a6ef7b + reviewed Sprint13 local manifest",
+  "scope": "Sprint14 STOCK-COMPENSATION-002 local diff; no commit",
+  "agent": "AGENT-16",
+  "sprint13_changed_source_files": [],
+  "code_files": [
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/catalog/CatalogCancellationCompensationApi.java",
+      "sha256": "7029a3e67e15248cb8bab765709d9ac842ebc3762fdb2cf55cb5b88a3912b43f"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/catalog/CancellationStockAuthority.java",
+      "sha256": "26009e9ad83fbc77db47b04e8f378b39b4aa2511fc4cf58024c6b9773aea3475"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/catalog/application/CancellationStockCompensationService.java",
+      "sha256": "9dc45069d33d4ed0c3593ec4e592907cfe7754efdca3f9ed0d06d3ba509058f4"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/catalog/domain/stock/Stock.java",
+      "sha256": "27a33a6adc429949512cea9fc7936dd7fbb1cb37326f7ef614d4441680657baa"
+    },
+    {
+      "path": "code/back/spacefit/src/main/java/com/spacefit/order/infrastructure/OrderCancellationStockAuthority.java",
+      "sha256": "2e8ab77b52aef53e698f3713e43f242a8ef90840bd425f2f7ea854fd1d9e44fa"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/catalog/CatalogModuleIntegrationTest.java",
+      "sha256": "76e35d5a9a77c3ca7b9efc25c513f3faf53e138a9a6fb9cba628157b3bfd0b26"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/catalog/CancellationStockCompensationIntegrationTest.java",
+      "sha256": "633cfe274f483628f4ee78ea6cc0cfcd18f414bd4907fe8df84c2562a80b9bc4"
+    },
+    {
+      "path": "code/back/spacefit/src/test/java/com/spacefit/catalog/NewArrivalsIntegrationTest.java",
+      "sha256": "c2eb13322f9759c396a710c78a69d892ad6500922f60d8e52cf7fefe89bb7797"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "files": 16,
+  "local_links_checked": 341,
+  "missing": [],
+  "git_diff_check_exit": 0,
+  "git_diff_check_output_lines": 12,
+  "final_source_hashes_verified": true,
+  "documentation_files": [
+    "docs/03-architecture/return-administration-contract.md",
+    "docs/03-architecture/return-foundation-contract.md",
+    "docs/03-architecture/data-model.md",
+    "docs/04-api/api.md",
+    "docs/02-requirements/functional-requirements.md",
+    "docs/02-requirements/use-cases.md",
+    "docs/02-requirements/traceability-matrix.md",
+    "docs/05-security/security-architecture.md",
+    "docs/09-management/conflicts.md",
+    "docs/09-management/implementation/epics/EPIC-RETURN/tasks/TASK-RETURN-004-process-receipt-inspection-resolution.md",
+    "docs/09-management/implementation/epics/EPIC-RETURN/overview.md",
+    "docs/09-management/implementation/task-index.md",
+    "docs/09-management/implementation/execution-state.md",
+    "docs/09-management/sprints/sprint-17.md",
+    "docs/09-management/sprints/sprint-roadmap.md",
+    "support/evidence/testing/sprint-17-return-administration.md"
+  ]
+}

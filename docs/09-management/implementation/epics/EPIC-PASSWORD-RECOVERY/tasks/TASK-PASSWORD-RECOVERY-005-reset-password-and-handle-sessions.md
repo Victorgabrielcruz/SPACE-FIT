@@ -18,7 +18,7 @@ Trocar senha e consumir recovery atomicamente, aplicando política aprovada de s
 
 ## Why
 
-PEND-TECH-002 mantém revogação/atomicidade pendentes; senha antiga deve falhar.
+PEND-TECH-002 DECIDED exige revogação automática de todas as sessões e login normal; senha antiga deve falhar. Integração e garantias sob falha/concorrência ainda exigem implementação e prova.
 
 ## Current State
 
@@ -26,7 +26,7 @@ NOT IMPLEMENTED; PasswordHash e SessionPort.invalidateAllForPrincipal existem.
 
 ## Target State
 
-Reset atualiza hash, consome processo e trata sessões sem janela de replay.
+Reset atualiza hash, consome processo e invalida todas as sessões server-side, inclusive a atual, sem janela de replay; exige login normal, sem login automático. Não comunica sucesso com revogação incompleta.
 
 ## Scope
 
@@ -46,15 +46,15 @@ PasswordHash/PasswordInput; User/UserRepository; SessionPort/SpringSessionAdapte
 
 ## Dependencies
 
-HARD: PASSWORD-RECOVERY-004; DECISION: PEND-TECH-002.
+HARD: PASSWORD-RECOVERY-004; DECISION SATISFIED: PEND-TECH-002 (owner 2026-11-05).
 
 ## Blocking Conditions
 
-Bloqueada até política e failure atomicity aprovadas.
+BLOCKED pelo predecessor HARD PASSWORD-RECOVERY-004. Política e exigência de resultado seguro estão aprovadas; implementação/validação da atomicidade e recuperação aplicável pertencem a esta Task.
 
 ## Implementation Notes
 
-Capacidade de invalidar existe; não prova policy.
+O reset também respeita a [falha segura do controle autoritativo de recovery](../../../../decisions/owner-recovery-code-policy-2026-11-06.md): indisponibilidade não autoriza validação/reset por fallback ilimitado nem sucesso sem resultado seguro. Capacidade de invalidar existe; não prova integração segura do reset. Seguir a [decisão canônica](../../../../decisions/owner-recovery-session-policy-2026-11-05.md), sem presumir atomicidade da enumeração/exclusão atual.
 
 ## Security Considerations
 
@@ -62,7 +62,7 @@ Password policy, fixation, stolen sessions, redaction e old-password invalidatio
 
 ## Concurrency / Idempotency Considerations
 
-Reset×reset e reset×validation; tratar falha de session store.
+Reset×reset, reset×validation e login×reset; tratar falha de session store, rollback/recuperação e ausência de sucesso com invalidação incompleta.
 
 ## Data / Migration Impact
 
@@ -101,5 +101,5 @@ Integration/concurrency tests e audit evidence.
 
 ## Handoff Notes
 
-Começar por CONF-009 e PEND-TECH-002.
+Começar por CONF-009 e pela decisão PEND-TECH-002 registrada em 2026-11-05. Esta consolidação remove somente o blocker decisório; mantém BLOCKED, AC/DoD não atendidos e gate SEC-IDENT-001 aberto.
 

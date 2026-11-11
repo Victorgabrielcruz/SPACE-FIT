@@ -2,7 +2,7 @@
 
 ## Status
 
-BLOCKED
+DONE
 
 ## Priority
 
@@ -22,7 +22,7 @@ UC-005/BR-017-019 exigem separar request do estado físico; fluxo não existe.
 
 ## Current State
 
-NOT IMPLEMENTED.
+Operação administrativa local implementada e validada em PostgreSQL real na Sprint 17, com fatos distintos, motivo persistido, autoridade por ação, replay, stale e auditoria transacional. [Contrato](../../../../../03-architecture/return-administration-contract.md).
 
 ## Target State
 
@@ -50,7 +50,9 @@ HARD: RETURN-002; DECISION: RETURN-001; SECURITY: roles/authorities canônicos.
 
 ## Blocking Conditions
 
-Blocked até PEND-TECH-007 e ator autorizado estarem decididos.
+Entrada verificada em 2026-11-09. Return001 e Return002 DONE localmente e PEND-TECH-007 DECIDED no recorte MVP. O perfil OWNER pode operar com guarda por permissão específica de cada ação e revalidação conforme o contrato. EMPLOYEE e MANAGER seguem reservados. A entrada autoriza planejamento dos critérios próprios de recebimento, inspeção e resolução. [Arquitetura de segurança](../../../../../05-security/security-architecture.md) · [Review da Sprint 16](../../../../../../support/evidence/testing/phase-17-sprint-16-2026-11-09.md).
+
+Compromisso único da [Sprint 17](../../../../sprints/sprint-17.md). A evidência operacional local cobre OWNER e as guardas de autoridade por ação. Delegação operacional a perfis reservados aguarda decisão própria. Execução concluída e revisão independente pendente.
 
 ## Implementation Notes
 
@@ -82,22 +84,24 @@ Authorization/privilege, API, state machine, stale update e audit.
 
 ## Acceptance Criteria
 
-- [ ] Cliente não executa transições administrativas.
-- [ ] Recebimento e inspeção são fatos separados.
-- [ ] Transições inválidas/stale são rejeitadas.
-- [ ] Resolução não executa efeitos de outros domínios.
+- [x] Cliente não executa transições administrativas.
+- [x] Recebimento e inspeção são fatos separados.
+- [x] Transições inválidas/stale são rejeitadas.
+- [x] Resolução não executa efeitos de outros domínios.
 
 ## Definition of Done
 
-- [ ] Escopo aprovado implementado sem ampliar decisões pendentes.
-- [ ] Critérios de aceite e testes aplicáveis aprovados.
-- [ ] Migrations, contratos e segurança validados quando aplicável.
-- [ ] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
-- [ ] Evidência preservada e nenhum blocker oculto.
+- [x] Escopo aprovado implementado sem ampliar decisões pendentes.
+- [x] Critérios de aceite e testes aplicáveis aprovados.
+- [x] Migrations, contratos e segurança validados quando aplicável.
+- [x] Documentação/rastreabilidade atualizadas e Graphify atualizado após código.
+- [x] Evidência preservada e nenhum blocker oculto.
 
 ## Evidence Required
 
 Testes de autorização/state machine e trilha auditável.
+
+[Evidência da Phase 16](../../../../../../support/evidence/testing/sprint-17-return-administration.md) mapeia os quatro critérios e o DoD aos testes, migrations, contrato, resultados e manifesto. Pós-correção do motivo, 43 focais e 717 testes integrais passaram com exit 0. A integral usou timeout Hikari efêmero de 1000 ms e BUG-TEST-001 permanece OPEN. Phase 17 concluída tecnicamente em 2026-11-11. [Review independente](../../../../../../support/evidence/testing/phase-17-sprint-17-2026-11-11.md). GitHub PENDING / NOT VERIFIED.
 
 ## Handoff Notes
 

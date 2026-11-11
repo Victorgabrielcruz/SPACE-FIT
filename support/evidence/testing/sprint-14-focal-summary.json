@@ -1,0 +1,50 @@
+[
+  {
+    "name": "com.spacefit.ArchitectureVerificationTest",
+    "tests": "1",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "5.34"
+  },
+  {
+    "name": "com.spacefit.catalog.api.CatalogEndpointSecurityTest",
+    "tests": "5",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "3.707"
+  },
+  {
+    "name": "com.spacefit.catalog.CancellationStockCompensationIntegrationTest",
+    "tests": "10",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "20.427"
+  },
+  {
+    "name": "com.spacefit.catalog.CatalogModuleIntegrationTest",
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "6.006"
+  },
+  {
+    "name": "com.spacefit.catalog.domain.stock.CausalStockMovementTest",
+    "tests": "2",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "0.004"
+  },
+  {
+    "name": "com.spacefit.catalog.infrastructure.persistence.CausalStockMigrationTest",
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "4.283"
+  }
+]

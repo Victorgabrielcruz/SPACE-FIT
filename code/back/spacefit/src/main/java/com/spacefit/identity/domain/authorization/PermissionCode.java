@@ -61,6 +61,13 @@ public enum PermissionCode {
 	/** Permite ao cliente gerenciar sua própria lista de favoritos. */
 	FAVORITE_MANAGE_OWN,
 	/** Permite criar pedidos. */
+	RETURN_READ_ADMIN,
+	RETURN_REVIEW,
+	RETURN_AUTHORIZE,
+	RETURN_RECEIVE,
+	RETURN_INSPECT,
+	RETURN_RESOLVE,
+	RETURN_REPORT_ARRIVAL,
 	ORDER_CREATE,
 	/** Permite ao cliente ler seus próprios pedidos. */
 	ORDER_READ_OWN,
